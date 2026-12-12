@@ -3,7 +3,11 @@ export type DeckCategory =
   | 'Dasar Hiragana'
   | 'Makanan & Perjalanan'
   | 'Kata Sehari-hari'
-  | 'Kanji Dasar';
+  | 'Kanji Dasar'
+  | 'Kosakata N4'
+  | 'Kosakata N3'
+  | 'Kosakata N2'
+  | 'Kosakata N1';
 
 export type AppView = 'study' | 'courses' | 'notebook' | 'quiz';
 

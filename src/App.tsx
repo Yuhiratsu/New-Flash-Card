@@ -3,6 +3,7 @@ import {
   AppView,
   ConfidenceRating,
   Flashcard,
+  KanjiItem,
   StudySettings,
   StudySubMode,
 } from './types/flashcard';
@@ -17,6 +18,7 @@ import { CardModal } from './components/CardModal';
 import { playTone, speakJapanese } from './utils/speech';
 
 const STORAGE_CARDS_KEY = 'kotonoha_cards_id_v1';
+const STORAGE_CUSTOM_KANJI_KEY = 'kotonoha_custom_kanji_v1';
 const STORAGE_SETTINGS_KEY = 'kotonoha_settings_v2';
 const STORAGE_STARS_KEY = 'kotonoha_stars_v1';
 
@@ -36,7 +38,18 @@ export function App() {
       const saved = localStorage.getItem(STORAGE_CARDS_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const synced = parsed.map((c: Flashcard) =>
+            c.id === 'jp-33' && c.level === 'JLPT N5'
+              ? { ...c, level: 'JLPT N4' }
+              : c
+          );
+          const existingIds = new Set(synced.map((c: Flashcard) => c.id));
+          const missing = INITIAL_JAPANESE_DECKS.filter(
+            (c) => !existingIds.has(c.id)
+          );
+          return missing.length > 0 ? [...synced, ...missing] : synced;
+        }
       }
     } catch {
       // Fallback
@@ -67,6 +80,7 @@ export function App() {
   });
 
   const [activeView, setActiveView] = useState<AppView>('study');
+  const [isQuizSessionLocked, setIsQuizSessionLocked] = useState(false);
   const [navDirection, setNavDirection] = useState<'forward' | 'backward'>('forward');
   const [transitionCount, setTransitionCount] = useState(0);
   const [studySubMode, setStudySubMode] = useState<StudySubMode>('flashcard');
@@ -74,12 +88,30 @@ export function App() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
+  const [customKanji, setCustomKanji] = useState<KanjiItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_CUSTOM_KANJI_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Fallback
+    }
+    return [];
+  });
+
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCard, setEditingCard] = useState<Flashcard | null>(null);
+  const [newCardDefaultLevel, setNewCardDefaultLevel] = useState<string>('JLPT N5');
 
   useEffect(() => {
     localStorage.setItem(STORAGE_CARDS_KEY, JSON.stringify(cards));
   }, [cards]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_CUSTOM_KANJI_KEY, JSON.stringify(customKanji));
+  }, [customKanji]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
@@ -112,6 +144,9 @@ export function App() {
 
   const handleSelectView = useCallback(
     (nextView: AppView) => {
+      if (isQuizSessionLocked && nextView !== activeView) {
+        return;
+      }
       if (nextView === activeView) {
         if (nextView === 'study') setStudySubMode('flashcard');
         return;
@@ -123,7 +158,7 @@ export function App() {
       setActiveView(nextView);
       if (nextView === 'study') setStudySubMode('flashcard');
     },
-    [activeView]
+    [activeView, isQuizSessionLocked]
   );
 
   const handleSelectDeck = (deckName: string) => {
@@ -318,6 +353,7 @@ export function App() {
       <TopBar
         activeView={activeView}
         onSelectView={handleSelectView}
+        isLocked={isQuizSessionLocked}
       />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 overflow-x-clip">
@@ -392,13 +428,32 @@ export function App() {
             {activeView === 'notebook' && (
               <DecksLibrary
                 cards={cards}
+                customKanji={customKanji}
                 decks={deckNames}
                 slowAudio={settings.slowAudio}
+                onAddCard={(defaultLevel) => {
+                  setEditingCard(null);
+                  setNewCardDefaultLevel(defaultLevel || 'JLPT N5');
+                  setModalOpen(true);
+                }}
                 onEditCard={(card) => {
                   setEditingCard(card);
                   setModalOpen(true);
                 }}
                 onDeleteCard={handleDeleteCard}
+                onAddKanji={(item) => {
+                  setCustomKanji((prev) => {
+                    const filtered = prev.filter(
+                      (k) => !(k.kanji === item.kanji && k.level === item.level)
+                    );
+                    return [item, ...filtered];
+                  });
+                }}
+                onDeleteCustomKanji={(kanjiChar, level) => {
+                  setCustomKanji((prev) =>
+                    prev.filter((k) => !(k.kanji === kanjiChar && k.level === level))
+                  );
+                }}
                 onToggleMastery={handleToggleMastery}
                 onToggleFavorite={handleToggleFavorite}
                 onStudyDeck={(deck) => {
@@ -420,11 +475,12 @@ export function App() {
             {activeView === 'quiz' && (
               <QuizMode
                 cards={cards}
-                decks={deckNames}
+                customKanji={customKanji}
                 slowAudio={settings.slowAudio}
                 soundEffects={settings.soundEffects}
                 onOpenVocabularyList={() => handleSelectView('notebook')}
                 onEarnStars={(n) => setStarsEarned((s) => s + n)}
+                onSessionLockChange={setIsQuizSessionLocked}
               />
             )}
           </div>
@@ -442,6 +498,7 @@ export function App() {
         isOpen={modalOpen}
         editingCard={editingCard}
         decks={deckNames}
+        defaultLevel={newCardDefaultLevel}
         onClose={() => setModalOpen(false)}
         onSave={handleSaveCard}
       />

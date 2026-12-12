@@ -5,6 +5,7 @@ import { AppView } from '../types/flashcard';
 interface TopBarProps {
   activeView: AppView;
   onSelectView: (view: AppView) => void;
+  isLocked?: boolean;
 }
 
 const NAV_ITEMS: Array<{
@@ -21,6 +22,7 @@ const NAV_ITEMS: Array<{
 export const TopBar: React.FC<TopBarProps> = ({
   activeView,
   onSelectView,
+  isLocked = false,
 }) => {
   const navRef = useRef<HTMLElement | null>(null);
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -56,8 +58,16 @@ export const TopBar: React.FC<TopBarProps> = ({
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-13 md:h-14 flex items-center justify-between gap-8">
           <button
             type="button"
+            disabled={isLocked}
             onClick={() => onSelectView('study')}
-            className="text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            title={
+              isLocked
+                ? 'Selesaikan atau hentikan kuis terlebih dahulu'
+                : undefined
+            }
+            className={`text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
+              isLocked ? 'cursor-not-allowed opacity-75' : ''
+            }`}
           >
             Kotonoha
           </button>
@@ -76,9 +86,19 @@ export const TopBar: React.FC<TopBarProps> = ({
                     buttonRefs.current[item.id] = el;
                   }}
                   type="button"
+                  disabled={isLocked}
                   onClick={() => onSelectView(item.id)}
+                  title={
+                    isLocked && !isActive
+                      ? 'Selesaikan atau hentikan kuis terlebih dahulu'
+                      : undefined
+                  }
                   className={`relative py-4 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                    isActive ? 'text-white' : 'text-white/80 hover:text-white'
+                    isActive
+                      ? 'text-white'
+                      : isLocked
+                        ? 'text-white/45 cursor-not-allowed'
+                        : 'text-white/80 hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -98,7 +118,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           </nav>
 
           <span className="hidden md:inline-block text-xs text-white/85 whitespace-nowrap shrink-0">
-            Belajar Bahasa Jepang
+            {isLocked ? 'Sesi Kuis Berlangsung' : 'Belajar Bahasa Jepang'}
           </span>
         </div>
       </header>
@@ -121,11 +141,14 @@ export const TopBar: React.FC<TopBarProps> = ({
               <button
                 key={item.id}
                 type="button"
+                disabled={isLocked}
                 onClick={() => onSelectView(item.id)}
                 className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-all duration-200 ${
                   isActive
                     ? 'text-white opacity-100 -translate-y-0.5'
-                    : 'text-white/75 opacity-85'
+                    : isLocked
+                      ? 'text-white/40 opacity-60 cursor-not-allowed'
+                      : 'text-white/75 opacity-85'
                 }`}
               >
                 <Icon className="w-5 h-5" aria-hidden="true" />

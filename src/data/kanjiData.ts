@@ -46,7 +46,7 @@ export const JLPT_KANJI_LIST: KanjiItem[] = [
   { kanji: '行', level: 'N5', onyomi: 'コウ・ギョウ', kunyomi: 'い(く)', meaning: 'Pergi', strokes: 6, mnemonic: 'Persimpangan jalan kota.', exampleWord: '銀行', exampleReading: 'ぎんこう', exampleMeaning: 'Bank' },
   { kanji: '来', level: 'N5', onyomi: 'ライ', kunyomi: 'く(る)', meaning: 'Datang', strokes: 7, mnemonic: 'Tanaman gandum yang datang membawa panen.', exampleWord: '来週', exampleReading: 'らいしゅう', exampleMeaning: 'Minggu depan' },
   { kanji: '休', level: 'N5', onyomi: 'キュウ', kunyomi: 'やす(む)', meaning: 'Istirahat / Libur', strokes: 6, mnemonic: 'Orang (亻) bersandar di pohon (木).', exampleWord: '休み', exampleReading: 'やすみ', exampleMeaning: 'Hari libur' },
-  { kanji: '時間', level: 'N5', onyomi: 'ジ', kunyomi: 'とき', meaning: 'Waktu / Jam (時)', strokes: 10, mnemonic: 'Matahari (日) + kuil (寺) penanda waktu.', exampleWord: '時間', exampleReading: 'じかん', exampleMeaning: 'Waktu' },
+  { kanji: '時', level: 'N5', onyomi: 'ジ', kunyomi: 'とき', meaning: 'Waktu / Jam', strokes: 10, mnemonic: 'Matahari (日) + kuil (寺) penanda waktu.', exampleWord: '時間', exampleReading: 'じかん', exampleMeaning: 'Waktu' },
 
   // ================= JLPT N4 =================
   { kanji: '思', level: 'N4', onyomi: 'シ', kunyomi: 'おも(う)', meaning: 'Berpikir', strokes: 9, mnemonic: 'Otak/ladang (田) bekerja di atas hati (心).', exampleWord: '思う', exampleReading: 'おもう', exampleMeaning: 'Berpikir / Mengira' },
@@ -63,7 +63,7 @@ export const JLPT_KANJI_LIST: KanjiItem[] = [
   { kanji: '教', level: 'N4', onyomi: 'キョウ', kunyomi: 'おし(える)', meaning: 'Mengajar', strokes: 11, mnemonic: 'Membimbing anak (子) dengan tongkat pengajar (攵).', exampleWord: '教室', exampleReading: 'きょうしつ', exampleMeaning: 'Ruang kelas' },
   { kanji: '旅', level: 'N4', onyomi: 'リョ', kunyomi: 'たび', meaning: 'Perjalanan', strokes: 10, mnemonic: 'Bendera rombongan orang yang bepergian.', exampleWord: '旅行', exampleReading: 'りょこう', exampleMeaning: 'Wisata / Traveling' },
   { kanji: '駅', level: 'N4', onyomi: 'エキ', kunyomi: '-', meaning: 'Stasiun kereta', strokes: 14, mnemonic: 'Dahulu pos pergantian kuda (馬).', exampleWord: '東京駅', exampleReading: 'とうきょうえき', exampleMeaning: 'Stasiun Tokyo' },
-  { kanji: '病院', level: 'N4', onyomi: 'ビョウ', kunyomi: 'やまい', meaning: 'Sakit (病)', strokes: 10, mnemonic: 'Radikal penyakit (疒) menaungi orang yang terbaring.', exampleWord: '病院', exampleReading: 'びょういん', exampleMeaning: 'Rumah sakit' },
+  { kanji: '病', level: 'N4', onyomi: 'ビョウ', kunyomi: 'やまい', meaning: 'Sakit / Penyakit', strokes: 10, mnemonic: 'Radikal penyakit (疒) menaungi orang yang terbaring.', exampleWord: '病院', exampleReading: 'びょういん', exampleMeaning: 'Rumah sakit' },
   { kanji: '薬', level: 'N4', onyomi: 'ヤク', kunyomi: 'くすり', meaning: 'Obat', strokes: 16, mnemonic: 'Tanaman herbal (艹) yang membawa kesenangan/kesembuhan (楽).', exampleWord: '薬局', exampleReading: 'やっきょく', exampleMeaning: 'Apotek' },
   { kanji: '漢', level: 'N4', onyomi: 'カン', kunyomi: '-', meaning: 'Tiongkok / Han', strokes: 13, mnemonic: 'Air (氵) sungai Han tempat asal aksara Kanji.', exampleWord: '漢字', exampleReading: 'かんじ', exampleMeaning: 'Huruf Kanji' },
   { kanji: '字', level: 'N4', onyomi: 'ジ', kunyomi: 'あざ', meaning: 'Huruf / Karakter', strokes: 6, mnemonic: 'Anak (子) belajar menulis di bawah atap (宀).', exampleWord: '文字', exampleReading: 'もじ', exampleMeaning: 'Huruf / Aksara' },

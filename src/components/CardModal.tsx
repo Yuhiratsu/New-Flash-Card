@@ -6,14 +6,26 @@ interface CardModalProps {
   isOpen: boolean;
   editingCard: Flashcard | null;
   decks: string[];
+  defaultLevel?: string;
   onClose: () => void;
   onSave: (card: Flashcard) => void;
 }
+
+const LEVEL_OPTIONS = [
+  'JLPT N5',
+  'JLPT N4',
+  'JLPT N3',
+  'JLPT N2',
+  'JLPT N1',
+  'Pemula',
+  'Kustom',
+];
 
 export const CardModal: React.FC<CardModalProps> = ({
   isOpen,
   editingCard,
   decks,
+  defaultLevel = 'JLPT N5',
   onClose,
   onSave,
 }) => {
@@ -22,7 +34,7 @@ export const CardModal: React.FC<CardModalProps> = ({
   const [romaji, setRomaji] = useState('');
   const [meaning, setMeaning] = useState('');
   const [deck, setDeck] = useState(decks[0] || 'Kata Sehari-hari');
-  const [level, setLevel] = useState('JLPT N5');
+  const [level, setLevel] = useState(defaultLevel);
   const [mnemonic, setMnemonic] = useState('');
   const [exampleJp, setExampleJp] = useState('');
   const [exampleId, setExampleId] = useState('');
@@ -44,12 +56,12 @@ export const CardModal: React.FC<CardModalProps> = ({
       setRomaji('');
       setMeaning('');
       setDeck(decks[0] || 'Kata Sehari-hari');
-      setLevel('JLPT N5');
+      setLevel(defaultLevel || 'JLPT N5');
       setMnemonic('');
       setExampleJp('');
       setExampleId('');
     }
-  }, [editingCard, isOpen, decks]);
+  }, [editingCard, isOpen, decks, defaultLevel]);
 
   if (!isOpen) return null;
 
@@ -62,6 +74,7 @@ export const CardModal: React.FC<CardModalProps> = ({
       id: editingCard?.id || `jp-${Date.now()}`,
       deck: deck.trim() || 'Kustom',
       level: level.trim() || 'Kustom',
+      partOfSpeech: editingCard?.partOfSpeech,
       japanese: japanese.trim(),
       reading: cleanReading,
       romaji: romaji.trim() || cleanReading,
@@ -98,7 +111,7 @@ export const CardModal: React.FC<CardModalProps> = ({
       <div className="bg-white border-[1.5px] border-[#F4B41A] w-full max-w-lg max-h-[90vh] overflow-y-auto">
         <div className="bg-[#1C9FAF] text-white flex items-center justify-between px-6 py-3.5">
           <h2 id="card-modal-heading" className="text-base font-bold">
-            Ubah Kartu
+            {editingCard ? 'Ubah Kartu' : 'Tambah Kosakata Baru'}
           </h2>
           <button
             type="button"
@@ -192,13 +205,20 @@ export const CardModal: React.FC<CardModalProps> = ({
               <label className="block text-xs font-semibold text-[#333740] mb-1">
                 Level
               </label>
-              <input
-                type="text"
+              <select
                 value={level}
                 onChange={(e) => setLevel(e.target.value)}
-                placeholder="JLPT N5"
                 className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
-              />
+              >
+                {!LEVEL_OPTIONS.includes(level) && level && (
+                  <option value={level}>{level}</option>
+                )}
+                {LEVEL_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
@@ -253,7 +273,7 @@ export const CardModal: React.FC<CardModalProps> = ({
               type="submit"
               className="px-4 py-2 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold"
             >
-              Simpan Perubahan
+              {editingCard ? 'Simpan Perubahan' : 'Tambah Kosakata'}
             </button>
           </div>
         </form>
