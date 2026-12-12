@@ -1,0 +1,157 @@
+import React from 'react';
+import { Volume2 } from 'lucide-react';
+import { Flashcard, StudySettings } from '../types/flashcard';
+import { splitIntoMorae } from '../utils/mora';
+import { speakJapanese } from '../utils/speech';
+
+interface StudySidebarProps {
+  decks: string[];
+  activeDeck: string;
+  onSelectDeck: (deck: string) => void;
+  allCards: Flashcard[];
+  currentCard: Flashcard | null;
+  settings: StudySettings;
+  onToggleSetting: (key: keyof StudySettings) => void;
+}
+
+export const StudySidebar: React.FC<StudySidebarProps> = ({
+  decks,
+  activeDeck,
+  onSelectDeck,
+  allCards,
+  currentCard,
+  settings,
+  onToggleSetting,
+}) => {
+  const morae = currentCard
+    ? splitIntoMorae(currentCard.reading.split('/')[0].split('・')[0].trim())
+    : [];
+
+  const getDeckStats = (deckName: string) => {
+    const subset =
+      deckName === 'All'
+        ? allCards
+        : allCards.filter((c) => c.deck === deckName);
+    const mastered = subset.filter((c) => c.mastery === 'mastered').length;
+    return { total: subset.length, mastered };
+  };
+
+  return (
+    <aside className="bg-white border border-[#E5E8EC] p-5 space-y-6">
+      {/* Pilihan Dek */}
+      <div>
+        <h3 className="text-sm font-semibold text-[#333740] mb-3">
+          Dek Belajar
+        </h3>
+        <div className="space-y-1">
+          {['All', ...decks].map((deckName) => {
+            const isSelected = activeDeck === deckName;
+            const stats = getDeckStats(deckName);
+            return (
+              <button
+                key={deckName}
+                type="button"
+                onClick={() => onSelectDeck(deckName)}
+                className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded text-left text-sm transition-colors ${
+                  isSelected
+                    ? 'bg-[#1C9FAF] text-white'
+                    : 'text-[#4A505C] hover:bg-[#F3F6F8]'
+                }`}
+              >
+                <span className="truncate font-medium">
+                  {deckName === 'All' ? 'Semua Kartu' : deckName}
+                </span>
+                <span
+                  className={`text-xs font-mono-num shrink-0 ${
+                    isSelected ? 'text-white/85' : 'text-[#7B828E]'
+                  }`}
+                >
+                  {stats.mastered}/{stats.total}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Rincian Suku Kata Interaktif */}
+      {morae.length > 0 && (
+        <div className="pt-5 border-t border-[#ECEEF2]">
+          <div className="flex items-center justify-between mb-2.5">
+            <h3 className="text-sm font-semibold text-[#333740]">
+              Pemecah Suku Kata
+            </h3>
+            <span className="text-xs text-[#7B828E]">Ketuk untuk dengar</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {morae.map((tile, idx) => (
+              <button
+                key={`${tile.kana}-${idx}`}
+                type="button"
+                onClick={() => speakJapanese(tile.kana, settings.slowAudio)}
+                className="flex flex-col items-center justify-center min-w-[42px] px-2 py-1.5 rounded border border-[#E5E8EC] hover:border-[#1C9FAF] bg-[#FAFBFD] transition-colors"
+                title={`Dengarkan "${tile.romaji}"`}
+              >
+                <span className="font-jp text-base font-semibold text-[#333740]">
+                  {tile.kana}
+                </span>
+                <span className="text-[11px] font-mono-num text-[#7B828E]">
+                  {tile.romaji}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Pengaturan Bantuan Baca */}
+      <div className="pt-5 border-t border-[#ECEEF2]">
+        <h3 className="text-sm font-semibold text-[#333740] mb-3">
+          Bantuan Membaca
+        </h3>
+
+        <div className="space-y-2.5">
+          {(
+            [
+              { key: 'showFurigana', label: 'Furigana di atas Kanji' },
+              { key: 'showRomaji', label: 'Cara baca Romaji' },
+              { key: 'showPitchAccent', label: 'Grafik intonasi nada' },
+              { key: 'slowAudio', label: 'Suara lambat (0.65x)' },
+              { key: 'soundEffects', label: 'Efek suara balik kartu' },
+            ] as Array<{ key: keyof StudySettings; label: string }>
+          ).map((item) => {
+            const active = settings[item.key];
+            return (
+              <label
+                key={item.key}
+                className="flex items-center justify-between gap-3 cursor-pointer text-sm text-[#4A505C]"
+              >
+                <span className="flex items-center gap-2">
+                  {item.key === 'slowAudio' && (
+                    <Volume2 className="w-3.5 h-3.5 text-[#1C9FAF]" aria-hidden="true" />
+                  )}
+                  <span>{item.label}</span>
+                </span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={active}
+                  onClick={() => onToggleSetting(item.key)}
+                  className={`relative w-10 h-5.5 rounded-full transition-colors duration-150 shrink-0 ${
+                    active ? 'bg-[#1C9FAF]' : 'bg-[#D7DCE2]'
+                  }`}
+                >
+                  <span
+                    className={`block w-4 h-4 rounded-full bg-white transition-transform duration-150 ${
+                      active ? 'translate-x-5' : 'translate-x-1'
+                    }`}
+                  />
+                </button>
+              </label>
+            );
+          })}
+        </div>
+      </div>
+    </aside>
+  );
+};
