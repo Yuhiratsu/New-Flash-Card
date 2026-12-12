@@ -47,6 +47,77 @@
   transform: rotateY(180deg);
 }
 
+/* Shoji / Washi Sweep Menu Transition */
+@keyframes shojiRevealForward {
+  0% {
+    opacity: 0.45;
+    transform: translateX(8px);
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes shojiRevealBackward {
+  0% {
+    opacity: 0.45;
+    transform: translateX(-8px);
+    clip-path: inset(0 0 0 100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes shojiEdgeSweepForward {
+  0% {
+    opacity: 0.95;
+    transform: translateX(0%);
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes shojiEdgeSweepBackward {
+  0% {
+    opacity: 0.95;
+    transform: translateX(100%);
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0%);
+  }
+}
+
+.shoji-panel-forward {
+  animation: shojiRevealForward 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.shoji-panel-backward {
+  animation: shojiRevealBackward 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.shoji-edge-forward {
+  animation: shojiEdgeSweepForward 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.shoji-edge-backward {
+  animation: shojiEdgeSweepBackward 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Clean Ruby Furigana Styling */
 ruby {
   ruby-position: over;
@@ -62,5 +133,12 @@ rt {
 @media (prefers-reduced-motion: reduce) {
   .card-inner {
     transition: none;
+  }
+
+  .shoji-panel-forward,
+  .shoji-panel-backward,
+  .shoji-edge-forward,
+  .shoji-edge-backward {
+    animation: none;
   }
 }

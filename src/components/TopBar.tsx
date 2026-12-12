@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Home, BookOpen, BookMarked, Award } from 'lucide-react';
 import { AppView } from '../types/flashcard';
 
@@ -22,6 +22,34 @@ export const TopBar: React.FC<TopBarProps> = ({
   activeView,
   onSelectView,
 }) => {
+  const navRef = useRef<HTMLElement | null>(null);
+  const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [indicatorStyle, setIndicatorStyle] = useState<{
+    left: number;
+    width: number;
+  }>({ left: 0, width: 0 });
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const btn = buttonRefs.current[activeView];
+      if (btn) {
+        setIndicatorStyle({
+          left: btn.offsetLeft,
+          width: btn.offsetWidth,
+        });
+      }
+    };
+
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [activeView]);
+
+  const activeMobileIndex = Math.max(
+    0,
+    NAV_ITEMS.findIndex((item) => item.id === activeView)
+  );
+
   return (
     <>
       <header className="sticky top-0 z-30 bg-[#1C9FAF] text-white">
@@ -34,12 +62,19 @@ export const TopBar: React.FC<TopBarProps> = ({
             Kotonoha
           </button>
 
-          <nav aria-label="Navigasi Utama" className="hidden md:flex items-center gap-7">
+          <nav
+            ref={navRef}
+            aria-label="Navigasi Utama"
+            className="hidden md:flex items-center gap-7 relative"
+          >
             {NAV_ITEMS.map((item) => {
               const isActive = activeView === item.id;
               return (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    buttonRefs.current[item.id] = el;
+                  }}
                   type="button"
                   onClick={() => onSelectView(item.id)}
                   className={`relative py-4 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
@@ -47,15 +82,19 @@ export const TopBar: React.FC<TopBarProps> = ({
                   }`}
                 >
                   {item.label}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#F4B41A]"
-                    />
-                  )}
                 </button>
               );
             })}
+
+            {/* Gliding Amber Underline */}
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 h-[3px] bg-[#F4B41A] transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              style={{
+                left: `${indicatorStyle.left}px`,
+                width: `${indicatorStyle.width}px`,
+              }}
+            />
           </nav>
 
           <span className="hidden md:inline-block text-xs text-white/85 whitespace-nowrap shrink-0">
@@ -69,7 +108,12 @@ export const TopBar: React.FC<TopBarProps> = ({
         aria-label="Navigasi Mobile"
         className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#1C9FAF] text-white border-t border-white/15"
       >
-        <div className="grid grid-cols-4 h-14">
+        <div className="relative grid grid-cols-4 h-14">
+          <span
+            aria-hidden="true"
+            className="absolute top-0 h-[3px] w-1/4 bg-[#F4B41A] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            style={{ transform: `translateX(${activeMobileIndex * 100}%)` }}
+          />
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.id;
@@ -78,8 +122,10 @@ export const TopBar: React.FC<TopBarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectView(item.id)}
-                className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-opacity ${
-                  isActive ? 'text-white opacity-100' : 'text-white/75 opacity-85'
+                className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-all duration-200 ${
+                  isActive
+                    ? 'text-white opacity-100 -translate-y-0.5'
+                    : 'text-white/75 opacity-85'
                 }`}
               >
                 <Icon className="w-5 h-5" aria-hidden="true" />

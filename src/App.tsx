@@ -20,6 +20,8 @@ const STORAGE_CARDS_KEY = 'kotonoha_cards_id_v1';
 const STORAGE_SETTINGS_KEY = 'kotonoha_settings_v2';
 const STORAGE_STARS_KEY = 'kotonoha_stars_v1';
 
+const VIEW_ORDER: AppView[] = ['study', 'courses', 'notebook', 'quiz'];
+
 const DEFAULT_SETTINGS: StudySettings = {
   showFurigana: true,
   showRomaji: true,
@@ -65,6 +67,8 @@ export function App() {
   });
 
   const [activeView, setActiveView] = useState<AppView>('study');
+  const [navDirection, setNavDirection] = useState<'forward' | 'backward'>('forward');
+  const [transitionCount, setTransitionCount] = useState(0);
   const [studySubMode, setStudySubMode] = useState<StudySubMode>('flashcard');
   const [activeDeck, setActiveDeck] = useState<string>('Salam & Dasar');
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -105,6 +109,22 @@ export function App() {
   const handleToggleSetting = (key: keyof StudySettings) => {
     setSettings((prev) => ({ ...prev, [key]: !prev[key] }));
   };
+
+  const handleSelectView = useCallback(
+    (nextView: AppView) => {
+      if (nextView === activeView) {
+        if (nextView === 'study') setStudySubMode('flashcard');
+        return;
+      }
+      const prevIdx = VIEW_ORDER.indexOf(activeView);
+      const nextIdx = VIEW_ORDER.indexOf(nextView);
+      setNavDirection(nextIdx >= prevIdx ? 'forward' : 'backward');
+      setTransitionCount((c) => c + 1);
+      setActiveView(nextView);
+      if (nextView === 'study') setStudySubMode('flashcard');
+    },
+    [activeView]
+  );
 
   const handleSelectDeck = (deckName: string) => {
     setActiveDeck(deckName);
@@ -297,97 +317,118 @@ export function App() {
     <div className="min-h-screen flex flex-col bg-[#F7F9FA] text-[#333740] pb-16 md:pb-0">
       <TopBar
         activeView={activeView}
-        onSelectView={(view) => {
-          setActiveView(view);
-          if (view === 'study') setStudySubMode('flashcard');
-        }}
+        onSelectView={handleSelectView}
       />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        {activeView === 'study' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-8">
-              <StudyStage
-                card={currentCard}
-                prevCard={prevCard}
-                nextCard={nextCard}
-                currentIndex={safeIndex}
-                totalCards={activeCards.length}
-                isFlipped={isFlipped}
-                subMode={studySubMode}
-                settings={settings}
-                starsEarned={starsEarned}
-                onChangeSubMode={setStudySubMode}
-                onFlip={handleFlip}
-                onPrev={handlePrev}
-                onNext={handleNext}
-                onShuffle={handleShuffle}
-                onRate={handleRate}
-                onToggleFavorite={handleToggleFavorite}
-                onSavePronunciationScore={handleSavePronunciationScore}
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 overflow-x-clip">
+        <div key={`${activeView}-${transitionCount}`} className="relative">
+          {transitionCount > 0 && (
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 z-20 overflow-hidden ${
+                navDirection === 'forward'
+                  ? 'shoji-edge-forward'
+                  : 'shoji-edge-backward'
+              }`}
+            >
+              <div className="w-[3px] h-full bg-gradient-to-b from-[#F4B41A] via-[#F4B41A]/70 to-transparent" />
+            </div>
+          )}
+
+          <div
+            className={
+              transitionCount > 0
+                ? navDirection === 'forward'
+                  ? 'shoji-panel-forward'
+                  : 'shoji-panel-backward'
+                : ''
+            }
+          >
+            {activeView === 'study' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div className="lg:col-span-8">
+                  <StudyStage
+                    card={currentCard}
+                    prevCard={prevCard}
+                    nextCard={nextCard}
+                    currentIndex={safeIndex}
+                    totalCards={activeCards.length}
+                    isFlipped={isFlipped}
+                    subMode={studySubMode}
+                    settings={settings}
+                    starsEarned={starsEarned}
+                    onChangeSubMode={setStudySubMode}
+                    onFlip={handleFlip}
+                    onPrev={handlePrev}
+                    onNext={handleNext}
+                    onShuffle={handleShuffle}
+                    onRate={handleRate}
+                    onToggleFavorite={handleToggleFavorite}
+                    onSavePronunciationScore={handleSavePronunciationScore}
+                    onEditCard={(card) => {
+                      setEditingCard(card);
+                      setModalOpen(true);
+                    }}
+                    onSpeakCard={handleSpeakCard}
+                  />
+                </div>
+
+                <div className="lg:col-span-4">
+                  <StudySidebar
+                    decks={deckNames}
+                    activeDeck={activeDeck}
+                    onSelectDeck={handleSelectDeck}
+                    allCards={cards}
+                    currentCard={currentCard}
+                    settings={settings}
+                    onToggleSetting={handleToggleSetting}
+                  />
+                </div>
+              </div>
+            )}
+
+            {activeView === 'courses' && <KanaLab />}
+
+            {activeView === 'notebook' && (
+              <DecksLibrary
+                cards={cards}
+                decks={deckNames}
+                slowAudio={settings.slowAudio}
                 onEditCard={(card) => {
                   setEditingCard(card);
                   setModalOpen(true);
                 }}
-                onSpeakCard={handleSpeakCard}
+                onDeleteCard={handleDeleteCard}
+                onToggleMastery={handleToggleMastery}
+                onToggleFavorite={handleToggleFavorite}
+                onStudyDeck={(deck) => {
+                  handleSelectDeck(deck);
+                  handleSelectView('study');
+                }}
+                onImportCards={(incoming) =>
+                  setCards((prev) => [...incoming, ...prev])
+                }
+                onResetDefaults={() => {
+                  setCards(INITIAL_JAPANESE_DECKS);
+                  setActiveDeck('Salam & Dasar');
+                  setCurrentIndex(0);
+                  setIsFlipped(false);
+                }}
               />
-            </div>
+            )}
 
-            <div className="lg:col-span-4">
-              <StudySidebar
+            {activeView === 'quiz' && (
+              <QuizMode
+                cards={cards}
                 decks={deckNames}
-                activeDeck={activeDeck}
-                onSelectDeck={handleSelectDeck}
-                allCards={cards}
-                currentCard={currentCard}
-                settings={settings}
-                onToggleSetting={handleToggleSetting}
+                slowAudio={settings.slowAudio}
+                soundEffects={settings.soundEffects}
+                onOpenVocabularyList={() => handleSelectView('notebook')}
+                onEarnStars={(n) => setStarsEarned((s) => s + n)}
               />
-            </div>
+            )}
           </div>
-        )}
-
-        {activeView === 'courses' && <KanaLab />}
-
-        {activeView === 'notebook' && (
-          <DecksLibrary
-            cards={cards}
-            decks={deckNames}
-            slowAudio={settings.slowAudio}
-            onEditCard={(card) => {
-              setEditingCard(card);
-              setModalOpen(true);
-            }}
-            onDeleteCard={handleDeleteCard}
-            onToggleMastery={handleToggleMastery}
-            onToggleFavorite={handleToggleFavorite}
-            onStudyDeck={(deck) => {
-              handleSelectDeck(deck);
-              setActiveView('study');
-              setStudySubMode('flashcard');
-            }}
-            onImportCards={(incoming) =>
-              setCards((prev) => [...incoming, ...prev])
-            }
-            onResetDefaults={() => {
-              setCards(INITIAL_JAPANESE_DECKS);
-              setActiveDeck('Salam & Dasar');
-              setCurrentIndex(0);
-              setIsFlipped(false);
-            }}
-          />
-        )}
-
-        {activeView === 'quiz' && (
-          <QuizMode
-            cards={cards}
-            decks={deckNames}
-            slowAudio={settings.slowAudio}
-            soundEffects={settings.soundEffects}
-            onOpenVocabularyList={() => setActiveView('notebook')}
-            onEarnStars={(n) => setStarsEarned((s) => s + n)}
-          />
-        )}
+        </div>
       </main>
 
       <footer className="hidden md:block border-t border-[#E5E8EC] bg-white py-3.5 px-6 text-xs text-[#7B828E]">
