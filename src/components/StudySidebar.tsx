@@ -1,14 +1,16 @@
 import React from 'react';
-import { Volume2 } from 'lucide-react';
+import { Lock, Volume2 } from 'lucide-react';
 import { Flashcard, StudySettings } from '../types/flashcard';
 import { splitIntoMorae } from '../utils/mora';
 import { speakJapanese } from '../utils/speech';
+import { isCardLevelUnlocked, UnlockedLevelsMap } from '../utils/levelProgress';
 
 interface StudySidebarProps {
   decks: string[];
   activeDeck: string;
   onSelectDeck: (deck: string) => void;
   allCards: Flashcard[];
+  unlockedLevels: UnlockedLevelsMap;
   currentCard: Flashcard | null;
   settings: StudySettings;
   onToggleSetting: (key: keyof StudySettings) => void;
@@ -19,6 +21,7 @@ export const StudySidebar: React.FC<StudySidebarProps> = ({
   activeDeck,
   onSelectDeck,
   allCards,
+  unlockedLevels,
   currentCard,
   settings,
   onToggleSetting,
@@ -28,12 +31,17 @@ export const StudySidebar: React.FC<StudySidebarProps> = ({
     : [];
 
   const getDeckStats = (deckName: string) => {
-    const subset =
+    const rawSubset =
       deckName === 'All'
         ? allCards
         : allCards.filter((c) => c.deck === deckName);
-    const mastered = subset.filter((c) => c.mastery === 'mastered').length;
-    return { total: subset.length, mastered };
+    const unlockedSubset = rawSubset.filter((c) =>
+      isCardLevelUnlocked(c.level, unlockedLevels)
+    );
+    const isLocked =
+      deckName !== 'All' && rawSubset.length > 0 && unlockedSubset.length === 0;
+    const mastered = unlockedSubset.filter((c) => c.mastery === 'mastered').length;
+    return { total: unlockedSubset.length, mastered, isLocked };
   };
 
   return (
@@ -51,23 +59,32 @@ export const StudySidebar: React.FC<StudySidebarProps> = ({
               <button
                 key={deckName}
                 type="button"
-                onClick={() => onSelectDeck(deckName)}
+                disabled={stats.isLocked}
+                onClick={() => {
+                  if (!stats.isLocked) onSelectDeck(deckName);
+                }}
                 className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded text-left text-sm transition-colors ${
-                  isSelected
-                    ? 'bg-[#1C9FAF] text-white'
-                    : 'text-[#4A505C] hover:bg-[#F3F6F8]'
+                  stats.isLocked
+                    ? 'text-[#A0A7B3] bg-[#FAFBFD] cursor-not-allowed opacity-75'
+                    : isSelected
+                      ? 'bg-[#1C9FAF] text-white'
+                      : 'text-[#4A505C] hover:bg-[#F3F6F8]'
                 }`}
               >
                 <span className="truncate font-medium">
                   {deckName === 'All' ? 'Semua Kartu' : deckName}
                 </span>
-                <span
-                  className={`text-xs font-mono-num shrink-0 ${
-                    isSelected ? 'text-white/85' : 'text-[#7B828E]'
-                  }`}
-                >
-                  {stats.mastered}/{stats.total}
-                </span>
+                {stats.isLocked ? (
+                  <Lock className="w-3.5 h-3.5 shrink-0 text-[#9AA1AC]" aria-hidden="true" />
+                ) : (
+                  <span
+                    className={`text-xs font-mono-num shrink-0 ${
+                      isSelected ? 'text-white/85' : 'text-[#7B828E]'
+                    }`}
+                  >
+                    {stats.mastered}/{stats.total}
+                  </span>
+                )}
               </button>
             );
           })}

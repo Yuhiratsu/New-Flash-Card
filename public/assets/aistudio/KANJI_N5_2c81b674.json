@@ -1,0 +1,6174 @@
+{
+  "document_summary": {
+    "title": "NIHONGO MASTER — JLPT N5 Kanji List",
+    "source_file": "N5 Kanji.pdf",
+    "total_pages": 4,
+    "total_kanji": 103,
+    "ordering_principle": "Ordered by frequency of appearance in everyday Japanese (rank #1 most frequent to #103).",
+    "pdf_structure": {
+      "pages_1_to_3": "32 kanji entries per page (ranks 1–32, 33–64, 65–96)",
+      "page_4": "7 kanji entries (ranks 97–103)",
+      "columns": [
+        "#",
+        "Kanji",
+        "Meaning",
+        "On'yomi",
+        "Kun'yomi",
+        "Strokes"
+      ]
+    },
+    "study_guide_overview": {
+      "onyomi_vs_kunyomi": "On'yomi (written in Katakana in the PDF) are Chinese-derived readings typically used in multi-kanji compound words (jukugo), numbers, dates, and clock hours. Kun'yomi (written in Hiragana in the PDF) are native Japanese readings typically used when a kanji stands alone as a noun or is paired with okurigana (hiragana endings) for verbs and adjectives.",
+      "kanji_with_no_kunyomi_in_pdf": [
+        "電 (#68)",
+        "校 (#71)",
+        "週 (#89)",
+        "駅 (#99)"
+      ],
+      "stroke_count_range": {
+        "minimum": {
+          "strokes": 1,
+          "kanji": [
+            "一 (#2)"
+          ]
+        },
+        "maximum": {
+          "strokes": 14,
+          "kanji": [
+            "語 (#72)",
+            "聞 (#76)",
+            "読 (#94)",
+            "駅 (#99)"
+          ]
+        }
+      },
+      "pdf_ocr_corrections_applied": [
+        "Rank #2: Restored kanji '一' (omitted in raw PDF text extraction).",
+        "Rank #8: Restored kanji '十' (rendered as '+' in raw PDF text).",
+        "Rank #9: Restored kanji '二' and on'yomi 'ニ' (rendered as '=' in raw PDF text).",
+        "Rank #69: Restored kanji '口' (rendered as katakana 'ロ' in raw PDF text).",
+        "Rank #74: Restored kanji '土' (rendered as '±' in raw PDF text)."
+      ]
+    },
+    "thematic_breakdown": {
+      "Time & Calendar": {
+        "count": 10,
+        "kanji_characters": [
+          "日",
+          "年",
+          "時",
+          "月",
+          "分",
+          "今",
+          "午",
+          "先",
+          "毎",
+          "週"
+        ],
+        "entries": [
+          {
+            "rank": 1,
+            "kanji": "日",
+            "primary_meaning": "day"
+          },
+          {
+            "rank": 6,
+            "kanji": "年",
+            "primary_meaning": "year"
+          },
+          {
+            "rank": 15,
+            "kanji": "時",
+            "primary_meaning": "time"
+          },
+          {
+            "rank": 19,
+            "kanji": "月",
+            "primary_meaning": "month"
+          },
+          {
+            "rank": 20,
+            "kanji": "分",
+            "primary_meaning": "part"
+          },
+          {
+            "rank": 29,
+            "kanji": "今",
+            "primary_meaning": "now"
+          },
+          {
+            "rank": 56,
+            "kanji": "午",
+            "primary_meaning": "noon"
+          },
+          {
+            "rank": 59,
+            "kanji": "先",
+            "primary_meaning": "before"
+          },
+          {
+            "rank": 84,
+            "kanji": "毎",
+            "primary_meaning": "every"
+          },
+          {
+            "rank": 89,
+            "kanji": "週",
+            "primary_meaning": "week"
+          }
+        ]
+      },
+      "Numbers & Counting": {
+        "count": 14,
+        "kanji_characters": [
+          "一",
+          "十",
+          "二",
+          "三",
+          "五",
+          "四",
+          "九",
+          "八",
+          "六",
+          "七",
+          "百",
+          "千",
+          "半",
+          "万"
+        ],
+        "entries": [
+          {
+            "rank": 2,
+            "kanji": "一",
+            "primary_meaning": "one"
+          },
+          {
+            "rank": 8,
+            "kanji": "十",
+            "primary_meaning": "ten"
+          },
+          {
+            "rank": 9,
+            "kanji": "二",
+            "primary_meaning": "two"
+          },
+          {
+            "rank": 14,
+            "kanji": "三",
+            "primary_meaning": "three"
+          },
+          {
+            "rank": 24,
+            "kanji": "五",
+            "primary_meaning": "five"
+          },
+          {
+            "rank": 28,
+            "kanji": "四",
+            "primary_meaning": "four"
+          },
+          {
+            "rank": 32,
+            "kanji": "九",
+            "primary_meaning": "nine"
+          },
+          {
+            "rank": 43,
+            "kanji": "八",
+            "primary_meaning": "eight"
+          },
+          {
+            "rank": 44,
+            "kanji": "六",
+            "primary_meaning": "six"
+          },
+          {
+            "rank": 49,
+            "kanji": "七",
+            "primary_meaning": "seven"
+          },
+          {
+            "rank": 57,
+            "kanji": "百",
+            "primary_meaning": "hundred"
+          },
+          {
+            "rank": 62,
+            "kanji": "千",
+            "primary_meaning": "thousand"
+          },
+          {
+            "rank": 65,
+            "kanji": "半",
+            "primary_meaning": "half"
+          },
+          {
+            "rank": 82,
+            "kanji": "万",
+            "primary_meaning": "ten thousand"
+          }
+        ]
+      },
+      "Places, Objects & Concepts": {
+        "count": 15,
+        "kanji_characters": [
+          "国",
+          "本",
+          "社",
+          "金",
+          "円",
+          "気",
+          "名",
+          "道",
+          "電",
+          "校",
+          "語",
+          "車",
+          "何",
+          "店",
+          "駅"
+        ],
+        "entries": [
+          {
+            "rank": 3,
+            "kanji": "国",
+            "primary_meaning": "country"
+          },
+          {
+            "rank": 10,
+            "kanji": "本",
+            "primary_meaning": "book"
+          },
+          {
+            "rank": 17,
+            "kanji": "社",
+            "primary_meaning": "company"
+          },
+          {
+            "rank": 31,
+            "kanji": "金",
+            "primary_meaning": "gold"
+          },
+          {
+            "rank": 38,
+            "kanji": "円",
+            "primary_meaning": "circle"
+          },
+          {
+            "rank": 47,
+            "kanji": "気",
+            "primary_meaning": "spirit"
+          },
+          {
+            "rank": 60,
+            "kanji": "名",
+            "primary_meaning": "name"
+          },
+          {
+            "rank": 63,
+            "kanji": "道",
+            "primary_meaning": "road-way"
+          },
+          {
+            "rank": 68,
+            "kanji": "電",
+            "primary_meaning": "electricity"
+          },
+          {
+            "rank": 71,
+            "kanji": "校",
+            "primary_meaning": "exam"
+          },
+          {
+            "rank": 72,
+            "kanji": "語",
+            "primary_meaning": "word"
+          },
+          {
+            "rank": 78,
+            "kanji": "車",
+            "primary_meaning": "car"
+          },
+          {
+            "rank": 79,
+            "kanji": "何",
+            "primary_meaning": "what"
+          },
+          {
+            "rank": 83,
+            "kanji": "店",
+            "primary_meaning": "store"
+          },
+          {
+            "rank": 99,
+            "kanji": "駅",
+            "primary_meaning": "station"
+          }
+        ]
+      },
+      "Actions & Verbs": {
+        "count": 17,
+        "kanji_characters": [
+          "会",
+          "出",
+          "行",
+          "見",
+          "入",
+          "立",
+          "学",
+          "言",
+          "来",
+          "話",
+          "書",
+          "聞",
+          "食",
+          "買",
+          "読",
+          "休",
+          "飲"
+        ],
+        "entries": [
+          {
+            "rank": 4,
+            "kanji": "会",
+            "primary_meaning": "meeting"
+          },
+          {
+            "rank": 13,
+            "kanji": "出",
+            "primary_meaning": "exit"
+          },
+          {
+            "rank": 16,
+            "kanji": "行",
+            "primary_meaning": "going"
+          },
+          {
+            "rank": 18,
+            "kanji": "見",
+            "primary_meaning": "see"
+          },
+          {
+            "rank": 33,
+            "kanji": "入",
+            "primary_meaning": "enter"
+          },
+          {
+            "rank": 34,
+            "kanji": "立",
+            "primary_meaning": "stand up"
+          },
+          {
+            "rank": 36,
+            "kanji": "学",
+            "primary_meaning": "study"
+          },
+          {
+            "rank": 42,
+            "kanji": "言",
+            "primary_meaning": "say"
+          },
+          {
+            "rank": 46,
+            "kanji": "来",
+            "primary_meaning": "come"
+          },
+          {
+            "rank": 51,
+            "kanji": "話",
+            "primary_meaning": "tale"
+          },
+          {
+            "rank": 58,
+            "kanji": "書",
+            "primary_meaning": "write"
+          },
+          {
+            "rank": 76,
+            "kanji": "聞",
+            "primary_meaning": "hear"
+          },
+          {
+            "rank": 77,
+            "kanji": "食",
+            "primary_meaning": "eat"
+          },
+          {
+            "rank": 88,
+            "kanji": "買",
+            "primary_meaning": "buy"
+          },
+          {
+            "rank": 94,
+            "kanji": "読",
+            "primary_meaning": "read"
+          },
+          {
+            "rank": 97,
+            "kanji": "休",
+            "primary_meaning": "rest"
+          },
+          {
+            "rank": 101,
+            "kanji": "飲",
+            "primary_meaning": "drink"
+          }
+        ]
+      },
+      "People & Family": {
+        "count": 13,
+        "kanji_characters": [
+          "人",
+          "生",
+          "手",
+          "子",
+          "目",
+          "女",
+          "男",
+          "口",
+          "足",
+          "母",
+          "友",
+          "父",
+          "耳"
+        ],
+        "entries": [
+          {
+            "rank": 5,
+            "kanji": "人",
+            "primary_meaning": "person"
+          },
+          {
+            "rank": 23,
+            "kanji": "生",
+            "primary_meaning": "life"
+          },
+          {
+            "rank": 35,
+            "kanji": "手",
+            "primary_meaning": "hand"
+          },
+          {
+            "rank": 39,
+            "kanji": "子",
+            "primary_meaning": "child"
+          },
+          {
+            "rank": 40,
+            "kanji": "目",
+            "primary_meaning": "eye"
+          },
+          {
+            "rank": 54,
+            "kanji": "女",
+            "primary_meaning": "woman"
+          },
+          {
+            "rank": 66,
+            "kanji": "男",
+            "primary_meaning": "male"
+          },
+          {
+            "rank": 69,
+            "kanji": "口",
+            "primary_meaning": "mouth"
+          },
+          {
+            "rank": 81,
+            "kanji": "足",
+            "primary_meaning": "leg"
+          },
+          {
+            "rank": 90,
+            "kanji": "母",
+            "primary_meaning": "mother"
+          },
+          {
+            "rank": 95,
+            "kanji": "友",
+            "primary_meaning": "friend"
+          },
+          {
+            "rank": 98,
+            "kanji": "父",
+            "primary_meaning": "father"
+          },
+          {
+            "rank": 103,
+            "kanji": "耳",
+            "primary_meaning": "ear"
+          }
+        ]
+      },
+      "Adjectives & Descriptions": {
+        "count": 10,
+        "kanji_characters": [
+          "大",
+          "長",
+          "新",
+          "高",
+          "小",
+          "多",
+          "安",
+          "少",
+          "白",
+          "古"
+        ],
+        "entries": [
+          {
+            "rank": 7,
+            "kanji": "大",
+            "primary_meaning": "large"
+          },
+          {
+            "rank": 12,
+            "kanji": "長",
+            "primary_meaning": "long"
+          },
+          {
+            "rank": 30,
+            "kanji": "新",
+            "primary_meaning": "new"
+          },
+          {
+            "rank": 37,
+            "kanji": "高",
+            "primary_meaning": "tall"
+          },
+          {
+            "rank": 48,
+            "kanji": "小",
+            "primary_meaning": "little"
+          },
+          {
+            "rank": 52,
+            "kanji": "多",
+            "primary_meaning": "many"
+          },
+          {
+            "rank": 53,
+            "kanji": "安",
+            "primary_meaning": "relax"
+          },
+          {
+            "rank": 70,
+            "kanji": "少",
+            "primary_meaning": "few"
+          },
+          {
+            "rank": 85,
+            "kanji": "白",
+            "primary_meaning": "white"
+          },
+          {
+            "rank": 86,
+            "kanji": "古",
+            "primary_meaning": "old"
+          }
+        ]
+      },
+      "Directions & Positions": {
+        "count": 13,
+        "kanji_characters": [
+          "中",
+          "後",
+          "前",
+          "間",
+          "上",
+          "東",
+          "外",
+          "下",
+          "北",
+          "西",
+          "南",
+          "右",
+          "左"
+        ],
+        "entries": [
+          {
+            "rank": 11,
+            "kanji": "中",
+            "primary_meaning": "in"
+          },
+          {
+            "rank": 21,
+            "kanji": "後",
+            "primary_meaning": "behind"
+          },
+          {
+            "rank": 22,
+            "kanji": "前",
+            "primary_meaning": "in front"
+          },
+          {
+            "rank": 25,
+            "kanji": "間",
+            "primary_meaning": "interval"
+          },
+          {
+            "rank": 26,
+            "kanji": "上",
+            "primary_meaning": "above"
+          },
+          {
+            "rank": 27,
+            "kanji": "東",
+            "primary_meaning": "east"
+          },
+          {
+            "rank": 41,
+            "kanji": "外",
+            "primary_meaning": "outside"
+          },
+          {
+            "rank": 45,
+            "kanji": "下",
+            "primary_meaning": "below"
+          },
+          {
+            "rank": 55,
+            "kanji": "北",
+            "primary_meaning": "north"
+          },
+          {
+            "rank": 67,
+            "kanji": "西",
+            "primary_meaning": "west"
+          },
+          {
+            "rank": 80,
+            "kanji": "南",
+            "primary_meaning": "south"
+          },
+          {
+            "rank": 93,
+            "kanji": "右",
+            "primary_meaning": "right"
+          },
+          {
+            "rank": 96,
+            "kanji": "左",
+            "primary_meaning": "left"
+          }
+        ]
+      },
+      "Nature & Elements": {
+        "count": 11,
+        "kanji_characters": [
+          "山",
+          "川",
+          "水",
+          "空",
+          "土",
+          "木",
+          "天",
+          "火",
+          "花",
+          "雨",
+          "魚"
+        ],
+        "entries": [
+          {
+            "rank": 50,
+            "kanji": "山",
+            "primary_meaning": "mountain"
+          },
+          {
+            "rank": 61,
+            "kanji": "川",
+            "primary_meaning": "stream"
+          },
+          {
+            "rank": 64,
+            "kanji": "水",
+            "primary_meaning": "water"
+          },
+          {
+            "rank": 73,
+            "kanji": "空",
+            "primary_meaning": "empty"
+          },
+          {
+            "rank": 74,
+            "kanji": "土",
+            "primary_meaning": "soil"
+          },
+          {
+            "rank": 75,
+            "kanji": "木",
+            "primary_meaning": "tree"
+          },
+          {
+            "rank": 87,
+            "kanji": "天",
+            "primary_meaning": "heavens"
+          },
+          {
+            "rank": 91,
+            "kanji": "火",
+            "primary_meaning": "fire"
+          },
+          {
+            "rank": 92,
+            "kanji": "花",
+            "primary_meaning": "flower"
+          },
+          {
+            "rank": 100,
+            "kanji": "雨",
+            "primary_meaning": "rain"
+          },
+          {
+            "rank": 102,
+            "kanji": "魚",
+            "primary_meaning": "fish"
+          }
+        ]
+      }
+    }
+  },
+  "kanji_list": [
+    {
+      "rank": 1,
+      "kanji": "日",
+      "meanings": [
+        "day",
+        "sun",
+        "Japan"
+      ],
+      "onyomi": [
+        "ニチ"
+      ],
+      "kunyomi": [
+        "ひ"
+      ],
+      "strokes": 4,
+      "category": "Time & Calendar",
+      "easy_explanation": "Originally drawn as a circle with a dot in the center representing the sun, 日 means 'sun,' 'day,' and 'Japan' (the land of the rising sun). Use its kun'yomi (ひ / -び) when talking about a specific day or the sun, and its on'yomi (ニチ / ジツ) in compound words, dates, and 'Japan' (日本).",
+      "common_vocabulary": [
+        {
+          "word": "日本",
+          "reading": "にほん / にっぽん",
+          "romaji": "Nihon / Nippon",
+          "meaning": "Japan"
+        },
+        {
+          "word": "毎日",
+          "reading": "まいにち",
+          "romaji": "mainichi",
+          "meaning": "every day"
+        },
+        {
+          "word": "日曜日",
+          "reading": "にちようび",
+          "romaji": "nichiyoubi",
+          "meaning": "Sunday"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "毎日日本語を勉強します。",
+          "furigana": "毎日(まいにち)日本語(にほんご)を勉強(べんきょう)します。",
+          "romaji": "Mainichi Nihongo o benkyou shimasu.",
+          "english": "I study Japanese every day.",
+          "note": "Here 日 appears twice with on'yomi readings: 毎日 (mainichi = every day) and 日本語 (Nihongo = Japanese language)."
+        },
+        {
+          "japanese": "今日はとてもいい日ですね。",
+          "furigana": "今日(きょう)はとてもいい日(ひ)ですね。",
+          "romaji": "Kyou wa totemo ii hi desu ne.",
+          "english": "Today is a very nice day, isn't it?",
+          "note": "Standalone 日 is read with its kun'yomi 'hi' (day), while 今日 (kyou = today) is a common irregular reading."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "kanji": "一",
+      "meanings": [
+        "one",
+        "one radical (no.1)"
+      ],
+      "onyomi": [
+        "イチ"
+      ],
+      "kunyomi": [
+        "ひと-"
+      ],
+      "strokes": 1,
+      "category": "Numbers & Counting",
+      "easy_explanation": "A single horizontal stroke representing the number 1. Use the on'yomi (イチ) for numbers, dates like January (一月), and time (一時). Use the kun'yomi (ひと-) with native Japanese counters like 一つ (ひとつ, one thing) and 一人 (ひとり, one person).",
+      "common_vocabulary": [
+        {
+          "word": "一つ",
+          "reading": "ひとつ",
+          "romaji": "hitotsu",
+          "meaning": "one (thing)"
+        },
+        {
+          "word": "一人",
+          "reading": "ひとり",
+          "romaji": "hitori",
+          "meaning": "one person / alone"
+        },
+        {
+          "word": "一月",
+          "reading": "いちがつ",
+          "romaji": "ichigatsu",
+          "meaning": "January"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "りんごを一つください。",
+          "furigana": "りんごを一(ひと)つください。",
+          "romaji": "Ringo o hitotsu kudasai.",
+          "english": "Please give me one apple.",
+          "note": "Uses the kun'yomi 'hito-' in the general counter 一つ (hitotsu)."
+        },
+        {
+          "japanese": "一月に日本へ行きます。",
+          "furigana": "一月(いちがつ)に日本(にほん)へ行(い)きます。",
+          "romaji": "Ichigatsu ni Nihon e ikimasu.",
+          "english": "I will go to Japan in January.",
+          "note": "Uses the on'yomi 'ichi' in 一月 (ichigatsu = January, literally 'month one')."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "kanji": "国",
+      "meanings": [
+        "country"
+      ],
+      "onyomi": [
+        "コク"
+      ],
+      "kunyomi": [
+        "くに"
+      ],
+      "strokes": 8,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Shows a jewel (玉) enclosed within borders (囗), representing a nation or country. Use kun'yomi (くに) when referring to 'a country' or 'one's home country' on its own, and on'yomi (コク) in compound words like 外国 (がいこく, foreign country) or 中国 (ちゅうごく, China).",
+      "common_vocabulary": [
+        {
+          "word": "国",
+          "reading": "くに",
+          "romaji": "kuni",
+          "meaning": "country, homeland"
+        },
+        {
+          "word": "外国",
+          "reading": "がいこく",
+          "romaji": "gaikoku",
+          "meaning": "foreign country"
+        },
+        {
+          "word": "外国人",
+          "reading": "がいこくじん",
+          "romaji": "gaikokujin",
+          "meaning": "foreigner"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "あなたの国はどこですか。",
+          "furigana": "あなたの国(くに)はどこですか。",
+          "romaji": "Anata no kuni wa doko desu ka.",
+          "english": "Where is your home country?",
+          "note": "Standalone 国 is pronounced with its kun'yomi 'kuni'."
+        },
+        {
+          "japanese": "外国の映画を見るのが好きです。",
+          "furigana": "外国(がいこく)の映画(えいが)を見(み)るのが好(す)きです。",
+          "romaji": "Gaikoku no eiga o miru no ga suki desu.",
+          "english": "I like watching foreign movies.",
+          "note": "Combined with 外 (outside), 国 takes its on'yomi 'koku' in 外国 (gaikoku)."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "kanji": "会",
+      "meanings": [
+        "meeting",
+        "meet",
+        "party"
+      ],
+      "onyomi": [
+        "カイ"
+      ],
+      "kunyomi": [
+        "あう"
+      ],
+      "strokes": 6,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Represents people gathering together under a roof. As a verb, 會/会 uses kun'yomi (あう, to meet). In nouns about gatherings, organizations, or companies—such as 会社 (かいしゃ, company) and 会話 (かいわ, conversation)—it uses on'yomi (カイ).",
+      "common_vocabulary": [
+        {
+          "word": "会う",
+          "reading": "あう",
+          "romaji": "au",
+          "meaning": "to meet"
+        },
+        {
+          "word": "会社",
+          "reading": "かいしゃ",
+          "romaji": "kaisha",
+          "meaning": "company, office"
+        },
+        {
+          "word": "会話",
+          "reading": "かいわ",
+          "romaji": "kaiwa",
+          "meaning": "conversation"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "明日駅で友達に会います。",
+          "furigana": "明日(あした)駅(えき)で友達(ともだち)に会(あ)います。",
+          "romaji": "Ashita eki de tomodachi ni aimasu.",
+          "english": "I will meet my friend at the station tomorrow.",
+          "note": "Uses the kun'yomi 'a-' in the verb 会います (aimasu = to meet); note that the person met takes the particle に."
+        },
+        {
+          "japanese": "父は東京の会社で働いています。",
+          "furigana": "父(ちち)は東京(とうきょう)の会社(かいしゃ)で働(はたら)いています。",
+          "romaji": "Chichi wa Toukyou no kaisha de hataraite imasu.",
+          "english": "My father works at a company in Tokyo.",
+          "note": "Uses the on'yomi 'kai' in 会社 (kaisha = company)."
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "kanji": "人",
+      "meanings": [
+        "person"
+      ],
+      "onyomi": [
+        "ジン"
+      ],
+      "kunyomi": [
+        "ひと"
+      ],
+      "strokes": 2,
+      "category": "People & Family",
+      "easy_explanation": "Looks like a person walking in profile. Alone, it is read ひと (person). Attached to a country name, it uses on'yomi ジン to mean nationality (e.g., 日本人 = Japanese person). For counting people, 1 and 2 are irregular (一人 ひとり, 二人 ふたり), while 3+ use ニン (三人 さんにん).",
+      "common_vocabulary": [
+        {
+          "word": "人",
+          "reading": "ひと",
+          "romaji": "hito",
+          "meaning": "person"
+        },
+        {
+          "word": "日本人",
+          "reading": "にほんじん",
+          "romaji": "Nihonjin",
+          "meaning": "Japanese person"
+        },
+        {
+          "word": "三人",
+          "reading": "さんにん",
+          "romaji": "sannin",
+          "meaning": "three people"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "あの人はとても親切です。",
+          "furigana": "あの人(ひと)はとても親切(しんせつ)です。",
+          "romaji": "Ano hito wa totemo shinsetsu desu.",
+          "english": "That person is very kind.",
+          "note": "Standalone 人 is read with its kun'yomi 'hito'."
+        },
+        {
+          "japanese": "私はアメリカ人です。",
+          "furigana": "私(わたし)はアメリカ人(じん)です。",
+          "romaji": "Watashi wa Amerikajin desu.",
+          "english": "I am an American.",
+          "note": "Added after a country name, 人 takes its on'yomi 'jin' to indicate nationality."
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "kanji": "年",
+      "meanings": [
+        "year",
+        "counter for years"
+      ],
+      "onyomi": [
+        "ネン"
+      ],
+      "kunyomi": [
+        "とし"
+      ],
+      "strokes": 6,
+      "category": "Time & Calendar",
+      "easy_explanation": "Means 'year' or 'age.' Use the on'yomi (ネン) whenever counting years, stating calendar years (2026年), or school grades (一年生). Use the kun'yomi (とし) when talking about 'age' or 'the year' generally.",
+      "common_vocabulary": [
+        {
+          "word": "今年",
+          "reading": "ことし",
+          "romaji": "kotoshi",
+          "meaning": "this year"
+        },
+        {
+          "word": "来年",
+          "reading": "らいねん",
+          "romaji": "rainen",
+          "meaning": "next year"
+        },
+        {
+          "word": "一年生",
+          "reading": "いちねんせい",
+          "romaji": "ichinensei",
+          "meaning": "first-year student"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "来年日本へ留学します。",
+          "furigana": "来年(らいねん)日本(にほん)へ留学(りゅうがく)します。",
+          "romaji": "Rainen Nihon e ryuugaku shimasu.",
+          "english": "I will study abroad in Japan next year.",
+          "note": "Uses the on'yomi 'nen' in 来年 (rainen = next year)."
+        },
+        {
+          "japanese": "お年はおいくつですか。",
+          "furigana": "お年(とし)はおいくつですか。",
+          "romaji": "O-toshi wa o-ikutsu desu ka.",
+          "english": "How old are you? (polite)",
+          "note": "Uses the kun'yomi 'toshi' with the honorific prefix お- to ask someone's age politely."
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "kanji": "大",
+      "meanings": [
+        "large",
+        "big"
+      ],
+      "onyomi": [
+        "ダイ"
+      ],
+      "kunyomi": [
+        "おお-"
+      ],
+      "strokes": 3,
+      "category": "Adjectives & Descriptions",
+      "easy_explanation": "Depicts a person stretching their arms and legs wide to show 'big' or 'large.' As an adjective (大きい, おおきい), it uses the kun'yomi おお-. In compound nouns like 大学 (だいがく, university) and 大切 (たいせつ, important), it uses on'yomi (ダイ or タイ).",
+      "common_vocabulary": [
+        {
+          "word": "大きい",
+          "reading": "おおきい",
+          "romaji": "ookii",
+          "meaning": "big, large"
+        },
+        {
+          "word": "大学",
+          "reading": "だいがく",
+          "romaji": "daigaku",
+          "meaning": "university"
+        },
+        {
+          "word": "大好き",
+          "reading": "だいすき",
+          "romaji": "daisuki",
+          "meaning": "love, really like"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "この部屋はとても大きいです。",
+          "furigana": "この部屋(へや)はとても大(おお)きいです。",
+          "romaji": "Kono heya wa totemo ookii desu.",
+          "english": "This room is very big.",
+          "note": "Uses the kun'yomi 'oo-' in the i-adjective 大きい (ookii)."
+        },
+        {
+          "japanese": "兄は大学で経済を勉強しています。",
+          "furigana": "兄(あに)は大学(だいがく)で経済(けいざい)を勉強(べんきょう)しています。",
+          "romaji": "Ani wa daigaku de keizai o benkyou shite imasu.",
+          "english": "My older brother studies economics at university.",
+          "note": "Uses the on'yomi 'dai' in 大学 (daigaku = university, literally 'big learning')."
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "kanji": "十",
+      "meanings": [
+        "ten"
+      ],
+      "onyomi": [
+        "ジュウ"
+      ],
+      "kunyomi": [
+        "とお"
+      ],
+      "strokes": 2,
+      "category": "Numbers & Counting",
+      "easy_explanation": "A cross shape representing the number 10. Almost always read with its on'yomi ジュウ (juu) in numbers, dates (十月 = October), and time. The kun'yomi とお (too) is mainly used for counting ten native objects (十 = とお) or ten days of the month (十日 = とおか).",
+      "common_vocabulary": [
+        {
+          "word": "十",
+          "reading": "じゅう / とお",
+          "romaji": "juu / too",
+          "meaning": "ten"
+        },
+        {
+          "word": "十月",
+          "reading": "じゅうがつ",
+          "romaji": "juugatsu",
+          "meaning": "October"
+        },
+        {
+          "word": "十分",
+          "reading": "じゅっぷん / じゅうぶん",
+          "romaji": "juppun / juubun",
+          "meaning": "ten minutes / enough"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "駅まで歩いて十分かかります。",
+          "furigana": "駅(えき)まで歩(ある)いて十分(じゅっぷん)かかります。",
+          "romaji": "Eki made aruite juppun kakarimasu.",
+          "english": "It takes ten minutes on foot to the station.",
+          "note": "Before 分 (fun/pun), 十 contracts from 'juu' to 'jup-' in 十分 (juppun = 10 minutes)."
+        },
+        {
+          "japanese": "みかんを十買いました。",
+          "furigana": "みかんを十(とお)買(か)いました。",
+          "romaji": "Mikan o too kaimashita.",
+          "english": "I bought ten mandarin oranges.",
+          "note": "When counting native objects without つ, 10 is read with its kun'yomi 'too'."
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "kanji": "二",
+      "meanings": [
+        "two",
+        "two radical (no.2)"
+      ],
+      "onyomi": [
+        "ニ"
+      ],
+      "kunyomi": [
+        "ふた"
+      ],
+      "strokes": 2,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Two horizontal strokes representing the number 2. Use the on'yomi ニ (ni) for counting numbers, months (二月 = February), and hours (二時 = 2 o'clock). Use the kun'yomi ふた- (futa-) for 二つ (ふたつ, two things) and 二人 (ふたり, two people).",
+      "common_vocabulary": [
+        {
+          "word": "二つ",
+          "reading": "ふたつ",
+          "romaji": "futatsu",
+          "meaning": "two (things)"
+        },
+        {
+          "word": "二人",
+          "reading": "ふたり",
+          "romaji": "futari",
+          "meaning": "two people"
+        },
+        {
+          "word": "二月",
+          "reading": "にがつ",
+          "romaji": "nigatsu",
+          "meaning": "February"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "コーヒーを二つお願いします。",
+          "furigana": "コーヒーを二(ふた)つお願(ねが)いします。",
+          "romaji": "Koohii o futatsu onegai shimasu.",
+          "english": "Two coffees, please.",
+          "note": "Uses the kun'yomi 'futa-' in 二つ (futatsu = two items)."
+        },
+        {
+          "japanese": "授業は二時に終わります。",
+          "furigana": "授業(じゅぎょう)は二時(にじ)に終(お)わります。",
+          "romaji": "Jugyou wa niji ni owarimasu.",
+          "english": "Class ends at two o'clock.",
+          "note": "Uses the on'yomi 'ni' in 二時 (niji = 2 o'clock)."
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "kanji": "本",
+      "meanings": [
+        "book",
+        "present",
+        "main"
+      ],
+      "onyomi": [
+        "ホン"
+      ],
+      "kunyomi": [
+        "もと"
+      ],
+      "strokes": 5,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "A tree (木) with a line marking its root, meaning 'origin,' 'main,' or 'book.' Its on'yomi ホン (hon) is everywhere: it means 'book' on its own, appears in 日本 (にほん, Japan = origin of the sun), and acts as the counter for long cylindrical objects (pens, bottles, umbrellas).",
+      "common_vocabulary": [
+        {
+          "word": "本",
+          "reading": "ほん",
+          "romaji": "hon",
+          "meaning": "book"
+        },
+        {
+          "word": "本屋",
+          "reading": "ほんや",
+          "romaji": "hon'ya",
+          "meaning": "bookstore"
+        },
+        {
+          "word": "一本",
+          "reading": "いっぽん",
+          "romaji": "ippon",
+          "meaning": "one long object"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "図書館で本を借りました。",
+          "furigana": "図書館(としょかん)で本(ほん)を借(か)りました。",
+          "romaji": "Toshokan de hon o karimashita.",
+          "english": "I borrowed a book at the library.",
+          "note": "Uses the on'yomi 'hon' as a standalone noun meaning 'book.'"
+        },
+        {
+          "japanese": "ペンを二本持っています。",
+          "furigana": "ペンを二本(にほん)持(も)っています。",
+          "romaji": "Pen o nihon motte imasu.",
+          "english": "I have two pens.",
+          "note": "Here 本 (hon) serves as the counter for long, thin objects like pens."
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "kanji": "中",
+      "meanings": [
+        "in",
+        "inside",
+        "middle"
+      ],
+      "onyomi": [
+        "チュウ"
+      ],
+      "kunyomi": [
+        "なか"
+      ],
+      "strokes": 4,
+      "category": "Directions & Positions",
+      "easy_explanation": "A box pierced right down the middle by a vertical line, meaning 'inside,' 'middle,' or 'during.' Use kun'yomi なか (naka) for physical location ('inside the bag'), and on'yomi チュウ (chuu) in compounds like 中国 (China), 中学校 (middle school), or 一日中 (all day long).",
+      "common_vocabulary": [
+        {
+          "word": "中",
+          "reading": "なか",
+          "romaji": "naka",
+          "meaning": "inside, middle"
+        },
+        {
+          "word": "中国",
+          "reading": "ちゅうごく",
+          "romaji": "Chuugoku",
+          "meaning": "China"
+        },
+        {
+          "word": "一日中",
+          "reading": "いちにちじゅう",
+          "romaji": "ichinichijuu",
+          "meaning": "all day long"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "かばんの中に財布があります。",
+          "furigana": "かばんの中(なか)に財布(さいふ)があります。",
+          "romaji": "Kaban no naka ni saifu ga arimasu.",
+          "english": "There is a wallet inside the bag.",
+          "note": "Uses the kun'yomi 'naka' with the particle の to show location ('inside of ~')."
+        },
+        {
+          "japanese": "昨日は一日中雨が降りました。",
+          "furigana": "昨日(きのう)は一日中(いちにちじゅう)雨(あめ)が降(ふ)りました。",
+          "romaji": "Kinou wa ichinichijuu ame ga furimashita.",
+          "english": "It rained all day long yesterday.",
+          "note": "Attached to a time period, 中 is read 'juu' (voiced on'yomi 'chuu') to mean 'throughout / all ~ long.'"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "kanji": "長",
+      "meanings": [
+        "long",
+        "leader"
+      ],
+      "onyomi": [
+        "チョウ"
+      ],
+      "kunyomi": [
+        "ながい"
+      ],
+      "strokes": 8,
+      "category": "Adjectives & Descriptions",
+      "easy_explanation": "Originally pictured an elder with long flowing hair, giving it two core meanings: 'long' and 'leader/chief.' Use kun'yomi ながい (nagai) for the adjective 'long,' and on'yomi チョウ (chou) for leadership titles like 社長 (しゃちょう, company president) or 校長 (こうちょう, school principal).",
+      "common_vocabulary": [
+        {
+          "word": "長い",
+          "reading": "ながい",
+          "romaji": "nagai",
+          "meaning": "long"
+        },
+        {
+          "word": "社長",
+          "reading": "しゃちょう",
+          "romaji": "shachou",
+          "meaning": "company president"
+        },
+        {
+          "word": "部長",
+          "reading": "ぶちょう",
+          "romaji": "buchou",
+          "meaning": "department manager"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "彼女は髪がとても長いです。",
+          "furigana": "彼女(かのじょ)は髪(かみ)がとても長(なが)いです。",
+          "romaji": "Kanojo wa kami ga totemo nagai desu.",
+          "english": "Her hair is very long.",
+          "note": "Uses the kun'yomi 'naga-' in the i-adjective 長い (nagai)."
+        },
+        {
+          "japanese": "田中さんはこの会社の社長です。",
+          "furigana": "田中(たなか)さんはこの会社(かいしゃ)の社長(しゃちょう)です。",
+          "romaji": "Tanaka-san wa kono kaisha no shachou desu.",
+          "english": "Mr. Tanaka is the president of this company.",
+          "note": "Uses the on'yomi 'chou' in 社長 (shachou = company head/president)."
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "kanji": "出",
+      "meanings": [
+        "exit",
+        "leave",
+        "go out"
+      ],
+      "onyomi": [
+        "シュツ"
+      ],
+      "kunyomi": [
+        "でる"
+      ],
+      "strokes": 5,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Shows a sprout pushing up out of the ground, meaning 'to exit' or 'to go out.' Its main kun'yomi verbs are 出る (でる, to go out/leave) and 出す (だす, to take out/submit). Its on'yomi シュツ appears in nouns like 出口 (でぐち is kun, while 出発 しゅっぱつ = departure uses on'yomi).",
+      "common_vocabulary": [
+        {
+          "word": "出る",
+          "reading": "でる",
+          "romaji": "deru",
+          "meaning": "to go out, to leave"
+        },
+        {
+          "word": "出す",
+          "reading": "だす",
+          "romaji": "dasu",
+          "meaning": "to take out, to hand in"
+        },
+        {
+          "word": "出口",
+          "reading": "でぐち",
+          "romaji": "deguchi",
+          "meaning": "exit"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "毎朝八時に家を出ます。",
+          "furigana": "毎朝(まいあさ)八時(はちじ)に家(いえ)を出(で)ます。",
+          "romaji": "Maiasa hachiji ni ie o demasu.",
+          "english": "I leave home at eight o'clock every morning.",
+          "note": "Uses the kun'yomi 'de-' in 出ます (demasu = to leave/exit); note the place left takes を."
+        },
+        {
+          "japanese": "駅の東口から出てください。",
+          "furigana": "駅(えき)の東口(ひがしぐち)から出(で)てください。",
+          "romaji": "Eki no higashiguchi kara dete kudasai.",
+          "english": "Please exit from the east exit of the station.",
+          "note": "Uses the te-form 出てください (dete kudasai = please go out)."
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "kanji": "三",
+      "meanings": [
+        "three"
+      ],
+      "onyomi": [
+        "サン"
+      ],
+      "kunyomi": [
+        "み"
+      ],
+      "strokes": 3,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Three horizontal strokes representing the number 3. Use on'yomi サン (san) for counting, March (三月 = さんがつ), and three o'clock (三時 = さんじ). Use kun'yomi みっ- in 三つ (みっつ, three things) and みっ- in 三日 (みっか, the 3rd day of the month).",
+      "common_vocabulary": [
+        {
+          "word": "三つ",
+          "reading": "みっつ",
+          "romaji": "mittsu",
+          "meaning": "three (things)"
+        },
+        {
+          "word": "三月",
+          "reading": "さんがつ",
+          "romaji": "sangatsu",
+          "meaning": "March"
+        },
+        {
+          "word": "三日",
+          "reading": "みっか",
+          "romaji": "mikka",
+          "meaning": "3rd day of the month / 3 days"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "いすが三つあります。",
+          "furigana": "いすが三(みっ)つあります。",
+          "romaji": "Isu ga mittsu arimasu.",
+          "english": "There are three chairs.",
+          "note": "Uses the kun'yomi 'mit-' in 三つ (mittsu = three items)."
+        },
+        {
+          "japanese": "三月に桜が咲きます。",
+          "furigana": "三月(さんがつ)に桜(さくら)が咲(さ)きます。",
+          "romaji": "Sangatsu ni sakura ga sakimasu.",
+          "english": "Cherry blossoms bloom in March.",
+          "note": "Uses the on'yomi 'san' in 三月 (sangatsu = March)."
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "kanji": "時",
+      "meanings": [
+        "time",
+        "hour"
+      ],
+      "onyomi": [
+        "ジ"
+      ],
+      "kunyomi": [
+        "とき"
+      ],
+      "strokes": 10,
+      "category": "Time & Calendar",
+      "easy_explanation": "Combines 日 (sun) and 寺 (temple, acting as phonetic/measured marker) to mean 'time' or 'hour.' Use on'yomi ジ (ji) for telling clock hours (一時 = 1 o'clock) and durations (一時間 = 1 hour). Use kun'yomi とき (toki) when saying 'when...' or 'time.'",
+      "common_vocabulary": [
+        {
+          "word": "時",
+          "reading": "とき",
+          "romaji": "toki",
+          "meaning": "time, when"
+        },
+        {
+          "word": "〜時",
+          "reading": "〜じ",
+          "romaji": "~ji",
+          "meaning": "~ o'clock"
+        },
+        {
+          "word": "時間",
+          "reading": "じかん",
+          "romaji": "jikan",
+          "meaning": "time, hour"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "今何時ですか。",
+          "furigana": "今(いま)何時(なんじ)ですか。",
+          "romaji": "Ima nanji desu ka.",
+          "english": "What time is it now?",
+          "note": "Uses the on'yomi 'ji' in 何時 (nanji = what o'clock)."
+        },
+        {
+          "japanese": "子供の時、よく川で泳ぎました。",
+          "furigana": "子供(こども)の時(とき)、よく川(かわ)で泳(およ)ぎました。",
+          "romaji": "Kodomo no toki, yoku kawa de oyogimashita.",
+          "english": "When I was a child, I often swam in the river.",
+          "note": "Uses the kun'yomi 'toki' to mean 'at the time when ~.'"
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "kanji": "行",
+      "meanings": [
+        "going",
+        "journey"
+      ],
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [
+        "いく"
+      ],
+      "strokes": 6,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Originally a drawing of a crossroads, meaning 'to go' or 'journey.' As the core verb 'to go,' it uses kun'yomi いく (行く). In compound nouns like 旅行 (りょこう, travel) and 銀行 (ぎんこう, bank), it uses on'yomi コウ (kou).",
+      "common_vocabulary": [
+        {
+          "word": "行く",
+          "reading": "いく",
+          "romaji": "iku",
+          "meaning": "to go"
+        },
+        {
+          "word": "旅行",
+          "reading": "りょこう",
+          "romaji": "ryokou",
+          "meaning": "travel, trip"
+        },
+        {
+          "word": "銀行",
+          "reading": "ぎんこう",
+          "romaji": "ginkou",
+          "meaning": "bank"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "週末に京都へ行きます。",
+          "furigana": "週末(しゅうまつ)に京都(きょうと)へ行(い)きます。",
+          "romaji": "Shuumatsu ni Kyouto e ikimasu.",
+          "english": "I will go to Kyoto on the weekend.",
+          "note": "Uses the kun'yomi 'i-' in 行きます (ikimasu = to go)."
+        },
+        {
+          "japanese": "夏休みに家族と旅行します。",
+          "furigana": "夏休(なつやす)みに家族(かぞく)と旅行(りょこう)します。",
+          "romaji": "Natsuyasumi ni kazoku to ryokou shimasu.",
+          "english": "I will travel with my family during summer vacation.",
+          "note": "Uses the on'yomi 'kou' in 旅行 (ryokou = travel)."
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "kanji": "社",
+      "meanings": [
+        "company",
+        "firm",
+        "office"
+      ],
+      "onyomi": [
+        "シャ"
+      ],
+      "kunyomi": [
+        "やしろ"
+      ],
+      "strokes": 7,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Combines the altar/spirit radical (礻) and earth (土), originally meaning a Shinto shrine (やしろ), and today most commonly meaning 'company' or 'society' in on'yomi シャ (sha) compounds like 会社 (company) and 社員 (company employee).",
+      "common_vocabulary": [
+        {
+          "word": "会社",
+          "reading": "かいしゃ",
+          "romaji": "kaisha",
+          "meaning": "company"
+        },
+        {
+          "word": "社員",
+          "reading": "しゃいん",
+          "romaji": "shain",
+          "meaning": "company employee"
+        },
+        {
+          "word": "神社",
+          "reading": "じんじゃ",
+          "romaji": "jinja",
+          "meaning": "Shinto shrine"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "私は銀行の社員です。",
+          "furigana": "私(わたし)は銀行(ぎんこう)の社員(しゃいん)です。",
+          "romaji": "Watashi wa ginkou no shain desu.",
+          "english": "I am a bank employee.",
+          "note": "Uses the on'yomi 'sha' in 社員 (shain = company staff member)."
+        },
+        {
+          "japanese": "お正月に近くの神社へ行きました。",
+          "furigana": "お正月(しょうがつ)に近(ちか)くの神社(じんじゃ)へ行(い)きました。",
+          "romaji": "O-shougatsu ni chikaku no jinja e ikimashita.",
+          "english": "I went to a nearby Shinto shrine on New Year's.",
+          "note": "In 神社 (jinja), the on'yomi 'sha' becomes voiced ('ja')."
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "kanji": "見",
+      "meanings": [
+        "see",
+        "hopes",
+        "chances"
+      ],
+      "onyomi": [
+        "ケン"
+      ],
+      "kunyomi": [
+        "みる"
+      ],
+      "strokes": 7,
+      "category": "Actions & Verbs",
+      "easy_explanation": "An eye (目) sitting on top of human legs (儿), meaning 'to see,' 'to look,' or 'to watch.' Use kun'yomi みる (見る) for the everyday verb 'to see/watch,' and on'yomi ケン (ken) in compounds like 見学 (けんがく, study visit/field trip) or 意見 (いけん, opinion).",
+      "common_vocabulary": [
+        {
+          "word": "見る",
+          "reading": "みる",
+          "romaji": "miru",
+          "meaning": "to see, to watch"
+        },
+        {
+          "word": "見せる",
+          "reading": "みせる",
+          "romaji": "miseru",
+          "meaning": "to show"
+        },
+        {
+          "word": "見学",
+          "reading": "けんがく",
+          "romaji": "kengaku",
+          "meaning": "field trip, observation"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "毎晩テレビでニュースを見ます。",
+          "furigana": "毎晩(まいばん)テレビでニュースを見(み)ます。",
+          "romaji": "Maiban terebi de nyuusu o mimasu.",
+          "english": "I watch the news on TV every night.",
+          "note": "Uses the kun'yomi 'mi-' in the ru-verb 見ます (mimasu)."
+        },
+        {
+          "japanese": "明日みんなで工場を見学します。",
+          "furigana": "明日(あした)みんなで工場(こうじょう)を見学(けんがく)します。",
+          "romaji": "Ashita minna de koujou o kengaku shimasu.",
+          "english": "Tomorrow everyone will tour the factory for study.",
+          "note": "Uses the on'yomi 'ken' in 見学 (kengaku = educational visit/tour)."
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "kanji": "月",
+      "meanings": [
+        "month",
+        "moon"
+      ],
+      "onyomi": [
+        "ゲツ"
+      ],
+      "kunyomi": [
+        "つき"
+      ],
+      "strokes": 4,
+      "category": "Time & Calendar",
+      "easy_explanation": "Shaped like a crescent moon, 月 means both 'moon' and 'month.' Use kun'yomi つき (tsuki) for the moon in the sky. Use on'yomi ゲツ (getsu) for Monday (月曜日) and relative months like 今月 (こんげつ, this month), and ガツ (gatsu) for named calendar months like 一月 (January).",
+      "common_vocabulary": [
+        {
+          "word": "月",
+          "reading": "つき",
+          "romaji": "tsuki",
+          "meaning": "moon"
+        },
+        {
+          "word": "月曜日",
+          "reading": "げつようび",
+          "romaji": "getsuyoubi",
+          "meaning": "Monday"
+        },
+        {
+          "word": "今月",
+          "reading": "こんげつ",
+          "romaji": "kongetsu",
+          "meaning": "this month"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "今夜は月がとてもきれいですね。",
+          "furigana": "今夜(こんや)は月(つき)がとてもきれいですね。",
+          "romaji": "Kon'ya wa tsuki ga totemo kirei desu ne.",
+          "english": "The moon is very pretty tonight, isn't it?",
+          "note": "Standalone 月 referring to the moon is read with its kun'yomi 'tsuki'."
+        },
+        {
+          "japanese": "月曜日にテストがあります。",
+          "furigana": "月曜日(げつようび)にテストがあります。",
+          "romaji": "Getsuyoubi ni tesuto ga arimasu.",
+          "english": "There is a test on Monday.",
+          "note": "Uses the on'yomi 'getsu' in 月曜日 (getsuyoubi = Monday)."
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "kanji": "分",
+      "meanings": [
+        "part",
+        "minute of time",
+        "segment"
+      ],
+      "onyomi": [
+        "ブン"
+      ],
+      "kunyomi": [
+        "わける"
+      ],
+      "strokes": 4,
+      "category": "Time & Calendar",
+      "easy_explanation": "Shows a knife (刀) dividing something into eight (八) parts, so it means 'divide,' 'understand' (dividing ideas clearly: 分かる わかる), and 'minute.' As a verb, use kun'yomi わかる (understand) or わける (divide). For minutes, use on'yomi フン/プン (e.g., 五分 ごふん, 十分 じゅっぷん).",
+      "common_vocabulary": [
+        {
+          "word": "分かる",
+          "reading": "わかる",
+          "romaji": "wakaru",
+          "meaning": "to understand"
+        },
+        {
+          "word": "五分",
+          "reading": "ごふん",
+          "romaji": "gofun",
+          "meaning": "five minutes"
+        },
+        {
+          "word": "半分",
+          "reading": "はんぶん",
+          "romaji": "hanbun",
+          "meaning": "half"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "日本語が少し分かります。",
+          "furigana": "日本語(にほんご)が少(すこ)し分(わ)かります。",
+          "romaji": "Nihongo ga sukoshi wakarimasu.",
+          "english": "I understand a little Japanese.",
+          "note": "Uses the kun'yomi 'wa-' in 分かります (wakarimasu = to understand)."
+        },
+        {
+          "japanese": "ケーキを半分に分けましょう。",
+          "furigana": "ケーキを半分(はんぶん)に分(わ)けましょう。",
+          "romaji": "Keeki o hanbun ni wakemashou.",
+          "english": "Let's divide the cake in half.",
+          "note": "Uses both readings: on'yomi 'bun' in 半分 (hanbun = half) and kun'yomi 'wake-' in 分ける (wakeru = to divide)."
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "kanji": "後",
+      "meanings": [
+        "behind",
+        "back",
+        "later"
+      ],
+      "onyomi": [
+        "ゴ"
+      ],
+      "kunyomi": [
+        "のち"
+      ],
+      "strokes": 9,
+      "category": "Directions & Positions",
+      "easy_explanation": "Means 'behind,' 'back,' or 'after/later.' In N5, its most common kun'yomi is うしろ (後ろ = behind) and あと (後で = later), while its PDF kun'yomi のち also means 'afterwards.' Its on'yomi ゴ (go) appears in 午後 (ごご, afternoon/PM) and 最後 (さいご, last).",
+      "common_vocabulary": [
+        {
+          "word": "後ろ",
+          "reading": "うしろ",
+          "romaji": "ushiro",
+          "meaning": "behind, back"
+        },
+        {
+          "word": "後で",
+          "reading": "あとで",
+          "romaji": "atode",
+          "meaning": "later, afterwards"
+        },
+        {
+          "word": "午後",
+          "reading": "ごご",
+          "romaji": "gogo",
+          "meaning": "afternoon, PM"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "駅の後ろに大きな公園があります。",
+          "furigana": "駅(えき)の後(うし)ろに大(おお)きな公園(こうえん)があります。",
+          "romaji": "Eki no ushiro ni ookina kouen ga arimasu.",
+          "english": "There is a big park behind the station.",
+          "note": "後ろ (ushiro) is the standard N5 word for spatial 'behind.'"
+        },
+        {
+          "japanese": "午後三時に図書館へ行きます。",
+          "furigana": "午後(ごご)三時(さんじ)に図書館(としょかん)へ行(い)きます。",
+          "romaji": "Gogo sanji ni toshokan e ikimasu.",
+          "english": "I will go to the library at 3:00 PM.",
+          "note": "Uses the on'yomi 'go' in 午後 (gogo = afternoon/PM)."
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "kanji": "前",
+      "meanings": [
+        "in front",
+        "before"
+      ],
+      "onyomi": [
+        "ゼン"
+      ],
+      "kunyomi": [
+        "まえ"
+      ],
+      "strokes": 9,
+      "category": "Directions & Positions",
+      "easy_explanation": "The direct opposite of 後 (behind/after), 前 means 'in front' or 'before.' Use kun'yomi まえ (mae) for physical front ('in front of the station') or 'ago/before' (三年前 = 3 years ago). Use on'yomi ゼン (zen) in 午前 (ごぜん, morning/AM) and 名前 (なまえ uses mae).",
+      "common_vocabulary": [
+        {
+          "word": "前",
+          "reading": "まえ",
+          "romaji": "mae",
+          "meaning": "front, before"
+        },
+        {
+          "word": "午前",
+          "reading": "ごぜん",
+          "romaji": "gozen",
+          "meaning": "morning, AM"
+        },
+        {
+          "word": "名前",
+          "reading": "なまえ",
+          "romaji": "namae",
+          "meaning": "name"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "ホテルの前にバス停があります。",
+          "furigana": "ホテルの前(まえ)にバス停(てい)があります。",
+          "romaji": "Hoteru no mae ni basutei ga arimasu.",
+          "english": "There is a bus stop in front of the hotel.",
+          "note": "Uses the kun'yomi 'mae' to indicate 'in front of.'"
+        },
+        {
+          "japanese": "お名前は何ですか。",
+          "furigana": "お名前(なまえ)は何(なん)ですか。",
+          "romaji": "O-namae wa nan desu ka.",
+          "english": "What is your name?",
+          "note": "Combines 名 (na) + 前 (mae) to form 名前 (namae = name)."
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "kanji": "生",
+      "meanings": [
+        "life",
+        "genuine",
+        "birth"
+      ],
+      "onyomi": [
+        "セイ"
+      ],
+      "kunyomi": [
+        "いきる"
+      ],
+      "strokes": 5,
+      "category": "People & Family",
+      "easy_explanation": "Depicts a plant sprouting out of the earth, symbolizing 'life,' 'birth,' and 'living.' It has many readings, so learn it in key N5 words: 生きる (いきる, to live), 生まれる (うまれる, to be born), and on'yomi セイ in 先生 (せんせい, teacher) and 学生 (がくせい, student).",
+      "common_vocabulary": [
+        {
+          "word": "先生",
+          "reading": "せんせい",
+          "romaji": "sensei",
+          "meaning": "teacher"
+        },
+        {
+          "word": "学生",
+          "reading": "がくせい",
+          "romaji": "gakusei",
+          "meaning": "student"
+        },
+        {
+          "word": "生きる",
+          "reading": "いきる",
+          "romaji": "ikiru",
+          "meaning": "to live"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "山田先生は英語の先生です。",
+          "furigana": "山田(やまだ)先生(せんせい)は英語(えいご)の先生(せんせい)です。",
+          "romaji": "Yamada-sensei wa eigo no sensei desu.",
+          "english": "Teacher Yamada is an English teacher.",
+          "note": "Uses the on'yomi 'sei' in 先生 (sensei = teacher)."
+        },
+        {
+          "japanese": "健康に生きることは大切です。",
+          "furigana": "健康(けんこう)に生(い)きることは大切(たいせつ)です。",
+          "romaji": "Kenkou ni ikiru koto wa taisetsu desu.",
+          "english": "Living healthily is important.",
+          "note": "Uses the kun'yomi 'i-' in the verb 生きる (ikiru = to live)."
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "kanji": "五",
+      "meanings": [
+        "five"
+      ],
+      "onyomi": [
+        "ゴ"
+      ],
+      "kunyomi": [
+        "いつ"
+      ],
+      "strokes": 4,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Represents the number 5. Use on'yomi ゴ (go) for numbers, May (五月 = ごがつ), and five o'clock (五時 = ごじ). Use kun'yomi いつ- for 五つ (いつつ, five things) and 五日 (いつか, the 5th day of the month).",
+      "common_vocabulary": [
+        {
+          "word": "五つ",
+          "reading": "いつつ",
+          "romaji": "itsutsu",
+          "meaning": "five (things)"
+        },
+        {
+          "word": "五月",
+          "reading": "ごがつ",
+          "romaji": "gogatsu",
+          "meaning": "May"
+        },
+        {
+          "word": "五日",
+          "reading": "いつか",
+          "romaji": "itsuka",
+          "meaning": "5th day of the month / 5 days"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "テーブルの上にりんごが五つあります。",
+          "furigana": "テーブルの上(うえ)にりんごが五(いつ)つあります。",
+          "romaji": "Teeburu no ue ni ringo ga itsutsu arimasu.",
+          "english": "There are five apples on the table.",
+          "note": "Uses the kun'yomi 'itsu-' in 五つ (itsutsu = five items)."
+        },
+        {
+          "japanese": "五月の五日はこどもの日です。",
+          "furigana": "五月(ごがつ)の五日(いつか)はこどもの日(ひ)です。",
+          "romaji": "Gogatsu no itsuka wa Kodomo no Hi desu.",
+          "english": "May 5th is Children's Day.",
+          "note": "Shows both readings side by side: 五月 (gogatsu = May, on'yomi) and 五日 (itsuka = 5th day, kun'yomi)."
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "kanji": "間",
+      "meanings": [
+        "interval",
+        "space"
+      ],
+      "onyomi": [
+        "カン"
+      ],
+      "kunyomi": [
+        "あいだ"
+      ],
+      "strokes": 12,
+      "category": "Directions & Positions",
+      "easy_explanation": "Shows the sun (日) shining through the gap in a gate (門), meaning 'space,' 'interval,' or 'between.' Use kun'yomi あいだ (aida) for physical or temporal 'between' (AとBの間). Use on'yomi カン (kan) for duration counters like 一時間 (1 hour) and 一週間 (1 week).",
+      "common_vocabulary": [
+        {
+          "word": "間",
+          "reading": "あいだ",
+          "romaji": "aida",
+          "meaning": "between, space"
+        },
+        {
+          "word": "時間",
+          "reading": "じかん",
+          "romaji": "jikan",
+          "meaning": "time, hour"
+        },
+        {
+          "word": "一週間",
+          "reading": "いっしゅうかん",
+          "romaji": "isshuukan",
+          "meaning": "one week"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "銀行と郵便局の間にカフェがあります。",
+          "furigana": "銀行(ぎんこう)と郵便局(ゆうびんきょく)の間(あいだ)にカフェがあります。",
+          "romaji": "Ginkou to yuubinkyoku no aida ni kafe ga arimasu.",
+          "english": "There is a cafe between the bank and the post office.",
+          "note": "Uses the kun'yomi 'aida' in the pattern A と B の間に ('between A and B')."
+        },
+        {
+          "japanese": "昨日二時間日本語を勉強しました。",
+          "furigana": "昨日(きのう)二時間(にじかん)日本語(にほんご)を勉強(べんきょう)しました。",
+          "romaji": "Kinou nijikan Nihongo o benkyou shimashita.",
+          "english": "I studied Japanese for two hours yesterday.",
+          "note": "Uses the on'yomi 'kan' in 二時間 (nijikan = two hours duration)."
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "kanji": "上",
+      "meanings": [
+        "above",
+        "up"
+      ],
+      "onyomi": [
+        "ジョウ"
+      ],
+      "kunyomi": [
+        "うえ"
+      ],
+      "strokes": 3,
+      "category": "Directions & Positions",
+      "easy_explanation": "A vertical line pointing upward above a base line, meaning 'up,' 'above,' or 'on top.' Use kun'yomi うえ (ue) for 'on top/above' and あがる (to rise). Use on'yomi ジョウ (jou) in compounds like 上手 (じょうず, skilled/good at).",
+      "common_vocabulary": [
+        {
+          "word": "上",
+          "reading": "うえ",
+          "romaji": "ue",
+          "meaning": "above, on top"
+        },
+        {
+          "word": "上手",
+          "reading": "じょうず",
+          "romaji": "jouzu",
+          "meaning": "skilled, good at"
+        },
+        {
+          "word": "上がる",
+          "reading": "あがる",
+          "romaji": "agaru",
+          "meaning": "to go up, to rise"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "机の上に本があります。",
+          "furigana": "机(つくえ)の上(うえ)に本(ほん)があります。",
+          "romaji": "Tsukue no ue ni hon ga arimasu.",
+          "english": "There is a book on the desk.",
+          "note": "Uses the kun'yomi 'ue' to mean 'on top of.'"
+        },
+        {
+          "japanese": "あなたは日本語がとても上手ですね。",
+          "furigana": "あなたは日本語(にほんご)がとても上手(じょうず)ですね。",
+          "romaji": "Anata wa Nihongo ga totemo jouzu desu ne.",
+          "english": "You are very good at Japanese, aren't you?",
+          "note": "Uses the on'yomi 'jou' in 上手 (jouzu = skilled)."
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "kanji": "東",
+      "meanings": [
+        "east"
+      ],
+      "onyomi": [
+        "トウ"
+      ],
+      "kunyomi": [
+        "ひがし"
+      ],
+      "strokes": 8,
+      "category": "Directions & Positions",
+      "easy_explanation": "Depicts the sun (日) rising behind a tree (木), which represents 'east.' Use kun'yomi ひがし (higashi) for the direction 'east' on its own, and on'yomi トウ (tou) in place names like 東京 (とうきょう, Tokyo = Eastern Capital).",
+      "common_vocabulary": [
+        {
+          "word": "東",
+          "reading": "ひがし",
+          "romaji": "higashi",
+          "meaning": "east"
+        },
+        {
+          "word": "東京",
+          "reading": "とうきょう",
+          "romaji": "Toukyou",
+          "meaning": "Tokyo"
+        },
+        {
+          "word": "東口",
+          "reading": "ひがしぐち",
+          "romaji": "higashiguchi",
+          "meaning": "east exit"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "太陽は東から昇ります。",
+          "furigana": "太陽(たいよう)は東(ひがし)から昇(のぼ)ります。",
+          "romaji": "Taiyou wa higashi kara noborimasu.",
+          "english": "The sun rises from the east.",
+          "note": "Standalone direction 'east' uses the kun'yomi 'higashi'."
+        },
+        {
+          "japanese": "東京は日本の首都です。",
+          "furigana": "東京(とうきょう)は日本(にほん)の首都(しゅと)です。",
+          "romaji": "Toukyou wa Nihon no shuto desu.",
+          "english": "Tokyo is the capital of Japan.",
+          "note": "Uses the on'yomi 'tou' in 東京 (Toukyou)."
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "kanji": "四",
+      "meanings": [
+        "four"
+      ],
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [
+        "よ"
+      ],
+      "strokes": 5,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Represents the number 4. Because its on'yomi シ (shi) sounds like 'death' (死), Japanese often prefers the kun'yomi よん (yon) for general counting and 4 o'clock (四時 = よじ), though April (四月 = しがつ) still uses シ.",
+      "common_vocabulary": [
+        {
+          "word": "四つ",
+          "reading": "よっつ",
+          "romaji": "yottsu",
+          "meaning": "four (things)"
+        },
+        {
+          "word": "四月",
+          "reading": "しがつ",
+          "romaji": "shigatsu",
+          "meaning": "April"
+        },
+        {
+          "word": "四日",
+          "reading": "よっか",
+          "romaji": "yokka",
+          "meaning": "4th day of the month / 4 days"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "皿の上にケーキが四つあります。",
+          "furigana": "皿(さら)の上(うえ)にケーキが四(よっ)つあります。",
+          "romaji": "Sara no ue ni keeki ga yottsu arimasu.",
+          "english": "There are four cakes on the plate.",
+          "note": "Uses the kun'yomi 'yot-' in 四つ (yottsu = four items)."
+        },
+        {
+          "japanese": "四月に新しい学校が始まります。",
+          "furigana": "四月(しがつ)に新(あたら)しい学校(がっこう)が始(はじ)まります。",
+          "romaji": "Shigatsu ni atarashii gakkou ga hajimarimasu.",
+          "english": "The new school year starts in April.",
+          "note": "Uses the on'yomi 'shi' in 四月 (shigatsu = April)."
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "kanji": "今",
+      "meanings": [
+        "now"
+      ],
+      "onyomi": [
+        "コン"
+      ],
+      "kunyomi": [
+        "いま"
+      ],
+      "strokes": 4,
+      "category": "Time & Calendar",
+      "easy_explanation": "Means 'now' or 'the current ~.' Use kun'yomi いま (ima) when saying 'now' on its own. Use on'yomi コン (kon) before time units like 今週 (こんしゅう, this week), 今月 (こんげつ, this month), and 今晩 (こんばん, tonight). Note: 今日 (きょう, today) and 今年 (ことし, this year) have special readings.",
+      "common_vocabulary": [
+        {
+          "word": "今",
+          "reading": "いま",
+          "romaji": "ima",
+          "meaning": "now"
+        },
+        {
+          "word": "今週",
+          "reading": "こんしゅう",
+          "romaji": "konshuu",
+          "meaning": "this week"
+        },
+        {
+          "word": "今月",
+          "reading": "こんげつ",
+          "romaji": "kongetsu",
+          "meaning": "this month"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "今、何をしていますか。",
+          "furigana": "今(いま)、何(なに)をしていますか。",
+          "romaji": "Ima, nani o shite imasu ka.",
+          "english": "What are you doing right now?",
+          "note": "Standalone 今 is pronounced with its kun'yomi 'ima'."
+        },
+        {
+          "japanese": "今週の金曜日は休みです。",
+          "furigana": "今週(こんしゅう)の金曜日(きんようび)は休(やす)みです。",
+          "romaji": "Konshuu no kinyoubi wa yasumi desu.",
+          "english": "This Friday is a holiday/day off.",
+          "note": "Uses the on'yomi 'kon' in 今週 (konshuu = this week)."
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "kanji": "新",
+      "meanings": [
+        "new"
+      ],
+      "onyomi": [
+        "シン"
+      ],
+      "kunyomi": [
+        "あたらしい"
+      ],
+      "strokes": 13,
+      "category": "Adjectives & Descriptions",
+      "easy_explanation": "Combines 立 (stand), 木 (tree), and 斤 (axe)—cutting fresh wood to make something new. Use kun'yomi あたらしい (atarashii) for the adjective 'new,' and on'yomi シン (shin) in compound nouns like 新聞 (しんぶん, newspaper) and 新幹線 (しんかんせん, bullet train).",
+      "common_vocabulary": [
+        {
+          "word": "新しい",
+          "reading": "あたらしい",
+          "romaji": "atarashii",
+          "meaning": "new"
+        },
+        {
+          "word": "新聞",
+          "reading": "しんぶん",
+          "romaji": "shinbun",
+          "meaning": "newspaper"
+        },
+        {
+          "word": "新年",
+          "reading": "しんねん",
+          "romaji": "shinnen",
+          "meaning": "New Year"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "新しいパソコンを買いました。",
+          "furigana": "新(あたら)しいパソコンを買(か)いました。",
+          "romaji": "Atarashii pasokon o kaimashita.",
+          "english": "I bought a new laptop.",
+          "note": "Uses the kun'yomi 'atarashii' as an i-adjective modifying a noun."
+        },
+        {
+          "japanese": "父は毎朝新聞を読みます。",
+          "furigana": "父(ちち)は毎朝(まいあさ)新聞(しんぶん)を読(よ)みます。",
+          "romaji": "Chichi wa maiasa shinbun o yomimasu.",
+          "english": "My father reads the newspaper every morning.",
+          "note": "Uses the on'yomi 'shin' in 新聞 (shinbun = newspaper)."
+        }
+      ]
+    },
+    {
+      "rank": 31,
+      "kanji": "金",
+      "meanings": [
+        "gold"
+      ],
+      "onyomi": [
+        "キン"
+      ],
+      "kunyomi": [
+        "かね"
+      ],
+      "strokes": 8,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Shows nuggets of metal buried in the earth under a roof, meaning 'gold,' 'metal,' and 'money.' Use kun'yomi かね (usually お金 おかね) for 'money,' and on'yomi キン (kin) for 'gold' and Friday (金曜日 きんようび).",
+      "common_vocabulary": [
+        {
+          "word": "お金",
+          "reading": "おかね",
+          "romaji": "okane",
+          "meaning": "money"
+        },
+        {
+          "word": "金曜日",
+          "reading": "きんようび",
+          "romaji": "kinyoubi",
+          "meaning": "Friday"
+        },
+        {
+          "word": "金色",
+          "reading": "きんいろ",
+          "romaji": "kin'iro",
+          "meaning": "gold color"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "財布の中にお金がありません。",
+          "furigana": "財布(さいふ)の中(なか)にお金(かね)がありません。",
+          "romaji": "Saifu no naka ni okane ga arimasu / arimasen.",
+          "english": "There is no money in my wallet.",
+          "note": "Uses the kun'yomi 'kane' with polite お- in お金 (okane = money)."
+        },
+        {
+          "japanese": "金曜日の夜に映画を見ます。",
+          "furigana": "金曜日(きんようび)の夜(よる)に映画(えいが)を見(み)ます。",
+          "romaji": "Kinyoubi no yoru ni eiga o mimasu.",
+          "english": "I will watch a movie on Friday night.",
+          "note": "Uses the on'yomi 'kin' in 金曜日 (kinyoubi = Friday)."
+        }
+      ]
+    },
+    {
+      "rank": 32,
+      "kanji": "九",
+      "meanings": [
+        "nine"
+      ],
+      "onyomi": [
+        "キュウ"
+      ],
+      "kunyomi": [
+        "ここの"
+      ],
+      "strokes": 2,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Represents the number 9. Use on'yomi キュウ (kyuu) for general counting and 9 o'clock (九時 = くじ uses the secondary on'yomi く, as does 九月 くがつ = September). Use kun'yomi ここの- for 九つ (ここのつ, nine things) and 九日 (ここのか, the 9th day of the month).",
+      "common_vocabulary": [
+        {
+          "word": "九つ",
+          "reading": "ここのつ",
+          "romaji": "kokonotsu",
+          "meaning": "nine (things)"
+        },
+        {
+          "word": "九月",
+          "reading": "くがつ",
+          "romaji": "kugatsu",
+          "meaning": "September"
+        },
+        {
+          "word": "九日",
+          "reading": "ここのか",
+          "romaji": "kokonoka",
+          "meaning": "9th day of the month / 9 days"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "箱の中に卵が九つあります。",
+          "furigana": "箱(はこ)の中(なか)に卵(たまご)が九(ここの)つあります。",
+          "romaji": "Hako no naka ni tamago ga kokonotsu arimasu.",
+          "english": "There are nine eggs in the box.",
+          "note": "Uses the kun'yomi 'kokono-' in 九つ (kokonotsu = nine items)."
+        },
+        {
+          "japanese": "図書館は九時に開きます。",
+          "furigana": "図書館(としょかん)は九時(くじ)に開(あ)きます。",
+          "romaji": "Toshokan wa kuji ni akimasu.",
+          "english": "The library opens at nine o'clock.",
+          "note": "In 九時 (kuji = 9 o'clock) and 九月 (kugatsu = September), 九 is read 'ku'."
+        }
+      ]
+    },
+    {
+      "rank": 33,
+      "kanji": "入",
+      "meanings": [
+        "enter",
+        "insert"
+      ],
+      "onyomi": [
+        "ニュウ"
+      ],
+      "kunyomi": [
+        "いる"
+      ],
+      "strokes": 2,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Looks like an arrow pointing inward, meaning 'to enter' or 'to put in.' In everyday N5 verbs, use kun'yomi はいる (入る = to enter) and いれる (入れる = to put in). Use on'yomi ニュウ (nyuu) in nouns like 入口 (いりぐち uses iri, while 入学 にゅうがく = entering school uses nyuu).",
+      "common_vocabulary": [
+        {
+          "word": "入る",
+          "reading": "はいる",
+          "romaji": "hairu",
+          "meaning": "to enter"
+        },
+        {
+          "word": "入れる",
+          "reading": "いれる",
+          "romaji": "ireru",
+          "meaning": "to put in, to insert"
+        },
+        {
+          "word": "入口",
+          "reading": "いりぐち",
+          "romaji": "iriguchi",
+          "meaning": "entrance"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "どうぞ部屋に入ってください。",
+          "furigana": "どうぞ部屋(へや)に入(はい)ってください。",
+          "romaji": "Douzo heya ni haitte kudasai.",
+          "english": "Please come into the room.",
+          "note": "Uses the intransitive kun'yomi verb 入る (hairu = to enter) with particle に."
+        },
+        {
+          "japanese": "コーヒーに砂糖を入れますか。",
+          "furigana": "コーヒーに砂糖(さとう)を入(い)れますか。",
+          "romaji": "Koohii ni satou o iremasu ka.",
+          "english": "Do you put sugar in your coffee?",
+          "note": "Uses the transitive kun'yomi verb 入れる (ireru = to put something in)."
+        }
+      ]
+    },
+    {
+      "rank": 34,
+      "kanji": "立",
+      "meanings": [
+        "stand up",
+        "rise",
+        "set up"
+      ],
+      "onyomi": [
+        "リツ"
+      ],
+      "kunyomi": [
+        "たつ"
+      ],
+      "strokes": 5,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Depicts a person standing firmly on the ground with legs apart. Use kun'yomi たつ (立つ) for the verb 'to stand up,' and on'yomi リツ (ritsu) in compound nouns like 国立 (こくりつ, national/state-established).",
+      "common_vocabulary": [
+        {
+          "word": "立つ",
+          "reading": "たつ",
+          "romaji": "tatsu",
+          "meaning": "to stand"
+        },
+        {
+          "word": "国立",
+          "reading": "こくりつ",
+          "romaji": "kokuritsu",
+          "meaning": "national (institution)"
+        },
+        {
+          "word": "役に立つ",
+          "reading": "やくにたつ",
+          "romaji": "yaku ni tatsu",
+          "meaning": "to be useful"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "電車の中でずっと立っていました。",
+          "furigana": "電車(でんしゃ)の中(なか)でずっと立(た)っていました。",
+          "romaji": "Densha no naka de zutto tatte imashita.",
+          "english": "I was standing the whole time on the train.",
+          "note": "Uses the kun'yomi 'ta-' in 立っていました (tatte imashita = was standing)."
+        },
+        {
+          "japanese": "ここは国立の美術館です。",
+          "furigana": "ここは国立(こくりつ)の美術館(びじゅつかん)です。",
+          "romaji": "Koko wa kokuritsu no bijutsukan desu.",
+          "english": "This is a national art museum.",
+          "note": "Uses the on'yomi 'ritsu' in 国立 (kokuritsu = national/state-founded)."
+        }
+      ]
+    },
+    {
+      "rank": 35,
+      "kanji": "手",
+      "meanings": [
+        "hand"
+      ],
+      "onyomi": [
+        "シュ"
+      ],
+      "kunyomi": [
+        "て"
+      ],
+      "strokes": 4,
+      "category": "People & Family",
+      "easy_explanation": "Originally a drawing of a hand with five fingers. Use kun'yomi て (te) for 'hand' on its own and in words like 手紙 (てがみ, letter) or 上手 (じょうず, skilled — irregular). Use on'yomi シュ (shu) in compounds like 歌手 (かしゅ, singer) or 運転手 (うんてんしゅ, driver).",
+      "common_vocabulary": [
+        {
+          "word": "手",
+          "reading": "て",
+          "romaji": "te",
+          "meaning": "hand"
+        },
+        {
+          "word": "手紙",
+          "reading": "てがみ",
+          "romaji": "tegami",
+          "meaning": "letter"
+        },
+        {
+          "word": "歌手",
+          "reading": "かしゅ",
+          "romaji": "kashu",
+          "meaning": "singer"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "食べる前に手を洗いましょう。",
+          "furigana": "食(た)べる前(まえ)に手(て)を洗(あら)いましょう。",
+          "romaji": "Taberu mae ni te o araimashou.",
+          "english": "Let's wash our hands before eating.",
+          "note": "Standalone 手 is pronounced with its kun'yomi 'te'."
+        },
+        {
+          "japanese": "母に長い手紙を書きました。",
+          "furigana": "母(はは)に長(なが)い手紙(てがみ)を書(か)きました。",
+          "romaji": "Haha ni nagai tegami o kakimashita.",
+          "english": "I wrote a long letter to my mother.",
+          "note": "Uses the kun'yomi 'te' in 手紙 (tegami = letter, literally 'hand paper')."
+        }
+      ]
+    },
+    {
+      "rank": 36,
+      "kanji": "学",
+      "meanings": [
+        "study",
+        "learning",
+        "science"
+      ],
+      "onyomi": [
+        "ガク"
+      ],
+      "kunyomi": [
+        "まなぶ"
+      ],
+      "strokes": 8,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Shows a child (子) under a roof receiving knowledge, meaning 'study' or 'learning.' Its on'yomi ガク (gaku) is super common in 学校 (がっこう, school), 学生 (がくせい, student), and 大学 (だいがく, university). Its kun'yomi まなぶ (学ぶ) means 'to learn/study.'",
+      "common_vocabulary": [
+        {
+          "word": "学校",
+          "reading": "がっこう",
+          "romaji": "gakkou",
+          "meaning": "school"
+        },
+        {
+          "word": "学生",
+          "reading": "がくせい",
+          "romaji": "gakusei",
+          "meaning": "student"
+        },
+        {
+          "word": "学ぶ",
+          "reading": "まなぶ",
+          "romaji": "manabu",
+          "meaning": "to learn, to study"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "私は毎日バスで学校へ行きます。",
+          "furigana": "私(わたし)は毎日(まいにち)バスで学校(がっこう)へ行(い)きます。",
+          "romaji": "Watashi wa mainichi basu de gakkou e ikimasu.",
+          "english": "I go to school by bus every day.",
+          "note": "Before 校 (kou), 学 contracts from 'gaku' to 'gak-' in 学校 (gakkou = school)."
+        },
+        {
+          "japanese": "大学で日本の歴史を学んでいます。",
+          "furigana": "大学(だいがく)で日本(にほん)の歴史(れきし)を学(まな)んでいます。",
+          "romaji": "Daigaku de Nihon no rekishi o manande imasu.",
+          "english": "I am studying Japanese history at university.",
+          "note": "Uses both readings: on'yomi 'gaku' in 大学 and kun'yomi 'mana-' in 学ぶ (manabu)."
+        }
+      ]
+    },
+    {
+      "rank": 37,
+      "kanji": "高",
+      "meanings": [
+        "tall",
+        "high",
+        "expensive"
+      ],
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [
+        "たかい"
+      ],
+      "strokes": 10,
+      "category": "Adjectives & Descriptions",
+      "easy_explanation": "A picture of a tall tower with a roof and two stories, meaning 'tall,' 'high,' or 'expensive.' Use kun'yomi たかい (高い) for the adjective, and on'yomi コウ (kou) in words like 高校 (こうこう, high school).",
+      "common_vocabulary": [
+        {
+          "word": "高い",
+          "reading": "たかい",
+          "romaji": "takai",
+          "meaning": "tall, high, expensive"
+        },
+        {
+          "word": "高校",
+          "reading": "こうこう",
+          "romaji": "koukou",
+          "meaning": "high school"
+        },
+        {
+          "word": "高校生",
+          "reading": "こうこうせい",
+          "romaji": "koukousei",
+          "meaning": "high school student"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "このかばんはとても高いです。",
+          "furigana": "このかばんはとても高(たか)いです。",
+          "romaji": "Kono kaban wa totemo takai desu.",
+          "english": "This bag is very expensive.",
+          "note": "Uses the kun'yomi 'taka-' in 高い (takai), which means both 'tall/high' and 'expensive.'"
+        },
+        {
+          "japanese": "妹は来年高校生になります。",
+          "furigana": "妹(いもうと)は来年(らいねん)高校生(こうこうせい)になります。",
+          "romaji": "Imouto wa rainen koukousei ni narimasu.",
+          "english": "My younger sister will become a high school student next year.",
+          "note": "Uses the on'yomi 'kou' in 高校生 (koukousei = high school student)."
+        }
+      ]
+    },
+    {
+      "rank": 38,
+      "kanji": "円",
+      "meanings": [
+        "circle",
+        "yen",
+        "round"
+      ],
+      "onyomi": [
+        "エン"
+      ],
+      "kunyomi": [
+        "まるい"
+      ],
+      "strokes": 4,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Means 'round/circle' and is the official kanji for Japanese 'yen.' Use on'yomi エン (en) for all currency amounts (百円 = 100 yen), and kun'yomi まるい (円い) when describing something round or circular.",
+      "common_vocabulary": [
+        {
+          "word": "〜円",
+          "reading": "〜えん",
+          "romaji": "~en",
+          "meaning": "~ yen"
+        },
+        {
+          "word": "百円",
+          "reading": "ひゃくえん",
+          "romaji": "hyakuen",
+          "meaning": "100 yen"
+        },
+        {
+          "word": "円い",
+          "reading": "まるい",
+          "romaji": "marui",
+          "meaning": "round, circular"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "このペンは百円です。",
+          "furigana": "このペンは百円(ひゃくえん)です。",
+          "romaji": "Kono pen wa hyakuen desu.",
+          "english": "This pen is 100 yen.",
+          "note": "Uses the on'yomi 'en' for Japanese currency (yen)."
+        },
+        {
+          "japanese": "窓から円い月が見えます。",
+          "furigana": "窓(まど)から円(まる)い月(つき)が見(み)えます。",
+          "romaji": "Mado kara marui tsuki ga miemasu.",
+          "english": "A round moon can be seen from the window.",
+          "note": "Uses the kun'yomi 'maru-' in 円い (marui = round/circular)."
+        }
+      ]
+    },
+    {
+      "rank": 39,
+      "kanji": "子",
+      "meanings": [
+        "child",
+        "sign of the rat",
+        "11PM-1AM"
+      ],
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [
+        "こ"
+      ],
+      "strokes": 3,
+      "category": "People & Family",
+      "easy_explanation": "A drawing of a baby with outstretched arms, meaning 'child.' Use kun'yomi こ (ko) in 子供 (こども, child) and 女の子 (おんなのこ, girl). Use on'yomi シ (shi) in compounds like 女子 (じょし, female/girl) and 帽子 (ぼうし, hat).",
+      "common_vocabulary": [
+        {
+          "word": "子供",
+          "reading": "こども",
+          "romaji": "kodomo",
+          "meaning": "child, children"
+        },
+        {
+          "word": "女の子",
+          "reading": "おんなのこ",
+          "romaji": "onnanoko",
+          "meaning": "girl"
+        },
+        {
+          "word": "男の子",
+          "reading": "おとこのこ",
+          "romaji": "otokonoko",
+          "meaning": "boy"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "公園で子供たちが遊んでいます。",
+          "furigana": "公園(こうえん)で子供(こども)たちが遊(あそ)んでいます。",
+          "romaji": "Kouen de kodomotachi ga asonde imasu.",
+          "english": "Children are playing in the park.",
+          "note": "Uses the kun'yomi 'ko' in 子供 (kodomo = child)."
+        },
+        {
+          "japanese": "あの女の子は私の妹です。",
+          "furigana": "あの女(おんな)の子(こ)は私(わたし)の妹(いもうと)です。",
+          "romaji": "Ano onnanoko wa watashi no imouto desu.",
+          "english": "That girl is my younger sister.",
+          "note": "Uses the kun'yomi 'ko' at the end of 女の子 (onnanoko = girl)."
+        }
+      ]
+    },
+    {
+      "rank": 40,
+      "kanji": "目",
+      "meanings": [
+        "eye",
+        "class",
+        "look"
+      ],
+      "onyomi": [
+        "モク"
+      ],
+      "kunyomi": [
+        "め"
+      ],
+      "strokes": 5,
+      "category": "People & Family",
+      "easy_explanation": "Originally an eye turned vertically, meaning 'eye,' and also used as an ordinal suffix ('-th' item, like 一番目 = 1st). Use kun'yomi め (me) for 'eye' and ordinal numbers, and on'yomi モク (moku) in compounds like 目的 (もくてき, purpose).",
+      "common_vocabulary": [
+        {
+          "word": "目",
+          "reading": "め",
+          "romaji": "me",
+          "meaning": "eye"
+        },
+        {
+          "word": "一番目",
+          "reading": "いちばんめ",
+          "romaji": "ichibanme",
+          "meaning": "first"
+        },
+        {
+          "word": "目的",
+          "reading": "もくてき",
+          "romaji": "mokuteki",
+          "meaning": "purpose, goal"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "猫の目がとてもきれいです。",
+          "furigana": "猫(ねこ)の目(め)がとてもきれいです。",
+          "romaji": "Neko no me ga totemo kirei desu.",
+          "english": "The cat's eyes are very pretty.",
+          "note": "Standalone 目 is pronounced with its kun'yomi 'me'."
+        },
+        {
+          "japanese": "二つ目の角を右に曲がってください。",
+          "furigana": "二(ふた)つ目(め)の角(かど)を右(みぎ)に曲(ま)がってください。",
+          "romaji": "Futatsume no kado o migi ni magatte kudasai.",
+          "english": "Please turn right at the second corner.",
+          "note": "Attached to a counter, 目 (me) turns a quantity into an ordinal ('second')."
+        }
+      ]
+    },
+    {
+      "rank": 41,
+      "kanji": "外",
+      "meanings": [
+        "outside"
+      ],
+      "onyomi": [
+        "ガイ"
+      ],
+      "kunyomi": [
+        "そと"
+      ],
+      "strokes": 5,
+      "category": "Directions & Positions",
+      "easy_explanation": "The opposite of 中 (inside), 外 means 'outside' or 'foreign.' Use kun'yomi そと (soto) for 'outside' on its own, and on'yomi ガイ (gai) in compounds like 外国 (がいこく, foreign country) and 外出 (がいしゅつ, going out).",
+      "common_vocabulary": [
+        {
+          "word": "外",
+          "reading": "そと",
+          "romaji": "soto",
+          "meaning": "outside"
+        },
+        {
+          "word": "外国",
+          "reading": "がいこく",
+          "romaji": "gaikoku",
+          "meaning": "foreign country"
+        },
+        {
+          "word": "外国語",
+          "reading": "がいこくご",
+          "romaji": "gaikokugo",
+          "meaning": "foreign language"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "天気がいいから、外で食べましょう。",
+          "furigana": "天気(てんき)がいいから、外(そと)で食(た)べましょう。",
+          "romaji": "Tenki ga ii kara, soto de tabemashou.",
+          "english": "Since the weather is nice, let's eat outside.",
+          "note": "Standalone 外 is pronounced with its kun'yomi 'soto'."
+        },
+        {
+          "japanese": "外国語を勉強するのは楽しいです。",
+          "furigana": "外国語(がいこくご)を勉強(べんきょう)するのは楽(たの)しいです。",
+          "romaji": "Gaikokugo o benkyou suru no wa tanoshii desu.",
+          "english": "Studying foreign languages is fun.",
+          "note": "Uses the on'yomi 'gai' in 外国語 (gaikokugo = foreign language)."
+        }
+      ]
+    },
+    {
+      "rank": 42,
+      "kanji": "言",
+      "meanings": [
+        "say"
+      ],
+      "onyomi": [
+        "ゲン"
+      ],
+      "kunyomi": [
+        "いう"
+      ],
+      "strokes": 7,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Shows sound waves rising from a mouth (口), meaning 'to say' or 'word.' Use kun'yomi いう (言う) for the verb 'to say,' and こと in 言葉 (ことば, word/language). Use on'yomi ゲン (gen) or ゴン in compounds like 言語 (げんご, language).",
+      "common_vocabulary": [
+        {
+          "word": "言う",
+          "reading": "いう",
+          "romaji": "iu",
+          "meaning": "to say"
+        },
+        {
+          "word": "言葉",
+          "reading": "ことば",
+          "romaji": "kotoba",
+          "meaning": "word, language"
+        },
+        {
+          "word": "言語",
+          "reading": "げんご",
+          "romaji": "gengo",
+          "meaning": "language"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "もう一度ゆっくり言ってください。",
+          "furigana": "もう一度(いちど)ゆっくり言(い)ってください。",
+          "romaji": "Mou ichido yukkuri itte kudasai.",
+          "english": "Please say it slowly one more time.",
+          "note": "Uses the kun'yomi 'i-' in 言う (iu = to say)."
+        },
+        {
+          "japanese": "日本語の新しい言葉を覚えました。",
+          "furigana": "日本語(にほんご)の新(あたら)しい言葉(ことば)を覚(おぼ)えました。",
+          "romaji": "Nihongo no atarashii kotoba o oboemashita.",
+          "english": "I memorized new Japanese words.",
+          "note": "In 言葉 (kotoba = word), 言 takes the kun'yomi 'koto'."
+        }
+      ]
+    },
+    {
+      "rank": 43,
+      "kanji": "八",
+      "meanings": [
+        "eight",
+        "eight radical (no. 12)"
+      ],
+      "onyomi": [
+        "ハチ"
+      ],
+      "kunyomi": [
+        "や"
+      ],
+      "strokes": 2,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Two strokes spreading outward, representing the number 8 (considered lucky in Japan). Use on'yomi ハチ (hachi) for numbers, August (八月 = はちがつ), and 8 o'clock (八時 = はちじ). Use kun'yomi やっ- for 八つ (やっつ, eight things) and よう- for 八日 (ようか, the 8th day).",
+      "common_vocabulary": [
+        {
+          "word": "八つ",
+          "reading": "やっつ",
+          "romaji": "yattsu",
+          "meaning": "eight (things)"
+        },
+        {
+          "word": "八月",
+          "reading": "はちがつ",
+          "romaji": "hachigatsu",
+          "meaning": "August"
+        },
+        {
+          "word": "八日",
+          "reading": "ようか",
+          "romaji": "youka",
+          "meaning": "8th day of the month / 8 days"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "みかんを八つ買いました。",
+          "furigana": "みかんを八(やっ)つ買(か)いました。",
+          "romaji": "Mikan o yattsu kaimashita.",
+          "english": "I bought eight mandarin oranges.",
+          "note": "Uses the kun'yomi 'yat-' in 八つ (yattsu = eight items)."
+        },
+        {
+          "japanese": "八月はとても暑いです。",
+          "furigana": "八月(はちがつ)はとても暑(あつ)いです。",
+          "romaji": "Hachigatsu wa totemo atsui desu.",
+          "english": "August is very hot.",
+          "note": "Uses the on'yomi 'hachi' in 八月 (hachigatsu = August)."
+        }
+      ]
+    },
+    {
+      "rank": 44,
+      "kanji": "六",
+      "meanings": [
+        "six"
+      ],
+      "onyomi": [
+        "ロク"
+      ],
+      "kunyomi": [
+        "む"
+      ],
+      "strokes": 4,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Represents the number 6. Use on'yomi ロク (roku) for counting numbers, June (六月 = ろくがつ), and 6 o'clock (六時 = ろくじ). Use kun'yomi むっ- for 六つ (むっつ, six things) and むい- for 六日 (むいか, the 6th day of the month).",
+      "common_vocabulary": [
+        {
+          "word": "六つ",
+          "reading": "むっつ",
+          "romaji": "muttsu",
+          "meaning": "six (things)"
+        },
+        {
+          "word": "六月",
+          "reading": "ろくがつ",
+          "romaji": "rokugatsu",
+          "meaning": "June"
+        },
+        {
+          "word": "六日",
+          "reading": "むいか",
+          "romaji": "muika",
+          "meaning": "6th day of the month / 6 days"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "ケーキが六つあります。",
+          "furigana": "ケーキが六(むっ)つあります。",
+          "romaji": "Keeki ga muttsu arimasu.",
+          "english": "There are six cakes.",
+          "note": "Uses the kun'yomi 'mut-' in 六つ (muttsu = six items)."
+        },
+        {
+          "japanese": "毎朝六時に起きます。",
+          "furigana": "毎朝(まいあさ)六時(ろくじ)に起(お)きます。",
+          "romaji": "Maiasa rokuji ni okimasu.",
+          "english": "I wake up at six o'clock every morning.",
+          "note": "Uses the on'yomi 'roku' in 六時 (rokuji = 6 o'clock)."
+        }
+      ]
+    },
+    {
+      "rank": 45,
+      "kanji": "下",
+      "meanings": [
+        "below",
+        "down",
+        "descend"
+      ],
+      "onyomi": [
+        "カ"
+      ],
+      "kunyomi": [
+        "した"
+      ],
+      "strokes": 3,
+      "category": "Directions & Positions",
+      "easy_explanation": "The opposite of 上 (above/up), showing a mark pointing below a base line. Use kun'yomi した (shita) for 'under/below' and さがる / くだる for 'to go down.' Use on'yomi カ (ka) or ゲ (ge) in compounds like 地下鉄 (ちかてつ, subway) and 下手 (へた, unskilled — irregular).",
+      "common_vocabulary": [
+        {
+          "word": "下",
+          "reading": "した",
+          "romaji": "shita",
+          "meaning": "below, under"
+        },
+        {
+          "word": "地下鉄",
+          "reading": "ちかてつ",
+          "romaji": "chikatetsu",
+          "meaning": "subway"
+        },
+        {
+          "word": "下さい",
+          "reading": "ください",
+          "romaji": "kudasai",
+          "meaning": "please give me / please do"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "いすの下に猫がいます。",
+          "furigana": "いすの下(した)に猫(ねこ)がいます。",
+          "romaji": "Isu no shita ni neko ga imasu.",
+          "english": "There is a cat under the chair.",
+          "note": "Uses the kun'yomi 'shita' to mean 'underneath / below.'"
+        },
+        {
+          "japanese": "地下鉄で会社へ行きます。",
+          "furigana": "地下鉄(ちかてつ)で会社(かいしゃ)へ行(い)きます。",
+          "romaji": "Chikatetsu de kaisha e ikimasu.",
+          "english": "I go to the company by subway.",
+          "note": "Uses the on'yomi 'ka' in 地下鉄 (chikatetsu = subway, literally 'underground iron')."
+        }
+      ]
+    },
+    {
+      "rank": 46,
+      "kanji": "来",
+      "meanings": [
+        "come",
+        "due",
+        "next"
+      ],
+      "onyomi": [
+        "ライ"
+      ],
+      "kunyomi": [
+        "くる"
+      ],
+      "strokes": 7,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Means 'to come' and also 'next' (the time that is coming). As an irregular verb, it uses kun'yomi くる (来る = to come; きます in polite form). Before time words like 来週 (らいしゅう, next week) and 来年 (らいねん, next year), it uses on'yomi ライ (rai).",
+      "common_vocabulary": [
+        {
+          "word": "来る",
+          "reading": "くる",
+          "romaji": "kuru",
+          "meaning": "to come"
+        },
+        {
+          "word": "来週",
+          "reading": "らいしゅう",
+          "romaji": "raishuu",
+          "meaning": "next week"
+        },
+        {
+          "word": "来年",
+          "reading": "らいねん",
+          "romaji": "rainen",
+          "meaning": "next year"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "明日友達が家に来ます。",
+          "furigana": "明日(あした)友達(ともだち)が家(いえ)に来(き)ます。",
+          "romaji": "Ashita tomodachi ga ie ni kimasu.",
+          "english": "My friend is coming to my house tomorrow.",
+          "note": "Uses the irregular kun'yomi verb 来る (kuru -> kimasu = to come)."
+        },
+        {
+          "japanese": "来週の日曜日にパーティーをします。",
+          "furigana": "来週(らいしゅう)の日曜日(にちようび)にパーティーをします。",
+          "romaji": "Raishuu no nichiyoubi ni paatii o shimasu.",
+          "english": "We will have a party next Sunday.",
+          "note": "Uses the on'yomi 'rai' in 来週 (raishuu = next week)."
+        }
+      ]
+    },
+    {
+      "rank": 47,
+      "kanji": "気",
+      "meanings": [
+        "spirit",
+        "mind",
+        "air"
+      ],
+      "onyomi": [
+        "キ"
+      ],
+      "kunyomi": [
+        "いき"
+      ],
+      "strokes": 6,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Originally rising steam/vapor, representing 'energy,' 'spirit,' 'mood,' and 'air/weather.' Almost always read with its on'yomi キ (ki) in everyday N5 words like 元気 (げんき, healthy/energetic), 天気 (てんき, weather), and 病気 (びょうき, illness).",
+      "common_vocabulary": [
+        {
+          "word": "元気",
+          "reading": "げんき",
+          "romaji": "genki",
+          "meaning": "healthy, energetic, fine"
+        },
+        {
+          "word": "天気",
+          "reading": "てんき",
+          "romaji": "tenki",
+          "meaning": "weather"
+        },
+        {
+          "word": "電気",
+          "reading": "でんき",
+          "romaji": "denki",
+          "meaning": "electricity, light"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "お元気ですか。はい、元気です。",
+          "furigana": "お元気(げんき)ですか。はい、元気(げんき)です。",
+          "romaji": "O-genki desu ka. Hai, genki desu.",
+          "english": "How are you? Yes, I am well.",
+          "note": "Uses the on'yomi 'ki' in 元気 (genki = healthy/well)."
+        },
+        {
+          "japanese": "今日はいい天気ですね。",
+          "furigana": "今日(きょう)はいい天気(てんき)ですね。",
+          "romaji": "Kyou wa ii tenki desu ne.",
+          "english": "The weather is nice today, isn't it?",
+          "note": "Uses the on'yomi 'ki' in 天気 (tenki = weather)."
+        }
+      ]
+    },
+    {
+      "rank": 48,
+      "kanji": "小",
+      "meanings": [
+        "little",
+        "small"
+      ],
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [
+        "ちいさい"
+      ],
+      "strokes": 3,
+      "category": "Adjectives & Descriptions",
+      "easy_explanation": "Shows three tiny dots or grains, meaning 'small' or 'little.' Use kun'yomi ちいさい (小さい) for the adjective 'small,' and on'yomi ショウ (shou) in compounds like 小学校 (しょうがっこう, elementary school).",
+      "common_vocabulary": [
+        {
+          "word": "小さい",
+          "reading": "ちいさい",
+          "romaji": "chiisai",
+          "meaning": "small, little"
+        },
+        {
+          "word": "小学校",
+          "reading": "しょうがっこう",
+          "romaji": "shougakkou",
+          "meaning": "elementary school"
+        },
+        {
+          "word": "小学生",
+          "reading": "しょうがくせい",
+          "romaji": "shougakusei",
+          "meaning": "elementary school student"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "この犬はとても小さいです。",
+          "furigana": "この犬(いぬ)はとても小(ちい)さいです。",
+          "romaji": "Kono inu wa totemo chiisai desu.",
+          "english": "This dog is very small.",
+          "note": "Uses the kun'yomi 'chiisai' as an i-adjective."
+        },
+        {
+          "japanese": "弟は小学生です。",
+          "furigana": "弟(おとうと)は小学生(しょうがくせい)です。",
+          "romaji": "Otouto wa shougakusei desu.",
+          "english": "My younger brother is an elementary school student.",
+          "note": "Uses the on'yomi 'shou' in 小学生 (shougakusei)."
+        }
+      ]
+    },
+    {
+      "rank": 49,
+      "kanji": "七",
+      "meanings": [
+        "seven"
+      ],
+      "onyomi": [
+        "シチ"
+      ],
+      "kunyomi": [
+        "なな"
+      ],
+      "strokes": 2,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Represents the number 7. Both on'yomi シチ (shichi) and kun'yomi なな (nana) are widely used: July (七月 = しちがつ) and 7 o'clock (七時 = しちじ) use シチ, while 七つ (ななつ, seven things) and 七日 (なのか, 7th day) use kun'yomi.",
+      "common_vocabulary": [
+        {
+          "word": "七つ",
+          "reading": "ななつ",
+          "romaji": "nanatsu",
+          "meaning": "seven (things)"
+        },
+        {
+          "word": "七月",
+          "reading": "しちがつ",
+          "romaji": "shichigatsu",
+          "meaning": "July"
+        },
+        {
+          "word": "七日",
+          "reading": "なのか",
+          "romaji": "nanoka",
+          "meaning": "7th day of the month / 7 days"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "りんごが七つあります。",
+          "furigana": "りんごが七(なな)つあります。",
+          "romaji": "Ringo ga nanatsu arimasu.",
+          "english": "There are seven apples.",
+          "note": "Uses the kun'yomi 'nana-' in 七つ (nanatsu = seven items)."
+        },
+        {
+          "japanese": "七月に夏休みが始まります。",
+          "furigana": "七月(しちがつ)に夏休(なつやす)みが始(はじ)まります。",
+          "romaji": "Shichigatsu ni natsuyasumi ga hajimarimasu.",
+          "english": "Summer vacation begins in July.",
+          "note": "Uses the on'yomi 'shichi' in 七月 (shichigatsu = July)."
+        }
+      ]
+    },
+    {
+      "rank": 50,
+      "kanji": "山",
+      "meanings": [
+        "mountain"
+      ],
+      "onyomi": [
+        "サン"
+      ],
+      "kunyomi": [
+        "やま"
+      ],
+      "strokes": 3,
+      "category": "Nature & Elements",
+      "easy_explanation": "A picture of three mountain peaks! Use kun'yomi やま (yama) when talking about 'a mountain' on its own or in surnames like 山田 (やまだ, Yamada). Use on'yomi サン (san) after specific mountain names like 富士山 (ふじさん, Mt. Fuji).",
+      "common_vocabulary": [
+        {
+          "word": "山",
+          "reading": "やま",
+          "romaji": "yama",
+          "meaning": "mountain"
+        },
+        {
+          "word": "富士山",
+          "reading": "ふじさん",
+          "romaji": "Fujisan",
+          "meaning": "Mt. Fuji"
+        },
+        {
+          "word": "火山",
+          "reading": "かざん",
+          "romaji": "kazan",
+          "meaning": "volcano"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "日曜日に友達と山に登ります。",
+          "furigana": "日曜日(にちようび)に友達(ともだち)と山(やま)に登(のぼ)ります。",
+          "romaji": "Nichiyoubi ni tomodachi to yama ni noborimasu.",
+          "english": "I will climb a mountain with my friend on Sunday.",
+          "note": "Standalone 山 is pronounced with its kun'yomi 'yama'."
+        },
+        {
+          "japanese": "富士山は日本で一番高い山です。",
+          "furigana": "富士山(ふじさん)は日本(にほん)で一番(いちばん)高(たか)い山(やま)です。",
+          "romaji": "Fujisan wa Nihon de ichiban takai yama desu.",
+          "english": "Mt. Fuji is the highest mountain in Japan.",
+          "note": "Shows both readings: 富士山 (Fujisan, on'yomi suffix) and 山 (yama, kun'yomi standalone)."
+        }
+      ]
+    },
+    {
+      "rank": 51,
+      "kanji": "話",
+      "meanings": [
+        "tale",
+        "talk"
+      ],
+      "onyomi": [
+        "ワ"
+      ],
+      "kunyomi": [
+        "はなす"
+      ],
+      "strokes": 13,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Combines 言 (words/say) and 舌 (tongue), meaning 'to speak/talk' or 'a story.' Use kun'yomi はなす (話す = to speak/talk) and はなし (話 = story/talk). Use on'yomi ワ (wa) in compounds like 電話 (でんわ, telephone) and 会話 (かいわ, conversation).",
+      "common_vocabulary": [
+        {
+          "word": "話す",
+          "reading": "はなす",
+          "romaji": "hanasu",
+          "meaning": "to speak, to talk"
+        },
+        {
+          "word": "話",
+          "reading": "はなし",
+          "romaji": "hanashi",
+          "meaning": "talk, story"
+        },
+        {
+          "word": "電話",
+          "reading": "でんわ",
+          "romaji": "denwa",
+          "meaning": "telephone"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "先生と日本語で話しました。",
+          "furigana": "先生(せんせい)と日本語(にほんご)で話(はな)しました。",
+          "romaji": "Sensei to Nihongo de hanashimashita.",
+          "english": "I spoke in Japanese with my teacher.",
+          "note": "Uses the kun'yomi 'hana-' in the verb 話す (hanasu = to speak)."
+        },
+        {
+          "japanese": "後で母に電話をかけます。",
+          "furigana": "後(あと)で母(はは)に電話(でんわ)をかけます。",
+          "romaji": "Atode haha ni denwa o kakemasu.",
+          "english": "I will call my mother later.",
+          "note": "Uses the on'yomi 'wa' in 電話 (denwa = telephone)."
+        }
+      ]
+    },
+    {
+      "rank": 52,
+      "kanji": "多",
+      "meanings": [
+        "many",
+        "frequent",
+        "much"
+      ],
+      "onyomi": [
+        "タ"
+      ],
+      "kunyomi": [
+        "おおい"
+      ],
+      "strokes": 6,
+      "category": "Adjectives & Descriptions",
+      "easy_explanation": "Two evening moons (夕) stacked together, meaning 'many' or 'much.' Use kun'yomi おおい (多い) as an i-adjective (note: before a noun, Japanese uses たくさんの instead of 多い). Use on'yomi タ (ta) in compounds like 多分 (たぶん, probably).",
+      "common_vocabulary": [
+        {
+          "word": "多い",
+          "reading": "おおい",
+          "romaji": "ooi",
+          "meaning": "many, much"
+        },
+        {
+          "word": "多分",
+          "reading": "たぶん",
+          "romaji": "tabun",
+          "meaning": "probably, maybe"
+        },
+        {
+          "word": "多少",
+          "reading": "たしょう",
+          "romaji": "tashou",
+          "meaning": "more or less, somewhat"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "東京は人がとても多いです。",
+          "furigana": "東京(とうきょう)は人(ひと)がとても多(おお)いです。",
+          "romaji": "Toukyou wa hito ga totemo ooi desu.",
+          "english": "Tokyo has very many people.",
+          "note": "Uses the kun'yomi 'oo-' in 多い (ooi = many/numerous)."
+        },
+        {
+          "japanese": "明日は多分雨が降るでしょう。",
+          "furigana": "明日(あした)は多分(たぶん)雨(あめ)が降(ふ)るでしょう。",
+          "romaji": "Ashita wa tabun ame ga furu deshou.",
+          "english": "It will probably rain tomorrow.",
+          "note": "Uses the on'yomi 'ta' in 多分 (tabun = probably)."
+        }
+      ]
+    },
+    {
+      "rank": 53,
+      "kanji": "安",
+      "meanings": [
+        "relax",
+        "cheap",
+        "low"
+      ],
+      "onyomi": [
+        "アン"
+      ],
+      "kunyomi": [
+        "やすい"
+      ],
+      "strokes": 6,
+      "category": "Adjectives & Descriptions",
+      "easy_explanation": "A woman (女) peacefully under a roof (宀), meaning 'peaceful/safe' and 'cheap/inexpensive.' Use kun'yomi やすい (安い) for the adjective 'cheap,' and on'yomi アン (an) in words like 安心 (あんしん, relief/peace of mind) and 安全 (あんぜん, safe).",
+      "common_vocabulary": [
+        {
+          "word": "安い",
+          "reading": "やすい",
+          "romaji": "yasui",
+          "meaning": "cheap, inexpensive"
+        },
+        {
+          "word": "安心",
+          "reading": "あんしん",
+          "romaji": "anshin",
+          "meaning": "relief, peace of mind"
+        },
+        {
+          "word": "安全",
+          "reading": "あんぜん",
+          "romaji": "anzen",
+          "meaning": "safe, safety"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "このスーパーの野菜はとても安いです。",
+          "furigana": "このスーパーの野菜(やさい)はとても安(やす)いです。",
+          "romaji": "Kono suupaa no yasai wa totemo yasui desu.",
+          "english": "The vegetables at this supermarket are very cheap.",
+          "note": "Uses the kun'yomi 'yasu-' in 安い (yasui = cheap)."
+        },
+        {
+          "japanese": "日本はとても安全な国です。",
+          "furigana": "日本(にほん)はとても安全(あんぜん)な国(くに)です。",
+          "romaji": "Nihon wa totemo anzen na kuni desu.",
+          "english": "Japan is a very safe country.",
+          "note": "Uses the on'yomi 'an' in 安全 (anzen = safe)."
+        }
+      ]
+    },
+    {
+      "rank": 54,
+      "kanji": "女",
+      "meanings": [
+        "woman",
+        "female"
+      ],
+      "onyomi": [
+        "ジョ"
+      ],
+      "kunyomi": [
+        "おんな"
+      ],
+      "strokes": 3,
+      "category": "People & Family",
+      "easy_explanation": "Originally a graceful kneeling figure, meaning 'woman' or 'female.' Use kun'yomi おんな (女の人 = woman, 女の子 = girl). Use on'yomi ジョ (jo) in compounds like 女性 (じょせい, woman/female) and 彼女 (かのじょ, she/girlfriend).",
+      "common_vocabulary": [
+        {
+          "word": "女の人",
+          "reading": "おんなのひと",
+          "romaji": "onnanohito",
+          "meaning": "woman"
+        },
+        {
+          "word": "女の子",
+          "reading": "おんなのこ",
+          "romaji": "onnanoko",
+          "meaning": "girl"
+        },
+        {
+          "word": "女性",
+          "reading": "じょせい",
+          "romaji": "josei",
+          "meaning": "woman, female"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "あそこに立っている女の人は誰ですか。",
+          "furigana": "あそこに立(た)っている女(おんな)の人(ひと)は誰(だれ)ですか。",
+          "romaji": "Asoko ni tatte iru onnanohito wa dare desu ka.",
+          "english": "Who is that woman standing over there?",
+          "note": "Uses the kun'yomi 'onna' in 女の人 (onnanohito = woman)."
+        },
+        {
+          "japanese": "彼女は日本語がとても上手です。",
+          "furigana": "彼女(かのじょ)は日本語(にほんご)がとても上手(じょうず)です。",
+          "romaji": "Kanojo wa Nihongo ga totemo jouzu desu.",
+          "english": "She is very good at Japanese.",
+          "note": "Uses the on'yomi 'jo' in 彼女 (kanojo = she / girlfriend)."
+        }
+      ]
+    },
+    {
+      "rank": 55,
+      "kanji": "北",
+      "meanings": [
+        "north"
+      ],
+      "onyomi": [
+        "ホク"
+      ],
+      "kunyomi": [
+        "きた"
+      ],
+      "strokes": 5,
+      "category": "Directions & Positions",
+      "easy_explanation": "Depicts two people sitting back-to-back away from the cold wind, meaning 'north.' Use kun'yomi きた (kita) for 'north' on its own or 北口 (きたぐち, north exit), and on'yomi ホク (hoku) in place names like 北海道 (ほっかいどう, Hokkaido).",
+      "common_vocabulary": [
+        {
+          "word": "北",
+          "reading": "きた",
+          "romaji": "kita",
+          "meaning": "north"
+        },
+        {
+          "word": "北口",
+          "reading": "きたぐち",
+          "romaji": "kitaguchi",
+          "meaning": "north exit"
+        },
+        {
+          "word": "北海道",
+          "reading": "ほっかいどう",
+          "romaji": "Hokkaidou",
+          "meaning": "Hokkaido"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "駅の北口で会いましょう。",
+          "furigana": "駅(えき)の北口(きたぐち)で会(あ)いましょう。",
+          "romaji": "Eki no kitaguchi de aimashou.",
+          "english": "Let's meet at the north exit of the station.",
+          "note": "Uses the kun'yomi 'kita' in 北口 (kitaguchi = north exit)."
+        },
+        {
+          "japanese": "冬に北海道へスキーに行きます。",
+          "furigana": "冬(ふゆ)に北海道(ほっかいどう)へスキーに行(い)きます。",
+          "romaji": "Fuyu ni Hokkaidou e sukii ni ikimasu.",
+          "english": "I will go skiing in Hokkaido in winter.",
+          "note": "In 北海道 (Hokkaidou), 'hoku' contracts to 'hok-' before 海 (kai)."
+        }
+      ]
+    },
+    {
+      "rank": 56,
+      "kanji": "午",
+      "meanings": [
+        "noon",
+        "sign of the horse",
+        "11AM-1PM"
+      ],
+      "onyomi": [
+        "ゴ"
+      ],
+      "kunyomi": [
+        "うま"
+      ],
+      "strokes": 4,
+      "category": "Time & Calendar",
+      "easy_explanation": "Means 'noon' (12:00 PM). In everyday N5 Japanese, it is almost exclusively read with its on'yomi ゴ (go) in 午前 (ごぜん, before noon = AM) and 午後 (ごご, after noon = PM).",
+      "common_vocabulary": [
+        {
+          "word": "午前",
+          "reading": "ごぜん",
+          "romaji": "gozen",
+          "meaning": "morning, AM"
+        },
+        {
+          "word": "午後",
+          "reading": "ごご",
+          "romaji": "gogo",
+          "meaning": "afternoon, PM"
+        },
+        {
+          "word": "正午",
+          "reading": "しょうご",
+          "romaji": "shougo",
+          "meaning": "noon"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "午前九時から仕事が始まります。",
+          "furigana": "午前(ごぜん)九時(くじ)から仕事(しごと)が始(はじ)まります。",
+          "romaji": "Gozen kuji kara shigoto ga hajimarimasu.",
+          "english": "Work starts at 9:00 AM.",
+          "note": "Uses the on'yomi 'go' in 午前 (gozen = before noon / AM)."
+        },
+        {
+          "japanese": "午後は家でゆっくり休みます。",
+          "furigana": "午後(ごご)は家(いえ)でゆっくり休(やす)みます。",
+          "romaji": "Gogo wa ie de yukkuri yasumimasu.",
+          "english": "I will relax and rest at home in the afternoon.",
+          "note": "Uses the on'yomi 'go' in 午後 (gogo = after noon / PM)."
+        }
+      ]
+    },
+    {
+      "rank": 57,
+      "kanji": "百",
+      "meanings": [
+        "hundred"
+      ],
+      "onyomi": [
+        "ヒャク"
+      ],
+      "kunyomi": [
+        "もも"
+      ],
+      "strokes": 6,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Means 'hundred' (100). Always read with its on'yomi ヒャク (hyaku) in N5 numbers, with slight sound changes for 300 (三百 さんびゃく), 600 (六百 ろっぴゃく), and 800 (八百 はっぴゃく).",
+      "common_vocabulary": [
+        {
+          "word": "百",
+          "reading": "ひゃく",
+          "romaji": "hyaku",
+          "meaning": "one hundred"
+        },
+        {
+          "word": "三百",
+          "reading": "さんびゃく",
+          "romaji": "sanbyaku",
+          "meaning": "three hundred"
+        },
+        {
+          "word": "六百",
+          "reading": "ろっぴゃく",
+          "romaji": "roppyaku",
+          "meaning": "six hundred"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "このりんごは一つ百円です。",
+          "furigana": "このりんごは一(ひと)つ百円(ひゃくえん)です。",
+          "romaji": "Kono ringo wa hitotsu hyakuen desu.",
+          "english": "These apples are 100 yen each.",
+          "note": "Uses the on'yomi 'hyaku' in 百円 (hyakuen = 100 yen)."
+        },
+        {
+          "japanese": "駅の近くに百円ショップがあります。",
+          "furigana": "駅(えき)の近(ちか)くに百円(ひゃくえん)ショップがあります。",
+          "romaji": "Eki no chikaku ni hyakuen shoppu ga arimasu.",
+          "english": "There is a 100-yen shop near the station.",
+          "note": "Uses the on'yomi 'hyaku' in 百円ショップ (100-yen store)."
+        }
+      ]
+    },
+    {
+      "rank": 58,
+      "kanji": "書",
+      "meanings": [
+        "write"
+      ],
+      "onyomi": [
+        "ショ"
+      ],
+      "kunyomi": [
+        "かく"
+      ],
+      "strokes": 10,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Depicts a hand holding a brush writing on paper. Use kun'yomi かく (書く) for the verb 'to write,' and on'yomi ショ (sho) in compound nouns like 図書館 (としょかん, library) and 辞書 (じしょ, dictionary).",
+      "common_vocabulary": [
+        {
+          "word": "書く",
+          "reading": "かく",
+          "romaji": "kaku",
+          "meaning": "to write"
+        },
+        {
+          "word": "辞書",
+          "reading": "じしょ",
+          "romaji": "jisho",
+          "meaning": "dictionary"
+        },
+        {
+          "word": "図書館",
+          "reading": "としょかん",
+          "romaji": "toshokan",
+          "meaning": "library"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "ここに名前と住所を書いてください。",
+          "furigana": "ここに名前(なまえ)と住所(じゅうしょ)を書(か)いてください。",
+          "romaji": "Koko ni namae to juusho o kaite kudasai.",
+          "english": "Please write your name and address here.",
+          "note": "Uses the kun'yomi 'ka-' in 書く (kaku = to write)."
+        },
+        {
+          "japanese": "新しい日本語の辞書を買いました。",
+          "furigana": "新(あたら)しい日本語(にほんご)の辞書(じしょ)を買(か)いました。",
+          "romaji": "Atarashii Nihongo no jisho o kaimashita.",
+          "english": "I bought a new Japanese dictionary.",
+          "note": "Uses the on'yomi 'sho' in 辞書 (jisho = dictionary)."
+        }
+      ]
+    },
+    {
+      "rank": 59,
+      "kanji": "先",
+      "meanings": [
+        "before",
+        "ahead",
+        "previous"
+      ],
+      "onyomi": [
+        "セン"
+      ],
+      "kunyomi": [
+        "さき"
+      ],
+      "strokes": 6,
+      "category": "Time & Calendar",
+      "easy_explanation": "Means 'ahead,' 'previous,' or 'earlier.' Use on'yomi セン (sen) in 先生 (せんせい, teacher = one born before), 先週 (せんしゅう, last week), and 先月 (せんげつ, last month). Use kun'yomi さき (saki) for 'ahead' or 'first' (お先にどうぞ = after you / please go ahead).",
+      "common_vocabulary": [
+        {
+          "word": "先生",
+          "reading": "せんせい",
+          "romaji": "sensei",
+          "meaning": "teacher"
+        },
+        {
+          "word": "先週",
+          "reading": "せんしゅう",
+          "romaji": "senshuu",
+          "meaning": "last week"
+        },
+        {
+          "word": "先月",
+          "reading": "せんげつ",
+          "romaji": "sengetsu",
+          "meaning": "last month"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "先週の土曜日に映画を見ました。",
+          "furigana": "先週(せんしゅう)の土曜日(どようび)に映画(えいが)を見(み)ました。",
+          "romaji": "Senshuu no doyoubi ni eiga o mimashita.",
+          "english": "I watched a movie last Saturday.",
+          "note": "Uses the on'yomi 'sen' in 先週 (senshuu = last week)."
+        },
+        {
+          "japanese": "お先に失礼します。",
+          "furigana": "お先(さき)に失礼(しつれい)します。",
+          "romaji": "O-saki ni shitsurei shimasu.",
+          "english": "Excuse me for leaving ahead of you.",
+          "note": "Uses the kun'yomi 'saki' in a classic workplace/school farewell phrase."
+        }
+      ]
+    },
+    {
+      "rank": 60,
+      "kanji": "名",
+      "meanings": [
+        "name",
+        "noted",
+        "distinguished"
+      ],
+      "onyomi": [
+        "メイ"
+      ],
+      "kunyomi": [
+        "な"
+      ],
+      "strokes": 6,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Combines 夕 (evening) and 口 (mouth)—calling out your name in the dark so people know who you are. Use kun'yomi な (na) in 名前 (なまえ, name), and on'yomi メイ (mei) in 有名 (ゆうめい, famous).",
+      "common_vocabulary": [
+        {
+          "word": "名前",
+          "reading": "なまえ",
+          "romaji": "namae",
+          "meaning": "name"
+        },
+        {
+          "word": "有名",
+          "reading": "ゆうめい",
+          "romaji": "yuumei",
+          "meaning": "famous"
+        },
+        {
+          "word": "名刺",
+          "reading": "めいし",
+          "romaji": "meishi",
+          "meaning": "business card"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "すみません、お名前は何ですか。",
+          "furigana": "すみません、お名前(なまえ)は何(なん)ですか。",
+          "romaji": "Sumimasen, o-namae wa nan desu ka.",
+          "english": "Excuse me, what is your name?",
+          "note": "Uses the kun'yomi 'na' in 名前 (namae = name)."
+        },
+        {
+          "japanese": "京都はお寺で有名な町です。",
+          "furigana": "京都(きょうと)はお寺(てら)で有名(ゆうめい)な町(まち)です。",
+          "romaji": "Kyouto wa o-tera de yuumei na machi desu.",
+          "english": "Kyoto is a town famous for its temples.",
+          "note": "Uses the on'yomi 'mei' in 有名 (yuumei = famous)."
+        }
+      ]
+    },
+    {
+      "rank": 61,
+      "kanji": "川",
+      "meanings": [
+        "stream",
+        "river",
+        "river or 3-stroke river radical (no. 47)"
+      ],
+      "onyomi": [
+        "セン"
+      ],
+      "kunyomi": [
+        "かわ"
+      ],
+      "strokes": 3,
+      "category": "Nature & Elements",
+      "easy_explanation": "Three flowing vertical lines depicting water running between riverbanks. Almost always read with its kun'yomi かわ (kawa) — or がわ (-gawa) in compound place/family names like 山川 (やまかわ / やまがわ).",
+      "common_vocabulary": [
+        {
+          "word": "川",
+          "reading": "かわ",
+          "romaji": "kawa",
+          "meaning": "river, stream"
+        },
+        {
+          "word": "小川",
+          "reading": "おがわ",
+          "romaji": "ogawa",
+          "meaning": "brook, small stream"
+        },
+        {
+          "word": "川口",
+          "reading": "かわぐち",
+          "romaji": "kawaguchi",
+          "meaning": "river mouth (also surname)"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "町の近くに大きな川があります。",
+          "furigana": "町(まち)の近(ちか)くに大(おお)きな川(かわ)があります。",
+          "romaji": "Machi no chikaku ni ookina kawa ga arimasu.",
+          "english": "There is a big river near the town.",
+          "note": "Standalone 川 is pronounced with its kun'yomi 'kawa'."
+        },
+        {
+          "japanese": "夏に家族と川で泳ぎました。",
+          "furigana": "夏(なつ)に家族(かぞく)と川(かわ)で泳(およ)ぎました。",
+          "romaji": "Natsu ni kazoku to kawa de oyogimashita.",
+          "english": "I swam in the river with my family in summer.",
+          "note": "Uses the kun'yomi 'kawa' with particle で to show where the action took place."
+        }
+      ]
+    },
+    {
+      "rank": 62,
+      "kanji": "千",
+      "meanings": [
+        "thousand"
+      ],
+      "onyomi": [
+        "セン"
+      ],
+      "kunyomi": [
+        "ち"
+      ],
+      "strokes": 3,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Means 'thousand' (1,000). Always read with its on'yomi セン (sen) in numbers and prices (千円 = 1,000 yen), changing to ゼン in 三千 (さんぜん, 3,000).",
+      "common_vocabulary": [
+        {
+          "word": "千円",
+          "reading": "せんえん",
+          "romaji": "sen'en",
+          "meaning": "1,000 yen"
+        },
+        {
+          "word": "三千",
+          "reading": "さんぜん",
+          "romaji": "sanzen",
+          "meaning": "3,000"
+        },
+        {
+          "word": "千葉県",
+          "reading": "ちばけん",
+          "romaji": "Chibaken",
+          "meaning": "Chiba Prefecture"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "この本は千円です。",
+          "furigana": "この本(ほん)は千円(せんえん)です。",
+          "romaji": "Kono hon wa sen'en desu.",
+          "english": "This book costs 1,000 yen.",
+          "note": "Uses the on'yomi 'sen' in 千円 (sen'en = 1,000 yen)."
+        },
+        {
+          "japanese": "この山の高さは三千メートルぐらいです。",
+          "furigana": "この山(やま)の高(たか)さは三千(さんぜん)メートルぐらいです。",
+          "romaji": "Kono yama no takasa wa sanzen meetoru gurai desu.",
+          "english": "The height of this mountain is about 3,000 meters.",
+          "note": "After 三 (san), 千 becomes voiced: 三千 (sanzen = 3,000)."
+        }
+      ]
+    },
+    {
+      "rank": 63,
+      "kanji": "道",
+      "meanings": [
+        "road-way",
+        "street",
+        "district"
+      ],
+      "onyomi": [
+        "ドウ"
+      ],
+      "kunyomi": [
+        "みち"
+      ],
+      "strokes": 12,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Combines 首 (head/direction) and 辶 (movement/road), meaning 'road,' 'street,' or 'way/path.' Use kun'yomi みち (michi) for 'road/street,' and on'yomi ドウ (dou) in traditional Japanese arts like 書道 (しょどう, calligraphy) and 柔道 (じゅうどう, judo), plus 北海道 (Hokkaido).",
+      "common_vocabulary": [
+        {
+          "word": "道",
+          "reading": "みち",
+          "romaji": "michi",
+          "meaning": "road, street, way"
+        },
+        {
+          "word": "歩道",
+          "reading": "ほどう",
+          "romaji": "hodou",
+          "meaning": "sidewalk"
+        },
+        {
+          "word": "柔道",
+          "reading": "じゅうどう",
+          "romaji": "juudou",
+          "meaning": "judo"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "この道をまっすぐ行ってください。",
+          "furigana": "この道(みち)をまっすぐ行(い)ってください。",
+          "romaji": "Kono michi o massugu itte kudasai.",
+          "english": "Please go straight down this road.",
+          "note": "Standalone 道 is pronounced with its kun'yomi 'michi'."
+        },
+        {
+          "japanese": "私は毎週水曜日に柔道を習っています。",
+          "furigana": "私(わたし)は毎週(まいしゅう)水曜日(すいようび)に柔道(じゅうどう)を習(なら)っています。",
+          "romaji": "Watashi wa maishuu suiyoubi ni juudou o naratte imasu.",
+          "english": "I take judo lessons every Wednesday.",
+          "note": "Uses the on'yomi 'dou' in 柔道 (juudou = judo, literally 'the gentle way')."
+        }
+      ]
+    },
+    {
+      "rank": 64,
+      "kanji": "水",
+      "meanings": [
+        "water"
+      ],
+      "onyomi": [
+        "スイ"
+      ],
+      "kunyomi": [
+        "みず"
+      ],
+      "strokes": 4,
+      "category": "Nature & Elements",
+      "easy_explanation": "Depicts flowing water droplets around a central stream. Use kun'yomi みず (mizu) for 'water' on its own, and on'yomi スイ (sui) in compounds like 水曜日 (すいようび, Wednesday) and 水泳 (すいえい, swimming).",
+      "common_vocabulary": [
+        {
+          "word": "水",
+          "reading": "みず",
+          "romaji": "mizu",
+          "meaning": "water"
+        },
+        {
+          "word": "水曜日",
+          "reading": "すいようび",
+          "romaji": "suiyoubi",
+          "meaning": "Wednesday"
+        },
+        {
+          "word": "水泳",
+          "reading": "すいえい",
+          "romaji": "suiei",
+          "meaning": "swimming"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "冷たい水をください。",
+          "furigana": "冷(つめ)たい水(みず)をください。",
+          "romaji": "Tsumetai mizu o kudasai.",
+          "english": "Please give me some cold water.",
+          "note": "Standalone 水 is pronounced with its kun'yomi 'mizu'."
+        },
+        {
+          "japanese": "水曜日の午後に日本語のクラスがあります。",
+          "furigana": "水曜日(すいようび)の午後(ごご)に日本語(にほんご)のクラスがあります。",
+          "romaji": "Suiyoubi no gogo ni Nihongo no kurasu ga arimasu.",
+          "english": "There is a Japanese class on Wednesday afternoon.",
+          "note": "Uses the on'yomi 'sui' in 水曜日 (suiyoubi = Wednesday)."
+        }
+      ]
+    },
+    {
+      "rank": 65,
+      "kanji": "半",
+      "meanings": [
+        "half",
+        "middle",
+        "odd number"
+      ],
+      "onyomi": [
+        "ハン"
+      ],
+      "kunyomi": [
+        "なかば"
+      ],
+      "strokes": 5,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Shows an object divided symmetrically down the center, meaning 'half.' In N5, it is almost always read with its on'yomi ハン (han) after hours for ':30' (一時半 = 1:30) and in 半分 (はんぶん, half).",
+      "common_vocabulary": [
+        {
+          "word": "〜時半",
+          "reading": "〜じはん",
+          "romaji": "~jihan",
+          "meaning": "half past ~"
+        },
+        {
+          "word": "半分",
+          "reading": "はんぶん",
+          "romaji": "hanbun",
+          "meaning": "half"
+        },
+        {
+          "word": "半年",
+          "reading": "はんとし",
+          "romaji": "hantoshi",
+          "meaning": "half a year"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "毎朝七時半に家を出ます。",
+          "furigana": "毎朝(まいあさ)七時半(しちじはん)に家(いえ)を出(で)ます。",
+          "romaji": "Maiasa shichijihan ni ie o demasu.",
+          "english": "I leave home at 7:30 every morning.",
+          "note": "Uses the on'yomi 'han' after 時 to mean 'half past' (7:30)."
+        },
+        {
+          "japanese": "りんごを半分食べました。",
+          "furigana": "りんごを半分(はんぶん)食(た)べました。",
+          "romaji": "Ringo o hanbun tabemashita.",
+          "english": "I ate half of the apple.",
+          "note": "Uses the on'yomi 'han' in 半分 (hanbun = half)."
+        }
+      ]
+    },
+    {
+      "rank": 66,
+      "kanji": "男",
+      "meanings": [
+        "male"
+      ],
+      "onyomi": [
+        "ダン"
+      ],
+      "kunyomi": [
+        "おとこ"
+      ],
+      "strokes": 7,
+      "category": "People & Family",
+      "easy_explanation": "Combines 田 (rice field) on top and 力 (strength/power) on bottom—traditionally someone working in the fields, meaning 'man' or 'male.' Use kun'yomi おとこ (男の人 = man, 男の子 = boy), and on'yomi ダン (dan) in 男性 (だんせい, man/male).",
+      "common_vocabulary": [
+        {
+          "word": "男の人",
+          "reading": "おとこのひと",
+          "romaji": "otokonohito",
+          "meaning": "man"
+        },
+        {
+          "word": "男の子",
+          "reading": "おとこのこ",
+          "romaji": "otokonoko",
+          "meaning": "boy"
+        },
+        {
+          "word": "男性",
+          "reading": "だんせい",
+          "romaji": "dansei",
+          "meaning": "man, male"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "あの男の人は私の兄です。",
+          "furigana": "あの男(おとこ)の人(ひと)は私(わたし)の兄(あに)です。",
+          "romaji": "Ano otokonohito wa watashi no ani desu.",
+          "english": "That man is my older brother.",
+          "note": "Uses the kun'yomi 'otoko' in 男の人 (otokonohito = man)."
+        },
+        {
+          "japanese": "男の子が二人走っています。",
+          "furigana": "男(おとこ)の子(こ)が二人(ふたり)走(はし)っています。",
+          "romaji": "Otokonoko ga futari hashitte imasu.",
+          "english": "Two boys are running.",
+          "note": "Uses the kun'yomi 'otoko' in 男の子 (otokonoko = boy)."
+        }
+      ]
+    },
+    {
+      "rank": 67,
+      "kanji": "西",
+      "meanings": [
+        "west",
+        "Spain"
+      ],
+      "onyomi": [
+        "セイ"
+      ],
+      "kunyomi": [
+        "にし"
+      ],
+      "strokes": 6,
+      "category": "Directions & Positions",
+      "easy_explanation": "Originally a bird settling into its nest at sunset, meaning 'west.' Use kun'yomi にし (nishi) for 'west' on its own and 西口 (にしぐち, west exit), and on'yomi セイ (sei) or サイ (sai) in compounds like 関西 (かんさい, Kansai region) and 西洋 (せいよう, the West).",
+      "common_vocabulary": [
+        {
+          "word": "西",
+          "reading": "にし",
+          "romaji": "nishi",
+          "meaning": "west"
+        },
+        {
+          "word": "西口",
+          "reading": "にしぐち",
+          "romaji": "nishiguchi",
+          "meaning": "west exit"
+        },
+        {
+          "word": "関西",
+          "reading": "かんさい",
+          "romaji": "Kansai",
+          "meaning": "Kansai region"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "太陽は西に沈みます。",
+          "furigana": "太陽(たいよう)は西(にし)に沈(しず)みます。",
+          "romaji": "Taiyou wa nishi ni shizumimasu.",
+          "english": "The sun sets in the west.",
+          "note": "Standalone direction 'west' uses the kun'yomi 'nishi'."
+        },
+        {
+          "japanese": "新宿駅の西口で待っています。",
+          "furigana": "新宿駅(しんじゅくえき)の西口(にしぐち)で待(ま)っています。",
+          "romaji": "Shinjuku-eki no nishiguchi de matte imasu.",
+          "english": "I am waiting at the west exit of Shinjuku Station.",
+          "note": "Uses the kun'yomi 'nishi' in 西口 (nishiguchi = west exit)."
+        }
+      ]
+    },
+    {
+      "rank": 68,
+      "kanji": "電",
+      "meanings": [
+        "electricity"
+      ],
+      "onyomi": [
+        "デン"
+      ],
+      "kunyomi": [],
+      "strokes": 13,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Combines 雨 (rain) on top with a lightning bolt below, meaning 'electricity.' It has no common kun'yomi—always read it with its on'yomi デン (den) in essential words like 電車 (でんしゃ, train), 電話 (でんわ, telephone), and 電気 (でんき, electricity/light).",
+      "common_vocabulary": [
+        {
+          "word": "電車",
+          "reading": "でんしゃ",
+          "romaji": "densha",
+          "meaning": "train"
+        },
+        {
+          "word": "電話",
+          "reading": "でんわ",
+          "romaji": "denwa",
+          "meaning": "telephone"
+        },
+        {
+          "word": "電気",
+          "reading": "でんき",
+          "romaji": "denki",
+          "meaning": "electricity, light"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "毎日電車で大学に通っています。",
+          "furigana": "毎日(まいにち)電車(でんしゃ)で大学(だいがく)に通(かよ)っています。",
+          "romaji": "Mainichi densha de daigaku ni kayotte imasu.",
+          "english": "I commute to university by train every day.",
+          "note": "Uses the on'yomi 'den' in 電車 (densha = electric train)."
+        },
+        {
+          "japanese": "部屋が暗いから、電気をつけてください。",
+          "furigana": "部屋(へや)が暗(くら)いから、電気(でんき)をつけてください。",
+          "romaji": "Heya ga kurai kara, denki o tsukete kudasai.",
+          "english": "Since the room is dark, please turn on the light.",
+          "note": "Uses the on'yomi 'den' in 電気 (denki = light / electricity)."
+        }
+      ]
+    },
+    {
+      "rank": 69,
+      "kanji": "口",
+      "meanings": [
+        "mouth"
+      ],
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [
+        "くち"
+      ],
+      "strokes": 3,
+      "category": "People & Family",
+      "easy_explanation": "A simple open square representing a 'mouth' or an 'opening/entrance.' Use kun'yomi くち (kuchi) for 'mouth' and ぐち (-guchi) in 入口 (いりぐち, entrance) and 出口 (でぐち, exit). Use on'yomi コウ (kou) in 人口 (じんこう, population).",
+      "common_vocabulary": [
+        {
+          "word": "口",
+          "reading": "くち",
+          "romaji": "kuchi",
+          "meaning": "mouth"
+        },
+        {
+          "word": "入口",
+          "reading": "いりぐち",
+          "romaji": "iriguchi",
+          "meaning": "entrance"
+        },
+        {
+          "word": "人口",
+          "reading": "じんこう",
+          "romaji": "jinkou",
+          "meaning": "population"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "大きな口を開けてください。",
+          "furigana": "大(おお)きな口(くち)を開(あ)けてください。",
+          "romaji": "Ookina kuchi o akete kudasai.",
+          "english": "Please open your mouth wide.",
+          "note": "Standalone 口 is pronounced with its kun'yomi 'kuchi'."
+        },
+        {
+          "japanese": "東京は人口がとても多いです。",
+          "furigana": "東京(とうきょう)は人口(じんこう)がとても多(おお)いです。",
+          "romaji": "Toukyou wa jinkou ga totemo ooi desu.",
+          "english": "Tokyo has a very large population.",
+          "note": "Uses the on'yomi 'kou' in 人口 (jinkou = population)."
+        }
+      ]
+    },
+    {
+      "rank": 70,
+      "kanji": "少",
+      "meanings": [
+        "few",
+        "little"
+      ],
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [
+        "すくない"
+      ],
+      "strokes": 4,
+      "category": "Adjectives & Descriptions",
+      "easy_explanation": "Built on 小 (small) with a slash indicating cutting down even smaller, meaning 'few' or 'a little.' Use kun'yomi すくない (少ない = few/scarce) and すこし (少し = a little bit). Use on'yomi ショウ (shou) in 少年 (しょうねん, boy/youth).",
+      "common_vocabulary": [
+        {
+          "word": "少し",
+          "reading": "すこし",
+          "romaji": "sukoshi",
+          "meaning": "a little, a few"
+        },
+        {
+          "word": "少ない",
+          "reading": "すくない",
+          "romaji": "sukunai",
+          "meaning": "few, scarce"
+        },
+        {
+          "word": "少年",
+          "reading": "しょうねん",
+          "romaji": "shounen",
+          "meaning": "boy, youth"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "コーヒーを少し飲みました。",
+          "furigana": "コーヒーを少(すこ)し飲(の)みました。",
+          "romaji": "Koohii o sukoshi nomimashita.",
+          "english": "I drank a little coffee.",
+          "note": "Uses the kun'yomi 'suko-' in the adverb 少し (sukoshi = a little)."
+        },
+        {
+          "japanese": "今日はお客さんが少ないです。",
+          "furigana": "今日(きょう)はお客(きゃく)さんが少(すく)ないです。",
+          "romaji": "Kyou wa o-kyakusan ga sukunai desu.",
+          "english": "There are few customers today.",
+          "note": "Uses the kun'yomi 'suku-' in the i-adjective 少ない (sukunai = few)."
+        }
+      ]
+    },
+    {
+      "rank": 71,
+      "kanji": "校",
+      "meanings": [
+        "exam",
+        "school",
+        "printing"
+      ],
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [],
+      "strokes": 10,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Combines 木 (wood) and 交 (mix/exchange), meaning 'school.' Like 電, it has no common kun'yomi—always read it with its on'yomi コウ (kou) in 学校 (がっこう, school), 高校 (こうこう, high school), and 校長 (こうちょう, principal).",
+      "common_vocabulary": [
+        {
+          "word": "学校",
+          "reading": "がっこう",
+          "romaji": "gakkou",
+          "meaning": "school"
+        },
+        {
+          "word": "高校",
+          "reading": "こうこう",
+          "romaji": "koukou",
+          "meaning": "high school"
+        },
+        {
+          "word": "校長",
+          "reading": "こうちょう",
+          "romaji": "kouchou",
+          "meaning": "school principal"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "私の学校は駅の近くにあります。",
+          "furigana": "私(わたし)の学校(がっこう)は駅(えき)の近(ちか)くにあります。",
+          "romaji": "Watashi no gakkou wa eki no chikaku ni arimasu.",
+          "english": "My school is near the station.",
+          "note": "Uses the on'yomi 'kou' in 学校 (gakkou = school)."
+        },
+        {
+          "japanese": "高校の時、サッカー部に入っていました。",
+          "furigana": "高校(こうこう)の時(とき)、サッカー部(ぶ)に入(はい)っていました。",
+          "romaji": "Koukou no toki, sakkaa-bu ni haitte imashita.",
+          "english": "When I was in high school, I was in the soccer club.",
+          "note": "Uses the on'yomi 'kou' in 高校 (koukou = high school)."
+        }
+      ]
+    },
+    {
+      "rank": 72,
+      "kanji": "語",
+      "meanings": [
+        "word",
+        "speech",
+        "language"
+      ],
+      "onyomi": [
+        "ゴ"
+      ],
+      "kunyomi": [
+        "かたる"
+      ],
+      "strokes": 14,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Combines 言 (words) with 五 and 口, meaning 'language' or 'word.' In N5, its on'yomi ゴ (go) attaches to country names to form languages: 日本語 (にほんご, Japanese), 英語 (えいご, English), 中国語 (ちゅうごくご, Chinese). Its kun'yomi かたる (語る) means 'to narrate/tell.'",
+      "common_vocabulary": [
+        {
+          "word": "日本語",
+          "reading": "にほんご",
+          "romaji": "Nihongo",
+          "meaning": "Japanese language"
+        },
+        {
+          "word": "英語",
+          "reading": "えいご",
+          "romaji": "eigo",
+          "meaning": "English language"
+        },
+        {
+          "word": "外国語",
+          "reading": "がいこくご",
+          "romaji": "gaikokugo",
+          "meaning": "foreign language"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "英語と日本語が話せます。",
+          "furigana": "英語(えいご)と日本語(にほんご)が話(はな)せます。",
+          "romaji": "Eigo to Nihongo ga hanasemasu.",
+          "english": "I can speak English and Japanese.",
+          "note": "Uses the on'yomi 'go' as a suffix meaning 'language.'"
+        },
+        {
+          "japanese": "彼は自分の夢について語りました。",
+          "furigana": "彼(かれ)は自分(じぶん)の夢(ゆめ)について語(かた)りました。",
+          "romaji": "Kare wa jibun no yume ni tsuite katarimashita.",
+          "english": "He talked about his own dream.",
+          "note": "Uses the kun'yomi 'kata-' in 語る (kataru = to narrate/speak about)."
+        }
+      ]
+    },
+    {
+      "rank": 73,
+      "kanji": "空",
+      "meanings": [
+        "empty",
+        "sky",
+        "void"
+      ],
+      "onyomi": [
+        "クウ"
+      ],
+      "kunyomi": [
+        "そら"
+      ],
+      "strokes": 8,
+      "category": "Nature & Elements",
+      "easy_explanation": "Shows an open cavern/space under a roof, meaning 'sky' and 'empty.' Use kun'yomi そら (sora) for 'sky,' and あく (空く = to become empty/available). Use on'yomi クウ (kuu) in compounds like 空港 (くうこう, airport) and 空気 (くうき, air).",
+      "common_vocabulary": [
+        {
+          "word": "空",
+          "reading": "そら",
+          "romaji": "sora",
+          "meaning": "sky"
+        },
+        {
+          "word": "空港",
+          "reading": "くうこう",
+          "romaji": "kuukou",
+          "meaning": "airport"
+        },
+        {
+          "word": "空気",
+          "reading": "くうき",
+          "romaji": "kuuki",
+          "meaning": "air, atmosphere"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "今日は空がとても青いです。",
+          "furigana": "今日(きょう)は空(そら)がとても青(あお)いです。",
+          "romaji": "Kyou wa sora ga totemo aoi desu.",
+          "english": "The sky is very blue today.",
+          "note": "Standalone 空 referring to the sky uses the kun'yomi 'sora'."
+        },
+        {
+          "japanese": "バスで空港へ行きます。",
+          "furigana": "バスで空港(くうこう)へ行(い)きます。",
+          "romaji": "Basu de kuukou e ikimasu.",
+          "english": "I will go to the airport by bus.",
+          "note": "Uses the on'yomi 'kuu' in 空港 (kuukou = airport, literally 'sky port')."
+        }
+      ]
+    },
+    {
+      "rank": 74,
+      "kanji": "土",
+      "meanings": [
+        "soil",
+        "earth",
+        "ground"
+      ],
+      "onyomi": [
+        "ド"
+      ],
+      "kunyomi": [
+        "つち"
+      ],
+      "strokes": 3,
+      "category": "Nature & Elements",
+      "easy_explanation": "Depicts a mound of earth on the ground, meaning 'soil,' 'earth,' or 'ground.' Use kun'yomi つち (tsuchi) for 'soil/dirt,' and on'yomi ド (do) in 土曜日 (どようび, Saturday) and 土地 (とち uses secondary on'yomi ト).",
+      "common_vocabulary": [
+        {
+          "word": "土",
+          "reading": "つち",
+          "romaji": "tsuchi",
+          "meaning": "soil, earth, dirt"
+        },
+        {
+          "word": "土曜日",
+          "reading": "どようび",
+          "romaji": "doyoubi",
+          "meaning": "Saturday"
+        },
+        {
+          "word": "お土産",
+          "reading": "おみやげ",
+          "romaji": "omiyage",
+          "meaning": "souvenir (irregular reading)"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "土曜日に友達と買い物に行きます。",
+          "furigana": "土曜日(どようび)に友達(ともだち)と買(か)い物(もの)に行(い)きます。",
+          "romaji": "Doyoubi ni tomodachi to kaimono ni ikimasu.",
+          "english": "I will go shopping with my friend on Saturday.",
+          "note": "Uses the on'yomi 'do' in 土曜日 (doyoubi = Saturday)."
+        },
+        {
+          "japanese": "庭の土に花の種をまきました。",
+          "furigana": "庭(にわ)の土(つち)に花(はな)の種(たね)をまきました。",
+          "romaji": "Niwa no tsuchi ni hana no tane o makimashita.",
+          "english": "I planted flower seeds in the garden soil.",
+          "note": "Standalone 土 meaning soil/ground uses the kun'yomi 'tsuchi'."
+        }
+      ]
+    },
+    {
+      "rank": 75,
+      "kanji": "木",
+      "meanings": [
+        "tree",
+        "wood"
+      ],
+      "onyomi": [
+        "ボク"
+      ],
+      "kunyomi": [
+        "き"
+      ],
+      "strokes": 4,
+      "category": "Nature & Elements",
+      "easy_explanation": "A picture of a tree with trunk, branches, and roots! Use kun'yomi き (ki) for 'tree' or 'wood' on its own. Use on'yomi モク (moku) in 木曜日 (もくようび, Thursday) and ボク (boku) in 木刀 (ぼくとう, wooden sword).",
+      "common_vocabulary": [
+        {
+          "word": "木",
+          "reading": "き",
+          "romaji": "ki",
+          "meaning": "tree, wood"
+        },
+        {
+          "word": "木曜日",
+          "reading": "もくようび",
+          "romaji": "mokuyoubi",
+          "meaning": "Thursday"
+        },
+        {
+          "word": "木村",
+          "reading": "きむら",
+          "romaji": "Kimura",
+          "meaning": "Kimura (common surname)"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "公園に大きな木がたくさんあります。",
+          "furigana": "公園(こうえん)に大(おお)きな木(き)がたくさんあります。",
+          "romaji": "Kouen ni ookina ki ga takusan arimasu.",
+          "english": "There are many big trees in the park.",
+          "note": "Standalone 木 is pronounced with its kun'yomi 'ki'."
+        },
+        {
+          "japanese": "木曜日に図書館で勉強します。",
+          "furigana": "木曜日(もくようび)に図書館(としょかん)で勉強(べんきょう)します。",
+          "romaji": "Mokuyoubi ni toshokan de benkyou shimasu.",
+          "english": "I study at the library on Thursday.",
+          "note": "Uses the on'yomi 'moku' in 木曜日 (mokuyoubi = Thursday)."
+        }
+      ]
+    },
+    {
+      "rank": 76,
+      "kanji": "聞",
+      "meanings": [
+        "hear",
+        "ask",
+        "listen"
+      ],
+      "onyomi": [
+        "ブン"
+      ],
+      "kunyomi": [
+        "きく"
+      ],
+      "strokes": 14,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Shows an ear (耳) positioned at a gate (門) listening carefully, meaning 'to hear,' 'to listen,' and 'to ask.' Use kun'yomi きく (聞く) for the verb, and on'yomi ブン (bun) in 新聞 (しんぶん, newspaper).",
+      "common_vocabulary": [
+        {
+          "word": "聞く",
+          "reading": "きく",
+          "romaji": "kiku",
+          "meaning": "to hear, to listen, to ask"
+        },
+        {
+          "word": "新聞",
+          "reading": "しんぶん",
+          "romaji": "shinbun",
+          "meaning": "newspaper"
+        },
+        {
+          "word": "聞こえる",
+          "reading": "きこえる",
+          "romaji": "kikoeru",
+          "meaning": "to be audible, to be heard"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "毎朝音楽を聞きながら歩きます。",
+          "furigana": "毎朝(まいあさ)音楽(おんがく)を聞(き)きながら歩(ある)きます。",
+          "romaji": "Maiasa ongaku o kikinagara arukimasu.",
+          "english": "Every morning I walk while listening to music.",
+          "note": "Uses the kun'yomi 'ki-' in 聞く (kiku = to listen)."
+        },
+        {
+          "japanese": "分からない時は先生に聞いてください。",
+          "furigana": "分(わ)からない時(とき)は先生(せんせい)に聞(き)いてください。",
+          "romaji": "Wakaranai toki wa sensei ni kiite kudasai.",
+          "english": "When you don't understand, please ask the teacher.",
+          "note": "聞く (kiku) also means 'to ask' (with particle に for the person asked)."
+        }
+      ]
+    },
+    {
+      "rank": 77,
+      "kanji": "食",
+      "meanings": [
+        "eat",
+        "food"
+      ],
+      "onyomi": [
+        "ショク"
+      ],
+      "kunyomi": [
+        "くう"
+      ],
+      "strokes": 9,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Depicts a covered vessel full of food, meaning 'eat' or 'food.' In N5, the standard polite verb is kun'yomi たべる (食べる = to eat; くう is casual/rough). Use on'yomi ショク (shoku) in compounds like 食事 (しょくじ, meal) and 食堂 (しょくどう, cafeteria).",
+      "common_vocabulary": [
+        {
+          "word": "食べる",
+          "reading": "たべる",
+          "romaji": "taberu",
+          "meaning": "to eat"
+        },
+        {
+          "word": "食べ物",
+          "reading": "たべもの",
+          "romaji": "tabemono",
+          "meaning": "food"
+        },
+        {
+          "word": "食堂",
+          "reading": "しょくどう",
+          "romaji": "shokudou",
+          "meaning": "cafeteria, dining hall"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "朝ごはんにパンと卵を食べました。",
+          "furigana": "朝(あさ)ごはんにパンと卵(たまご)を食(た)べました。",
+          "romaji": "Asagohan ni pan to tamago o tabemashita.",
+          "english": "I ate bread and eggs for breakfast.",
+          "note": "Uses the standard N5 kun'yomi 'ta-' in 食べる (taberu = to eat)."
+        },
+        {
+          "japanese": "昼は大学の食堂で食べます。",
+          "furigana": "昼(ひる)は大学(だいがく)の食堂(しょくどう)で食(た)べます。",
+          "romaji": "Hiru wa daigaku no shokudou de tabemasu.",
+          "english": "At noon I eat at the university cafeteria.",
+          "note": "Shows both readings: on'yomi 'shoku' in 食堂 (shokudou) and kun'yomi 'ta-' in 食べる."
+        }
+      ]
+    },
+    {
+      "rank": 78,
+      "kanji": "車",
+      "meanings": [
+        "car"
+      ],
+      "onyomi": [
+        "シャ"
+      ],
+      "kunyomi": [
+        "くるま"
+      ],
+      "strokes": 7,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "A top-down view of a wheeled cart/chariot, meaning 'car' or 'vehicle.' Use kun'yomi くるま (kuruma) for 'car' on its own, and on'yomi シャ (sha) in vehicle compounds like 電車 (でんしゃ, train) and 自転車 (じてんしゃ, bicycle).",
+      "common_vocabulary": [
+        {
+          "word": "車",
+          "reading": "くるま",
+          "romaji": "kuruma",
+          "meaning": "car"
+        },
+        {
+          "word": "電車",
+          "reading": "でんしゃ",
+          "romaji": "densha",
+          "meaning": "train"
+        },
+        {
+          "word": "自転車",
+          "reading": "じてんしゃ",
+          "romaji": "jitensha",
+          "meaning": "bicycle"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "父は新しい車を買いました。",
+          "furigana": "父(ちち)は新(あたら)しい車(くるま)を買(か)いました。",
+          "romaji": "Chichi wa atarashii kuruma o kaimashita.",
+          "english": "My father bought a new car.",
+          "note": "Standalone 車 is pronounced with its kun'yomi 'kuruma'."
+        },
+        {
+          "japanese": "駅まで自転車で行きます。",
+          "furigana": "駅(えき)まで自転車(じてんしゃ)で行(い)きます。",
+          "romaji": "Eki made jitensha de ikimasu.",
+          "english": "I go to the station by bicycle.",
+          "note": "Uses the on'yomi 'sha' in 自転車 (jitensha = bicycle)."
+        }
+      ]
+    },
+    {
+      "rank": 79,
+      "kanji": "何",
+      "meanings": [
+        "what"
+      ],
+      "onyomi": [
+        "カ"
+      ],
+      "kunyomi": [
+        "なに"
+      ],
+      "strokes": 7,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Means 'what.' It is always read with its kun'yomi, alternating between なに (nani) and なん (nan): use 'nan' before counters (何時 なんじ = what time, 何人 なんにん = how many people) and before 'desu/da' (何ですか), and 'nani' before particles like を or が (何をしますか).",
+      "common_vocabulary": [
+        {
+          "word": "何",
+          "reading": "なに / なん",
+          "romaji": "nani / nan",
+          "meaning": "what"
+        },
+        {
+          "word": "何時",
+          "reading": "なんじ",
+          "romaji": "nanji",
+          "meaning": "what time"
+        },
+        {
+          "word": "何人",
+          "reading": "なんにん",
+          "romaji": "nannin",
+          "meaning": "how many people"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "週末に何をしましたか。",
+          "furigana": "週末(しゅうまつ)に何(なに)をしましたか。",
+          "romaji": "Shuumatsu ni nani o shimashita ka.",
+          "english": "What did you do on the weekend?",
+          "note": "Before the particle を, 何 is read 'nani'."
+        },
+        {
+          "japanese": "それは何ですか。",
+          "furigana": "それは何(なん)ですか。",
+          "romaji": "Sore wa nan desu ka.",
+          "english": "What is that?",
+          "note": "Before です, 何 is read 'nan'."
+        }
+      ]
+    },
+    {
+      "rank": 80,
+      "kanji": "南",
+      "meanings": [
+        "south"
+      ],
+      "onyomi": [
+        "ナン"
+      ],
+      "kunyomi": [
+        "みなみ"
+      ],
+      "strokes": 9,
+      "category": "Directions & Positions",
+      "easy_explanation": "Represents the warm direction 'south.' Use kun'yomi みなみ (minami) for 'south' on its own and 南口 (みなみぐち, south exit), and on'yomi ナン (nan) in compounds like 南米 (なんべい, South America) and 東南アジア (とうなんアジア, Southeast Asia).",
+      "common_vocabulary": [
+        {
+          "word": "南",
+          "reading": "みなみ",
+          "romaji": "minami",
+          "meaning": "south"
+        },
+        {
+          "word": "南口",
+          "reading": "みなみぐち",
+          "romaji": "minamiguchi",
+          "meaning": "south exit"
+        },
+        {
+          "word": "南米",
+          "reading": "なんべい",
+          "romaji": "Nanbei",
+          "meaning": "South America"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "私の部屋は南向きで明るいです。",
+          "furigana": "私(わたし)の部屋(へや)は南向(みなみむ)きで明(あか)るいです。",
+          "romaji": "Watashi no heya wa minamimuki de akarui desu.",
+          "english": "My room faces south and is bright.",
+          "note": "Uses the kun'yomi 'minami' in 南向き (minamimuki = south-facing)."
+        },
+        {
+          "japanese": "駅の南口に大きな本屋があります。",
+          "furigana": "駅(えき)の南口(みなみぐち)に大(おお)きな本屋(ほんや)があります。",
+          "romaji": "Eki no minamiguchi ni ookina hon'ya ga arimasu.",
+          "english": "There is a big bookstore at the south exit of the station.",
+          "note": "Uses the kun'yomi 'minami' in 南口 (minamiguchi = south exit)."
+        }
+      ]
+    },
+    {
+      "rank": 81,
+      "kanji": "足",
+      "meanings": [
+        "leg",
+        "foot",
+        "be sufficient"
+      ],
+      "onyomi": [
+        "ソク"
+      ],
+      "kunyomi": [
+        "あし"
+      ],
+      "strokes": 7,
+      "category": "People & Family",
+      "easy_explanation": "Depicts a knee and foot, meaning 'leg/foot' and also 'to be enough/sufficient' (足りる たりる). Use kun'yomi あし (ashi) for 'leg/foot,' and on'yomi ソク (soku) as the counter for pairs of shoes/socks (一足 いっそく).",
+      "common_vocabulary": [
+        {
+          "word": "足",
+          "reading": "あし",
+          "romaji": "ashi",
+          "meaning": "leg, foot"
+        },
+        {
+          "word": "足りる",
+          "reading": "たりる",
+          "romaji": "tariru",
+          "meaning": "to be enough, to be sufficient"
+        },
+        {
+          "word": "一足",
+          "reading": "いっそく",
+          "romaji": "issoku",
+          "meaning": "one pair (of shoes/socks)"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "たくさん歩いたので、足が痛いです。",
+          "furigana": "たくさん歩(ある)いたので、足(あし)が痛(いた)いです。",
+          "romaji": "Takusan aruita node, ashi ga itai desu.",
+          "english": "Because I walked a lot, my legs/feet hurt.",
+          "note": "Standalone 足 is pronounced with its kun'yomi 'ashi'."
+        },
+        {
+          "japanese": "新しい靴を一足買いました。",
+          "furigana": "新(あたら)しい靴(くつ)を一足(いっそく)買(か)いました。",
+          "romaji": "Atarashii kutsu o issoku kaimashita.",
+          "english": "I bought one pair of new shoes.",
+          "note": "Uses the on'yomi 'soku' as a counter for pairs of footwear."
+        }
+      ]
+    },
+    {
+      "rank": 82,
+      "kanji": "万",
+      "meanings": [
+        "ten thousand",
+        "10,000"
+      ],
+      "onyomi": [
+        "マン"
+      ],
+      "kunyomi": [
+        "よろず"
+      ],
+      "strokes": 3,
+      "category": "Numbers & Counting",
+      "easy_explanation": "Japanese counts large numbers in units of 10,000 rather than 1,000, so 万 (マン, man) is an essential everyday number! Note that 10,000 is 一万 (いちまん, ichiman), never just 'man.'",
+      "common_vocabulary": [
+        {
+          "word": "一万",
+          "reading": "いちまん",
+          "romaji": "ichiman",
+          "meaning": "ten thousand (10,000)"
+        },
+        {
+          "word": "一万円",
+          "reading": "いちまんえん",
+          "romaji": "ichiman'en",
+          "meaning": "10,000 yen"
+        },
+        {
+          "word": "万年筆",
+          "reading": "まんねんひつ",
+          "romaji": "mannenhitsu",
+          "meaning": "fountain pen"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "この時計は一万円でした。",
+          "furigana": "この時計(とけい)は一万円(いちまんえん)でした。",
+          "romaji": "Kono tokei wa ichiman'en deshita.",
+          "english": "This watch cost 10,000 yen.",
+          "note": "Uses the on'yomi 'man' in 一万円 (ichiman'en = 10,000 yen)."
+        },
+        {
+          "japanese": "この町の人口は約五万人です。",
+          "furigana": "この町(まち)の人口(じんこう)は約(やく)五万人(ごまんにん)です。",
+          "romaji": "Kono machi no jinkou wa yaku gomannin desu.",
+          "english": "The population of this town is about 50,000 people.",
+          "note": "5 × 10,000 = 五万 (goman = 50,000)."
+        }
+      ]
+    },
+    {
+      "rank": 83,
+      "kanji": "店",
+      "meanings": [
+        "store",
+        "shop"
+      ],
+      "onyomi": [
+        "テン"
+      ],
+      "kunyomi": [
+        "みせ"
+      ],
+      "strokes": 8,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Shows a building/shelter (广) where goods are displayed, meaning 'shop' or 'store.' Use kun'yomi みせ (mise, often お店 おみせ) for 'store' on its own, and on'yomi テン (ten) in compounds like 店員 (てんいん, store clerk) and 喫茶店 (きっさてん, coffee shop).",
+      "common_vocabulary": [
+        {
+          "word": "店",
+          "reading": "みせ",
+          "romaji": "mise",
+          "meaning": "store, shop"
+        },
+        {
+          "word": "店員",
+          "reading": "てんいん",
+          "romaji": "ten'in",
+          "meaning": "store clerk, shop staff"
+        },
+        {
+          "word": "喫茶店",
+          "reading": "きっさてん",
+          "romaji": "kissaten",
+          "meaning": "coffee shop, cafe"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "あの店のパンはとてもおいしいです。",
+          "furigana": "あの店(みせ)のパンはとてもおいしいです。",
+          "romaji": "Ano mise no pan wa totemo oishii desu.",
+          "english": "The bread at that shop is very delicious.",
+          "note": "Standalone 店 is pronounced with its kun'yomi 'mise'."
+        },
+        {
+          "japanese": "店員さんに値段を聞きました。",
+          "furigana": "店員(てんいん)さんに値段(ねだん)を聞(き)きました。",
+          "romaji": "Ten'in-san ni nedan o kikimashita.",
+          "english": "I asked the store clerk for the price.",
+          "note": "Uses the on'yomi 'ten' in 店員 (ten'in = shop employee)."
+        }
+      ]
+    },
+    {
+      "rank": 84,
+      "kanji": "毎",
+      "meanings": [
+        "every"
+      ],
+      "onyomi": [
+        "マイ"
+      ],
+      "kunyomi": [
+        "ごと"
+      ],
+      "strokes": 6,
+      "category": "Time & Calendar",
+      "easy_explanation": "Means 'every' or 'each.' In N5, it attaches directly before time nouns using its on'yomi マイ (mai): 毎日 (まいにち, every day), 毎朝 (まいあさ, every morning), 毎晩 (まいばん, every night), and 毎週 (まいしゅう, every week).",
+      "common_vocabulary": [
+        {
+          "word": "毎日",
+          "reading": "まいにち",
+          "romaji": "mainichi",
+          "meaning": "every day"
+        },
+        {
+          "word": "毎朝",
+          "reading": "まいあさ",
+          "romaji": "maiasa",
+          "meaning": "every morning"
+        },
+        {
+          "word": "毎週",
+          "reading": "まいしゅう",
+          "romaji": "maishuu",
+          "meaning": "every week"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "毎朝七時に朝ごはんを食べます。",
+          "furigana": "毎朝(まいあさ)七時(しちじ)に朝(あさ)ごはんを食(た)べます。",
+          "romaji": "Maiasa shichiji ni asagohan o tabemasu.",
+          "english": "I eat breakfast at 7:00 every morning.",
+          "note": "Uses the on'yomi 'mai' in 毎朝 (maiasa = every morning)."
+        },
+        {
+          "japanese": "毎週日曜日にテニスをします。",
+          "furigana": "毎週(まいしゅう)日曜日(にちようび)にテニスをします。",
+          "romaji": "Maishuu nichiyoubi ni tenisu o shimasu.",
+          "english": "I play tennis every Sunday.",
+          "note": "Uses the on'yomi 'mai' in 毎週 (maishuu = every week)."
+        }
+      ]
+    },
+    {
+      "rank": 85,
+      "kanji": "白",
+      "meanings": [
+        "white"
+      ],
+      "onyomi": [
+        "ハク"
+      ],
+      "kunyomi": [
+        "しろ"
+      ],
+      "strokes": 5,
+      "category": "Adjectives & Descriptions",
+      "easy_explanation": "Depicts a ray of bright sunlight or a white grain, meaning 'white.' Use kun'yomi しろ (noun: white) and しろい (白い = white i-adjective). Use on'yomi ハク (haku) in compounds like 白鳥 (はくちょう, swan).",
+      "common_vocabulary": [
+        {
+          "word": "白い",
+          "reading": "しろい",
+          "romaji": "shiroi",
+          "meaning": "white (adjective)"
+        },
+        {
+          "word": "白",
+          "reading": "しろ",
+          "romaji": "shiro",
+          "meaning": "white (noun)"
+        },
+        {
+          "word": "白鳥",
+          "reading": "はくちょう",
+          "romaji": "hakuchou",
+          "meaning": "swan"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "白いシャツを着ています。",
+          "furigana": "白(しろ)いシャツを着(き)ています。",
+          "romaji": "Shiroi shatsu o kite imasu.",
+          "english": "I am wearing a white shirt.",
+          "note": "Uses the kun'yomi 'shiro-' in the i-adjective 白い (shiroi)."
+        },
+        {
+          "japanese": "冬になると、山が白くなります。",
+          "furigana": "冬(ふゆ)になると、山(やま)が白(しろ)くなります。",
+          "romaji": "Fuyu ni naru to, yama ga shiroku narimasu.",
+          "english": "When winter comes, the mountains turn white.",
+          "note": "Uses the adverbial form 白く (shiroku) before なります (becomes)."
+        }
+      ]
+    },
+    {
+      "rank": 86,
+      "kanji": "古",
+      "meanings": [
+        "old"
+      ],
+      "onyomi": [
+        "コ"
+      ],
+      "kunyomi": [
+        "ふるい"
+      ],
+      "strokes": 5,
+      "category": "Adjectives & Descriptions",
+      "easy_explanation": "Combines 十 (ten generations) and 口 (mouth)—stories passed down for ten generations, meaning 'old' (used for things/places, not people's age!). Use kun'yomi ふるい (古い) for the adjective 'old,' and on'yomi コ (ko) in 中古 (ちゅうこ, secondhand).",
+      "common_vocabulary": [
+        {
+          "word": "古い",
+          "reading": "ふるい",
+          "romaji": "furui",
+          "meaning": "old (for things)"
+        },
+        {
+          "word": "中古",
+          "reading": "ちゅうこ",
+          "romaji": "chuuko",
+          "meaning": "secondhand, used"
+        },
+        {
+          "word": "古本",
+          "reading": "ふるほん",
+          "romaji": "furuhon",
+          "meaning": "used book"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "奈良には古いお寺がたくさんあります。",
+          "furigana": "奈良(なら)には古(ふる)いお寺(てら)がたくさんあります。",
+          "romaji": "Nara ni wa furui o-tera ga takusan arimasu.",
+          "english": "There are many old temples in Nara.",
+          "note": "Uses the kun'yomi 'furu-' in 古い (furui = old)."
+        },
+        {
+          "japanese": "この建物は少し古いですが、きれいです。",
+          "furigana": "この建物(たてもの)は少(すこ)し古(ふる)いですが、きれいです。",
+          "romaji": "Kono tatemono wa sukoshi furui desu ga, kirei desu.",
+          "english": "This building is a bit old, but it is clean/pretty.",
+          "note": "Note that 古い is only used for objects/buildings/ideas—never for people."
+        }
+      ]
+    },
+    {
+      "rank": 87,
+      "kanji": "天",
+      "meanings": [
+        "heavens",
+        "sky",
+        "imperial"
+      ],
+      "onyomi": [
+        "テン"
+      ],
+      "kunyomi": [
+        "あまつ"
+      ],
+      "strokes": 4,
+      "category": "Nature & Elements",
+      "easy_explanation": "Shows a line above a large person (大), representing the 'heavens' or 'sky' above humanity. In N5, always read it with its on'yomi テン (ten) in 天気 (てんき, weather) and 天ぷら (てんぷら, tempura).",
+      "common_vocabulary": [
+        {
+          "word": "天気",
+          "reading": "てんき",
+          "romaji": "tenki",
+          "meaning": "weather"
+        },
+        {
+          "word": "天気予報",
+          "reading": "てんきよほう",
+          "romaji": "tenkiyohou",
+          "meaning": "weather forecast"
+        },
+        {
+          "word": "天ぷら",
+          "reading": "てんぷら",
+          "romaji": "tenpura",
+          "meaning": "tempura"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "明日の天気はどうですか。",
+          "furigana": "明日(あした)の天気(てんき)はどうですか。",
+          "romaji": "Ashita no tenki wa dou desu ka.",
+          "english": "How is tomorrow's weather?",
+          "note": "Uses the on'yomi 'ten' in 天気 (tenki = weather)."
+        },
+        {
+          "japanese": "日本の食べ物の中で天ぷらが一番好きです。",
+          "furigana": "日本(にほん)の食(た)べ物(もの)の中(なか)で天(てん)ぷらが一番(いちばん)好(す)きです。",
+          "romaji": "Nihon no tabemono no naka de tenpura ga ichiban suki desu.",
+          "english": "Among Japanese foods, I like tempura the best.",
+          "note": "Uses the on'yomi 'ten' in 天ぷら (tenpura)."
+        }
+      ]
+    },
+    {
+      "rank": 88,
+      "kanji": "買",
+      "meanings": [
+        "buy"
+      ],
+      "onyomi": [
+        "バイ"
+      ],
+      "kunyomi": [
+        "かう"
+      ],
+      "strokes": 12,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Shows a net (罒) over a shell (貝, ancient currency), meaning 'to buy.' Use kun'yomi かう (買う = to buy) and 買い物 (かいもの = shopping). Use on'yomi バイ (bai) in compounds like 売買 (ばいばい, buying and selling).",
+      "common_vocabulary": [
+        {
+          "word": "買う",
+          "reading": "かう",
+          "romaji": "kau",
+          "meaning": "to buy"
+        },
+        {
+          "word": "買い物",
+          "reading": "かいもの",
+          "romaji": "kaimono",
+          "meaning": "shopping"
+        },
+        {
+          "word": "売買",
+          "reading": "ばいばい",
+          "romaji": "baibai",
+          "meaning": "buying and selling"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "駅で切符を買いました。",
+          "furigana": "駅(えき)で切符(きっぷ)を買(か)いました。",
+          "romaji": "Eki de kippu o kaimashita.",
+          "english": "I bought a ticket at the station.",
+          "note": "Uses the kun'yomi 'ka-' in 買う (kau = to buy)."
+        },
+        {
+          "japanese": "日曜日にデパートへ買い物に行きます。",
+          "furigana": "日曜日(にちようび)にデパートへ買(か)い物(もの)に行(い)きます。",
+          "romaji": "Nichiyoubi ni depaato e kaimono ni ikimasu.",
+          "english": "I will go shopping at the department store on Sunday.",
+          "note": "Uses the kun'yomi stem 'kai-' in 買い物 (kaimono = shopping)."
+        }
+      ]
+    },
+    {
+      "rank": 89,
+      "kanji": "週",
+      "meanings": [
+        "week"
+      ],
+      "onyomi": [
+        "シュウ"
+      ],
+      "kunyomi": [],
+      "strokes": 11,
+      "category": "Time & Calendar",
+      "easy_explanation": "Means 'week.' It has no kun'yomi—always read it with its on'yomi シュウ (shuu) in 先週 (せんしゅう, last week), 今週 (こんしゅう, this week), 来週 (らいしゅう, next week), and 週末 (しゅうまつ, weekend).",
+      "common_vocabulary": [
+        {
+          "word": "今週",
+          "reading": "こんしゅう",
+          "romaji": "konshuu",
+          "meaning": "this week"
+        },
+        {
+          "word": "来週",
+          "reading": "らいしゅう",
+          "romaji": "raishuu",
+          "meaning": "next week"
+        },
+        {
+          "word": "週末",
+          "reading": "しゅうまつ",
+          "romaji": "shuumatsu",
+          "meaning": "weekend"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "今週はとても忙しいです。",
+          "furigana": "今週(こんしゅう)はとても忙(いそが)しいです。",
+          "romaji": "Konshuu wa totemo isogashii desu.",
+          "english": "This week is very busy.",
+          "note": "Uses the on'yomi 'shuu' in 今週 (konshuu = this week)."
+        },
+        {
+          "japanese": "週末はいつも家で映画を見ます。",
+          "furigana": "週末(しゅうまつ)はいつも家(いえ)で映画(えいが)を見(み)ます。",
+          "romaji": "Shuumatsu wa itsumo ie de eiga o mimasu.",
+          "english": "On weekends I always watch movies at home.",
+          "note": "Uses the on'yomi 'shuu' in 週末 (shuumatsu = weekend)."
+        }
+      ]
+    },
+    {
+      "rank": 90,
+      "kanji": "母",
+      "meanings": [
+        "mother"
+      ],
+      "onyomi": [
+        "ボ"
+      ],
+      "kunyomi": [
+        "はは"
+      ],
+      "strokes": 5,
+      "category": "People & Family",
+      "easy_explanation": "Originally a mother nurturing a child, meaning 'mother.' Use kun'yomi はは (haha) when referring to your own mother politely to outsiders, and お母さん (おかあさん, okaasan — irregular) when talking about someone else's mother or addressing your own mom directly.",
+      "common_vocabulary": [
+        {
+          "word": "母",
+          "reading": "はは",
+          "romaji": "haha",
+          "meaning": "(my) mother"
+        },
+        {
+          "word": "お母さん",
+          "reading": "おかあさん",
+          "romaji": "okaasan",
+          "meaning": "mother (someone else's / direct address)"
+        },
+        {
+          "word": "母国",
+          "reading": "ぼこく",
+          "romaji": "bokoku",
+          "meaning": "motherland, home country"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "私の母は料理が上手です。",
+          "furigana": "私(わたし)の母(はは)は料理(りょうり)が上手(じょうず)です。",
+          "romaji": "Watashi no haha wa ryouri ga jouzu desu.",
+          "english": "My mother is good at cooking.",
+          "note": "Uses the kun'yomi 'haha' when speaking modestly about one's own mother."
+        },
+        {
+          "japanese": "田中さんのお母さんはとても優しいです。",
+          "furigana": "田中(たなか)さんのお母(かあ)さんはとても優(やさ)しいです。",
+          "romaji": "Tanaka-san no okaasan wa totemo yasashii desu.",
+          "english": "Mr. Tanaka's mother is very kind.",
+          "note": "Uses the polite form お母さん (okaasan) for someone else's mother."
+        }
+      ]
+    },
+    {
+      "rank": 91,
+      "kanji": "火",
+      "meanings": [
+        "fire"
+      ],
+      "onyomi": [
+        "カ"
+      ],
+      "kunyomi": [
+        "ひ"
+      ],
+      "strokes": 4,
+      "category": "Nature & Elements",
+      "easy_explanation": "A picture of rising flames and sparks, meaning 'fire.' Use kun'yomi ひ (hi) for 'fire/flame' on its own, and on'yomi カ (ka) in 火曜日 (かようび, Tuesday) and 火事 (かじ, fire/blaze).",
+      "common_vocabulary": [
+        {
+          "word": "火",
+          "reading": "ひ",
+          "romaji": "hi",
+          "meaning": "fire, flame"
+        },
+        {
+          "word": "火曜日",
+          "reading": "かようび",
+          "romaji": "kayoubi",
+          "meaning": "Tuesday"
+        },
+        {
+          "word": "火事",
+          "reading": "かじ",
+          "romaji": "kaji",
+          "meaning": "fire (destructive)"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "火曜日にテストがあります。",
+          "furigana": "火曜日(かようび)にテストがあります。",
+          "romaji": "Kayoubi ni tesuto ga arimasu.",
+          "english": "There is a test on Tuesday.",
+          "note": "Uses the on'yomi 'ka' in 火曜日 (kayoubi = Tuesday)."
+        },
+        {
+          "japanese": "料理が終わったら、火を消してください。",
+          "furigana": "料理(りょうり)が終(お)わったら、火(ひ)を消(け)してください。",
+          "romaji": "Ryouri ga owattara, hi o keshite kudasai.",
+          "english": "When you finish cooking, please turn off the stove/fire.",
+          "note": "Standalone 火 is pronounced with its kun'yomi 'hi'."
+        }
+      ]
+    },
+    {
+      "rank": 92,
+      "kanji": "花",
+      "meanings": [
+        "flower"
+      ],
+      "onyomi": [
+        "カ"
+      ],
+      "kunyomi": [
+        "はな"
+      ],
+      "strokes": 7,
+      "category": "Nature & Elements",
+      "easy_explanation": "Has the grass/plant radical (艹) on top and 化 (change/bloom) below, meaning 'flower.' Use kun'yomi はな (hana) for 'flower,' 花見 (はなみ, cherry blossom viewing), and 花火 (はなび, fireworks). Use on'yomi カ (ka) in 花瓶 (かびん, flower vase).",
+      "common_vocabulary": [
+        {
+          "word": "花",
+          "reading": "はな",
+          "romaji": "hana",
+          "meaning": "flower"
+        },
+        {
+          "word": "花見",
+          "reading": "はなみ",
+          "romaji": "hanami",
+          "meaning": "flower viewing"
+        },
+        {
+          "word": "花火",
+          "reading": "はなび",
+          "romaji": "hanabi",
+          "meaning": "fireworks"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "母の日にきれいな花をあげました。",
+          "furigana": "母(はは)の日(ひ)にきれいな花(はな)をあげました。",
+          "romaji": "Haha no Hi ni kirei na hana o agemashita.",
+          "english": "I gave pretty flowers on Mother's Day.",
+          "note": "Standalone 花 is pronounced with its kun'yomi 'hana'."
+        },
+        {
+          "japanese": "夏にみんなで花火を見ました。",
+          "furigana": "夏(なつ)にみんなで花火(はなび)を見(み)ました。",
+          "romaji": "Natsu ni minna de hanabi o mimashita.",
+          "english": "Everyone watched fireworks together in summer.",
+          "note": "Combines 花 (hana = flower) + 火 (bi = fire) to make 花火 (hanabi = fireworks)."
+        }
+      ]
+    },
+    {
+      "rank": 93,
+      "kanji": "右",
+      "meanings": [
+        "right"
+      ],
+      "onyomi": [
+        "ウ"
+      ],
+      "kunyomi": [
+        "みぎ"
+      ],
+      "strokes": 5,
+      "category": "Directions & Positions",
+      "easy_explanation": "Shows a hand reaching toward a mouth (口), meaning 'right' (direction/side). Use kun'yomi みぎ (migi) in almost all everyday N5 situations (右手 = right hand, 右側 = right side), and on'yomi ウ (u) or ユウ (yuu) in 左右 (さゆう, left and right).",
+      "common_vocabulary": [
+        {
+          "word": "右",
+          "reading": "みぎ",
+          "romaji": "migi",
+          "meaning": "right"
+        },
+        {
+          "word": "右手",
+          "reading": "みぎて",
+          "romaji": "migite",
+          "meaning": "right hand"
+        },
+        {
+          "word": "右側",
+          "reading": "みぎがわ",
+          "romaji": "migigawa",
+          "meaning": "right side"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "あの角を右に曲がってください。",
+          "furigana": "あの角(かど)を右(みぎ)に曲(ま)がってください。",
+          "romaji": "Ano kado o migi ni magatte kudasai.",
+          "english": "Please turn right at that corner.",
+          "note": "Standalone 右 is pronounced with its kun'yomi 'migi'."
+        },
+        {
+          "japanese": "右手にペンを持っています。",
+          "furigana": "右手(みぎて)にペンを持(も)っています。",
+          "romaji": "Migite ni pen o motte imasu.",
+          "english": "I am holding a pen in my right hand.",
+          "note": "Uses the kun'yomi 'migi' in 右手 (migite = right hand)."
+        }
+      ]
+    },
+    {
+      "rank": 94,
+      "kanji": "読",
+      "meanings": [
+        "read"
+      ],
+      "onyomi": [
+        "ドク"
+      ],
+      "kunyomi": [
+        "よむ"
+      ],
+      "strokes": 14,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Combines 言 (words) and 売 (sell/spread), meaning 'to read.' Use kun'yomi よむ (読む) for the verb 'to read,' and on'yomi ドク (doku) in compounds like 読書 (どくしょ, reading books).",
+      "common_vocabulary": [
+        {
+          "word": "読む",
+          "reading": "よむ",
+          "romaji": "yomu",
+          "meaning": "to read"
+        },
+        {
+          "word": "読書",
+          "reading": "どくしょ",
+          "romaji": "dokusho",
+          "meaning": "reading (as a hobby)"
+        },
+        {
+          "word": "読み方",
+          "reading": "よみかた",
+          "romaji": "yomikata",
+          "meaning": "way of reading, pronunciation"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "寝る前にいつも本を読みます。",
+          "furigana": "寝(ね)る前(まえ)にいつも本(ほん)を読(よ)みます。",
+          "romaji": "Neru mae ni itsumo hon o yomimasu.",
+          "english": "I always read a book before going to sleep.",
+          "note": "Uses the kun'yomi 'yo-' in 読む (yomu = to read)."
+        },
+        {
+          "japanese": "この漢字の読み方を教えてください。",
+          "furigana": "この漢字(かんじ)の読(よ)み方(かた)を教(おし)えてください。",
+          "romaji": "Kono kanji no yomikata o oshiete kudasai.",
+          "english": "Please tell me how to read this kanji.",
+          "note": "Uses the kun'yomi stem 'yomi-' in 読み方 (yomikata = way of reading)."
+        }
+      ]
+    },
+    {
+      "rank": 95,
+      "kanji": "友",
+      "meanings": [
+        "friend"
+      ],
+      "onyomi": [
+        "ユウ"
+      ],
+      "kunyomi": [
+        "とも"
+      ],
+      "strokes": 4,
+      "category": "People & Family",
+      "easy_explanation": "Depicts two hands reaching out together in cooperation, meaning 'friend.' Use kun'yomi とも (tomo) in the essential N5 word 友達 (ともだち, friend), and on'yomi ユウ (yuu) in compounds like 友人 (ゆうじん, friend, formal).",
+      "common_vocabulary": [
+        {
+          "word": "友達",
+          "reading": "ともだち",
+          "romaji": "tomodachi",
+          "meaning": "friend"
+        },
+        {
+          "word": "友人",
+          "reading": "ゆうじん",
+          "romaji": "yuujin",
+          "meaning": "friend (formal)"
+        },
+        {
+          "word": "親友",
+          "reading": "しんゆう",
+          "romaji": "shin'yuu",
+          "meaning": "best friend, close friend"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "日曜日友達と映画を見に行きました。",
+          "furigana": "日曜日(にちようび)友達(ともだち)と映画(えいが)を見(み)に行(い)きました。",
+          "romaji": "Nichiyoubi tomodachi to eiga o mi ni ikimashita.",
+          "english": "On Sunday I went to see a movie with my friend.",
+          "note": "Uses the kun'yomi 'tomo' in 友達 (tomodachi = friend)."
+        },
+        {
+          "japanese": "大学でたくさんの友達ができました。",
+          "furigana": "大学(だいがく)でたくさんの友達(ともだち)ができました。",
+          "romaji": "Daigaku de takusan no tomodachi ga dekimashita.",
+          "english": "I made many friends at university.",
+          "note": "Note the natural expression 友達ができる ('to make friends')."
+        }
+      ]
+    },
+    {
+      "rank": 96,
+      "kanji": "左",
+      "meanings": [
+        "left"
+      ],
+      "onyomi": [
+        "サ"
+      ],
+      "kunyomi": [
+        "ひだり"
+      ],
+      "strokes": 5,
+      "category": "Directions & Positions",
+      "easy_explanation": "Shows a hand holding a carpenter's square (工), meaning 'left' (direction/side). Use kun'yomi ひだり (hidari) in everyday N5 words (左手 = left hand, 左側 = left side), and on'yomi サ (sa) in 左右 (さゆう, left and right).",
+      "common_vocabulary": [
+        {
+          "word": "左",
+          "reading": "ひだり",
+          "romaji": "hidari",
+          "meaning": "left"
+        },
+        {
+          "word": "左手",
+          "reading": "ひだりて",
+          "romaji": "hidarite",
+          "meaning": "left hand"
+        },
+        {
+          "word": "左側",
+          "reading": "ひだりがわ",
+          "romaji": "hidarigawa",
+          "meaning": "left side"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "郵便局は銀行の左にあります。",
+          "furigana": "郵便局(ゆうびんきょく)は銀行(ぎんこう)の左(ひだり)にあります。",
+          "romaji": "Yuubinkyoku wa ginkou no hidari ni arimasu.",
+          "english": "The post office is to the left of the bank.",
+          "note": "Standalone 左 is pronounced with its kun'yomi 'hidari'."
+        },
+        {
+          "japanese": "日本では車は道の左側を走ります。",
+          "furigana": "日本(にほん)では車(くるま)は道(みち)の左側(ひだりがわ)を走(はし)ります。",
+          "romaji": "Nihon de wa kuruma wa michi no hidarigawa o hashirimasu.",
+          "english": "In Japan, cars drive on the left side of the road.",
+          "note": "Uses the kun'yomi 'hidari' in 左側 (hidarigawa = left side)."
+        }
+      ]
+    },
+    {
+      "rank": 97,
+      "kanji": "休",
+      "meanings": [
+        "rest",
+        "day off",
+        "retire"
+      ],
+      "onyomi": [
+        "キュウ"
+      ],
+      "kunyomi": [
+        "やすむ"
+      ],
+      "strokes": 6,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Shows a person (亻) leaning against a tree (木) to take a break—meaning 'rest' or 'day off.' Use kun'yomi やすむ (休む = to rest) and やすみ (休み = holiday/break/day off). Use on'yomi キュウ (kyuu) in 休日 (きゅうじつ, holiday).",
+      "common_vocabulary": [
+        {
+          "word": "休む",
+          "reading": "やすむ",
+          "romaji": "yasumu",
+          "meaning": "to rest, to take a day off"
+        },
+        {
+          "word": "休み",
+          "reading": "やすみ",
+          "romaji": "yasumi",
+          "meaning": "rest, holiday, day off"
+        },
+        {
+          "word": "夏休み",
+          "reading": "なつやすみ",
+          "romaji": "natsuyasumi",
+          "meaning": "summer vacation"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "疲れたので、少し休みましょう。",
+          "furigana": "疲(つか)れたので、少(すこ)し休(やす)みましょう。",
+          "romaji": "Tsukareta node, sukoshi yasumimashou.",
+          "english": "Since we're tired, let's rest a little.",
+          "note": "Uses the kun'yomi 'yasu-' in 休む (yasumu = to rest)."
+        },
+        {
+          "japanese": "明日は学校が休みです。",
+          "furigana": "明日(あした)は学校(がっこう)が休(やす)みです。",
+          "romaji": "Ashita wa gakkou ga yasumi desu.",
+          "english": "There is no school tomorrow (school is off).",
+          "note": "Uses the kun'yomi noun form 休み (yasumi = day off/break)."
+        }
+      ]
+    },
+    {
+      "rank": 98,
+      "kanji": "父",
+      "meanings": [
+        "father"
+      ],
+      "onyomi": [
+        "フ"
+      ],
+      "kunyomi": [
+        "ちち"
+      ],
+      "strokes": 4,
+      "category": "People & Family",
+      "easy_explanation": "Originally a hand holding a stone axe (symbol of family provider/authority), meaning 'father.' Just like 母 (mother), use kun'yomi ちち (chichi) when referring modestly to your own father, and お父さん (おとうさん, otousan — irregular) for someone else's father or when calling your dad.",
+      "common_vocabulary": [
+        {
+          "word": "父",
+          "reading": "ちち",
+          "romaji": "chichi",
+          "meaning": "(my) father"
+        },
+        {
+          "word": "お父さん",
+          "reading": "おとうさん",
+          "romaji": "otousan",
+          "meaning": "father (someone else's / direct address)"
+        },
+        {
+          "word": "父母",
+          "reading": "ふぼ",
+          "romaji": "fubo",
+          "meaning": "father and mother, parents"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "父は毎日新聞を読みます。",
+          "furigana": "父(ちち)は毎日(まいにち)新聞(しんぶん)を読(よ)みます。",
+          "romaji": "Chichi wa mainichi shinbun o yomimasu.",
+          "english": "My father reads the newspaper every day.",
+          "note": "Uses the kun'yomi 'chichi' when talking about one's own father to others."
+        },
+        {
+          "japanese": "お父さんはどんなお仕事をしていますか。",
+          "furigana": "お父(とう)さんはどんなお仕事(しごと)をしていますか。",
+          "romaji": "Otousan wa donna o-shigoto o shite imasu ka.",
+          "english": "What kind of work does your father do?",
+          "note": "Uses the polite form お父さん (otousan) when asking about someone else's father."
+        }
+      ]
+    },
+    {
+      "rank": 99,
+      "kanji": "駅",
+      "meanings": [
+        "station"
+      ],
+      "onyomi": [
+        "エキ"
+      ],
+      "kunyomi": [],
+      "strokes": 14,
+      "category": "Places, Objects & Concepts",
+      "easy_explanation": "Has the horse radical (馬) on the left—originally a relay post where horses were changed, and today meaning 'train station.' It has no kun'yomi—always read it with its on'yomi エキ (eki) whether alone or attached to a station name like 東京駅.",
+      "common_vocabulary": [
+        {
+          "word": "駅",
+          "reading": "えき",
+          "romaji": "eki",
+          "meaning": "station"
+        },
+        {
+          "word": "駅前",
+          "reading": "えきまえ",
+          "romaji": "ekimae",
+          "meaning": "in front of the station"
+        },
+        {
+          "word": "東京駅",
+          "reading": "とうきょうえき",
+          "romaji": "Toukyou-eki",
+          "meaning": "Tokyo Station"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "家から駅まで歩いて十分です。",
+          "furigana": "家(いえ)から駅(えき)まで歩(ある)いて十分(じゅっぷん)です。",
+          "romaji": "Ie kara eki made aruite juppun desu.",
+          "english": "It is a ten-minute walk from my house to the station.",
+          "note": "Uses the on'yomi 'eki' as a standalone noun."
+        },
+        {
+          "japanese": "東京駅で新幹線に乗ります。",
+          "furigana": "東京駅(とうきょうえき)で新幹線(しんかんせん)に乗(の)ります。",
+          "romaji": "Toukyou-eki de Shinkansen ni norimasu.",
+          "english": "I will board the bullet train at Tokyo Station.",
+          "note": "Uses the on'yomi 'eki' attached to a place name."
+        }
+      ]
+    },
+    {
+      "rank": 100,
+      "kanji": "雨",
+      "meanings": [
+        "rain"
+      ],
+      "onyomi": [
+        "ウ"
+      ],
+      "kunyomi": [
+        "あめ"
+      ],
+      "strokes": 8,
+      "category": "Nature & Elements",
+      "easy_explanation": "A picture of four raindrops falling from a cloud under the sky! Use kun'yomi あめ (ame) for 'rain' on its own, and on'yomi ウ (u) in compounds like 大雨 (おおあめ uses ame, while 雨天 うてん = rainy weather uses u).",
+      "common_vocabulary": [
+        {
+          "word": "雨",
+          "reading": "あめ",
+          "romaji": "ame",
+          "meaning": "rain"
+        },
+        {
+          "word": "大雨",
+          "reading": "おおあめ",
+          "romaji": "ooame",
+          "meaning": "heavy rain"
+        },
+        {
+          "word": "雨天",
+          "reading": "うてん",
+          "romaji": "uten",
+          "meaning": "rainy weather"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "今日は雨が降っています。",
+          "furigana": "今日(きょう)は雨(あめ)が降(ふ)っています。",
+          "romaji": "Kyou wa ame ga futte imasu.",
+          "english": "It is raining today.",
+          "note": "Standalone 雨 is pronounced with its kun'yomi 'ame' (literally 'rain is falling')."
+        },
+        {
+          "japanese": "雨が降ったら、サッカーは中止です。",
+          "furigana": "雨(あめ)が降(ふ)ったら、サッカーは中止(ちゅうし)です。",
+          "romaji": "Ame ga futtara, sakkaa wa chuushi desu.",
+          "english": "If it rains, soccer will be canceled.",
+          "note": "Uses the kun'yomi 'ame' with the conditional 降ったら (if it falls)."
+        }
+      ]
+    },
+    {
+      "rank": 101,
+      "kanji": "飲",
+      "meanings": [
+        "drink",
+        "smoke",
+        "take"
+      ],
+      "onyomi": [
+        "イン"
+      ],
+      "kunyomi": [
+        "のむ"
+      ],
+      "strokes": 12,
+      "category": "Actions & Verbs",
+      "easy_explanation": "Combines the food/eat radical (飠) on the left with a person opening their mouth (欠) on the right, meaning 'to drink' (also used for taking medicine: 薬を飲む). Use kun'yomi のむ (飲む = to drink) and 飲み物 (のみもの = beverage). Use on'yomi イン (in) in 飲食店 (いんしょくてん, restaurant/eatery).",
+      "common_vocabulary": [
+        {
+          "word": "飲む",
+          "reading": "のむ",
+          "romaji": "nomu",
+          "meaning": "to drink"
+        },
+        {
+          "word": "飲み物",
+          "reading": "のみもの",
+          "romaji": "nomimono",
+          "meaning": "drink, beverage"
+        },
+        {
+          "word": "飲食店",
+          "reading": "いんしょくてん",
+          "romaji": "inshokuten",
+          "meaning": "restaurant, eatery"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "毎朝温かいお茶を飲みます。",
+          "furigana": "毎朝(まいあさ)温(あたた)かいお茶(ちゃ)を飲(の)みます。",
+          "romaji": "Maiasa atatakai o-cha o nomimasu.",
+          "english": "I drink warm green tea every morning.",
+          "note": "Uses the kun'yomi 'no-' in 飲む (nomu = to drink)."
+        },
+        {
+          "japanese": "何か冷たい飲み物を買いましょう。",
+          "furigana": "何(なに)か冷(つめ)たい飲(の)み物(もの)を買(か)いましょう。",
+          "romaji": "Nanika tsumetai nomimono o kaimashou.",
+          "english": "Let's buy some cold drink.",
+          "note": "Uses the kun'yomi stem 'nomi-' in 飲み物 (nomimono = beverage)."
+        }
+      ]
+    },
+    {
+      "rank": 102,
+      "kanji": "魚",
+      "meanings": [
+        "fish"
+      ],
+      "onyomi": [
+        "ギョ"
+      ],
+      "kunyomi": [
+        "うお"
+      ],
+      "strokes": 11,
+      "category": "Nature & Elements",
+      "easy_explanation": "A picture of a fish with head, scaly body, and tail fins! In everyday N5 Japanese, it is most commonly read さかな (魚 = fish, especially as food or an animal) or うお (as in 魚市場 うおいちば = fish market). Use on'yomi ギョ (gyo) in compounds like 金魚 (きんぎょ, goldfish).",
+      "common_vocabulary": [
+        {
+          "word": "魚",
+          "reading": "さかな / うお",
+          "romaji": "sakana / uo",
+          "meaning": "fish"
+        },
+        {
+          "word": "金魚",
+          "reading": "きんぎょ",
+          "romaji": "kingyo",
+          "meaning": "goldfish"
+        },
+        {
+          "word": "魚屋",
+          "reading": "さかなや",
+          "romaji": "sakanaya",
+          "meaning": "fish shop, fishmonger"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "私は肉より魚が好きです。",
+          "furigana": "私(わたし)は肉(にく)より魚(さかな)が好(す)きです。",
+          "romaji": "Watashi wa niku yori sakana ga suki desu.",
+          "english": "I like fish more than meat.",
+          "note": "Standalone 魚 is most commonly read 'sakana' in daily conversation."
+        },
+        {
+          "japanese": "お祭りで金魚を二匹もらいました。",
+          "furigana": "お祭(まつ)りで金魚(きんぎょ)を二匹(にひき)もらいました。",
+          "romaji": "O-matsuri de kingyo o nihiki moraimashita.",
+          "english": "I got two goldfish at the festival.",
+          "note": "Uses the on'yomi 'gyo' in 金魚 (kingyo = goldfish)."
+        }
+      ]
+    },
+    {
+      "rank": 103,
+      "kanji": "耳",
+      "meanings": [
+        "ear"
+      ],
+      "onyomi": [
+        "ジ"
+      ],
+      "kunyomi": [
+        "みみ"
+      ],
+      "strokes": 6,
+      "category": "People & Family",
+      "easy_explanation": "Originally a drawing of a human ear! Use kun'yomi みみ (mimi) in everyday N5 Japanese for 'ear,' and on'yomi ジ (ji) in medical/compound terms like 耳鼻科 (じびか, ENT clinic).",
+      "common_vocabulary": [
+        {
+          "word": "耳",
+          "reading": "みみ",
+          "romaji": "mimi",
+          "meaning": "ear"
+        },
+        {
+          "word": "耳鼻科",
+          "reading": "じびか",
+          "romaji": "jibika",
+          "meaning": "ear, nose, and throat clinic"
+        },
+        {
+          "word": "初耳",
+          "reading": "はつみみ",
+          "romaji": "hatsumimi",
+          "meaning": "first time hearing something"
+        }
+      ],
+      "example_sentences": [
+        {
+          "japanese": "うさぎは耳がとても長いです。",
+          "furigana": "うさぎは耳(みみ)がとても長(なが)いです。",
+          "romaji": "Usagi wa mimi ga totemo nagai desu.",
+          "english": "Rabbits have very long ears.",
+          "note": "Standalone 耳 is pronounced with its kun'yomi 'mimi'."
+        },
+        {
+          "japanese": "昨日から少し耳が痛いです。",
+          "furigana": "昨日(きのう)から少(すこ)し耳(みみ)が痛(いた)いです。",
+          "romaji": "Kinou kara sukoshi mimi ga itai desu.",
+          "english": "My ear has hurt a little since yesterday.",
+          "note": "Uses the kun'yomi 'mimi' in an everyday health expression."
+        }
+      ]
+    }
+  ]
+}

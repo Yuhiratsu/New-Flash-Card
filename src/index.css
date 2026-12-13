@@ -130,6 +130,102 @@ rt {
   line-height: 1.2;
 }
 
+/* Quiz Menu Reveal & Hero Click Animations */
+@keyframes quizHeroPulseRing {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+@keyframes quizMascotJump {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-11px) scale(1.07) rotate(-3deg);
+  }
+  60% {
+    transform: translateY(3px) scale(0.97) rotate(2deg);
+  }
+  82% {
+    transform: translateY(-4px) scale(1.02) rotate(-1deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes quizSparkleBurst {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.2) rotate(-25deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.18) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.65) rotate(35deg);
+  }
+}
+
+@keyframes quizMenuUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes quizCardSpringIn {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.76) rotate(-2.2deg);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.04) rotate(0.8deg);
+  }
+  84% {
+    opacity: 1;
+    transform: translateY(2px) scale(0.99) rotate(-0.3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.quiz-hero-ring {
+  animation: quizHeroPulseRing 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.quiz-mascot-jump {
+  animation: quizMascotJump 620ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.quiz-sparkle-pop {
+  animation: quizSparkleBurst 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.quiz-menu-unfold {
+  animation: quizMenuUnfold 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.quiz-card-spring {
+  opacity: 0;
+  animation: quizCardSpringIn 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-inner {
     transition: none;
@@ -138,7 +234,14 @@ rt {
   .shoji-panel-forward,
   .shoji-panel-backward,
   .shoji-edge-forward,
-  .shoji-edge-backward {
+  .shoji-edge-backward,
+  .quiz-hero-ring,
+  .quiz-mascot-jump,
+  .quiz-sparkle-pop,
+  .quiz-menu-unfold,
+  .quiz-card-spring {
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

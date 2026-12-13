@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { Flashcard } from '../types/flashcard';
+import { isCardLevelUnlocked, UnlockedLevelsMap } from '../utils/levelProgress';
 
 interface CardModalProps {
   isOpen: boolean;
   editingCard: Flashcard | null;
   decks: string[];
   defaultLevel?: string;
+  unlockedLevels: UnlockedLevelsMap;
   onClose: () => void;
   onSave: (card: Flashcard) => void;
 }
@@ -26,6 +28,7 @@ export const CardModal: React.FC<CardModalProps> = ({
   editingCard,
   decks,
   defaultLevel = 'JLPT N5',
+  unlockedLevels,
   onClose,
   onSave,
 }) => {
@@ -46,7 +49,11 @@ export const CardModal: React.FC<CardModalProps> = ({
       setRomaji(editingCard.romaji);
       setMeaning(editingCard.meaning);
       setDeck(editingCard.deck);
-      setLevel(editingCard.level);
+      setLevel(
+        isCardLevelUnlocked(editingCard.level, unlockedLevels)
+          ? editingCard.level
+          : 'JLPT N5'
+      );
       setMnemonic(editingCard.mnemonic);
       setExampleJp(editingCard.example.japanese);
       setExampleId(editingCard.example.indonesian);
@@ -56,12 +63,16 @@ export const CardModal: React.FC<CardModalProps> = ({
       setRomaji('');
       setMeaning('');
       setDeck(decks[0] || 'Kata Sehari-hari');
-      setLevel(defaultLevel || 'JLPT N5');
+      setLevel(
+        defaultLevel && isCardLevelUnlocked(defaultLevel, unlockedLevels)
+          ? defaultLevel
+          : 'JLPT N5'
+      );
       setMnemonic('');
       setExampleJp('');
       setExampleId('');
     }
-  }, [editingCard, isOpen, decks, defaultLevel]);
+  }, [editingCard, isOpen, decks, defaultLevel, unlockedLevels]);
 
   if (!isOpen) return null;
 
@@ -213,11 +224,14 @@ export const CardModal: React.FC<CardModalProps> = ({
                 {!LEVEL_OPTIONS.includes(level) && level && (
                   <option value={level}>{level}</option>
                 )}
-                {LEVEL_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
+                {LEVEL_OPTIONS.map((opt) => {
+                  const locked = !isCardLevelUnlocked(opt, unlockedLevels);
+                  return (
+                    <option key={opt} value={opt} disabled={locked}>
+                      {opt}
+                    </option>
+                  );
+                })}
               </select>
             </div>
           </div>

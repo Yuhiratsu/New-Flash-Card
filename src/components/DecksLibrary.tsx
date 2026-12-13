@@ -11,16 +11,25 @@ import {
   Heart,
   Plus,
   X,
+  Lock,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { Flashcard, JlptLevel, KanjiItem, MasteryStatus } from '../types/flashcard';
 import { JAPANESE_GRAMMAR_LIST } from '../data/grammarData';
+import {
+  N5_PARTICLE_OVERVIEW,
+  N5_PARTICLE_PRACTICE,
+} from '../data/particleN5Data';
 import { JLPT_KANJI_LIST } from '../data/kanjiData';
 import { speakJapanese } from '../utils/speech';
+import { isCardLevelUnlocked, UnlockedLevelsMap } from '../utils/levelProgress';
 
 interface DecksLibraryProps {
   cards: Flashcard[];
   customKanji: KanjiItem[];
   decks: string[];
+  unlockedLevels: UnlockedLevelsMap;
   slowAudio: boolean;
   onAddCard: (defaultLevel?: string) => void;
   onEditCard: (card: Flashcard) => void;
@@ -79,6 +88,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   cards,
   customKanji,
   decks,
+  unlockedLevels,
   slowAudio,
   onAddCard,
   onEditCard,
@@ -96,7 +106,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   // Kosakata state
   const [query, setQuery] = useState('');
   const [deckFilter, setDeckFilter] = useState('Semua');
-  const [vocabLevelFilter, setVocabLevelFilter] = useState<LevelFilter>('Semua');
+  const [vocabLevelFilter, setVocabLevelFilter] = useState<LevelFilter>('N5');
   const [statusFilter, setStatusFilter] = useState<'all' | 'favorites' | MasteryStatus>('all');
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -115,9 +125,17 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   const [newKanjiExampleReading, setNewKanjiExampleReading] = useState('');
   const [newKanjiExampleMeaning, setNewKanjiExampleMeaning] = useState('');
 
-  // Tata Bahasa state
+  // Tata Bahasa & Partikel state
   const [grammarFilter, setGrammarFilter] = useState<GrammarFilter>('Semua');
   const [grammarQuery, setGrammarQuery] = useState('');
+  const [activeSubPointByChapter, setActiveSubPointByChapter] = useState<
+    Record<string, string>
+  >({});
+  const [showParticleOverview, setShowParticleOverview] = useState(false);
+  const [showParticlePractice, setShowParticlePractice] = useState(false);
+  const [practiceAnswers, setPracticeAnswers] = useState<Record<number, string>>(
+    {}
+  );
 
   const grammarCountsByLevel = useMemo(() => {
     const counts: Record<JlptLevel, number> = {
@@ -137,12 +155,22 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
     return GRAMMAR_LEVELS.find((g) => g.level === section) ?? null;
   }, [section]);
 
+  const unlockedCards = useMemo(() => {
+    return cards.filter((card) => isCardLevelUnlocked(card.level, unlockedLevels));
+  }, [cards, unlockedLevels]);
+
+  const activeVocabLevelFilter: LevelFilter =
+    vocabLevelFilter === 'Semua' || unlockedLevels[vocabLevelFilter]
+      ? vocabLevelFilter
+      : 'N5';
+
   const filteredCards = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return cards.filter((card) => {
+    return unlockedCards.filter((card) => {
       const matchesDeck = deckFilter === 'Semua' || card.deck === deckFilter;
       const matchesLevel =
-        vocabLevelFilter === 'Semua' || matchesJlptLevel(card.level, vocabLevelFilter);
+        activeVocabLevelFilter === 'Semua' ||
+        matchesJlptLevel(card.level, activeVocabLevelFilter);
       const matchesStatus =
         statusFilter === 'all' ||
         (statusFilter === 'favorites' ? Boolean(card.favorite) : card.mastery === statusFilter);
@@ -155,7 +183,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         card.deck.toLowerCase().includes(q);
       return matchesDeck && matchesLevel && matchesStatus && matchesQuery;
     });
-  }, [cards, deckFilter, vocabLevelFilter, statusFilter, query]);
+  }, [unlockedCards, deckFilter, activeVocabLevelFilter, statusFilter, query]);
 
   const allKanjiNotes = useMemo(() => {
     const customSet = new Set(
@@ -167,13 +195,17 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         (k) => !customSet.has(`${k.level}:${k.kanji}`)
       ).map((k) => ({ ...k, isCustom: false })),
     ];
-    return merged;
-  }, [customKanji]);
+    return merged.filter((k) => unlockedLevels[k.level]);
+  }, [customKanji, unlockedLevels]);
+
+  const activeKanjiLevelFilter: JlptLevel = unlockedLevels[kanjiLevelFilter]
+    ? kanjiLevelFilter
+    : 'N5';
 
   const filteredKanjiNotes = useMemo(() => {
     const q = kanjiQuery.trim().toLowerCase();
     return allKanjiNotes.filter((item) => {
-      const matchesLevel = item.level === kanjiLevelFilter;
+      const matchesLevel = item.level === activeKanjiLevelFilter;
       const matchesQuery =
         !q ||
         item.kanji.includes(q) ||
@@ -183,11 +215,11 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         item.exampleWord.includes(q);
       return matchesLevel && matchesQuery;
     });
-  }, [allKanjiNotes, kanjiLevelFilter, kanjiQuery]);
+  }, [allKanjiNotes, activeKanjiLevelFilter, kanjiQuery]);
 
   const handleOpenKanjiModal = () => {
     setNewKanjiChar('');
-    setNewKanjiLevel(kanjiLevelFilter);
+    setNewKanjiLevel(activeKanjiLevelFilter);
     setNewKanjiMeaning('');
     setNewKanjiOnyomi('');
     setNewKanjiKunyomi('');
@@ -236,17 +268,36 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
       const matchesLevel = item.level === section;
       const matchesCategory =
         grammarFilter === 'Semua' || item.category === grammarFilter;
+      const matchesSubPoints = Boolean(
+        item.subPoints?.some(
+          (sp) =>
+            sp.code.toLowerCase().includes(q) ||
+            sp.title.toLowerCase().includes(q) ||
+            sp.explanation.toLowerCase().includes(q) ||
+            sp.pattern.toLowerCase().includes(q) ||
+            sp.newExamples.some(
+              (ex) =>
+                ex.japanese.includes(q) ||
+                ex.indonesian.toLowerCase().includes(q) ||
+                ex.romaji.toLowerCase().includes(q)
+            )
+        )
+      );
       const matchesQuery =
         !q ||
         item.title.toLowerCase().includes(q) ||
         item.summary.toLowerCase().includes(q) ||
         item.explanation.toLowerCase().includes(q) ||
-        item.pattern.toLowerCase().includes(q);
+        item.pattern.toLowerCase().includes(q) ||
+        matchesSubPoints;
       return matchesLevel && matchesCategory && matchesQuery;
     });
   }, [section, grammarFilter, grammarQuery]);
 
   const handleSelectSection = (next: NotebookSection) => {
+    if (next !== 'vocab' && next !== 'kanji' && !unlockedLevels[next]) {
+      return;
+    }
     setSection(next);
     setGrammarQuery('');
     setGrammarFilter('Semua');
@@ -338,17 +389,17 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
           <div>
             <h2 className="text-lg font-bold text-[#333740]">
               {section === 'kanji'
-                ? 'Catatan Kanji JLPT N5–N1'
+                ? `Catatan Kanji JLPT ${activeKanjiLevelFilter}`
                 : activeGrammarMeta
                   ? activeGrammarMeta.label
                   : 'Daftar Kosakata'}
             </h2>
             <p className="text-xs text-[#7B828E] mt-0.5">
               {section === 'kanji'
-                ? 'Ringkasan kanji N5–N1 yang juga digunakan sebagai bahan soal Kuis Kanji'
+                ? 'Ringkasan kanji yang juga digunakan sebagai bahan soal Kuis Kanji'
                 : activeGrammarMeta
                   ? activeGrammarMeta.description
-                  : 'Cari kosakata berdasarkan dek atau level JLPT N5–N1 sebagai sumber Kuis Kosakata'}
+                  : 'Cari kosakata berdasarkan dek atau level JLPT sebagai sumber Kuis Kosakata'}
             </p>
           </div>
         </div>
@@ -366,7 +417,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 : 'text-[#7B828E] hover:text-[#333740]'
             }`}
           >
-            Kosakata ({cards.length})
+            Kosakata ({unlockedCards.length})
           </button>
 
           <button
@@ -378,23 +429,31 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 : 'text-[#7B828E] hover:text-[#333740]'
             }`}
           >
-            Kanji N5–N1 ({allKanjiNotes.length})
+            Kanji ({allKanjiNotes.length})
           </button>
 
           {GRAMMAR_LEVELS.map(({ level, label }) => {
+            const isLocked = !unlockedLevels[level];
             const isSelected = section === level;
             return (
               <button
                 key={level}
                 type="button"
+                disabled={isLocked}
                 onClick={() => handleSelectSection(level)}
-                className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
-                  isSelected
-                    ? 'bg-[#1C9FAF] text-white'
-                    : 'text-[#7B828E] hover:text-[#333740]'
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
+                  isLocked
+                    ? 'text-[#A0A7B3] cursor-not-allowed opacity-70'
+                    : isSelected
+                      ? 'bg-[#1C9FAF] text-white'
+                      : 'text-[#7B828E] hover:text-[#333740]'
                 }`}
               >
-                {label} ({grammarCountsByLevel[level]})
+                {isLocked && <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />}
+                <span>
+                  {label}
+                  {!isLocked ? ` (${grammarCountsByLevel[level]})` : ''}
+                </span>
               </button>
             );
           })}
@@ -426,8 +485,8 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     type="button"
                     onClick={() =>
                       onAddCard(
-                        vocabLevelFilter !== 'Semua'
-                          ? `JLPT ${vocabLevelFilter}`
+                        activeVocabLevelFilter !== 'Semua'
+                          ? `JLPT ${activeVocabLevelFilter}`
                           : 'JLPT N5'
                       )
                     }
@@ -477,20 +536,32 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#ECEEF2]">
                 <div className="flex items-center gap-1 p-1 rounded bg-[#F3F6F8] overflow-x-auto">
                   {(['Semua', 'N5', 'N4', 'N3', 'N2', 'N1'] as LevelFilter[]).map(
-                    (lvl) => (
-                      <button
-                        key={lvl}
-                        type="button"
-                        onClick={() => setVocabLevelFilter(lvl)}
-                        className={`px-3 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
-                          vocabLevelFilter === lvl
-                            ? 'bg-[#F4B41A] text-white'
-                            : 'text-[#7B828E] hover:text-[#333740]'
-                        }`}
-                      >
-                        {lvl === 'Semua' ? 'Semua Level' : `JLPT ${lvl}`}
-                      </button>
-                    )
+                    (lvl) => {
+                      const isLocked = lvl !== 'Semua' && !unlockedLevels[lvl];
+                      const isSelected = activeVocabLevelFilter === lvl;
+                      return (
+                        <button
+                          key={lvl}
+                          type="button"
+                          disabled={isLocked}
+                          onClick={() => {
+                            if (!isLocked) setVocabLevelFilter(lvl);
+                          }}
+                          className={`inline-flex items-center gap-1 px-3 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
+                            isLocked
+                              ? 'text-[#A0A7B3] cursor-not-allowed opacity-70'
+                              : isSelected
+                                ? 'bg-[#F4B41A] text-white'
+                                : 'text-[#7B828E] hover:text-[#333740]'
+                          }`}
+                        >
+                          {isLocked && (
+                            <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          )}
+                          <span>{lvl === 'Semua' ? 'Semua Level' : `JLPT ${lvl}`}</span>
+                        </button>
+                      );
+                    }
                   )}
                 </div>
 
@@ -671,20 +742,32 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
           <div className="space-y-5">
             <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1 p-1 rounded bg-[#F3F6F8]">
-                {(['N5', 'N4', 'N3', 'N2', 'N1'] as JlptLevel[]).map((lvl) => (
-                  <button
-                    key={lvl}
-                    type="button"
-                    onClick={() => setKanjiLevelFilter(lvl)}
-                    className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors ${
-                      kanjiLevelFilter === lvl
-                        ? 'bg-[#F4B41A] text-white'
-                        : 'text-[#7B828E] hover:text-[#333740]'
-                    }`}
-                  >
-                    JLPT {lvl}
-                  </button>
-                ))}
+                {(['N5', 'N4', 'N3', 'N2', 'N1'] as JlptLevel[]).map((lvl) => {
+                  const isLocked = !unlockedLevels[lvl];
+                  const isSelected = activeKanjiLevelFilter === lvl;
+                  return (
+                    <button
+                      key={lvl}
+                      type="button"
+                      disabled={isLocked}
+                      onClick={() => {
+                        if (!isLocked) setKanjiLevelFilter(lvl);
+                      }}
+                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded text-xs font-semibold transition-colors ${
+                        isLocked
+                          ? 'text-[#A0A7B3] cursor-not-allowed opacity-70'
+                          : isSelected
+                            ? 'bg-[#F4B41A] text-white'
+                            : 'text-[#7B828E] hover:text-[#333740]'
+                      }`}
+                    >
+                      {isLocked && (
+                        <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      )}
+                      <span>JLPT {lvl}</span>
+                    </button>
+                  );
+                })}
               </div>
 
               <div className="flex flex-wrap items-center gap-2 flex-1 lg:justify-end">
@@ -697,7 +780,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     type="text"
                     value={kanjiQuery}
                     onChange={(e) => setKanjiQuery(e.target.value)}
-                    placeholder={`Cari kanji ${kanjiLevelFilter}, arti, atau bacaan...`}
+                    placeholder={`Cari kanji ${activeKanjiLevelFilter}, arti, atau bacaan...`}
                     className="w-full pl-9 pr-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-xs text-[#333740] placeholder-[#7B828E] focus:outline-none focus:border-[#1C9FAF]"
                   />
                 </div>
@@ -815,6 +898,84 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
               </div>
             </div>
 
+            {/* Ringkasan Cepat & Perbandingan Penting Partikel N5 */}
+            {section === 'N5' && grammarFilter !== 'Pola Kalimat' && (
+              <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#333740]">
+                      Panduan Ringkas 14 Partikel N5 & Poin Perbandingan
+                    </h3>
+                    <p className="text-xs text-[#7B828E] mt-0.5">
+                      Ikhtisar fungsi utama setiap partikel dan perbedaan penting agar tidak tertukar.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowParticleOverview((v) => !v)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E5E8EC] text-xs font-semibold text-[#1C9FAF] hover:bg-[#F3F6F8] self-start sm:self-auto whitespace-nowrap"
+                  >
+                    <span>
+                      {showParticleOverview
+                        ? 'Tutup Panduan Ringkas'
+                        : 'Buka Panduan Ringkas'}
+                    </span>
+                    {showParticleOverview ? (
+                      <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+
+                {showParticleOverview && (
+                  <div className="pt-3 border-t border-[#ECEEF2] space-y-4">
+                    <p className="text-xs text-[#4A505C] leading-relaxed">
+                      {N5_PARTICLE_OVERVIEW.intro}
+                    </p>
+
+                    <div className="overflow-x-auto border border-[#ECEEF2]">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-[#FAFBFD] border-b border-[#ECEEF2] text-[#7B828E]">
+                          <tr>
+                            <th className="py-2 px-3 font-semibold w-12">No.</th>
+                            <th className="py-2 px-3 font-semibold w-44">Partikel</th>
+                            <th className="py-2 px-3 font-semibold">Fungsi Utama</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#F1F3F6] text-[#333740]">
+                          {N5_PARTICLE_OVERVIEW.quickTable.map((row) => (
+                            <tr key={row.nomor}>
+                              <td className="py-2 px-3 font-mono-num text-[#7B828E]">
+                                {row.nomor}
+                              </td>
+                              <td className="py-2 px-3 font-jp font-semibold text-[#1C9FAF]">
+                                {row.partikel}
+                              </td>
+                              <td className="py-2 px-3 text-[#4A505C] leading-relaxed">
+                                {row.fungsiUtama}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div className="p-3.5 rounded bg-[#FFFBF2] border border-[#F4B41A]/35 space-y-1.5">
+                      <p className="text-xs font-bold text-[#333740]">
+                        Poin Perbandingan Penting
+                      </p>
+                      <ul className="space-y-1 text-xs text-[#4A505C] list-disc pl-4 leading-relaxed">
+                        {N5_PARTICLE_OVERVIEW.comparisonTips.map((tip, i) => (
+                          <li key={i}>{tip}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
             {filteredGrammar.length === 0 ? (
               <div className="bg-white border border-[#E5E8EC] p-10 text-center">
                 <p className="text-sm font-semibold text-[#333740]">
@@ -825,75 +986,451 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                {filteredGrammar.map((point) => (
-                  <article
-                    key={point.id}
-                    className="bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between"
-                  >
-                    <div className="bg-[#F4B41A] text-white px-5 py-2 flex items-center justify-between text-xs font-semibold">
-                      <span>{point.category}</span>
-                      <span>JLPT {point.level}</span>
-                    </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+                {filteredGrammar.map((point) => {
+                  const hasSubPoints = Boolean(
+                    point.subPoints && point.subPoints.length > 0
+                  );
+                  const activeSubCode =
+                    activeSubPointByChapter[point.id] ??
+                    point.subPoints?.[0]?.code ??
+                    'ALL';
+                  const visibleSubPoints =
+                    hasSubPoints && point.subPoints
+                      ? activeSubCode === 'ALL'
+                        ? point.subPoints
+                        : point.subPoints.filter((sp) => sp.code === activeSubCode)
+                      : [];
 
-                    <div className="p-5 space-y-4">
-                      <div>
-                        <h3 className="text-base font-bold text-[#333740]">
-                          {point.title}
-                        </h3>
-                        <p className="text-xs font-mono-num text-[#1C9FAF] font-semibold mt-1">
-                          Pola: {point.pattern}
-                        </p>
-                        <p className="text-sm text-[#4A505C] mt-2 leading-relaxed">
-                          {point.explanation}
-                        </p>
+                  return (
+                    <article
+                      key={point.id}
+                      className={`bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between ${
+                        hasSubPoints && point.subPoints && point.subPoints.length >= 4
+                          ? 'lg:col-span-2'
+                          : ''
+                      }`}
+                    >
+                      <div className="bg-[#F4B41A] text-white px-5 py-2 flex items-center justify-between text-xs font-semibold">
+                        <span>
+                          {point.category}
+                          {point.chapterNumber
+                            ? ` · Bab ${point.chapterNumber}`
+                            : ''}
+                          {point.bookPages ? ` · Hal. ${point.bookPages}` : ''}
+                        </span>
+                        <span>JLPT {point.level}</span>
                       </div>
 
-                      {point.comparisonTip && (
-                        <div className="pt-3 border-t border-[#ECEEF2] text-xs text-[#4A505C] leading-relaxed">
-                          <strong className="text-[#333740]">Catatan perbedaan: </strong>
-                          {point.comparisonTip}
+                      <div className="p-5 space-y-4">
+                        <div>
+                          <h3 className="text-base font-bold text-[#333740]">
+                            {point.title}
+                          </h3>
+                          {!hasSubPoints && (
+                            <p className="text-xs font-mono-num text-[#1C9FAF] font-semibold mt-1">
+                              Pola: {point.pattern}
+                            </p>
+                          )}
+                          <p className="text-sm text-[#4A505C] mt-2 leading-relaxed">
+                            {point.explanation}
+                          </p>
                         </div>
-                      )}
 
-                      <div className="pt-3 border-t border-[#ECEEF2] space-y-3">
-                        <p className="text-xs font-semibold text-[#7B828E]">
-                          Contoh Penggunaan
-                        </p>
-                        {point.examples.map((ex, idx) => (
-                          <div
-                            key={idx}
-                            className="flex items-start justify-between gap-3 pb-2.5 border-b last:border-b-0 last:pb-0 border-[#F1F3F6]"
-                          >
-                            <div>
-                              <p className="font-jp text-sm font-semibold text-[#333740]">
-                                {ex.japanese}
-                              </p>
-                              <p className="text-[11px] text-[#7B828E] font-mono-num">
-                                {ex.romaji}
-                              </p>
-                              <p className="text-xs text-[#4A505C] mt-0.5">
-                                {ex.indonesian}
-                              </p>
+                        {point.comparisonTip && (
+                          <div className="pt-3 border-t border-[#ECEEF2] text-xs text-[#4A505C] leading-relaxed">
+                            <strong className="text-[#333740]">
+                              Catatan perbedaan:{' '}
+                            </strong>
+                            {point.comparisonTip}
+                          </div>
+                        )}
+
+                        {hasSubPoints && point.subPoints ? (
+                          <div className="pt-3 border-t border-[#ECEEF2] space-y-4">
+                            {/* Tab pemilih sub-poin A–H */}
+                            <div className="flex flex-wrap items-center gap-1 p-1 rounded bg-[#F3F6F8]">
+                              {point.subPoints.map((sp) => {
+                                const selected = activeSubCode === sp.code;
+                                return (
+                                  <button
+                                    key={sp.code}
+                                    type="button"
+                                    onClick={() =>
+                                      setActiveSubPointByChapter((prev) => ({
+                                        ...prev,
+                                        [point.id]: sp.code,
+                                      }))
+                                    }
+                                    className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
+                                      selected
+                                        ? 'bg-[#1C9FAF] text-white'
+                                        : 'text-[#7B828E] hover:text-[#333740]'
+                                    }`}
+                                  >
+                                    {sp.code}
+                                  </button>
+                                );
+                              })}
+                              {point.subPoints.length > 1 && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setActiveSubPointByChapter((prev) => ({
+                                      ...prev,
+                                      [point.id]: 'ALL',
+                                    }))
+                                  }
+                                  className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
+                                    activeSubCode === 'ALL'
+                                      ? 'bg-[#333740] text-white'
+                                      : 'text-[#7B828E] hover:text-[#333740]'
+                                  }`}
+                                >
+                                  Semua ({point.subPoints.length})
+                                </button>
+                              )}
                             </div>
 
-                            <button
-                              type="button"
-                              onClick={() =>
-                                speakJapanese(ex.reading || ex.japanese, slowAudio)
-                              }
-                              className="w-8 h-8 rounded-full bg-[#1C9FAF] hover:bg-[#178998] text-white flex items-center justify-center shrink-0"
-                              title="Dengarkan contoh kalimat"
-                              aria-label="Dengarkan contoh kalimat"
-                            >
-                              <Volume2 className="w-3.5 h-3.5" />
-                            </button>
+                            <div className="space-y-5">
+                              {visibleSubPoints.map((sp) => (
+                                <div
+                                  key={sp.code}
+                                  className="space-y-3 pb-4 border-b last:border-b-0 last:pb-0 border-[#ECEEF2]"
+                                >
+                                  <div>
+                                    <h4 className="text-sm font-bold text-[#333740]">
+                                      {sp.code}. {sp.title}
+                                    </h4>
+                                    <p className="text-xs font-mono-num text-[#1C9FAF] font-semibold mt-1">
+                                      Pola: {sp.pattern}
+                                    </p>
+                                    <p className="text-xs sm:text-sm text-[#4A505C] mt-1.5 leading-relaxed whitespace-pre-line">
+                                      {sp.explanation}
+                                    </p>
+                                  </div>
+
+                                  {/* Contoh kalimat dengan penjelasan penggunaan partikel */}
+                                  {sp.newExamples.length > 0 && (
+                                    <div className="space-y-2">
+                                      <p className="text-[11px] font-semibold text-[#1C9FAF]">
+                                        Contoh Penggunaan Mudah Dipahami
+                                      </p>
+                                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                        {sp.newExamples.map((ex, idx) => (
+                                          <div
+                                            key={idx}
+                                            className="p-3 rounded bg-[#FAFBFD] border border-[#ECEEF2] flex items-start justify-between gap-2.5"
+                                          >
+                                            <div className="space-y-1 min-w-0">
+                                              <p className="font-jp text-sm font-semibold text-[#333740]">
+                                                {ex.japanese}
+                                              </p>
+                                              {ex.reading &&
+                                                ex.reading !== ex.japanese && (
+                                                  <p className="font-jp text-[11px] text-[#7B828E]">
+                                                    {ex.reading}
+                                                  </p>
+                                                )}
+                                              <p className="text-[11px] text-[#7B828E] font-mono-num">
+                                                {ex.romaji}
+                                              </p>
+                                              <p className="text-xs font-medium text-[#333740]">
+                                                {ex.indonesian}
+                                              </p>
+                                              {ex.note && (
+                                                <p className="text-[11px] text-[#4A505C] leading-relaxed pt-1 border-t border-[#ECEEF2]">
+                                                  {ex.note}
+                                                </p>
+                                              )}
+                                            </div>
+                                            <button
+                                              type="button"
+                                              onClick={() =>
+                                                speakJapanese(
+                                                  ex.reading || ex.japanese,
+                                                  slowAudio
+                                                )
+                                              }
+                                              className="w-8 h-8 rounded-full bg-[#1C9FAF] hover:bg-[#178998] text-white flex items-center justify-center shrink-0"
+                                              title="Dengarkan contoh kalimat"
+                                              aria-label="Dengarkan contoh kalimat"
+                                            >
+                                              <Volume2 className="w-3.5 h-3.5" />
+                                            </button>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
+                                  )}
+
+                                  {/* Contoh tambahan dari buku materi */}
+                                  {sp.pdfExamples.length > 0 && (
+                                    <div className="space-y-1.5">
+                                      <p className="text-[11px] font-semibold text-[#7B828E]">
+                                        Contoh Kalimat Tambahan
+                                      </p>
+                                      <div className="divide-y divide-[#F1F3F6] border border-[#ECEEF2] rounded">
+                                        {sp.pdfExamples.map((ex, idx) => (
+                                          <div
+                                            key={idx}
+                                            className="px-3 py-2 flex items-center justify-between gap-3"
+                                          >
+                                            <div className="min-w-0">
+                                              <p className="font-jp text-xs sm:text-sm font-semibold text-[#333740]">
+                                                {ex.japanese}
+                                              </p>
+                                              <p className="text-[11px] text-[#7B828E] font-mono-num">
+                                                {ex.romaji} — {ex.indonesian}
+                                              </p>
+                                            </div>
+                                            <button
+                                              type="button"
+                                              onClick={() =>
+                                                speakJapanese(
+                                                  ex.reading || ex.japanese,
+                                                  slowAudio
+                                                )
+                                              }
+                                              className="w-7 h-7 rounded-full bg-[#E8F7F9] hover:bg-[#1C9FAF] text-[#1C9FAF] hover:text-white flex items-center justify-center shrink-0 transition-colors"
+                                              title="Dengarkan contoh kalimat"
+                                              aria-label="Dengarkan contoh kalimat"
+                                            >
+                                              <Volume2 className="w-3.5 h-3.5" />
+                                            </button>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+
+                            {point.conjugationTable &&
+                              point.conjugationTable.length > 0 && (
+                                <div className="pt-3 border-t border-[#ECEEF2] space-y-2">
+                                  <p className="text-xs font-bold text-[#333740]">
+                                    Tabel Perubahan Bentuk dengan Partikel わ
+                                  </p>
+                                  <div className="overflow-x-auto border border-[#ECEEF2]">
+                                    <table className="w-full text-left text-xs">
+                                      <thead className="bg-[#FAFBFD] border-b border-[#ECEEF2] text-[#7B828E]">
+                                        <tr>
+                                          <th className="py-2 px-3 font-semibold">
+                                            Kategori
+                                          </th>
+                                          <th className="py-2 px-3 font-semibold">
+                                            Bentuk Sopan
+                                          </th>
+                                          <th className="py-2 px-3 font-semibold">
+                                            Bentuk + わ
+                                          </th>
+                                          <th className="py-2 px-3 font-semibold">
+                                            Romaji
+                                          </th>
+                                        </tr>
+                                      </thead>
+                                      <tbody className="divide-y divide-[#F1F3F6]">
+                                        {point.conjugationTable.map((row, rIdx) => (
+                                          <tr key={rIdx}>
+                                            <td className="py-2 px-3 text-[#4A505C]">
+                                              {row.kategori}
+                                            </td>
+                                            <td className="py-2 px-3 font-jp text-[#333740]">
+                                              {row.bentukSopan}
+                                            </td>
+                                            <td className="py-2 px-3 font-jp font-semibold text-[#1C9FAF]">
+                                              {row.bentukDenganWa}
+                                            </td>
+                                            <td className="py-2 px-3 font-mono-num text-[#7B828E]">
+                                              {row.romaji}
+                                            </td>
+                                          </tr>
+                                        ))}
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+                              )}
                           </div>
-                        ))}
+                        ) : (
+                          <div className="pt-3 border-t border-[#ECEEF2] space-y-3">
+                            <p className="text-xs font-semibold text-[#7B828E]">
+                              Contoh Penggunaan
+                            </p>
+                            {point.examples.map((ex, idx) => (
+                              <div
+                                key={idx}
+                                className="flex items-start justify-between gap-3 pb-2.5 border-b last:border-b-0 last:pb-0 border-[#F1F3F6]"
+                              >
+                                <div>
+                                  <p className="font-jp text-sm font-semibold text-[#333740]">
+                                    {ex.japanese}
+                                  </p>
+                                  <p className="text-[11px] text-[#7B828E] font-mono-num">
+                                    {ex.romaji}
+                                  </p>
+                                  <p className="text-xs text-[#4A505C] mt-0.5">
+                                    {ex.indonesian}
+                                  </p>
+                                  {ex.note && (
+                                    <p className="text-[11px] text-[#7B828E] mt-1">
+                                      {ex.note}
+                                    </p>
+                                  )}
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    speakJapanese(
+                                      ex.reading || ex.japanese,
+                                      slowAudio
+                                    )
+                                  }
+                                  className="w-8 h-8 rounded-full bg-[#1C9FAF] hover:bg-[#178998] text-white flex items-center justify-center shrink-0"
+                                  title="Dengarkan contoh kalimat"
+                                  aria-label="Dengarkan contoh kalimat"
+                                >
+                                  <Volume2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
-                    </div>
-                  </article>
-                ))}
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Latihan Mandiri Partikel N5 (7 Soal dari Materi Partikel) */}
+            {section === 'N5' && grammarFilter !== 'Pola Kalimat' && (
+              <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#333740]">
+                      Latihan Soal Partikel N5 ({N5_PARTICLE_PRACTICE.length} Soal)
+                    </h3>
+                    <p className="text-xs text-[#7B828E] mt-0.5">
+                      Uji pemahaman penggunaan partikel dengan pilihan jawaban dan pembahasan langsung.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowParticlePractice((v) => !v)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold self-start sm:self-auto whitespace-nowrap"
+                  >
+                    <span>
+                      {showParticlePractice
+                        ? 'Tutup Latihan Soal'
+                        : 'Kerjakan Latihan Soal'}
+                    </span>
+                    {showParticlePractice ? (
+                      <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+
+                {showParticlePractice && (
+                  <div className="pt-3 border-t border-[#ECEEF2] space-y-4">
+                    {N5_PARTICLE_PRACTICE.map((q) => {
+                      const picked = practiceAnswers[q.nomor];
+                      const isCorrect = picked === q.jawabanBenar;
+                      return (
+                        <div
+                          key={q.nomor}
+                          className="p-4 rounded border border-[#E5E8EC] bg-[#FAFBFD] space-y-3"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <p className="font-jp text-sm font-semibold text-[#333740]">
+                              <span className="font-mono-num text-[#1C9FAF] mr-2">
+                                {q.nomor}.
+                              </span>
+                              {q.soal}
+                            </p>
+                            {picked && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  speakJapanese(q.kalimatLengkap, slowAudio)
+                                }
+                                className="w-7 h-7 rounded-full bg-[#1C9FAF] hover:bg-[#178998] text-white flex items-center justify-center shrink-0"
+                                title="Dengarkan kalimat lengkap"
+                                aria-label="Dengarkan kalimat lengkap"
+                              >
+                                <Volume2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            {q.pilihan.map((opt) => {
+                              const selected = picked === opt;
+                              const rightOpt = opt === q.jawabanBenar;
+                              let btnStyle =
+                                'bg-white border-[#E5E8EC] text-[#333740] hover:border-[#1C9FAF]';
+                              if (picked) {
+                                if (rightOpt) {
+                                  btnStyle =
+                                    'bg-[#E8F7F9] border-[#1C9FAF] text-[#1C9FAF] font-bold';
+                                } else if (selected) {
+                                  btnStyle =
+                                    'bg-[#FDECEC] border-[#E84E40] text-[#E84E40] font-semibold';
+                                }
+                              }
+                              return (
+                                <button
+                                  key={opt}
+                                  type="button"
+                                  onClick={() =>
+                                    setPracticeAnswers((prev) => ({
+                                      ...prev,
+                                      [q.nomor]: opt,
+                                    }))
+                                  }
+                                  className={`px-3 py-2 rounded border text-xs font-jp text-left transition-colors ${btnStyle}`}
+                                >
+                                  {opt}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {picked && (
+                            <div className="pt-2 border-t border-[#ECEEF2] space-y-1 text-xs">
+                              <p
+                                className={`font-semibold ${
+                                  isCorrect ? 'text-[#1C9FAF]' : 'text-[#E84E40]'
+                                }`}
+                              >
+                                {isCorrect
+                                  ? 'Benar!'
+                                  : `Kurang tepat — Jawaban benar: ${q.jawabanBenar}`}
+                              </p>
+                              <p className="font-jp font-semibold text-[#333740]">
+                                {q.kalimatLengkap}{' '}
+                                <span className="font-normal font-mono-num text-[#7B828E]">
+                                  ({q.romaji})
+                                </span>
+                              </p>
+                              <p className="text-[#4A505C]">
+                                Arti: {q.terjemahan}
+                              </p>
+                              <p className="text-[#4A505C] leading-relaxed">
+                                {q.pembahasanIndonesia}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -950,7 +1487,11 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
                   >
                     {(['N5', 'N4', 'N3', 'N2', 'N1'] as JlptLevel[]).map((lvl) => (
-                      <option key={lvl} value={lvl}>
+                      <option
+                        key={lvl}
+                        value={lvl}
+                        disabled={!unlockedLevels[lvl]}
+                      >
                         JLPT {lvl}
                       </option>
                     ))}

@@ -1,0 +1,2387 @@
+{
+  "metadata": {
+    "judul": "Ringkasan Lengkap Materi Partikel Bahasa Jepang (助詞 / Joshi)",
+    "sumber_dokumen": "Materi Partikel.pdf (Halaman buku 54–81, total 14 halaman PDF)",
+    "bahasa_penjelasan": "Bahasa Indonesia",
+    "jumlah_bab_partikel": 14,
+    "cakupan_isi": [
+      "Ringkasan menyeluruh seluruh materi 14 kelompok partikel dari PDF",
+      "Penjelasan detail setiap fungsi dan sub-poin (A–H) dalam bahasa Indonesia yang mudah dipahami",
+      "Catatan perbedaan partikel, pola perubahan kalimat, dan kesalahan umum yang harus dihindari",
+      "Ringkasan contoh kalimat dari PDF lengkap dengan romaji dan terjemahan",
+      "Contoh kalimat baru (tambahan) untuk setiap sub-poin partikel beserta penjelasan penggunaannya",
+      "Pembahasan lengkap 7 soal latihan (助詞 練習問題) dari halaman terakhir PDF"
+    ]
+  },
+  "ringkasan_umum": {
+    "pengantar": "Partikel (助詞 / joshi) dalam bahasa Jepang adalah kata bantu pendek yang diletakkan di belakang kata benda, kata kerja, atau di akhir kalimat untuk menunjukkan peran kata tersebut dalam kalimat—misalnya siapa subjeknya, apa objeknya, di mana kejadian berlangsung, alat apa yang dipakai, hingga nuansa perasaan pembicara. Di PDF ini dibahas 14 materi partikel dasar hingga menengah awal yang sangat penting untuk membentuk kalimat bahasa Jepang yang alami dan tepat.",
+    "tabel_ringkasan_cepat": [
+      {
+        "nomor": 1,
+        "partikel": "が (ga)",
+        "fungsi_utama": "Penanda subjek kata kerja & kata sifat, objek kata suka/ingin/bisa/paham, dan subjek dalam anak kalimat penjelas kata benda."
+      },
+      {
+        "nomor": 2,
+        "partikel": "は (wa)",
+        "fungsi_utama": "Penanda topik pembicaraan, mengedepankan objek sebagai topik, penekanan kalimat negatif, dan perbandingan/kontras dua hal."
+      },
+      {
+        "nomor": 3,
+        "partikel": "を (o)",
+        "fungsi_utama": "Penanda objek langsung kata kerja, tempat yang dilewati/dilalui, kendaraan yang dituruni, dan tempat asal keberangkatan (keluar dari)."
+      },
+      {
+        "nomor": 4,
+        "partikel": "に (ni)",
+        "fungsi_utama": "Tempat keberadaan (います/あります), titik waktu spesifik, lawan arah tindakan, kata kerja khusus, arah tujuan, masuk tempat, frekuensi, dan tujuan pergi."
+      },
+      {
+        "nomor": 5,
+        "partikel": "で (de)",
+        "fungsi_utama": "Tempat terjadinya aktivitas, alat/cara, bahan pembuat, alat transportasi, batas jumlah/harga paket/total, dan sebab/alasan."
+      },
+      {
+        "nomor": 6,
+        "partikel": "も & か・も (mo / ka-mo)",
+        "fungsi_utama": "Menyatakan 'juga' atau 'keduanya' (menggantikan は/が/を), serta pola kata tanya + か (sesuatu/seseorang) dan kata tanya + も + negatif (tidak ada sama sekali)."
+      },
+      {
+        "nomor": 7,
+        "partikel": "に・で・へ・と・から + も",
+        "fungsi_utama": "Menambahkan makna 'juga' pada partikel に, で, へ, と, から tanpa menghapus partikel aslinya."
+      },
+      {
+        "nomor": 8,
+        "partikel": "に・で・へ・と・から + は",
+        "fungsi_utama": "Menambahkan は pada partikel に, で, へ, と, から untuk menandai topik, kontras, atau menegaskan kalimat negatif."
+      },
+      {
+        "nomor": 9,
+        "partikel": "から・まで (kara / made)",
+        "fungsi_utama": "Menyatakan titik awal tempat/waktu ('dari/sejak') dan titik akhir tempat/waktu ('sampai/hingga')."
+      },
+      {
+        "nomor": 10,
+        "partikel": "と (to)",
+        "fungsi_utama": "Menghubungkan kata benda secara lengkap ('dan'), teman melakukan aktivitas ('bersama'), dan lawan interaksi (bertemu, berbicara, menikah)."
+      },
+      {
+        "nomor": 11,
+        "partikel": "や・など (ya / nado)",
+        "fungsi_utama": "Menyebutkan beberapa contoh benda saja dari banyak hal yang ada ('...dan... dan lain-lain')."
+      },
+      {
+        "nomor": 12,
+        "partikel": "か (ka)",
+        "fungsi_utama": "Menyatakan pilihan ('atau'), kata tidak tentu (sesuatu/suatu tempat/seseorang), dan ketidakpastian ('tidak tahu apakah... / kapan / siapa...')."
+      },
+      {
+        "nomor": 13,
+        "partikel": "ね・よ (ne / yo)",
+        "fungsi_utama": "Partikel akhir kalimat: ね untuk meminta persetujuan/konfirmasi ('...ya/kan?'), よ untuk memberi tahu informasi baru/menegaskan ('...lho!')."
+      },
+      {
+        "nomor": 14,
+        "partikel": "わ (wa)",
+        "fungsi_utama": "Partikel akhir kalimat bernuansa lembut/feminin yang biasa dipakai perempuan saat berbicara santai dengan teman atau keluarga."
+      }
+    ],
+    "poin_perbandingan_penting": [
+      "に vs で untuk tempat: Gunakan に untuk keberadaan statis (います/あります) atau menetap (すんでいます). Gunakan で untuk tempat terjadinya aktivitas/aksi (食べます, べんきょうします, はたらきます).",
+      "も menggantikan は/が/を, tetapi menempel di belakang に/で/へ/と/から (menjadi にも, でも, へも, とも, からも).",
+      "と vs や〜など: Gunakan と jika menyebutkan semua benda secara lengkap; gunakan や (dan など) jika hanya menyebutkan sebagian contoh dari banyak hal.",
+      "で pada jumlah: Dipakai untuk paket/gabungan jumlah (3さつで500円, みんなで130人), tetapi TIDAK dipakai untuk hitungan satuan tunggal '1' (1こ100円, bukan 1こで100円).",
+      "いっしょに tidak boleh dipakai bersama kata kerja あいます (bertemu): Cukup '[Orang] と あいます' atau '[Orang] に あいます'."
+    ]
+  },
+  "daftar_partikel": [
+    {
+      "nomor": 1,
+      "partikel": "が",
+      "romaji": "ga",
+      "halaman_buku": "54–55",
+      "halaman_pdf": 1,
+      "ringkasan_singkat": "Partikel が menandai subjek utama dari kata kerja atau kata sifat, menandai objek perasaan/kemampuan (suka, benci, ingin, bisa, paham), serta menggantikan は di dalam anak kalimat yang menjelaskan kata benda.",
+      "penggunaan": [
+        {
+          "kode": "1-A",
+          "judul": "Penanda Subjek pada Kalimat Kata Kerja",
+          "pola": "[Orang / Benda pelaku] + が + [Kata Kerja]",
+          "penjelasan_indonesia": "Partikel が sering dipakai setelah pelaku (subjek) yang melakukan suatu aksi atau mengalami suatu peristiwa, seperti hujan turun, teman datang, atau keberadaan makhluk hidup/benda (います/あります). Ini sangat umum saat menyebutkan informasi baru atau kejadian yang baru saja/sedang terjadi.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "あした友だちがうちに来ます。",
+              "romaji": "Ashita tomodachi ga uchi ni kimasu.",
+              "terjemahan": "Besok teman akan datang ke rumah saya."
+            },
+            {
+              "jepang": "けさ雨がふりました。",
+              "romaji": "Kesa ame ga furimashita.",
+              "terjemahan": "Tadi pagi hujan turun."
+            },
+            {
+              "jepang": "あそこにいぬがいます。",
+              "romaji": "Asoko ni inu ga imasu.",
+              "terjemahan": "Di sana ada seekor anjing."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "さっき新しいメールが届きました。",
+              "hiragana": "さっき あたらしい メール が とどきました。",
+              "romaji": "Sakki atarashii meeru ga todokimashita.",
+              "terjemahan": "Barusan ada email baru yang masuk.",
+              "penjelasan_partikel": "が menandai '新しいメール' (email baru) sebagai subjek yang mengalami kejadian '届きました' (tiba/masuk)."
+            },
+            {
+              "jepang": "今、外で鳥が鳴いています。",
+              "hiragana": "いま、そと で とり が ないています。",
+              "romaji": "Ima, soto de tori ga naite imasu.",
+              "terjemahan": "Sekarang, burung sedang berkicau di luar.",
+              "penjelasan_partikel": "が menandai '鳥' (burung) sebagai pelaku kata kerja '鳴いています' (sedang berkicau)."
+            }
+          ]
+        },
+        {
+          "kode": "1-B",
+          "judul": "Penanda Subjek pada Kalimat Kata Sifat",
+          "pola": "([Topik] は) + [Kata Benda] + が + [Kata Sifat]",
+          "penjelasan_indonesia": "Pada kalimat yang menggambarkan sifat atau keadaan suatu benda/aspek (menggunakan kata sifat-i maupun kata sifat-na), kata benda tepat sebelum kata sifat biasanya diberi partikel が. Pola '[Topik] は [Aspek] が [Sifat]' juga sangat sering dipakai untuk menjelaskan ciri khas seseorang atau suatu tempat (misalnya: badannya tinggi, keretanya praktis).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "空がくらいです。",
+              "romaji": "Sora ga kurai desu.",
+              "terjemahan": "Langitnya gelap."
+            },
+            {
+              "jepang": "公園の花がきれいです。",
+              "romaji": "Kouen no hana ga kirei desu.",
+              "terjemahan": "Bunga-bunga di taman indah."
+            },
+            {
+              "jepang": "山下さんはせが高いです。",
+              "romaji": "Yamashita-san wa se ga takai desu.",
+              "terjemahan": "Saudara Yamashita badannya tinggi."
+            },
+            {
+              "jepang": "東京はちかてつがべんりです。",
+              "romaji": "Toukyou wa chikatetsu ga benri desu.",
+              "terjemahan": "Di Tokyo, kereta bawah tanahnya praktis."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "この店のラーメンはスープがとてもおいしいです。",
+              "hiragana": "この みせ の ラーメン は スープ が とても おいしい です。",
+              "romaji": "Kono mise no raamen wa suupu ga totemo oishii desu.",
+              "terjemahan": "Ramen di kedai ini kuahnya sangat enak.",
+              "penjelasan_partikel": "が menandai 'スープ' (kuah) sebagai bagian spesifik yang dijelaskan oleh kata sifat 'おいしい' (enak)."
+            },
+            {
+              "jepang": "ジャカルタは交通が多いです。",
+              "hiragana": "ジャカルタ は こうつう が おおい です。",
+              "romaji": "Jakaruta wa koutsuu ga ooi desu.",
+              "terjemahan": "Di Jakarta, lalu lintasnya padat/banyak.",
+              "penjelasan_partikel": "が menandai '交通' (lalu lintas) sebelum kata sifat '多い' (banyak)."
+            }
+          ]
+        },
+        {
+          "kode": "1-C",
+          "judul": "Sebelum Kata Suka, Tidak Suka, dan Ingin (すき・きらい・ほしい)",
+          "pola": "[Orang] は + [Benda/Hal] + が + すきです / きらいです / ほしいです",
+          "penjelasan_indonesia": "Dalam bahasa Indonesia kita biasa menganggap 'kopi' pada 'saya suka kopi' sebagai objek. Namun dalam bahasa Jepang, kata すき (suka), きらい (tidak suka/benci), dan ほしい (ingin memiliki benda) berstatus kata sifat sehingga hal yang disukai/dibenci/diinginkan HARUS ditandai dengan が, bukan を.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "兄はゴルフがすきです。",
+              "romaji": "Ani wa gorufu ga suki desu.",
+              "terjemahan": "Kakak laki-laki saya suka golf."
+            },
+            {
+              "jepang": "わたしはやさいがきらいです。",
+              "romaji": "Watashi wa yasai ga kirai desu.",
+              "terjemahan": "Saya tidak suka sayuran."
+            },
+            {
+              "jepang": "わたしは大きいいえがほしいです。",
+              "romaji": "Watashi wa ookii ie ga hoshii desu.",
+              "terjemahan": "Saya ingin rumah yang besar."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "妹は甘いケーキが大好きです。",
+              "hiragana": "いもうと は あまい ケーキ が だいすき です。",
+              "romaji": "Imouto wa amai keeki ga daisuki desu.",
+              "terjemahan": "Adik perempuan saya sangat suka kue yang manis.",
+              "penjelasan_partikel": "が wajib dipakai sebelum '大好き' (sangat suka) untuk menandai hal yang disukai."
+            },
+            {
+              "jepang": "わたしは新しいパソコンがほしいです。",
+              "hiragana": "わたし は あたらしい パソコン が ほしい です。",
+              "romaji": "Watashi wa atarashii pasokon ga hoshii desu.",
+              "terjemahan": "Saya ingin komputer/laptop baru.",
+              "penjelasan_partikel": "が wajib dipakai sebelum 'ほしい' (ingin) untuk menandai benda yang diinginkan."
+            }
+          ]
+        },
+        {
+          "kode": "1-D",
+          "judul": "Sebelum Kata Bisa dan Paham (できる・わかる)",
+          "pola": "[Orang] は + [Kemampuan / Hal] + が + できます / わかります",
+          "penjelasan_indonesia": "Kata kerja できます (bisa/mampu) dan わかります (mengerti/paham) juga menggunakan partikel が di depannya, bukan を. Hal ini berlaku untuk bahasa, keterampilan, maupun makna suatu kata atau kalimat.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "中山さんは中国語ができます。",
+              "romaji": "Nakayama-san wa chuugokugo ga dekimasu.",
+              "terjemahan": "Saudara Nakayama bisa bahasa Mandarin."
+            },
+            {
+              "jepang": "わたしはりょうりができません。",
+              "romaji": "Watashi wa ryouri ga dekimasen.",
+              "terjemahan": "Saya tidak bisa memasak."
+            },
+            {
+              "jepang": "このかんじのいみがわかりますか。",
+              "romaji": "Kono kanji no imi ga wakarimasu ka.",
+              "terjemahan": "Apakah kamu mengerti arti kanji ini?"
+            },
+            {
+              "jepang": "日本人の言うことがよくわかりません。",
+              "romaji": "Nihonjin no iu koto ga yoku wakarimasen.",
+              "terjemahan": "Saya kurang paham apa yang dikatakan orang Jepang."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "リナさんはピアノができます。",
+              "hiragana": "リナさん は ピアノ が できます。",
+              "romaji": "Rina-san wa piano ga dekimasu.",
+              "terjemahan": "Rina bisa bermain piano.",
+              "penjelasan_partikel": "が dipakai di depan 'できます' untuk menunjukkan keahlian yang dikuasai."
+            },
+            {
+              "jepang": "先生の説明がよくわかりました。",
+              "hiragana": "せんせい の せつめい が よく わかりました。",
+              "romaji": "Sensei no setsumei ga yoku wakarimashita.",
+              "terjemahan": "Saya mengerti dengan baik penjelasan guru.",
+              "penjelasan_partikel": "が dipakai di depan 'わかりました' untuk menandai hal yang dipahami."
+            }
+          ]
+        },
+        {
+          "kode": "1-E",
+          "judul": "Menggantikan は di Dalam Anak Kalimat Penjelas Kata Benda (Kalimat Modifikasi)",
+          "pola": "[Subjek anak kalimat] + が + [Kata Kerja bentuk biasa] + [Kata Benda]",
+          "penjelasan_indonesia": "Ketika sebuah kalimat utuh dipakai untuk menjelaskan kata benda (seperti 'foto yang diambil oleh saya' atau 'masakan yang dibuat ibu'), subjek di dalam anak kalimat tersebut TIDAK boleh memakai は, melainkan harus diganti menjadi が. Contoh perubahan: わたしはしゃしんをとりました → わたしがとったしゃしん.",
+          "catatan_penting": "Perubahan wajib: 《は》 → 《が》 di dalam klausa penjelas kata benda.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "これはわたしがとったしゃしんです。",
+              "romaji": "Kore wa watashi ga totta shashin desu.",
+              "terjemahan": "Ini adalah foto yang saya ambil."
+            },
+            {
+              "jepang": "母がつくるりょうりはおいしいです。",
+              "romaji": "Haha ga tsukuru ryouri wa oishii desu.",
+              "terjemahan": "Masakan yang dibuat ibu enak."
+            },
+            {
+              "jepang": "ゆみさんがすんでいるアパートは新しくてきれいです。",
+              "romaji": "Yumi-san ga sunde iru apaato wa atarashikute kirei desu.",
+              "terjemahan": "Apartemen tempat tinggal Yumi baru dan bersih/bagus."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "これは兄が買った本です。",
+              "hiragana": "これ は あに が かった ほん です。",
+              "romaji": "Kore wa ani ga katta hon desu.",
+              "terjemahan": "Ini adalah buku yang dibeli kakak laki-laki saya.",
+              "penjelasan_partikel": "Karena '兄が買った' menjelaskan kata benda '本', subjek '兄' menggunakan が, bukan は."
+            },
+            {
+              "jepang": "友達が教えてくれたレストランへ行きました。",
+              "hiragana": "ともだち が おしえて くれた レストラン へ いきました。",
+              "romaji": "Tomodachi ga oshiete kureta resutoran e ikimashita.",
+              "terjemahan": "Saya pergi ke restoran yang direkomendasikan/diberi tahu teman.",
+              "penjelasan_partikel": "が menandai '友達' sebagai subjek di dalam anak kalimat penjelas kata benda 'レストラン'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 2,
+      "partikel": "は",
+      "romaji": "wa (ditulis dengan huruf hiragana は)",
+      "halaman_buku": "56–57",
+      "halaman_pdf": 2,
+      "ringkasan_singkat": "Partikel は digunakan untuk menandai topik utama yang sedang dibicarakan, mengangkat objek menjadi topik, menegaskan bagian yang disangkal dalam kalimat negatif, serta membandingkan/mengontraskan dua hal.",
+      "penggunaan": [
+        {
+          "kode": "2-A",
+          "judul": "Penanda Topik Kalimat",
+          "pola": "[Topik] + は + [Penjelasan mengenai topik]",
+          "penjelasan_indonesia": "は diletakkan setelah kata yang menjadi topik (pokok pembicaraan), lalu bagian setelah は berfungsi menjelaskan topik tersebut. Dalam bahasa Indonesia, nuansanya mirip 'Adapun mengenai..., ...' atau 'Kalau soal..., ...'.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "わたしは学生です。わたしは大学でべんきょうしています。",
+              "romaji": "Watashi wa gakusei desu. Watashi wa daigaku de benkyou shite imasu.",
+              "terjemahan": "Saya mahasiswa. Saya belajar di universitas."
+            },
+            {
+              "jepang": "あの人は大山さんです。",
+              "romaji": "Ano hito wa Ooyama-san desu.",
+              "terjemahan": "Orang itu adalah Pak/Bu Ooyama."
+            },
+            {
+              "jepang": "大山さんは大学の先生です。",
+              "romaji": "Ooyama-san wa daigaku no sensei desu.",
+              "terjemahan": "Pak/Bu Ooyama adalah dosen universitas."
+            },
+            {
+              "jepang": "大山さんはえい語をおしえています。",
+              "romaji": "Ooyama-san wa eigo o oshiete imasu.",
+              "terjemahan": "Pak/Bu Ooyama mengajar bahasa Inggris."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "わたしはインドネシア人です。",
+              "hiragana": "わたし は インドネシアじん です。",
+              "romaji": "Watashi wa Indoneshia-jin desu.",
+              "terjemahan": "Saya adalah orang Indonesia.",
+              "penjelasan_partikel": "は menetapkan 'わたし' (saya) sebagai topik yang dijelaskan identitasnya."
+            },
+            {
+              "jepang": "この図書館は毎朝9時に開きます。",
+              "hiragana": "この としょかん は まいあさ 9じ に あきます。",
+              "romaji": "Kono toshokan wa maiasa kuji ni akimasu.",
+              "terjemahan": "Perpustakaan ini buka setiap pagi jam 9.",
+              "penjelasan_partikel": "は menjadikan 'この図書館' sebagai pokok pembicaraan yang diterangkan jadwal bukanya."
+            }
+          ]
+        },
+        {
+          "kode": "2-B",
+          "judul": "Mengubah Objek (を) Menjadi Topik Kalimat (は)",
+          "pola": "<〜を〜(し)ます> ⇒ <〜は〜(し)ます>",
+          "penjelasan_indonesia": "Suatu kata benda yang aslinya merupakan objek kata kerja (ditandai を) bisa dipindahkan ke depan dan partikel を diganti menjadi は agar kata tersebut menjadi fokus/topik pembicaraan. Contoh: '学校でべんきょうをします' (Saya belajar di sekolah) → 'べんきょうは学校でします' (Kalau belajar, saya melakukannya di sekolah).",
+          "catatan_penting": "Partikel 《を》 hilang dan diganti menjadi 《は》 (TIDAK boleh digabung menjadi をは).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "べんきょうは学校でします。",
+              "romaji": "Benkyou wa gakkou de shimasu.",
+              "terjemahan": "Kalau belajar, saya melakukannya di sekolah."
+            },
+            {
+              "jepang": "A「今日そうじをします。」 B「じゃあ、せんたくは?」 A「せんたくはあしたします。」",
+              "romaji": "A: Kyou souji o shimasu. B: Jaa, sentaku wa? A: Sentaku wa ashita shimasu.",
+              "terjemahan": "A: Hari ini saya bersih-bersih. B: Kalau mencuci baju? A: Mencuci baju akan saya lakukan besok."
+            },
+            {
+              "jepang": "ひらがなはぜんぶおぼえました。かんじはこれからべんきょうします。",
+              "romaji": "Hiragana wa zenbu oboemashita. Kanji wa kore kara benkyou shimasu.",
+              "terjemahan": "Hiragana sudah saya hafal semua. Kanji akan saya pelajari mulai sekarang."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "朝ごはんはいつも家で食べます。",
+              "hiragana": "あさごはん は いつも いえ で たべます。",
+              "romaji": "Asagohan wa itsumo ie de tabemasu.",
+              "terjemahan": "Kalau sarapan, saya selalu makan di rumah.",
+              "penjelasan_partikel": "Aslinya '朝ごはんを食べます', lalu '朝ごはん' dijadikan topik sehingga を diganti は."
+            },
+            {
+              "jepang": "宿題はもう終わりました。レポートは夜書きます。",
+              "hiragana": "しゅくだい は もう おわりました。レポート は よる かきます。",
+              "romaji": "Shukudai wa mou owarimashita. Repooto wa yoru kakimasu.",
+              "terjemahan": "PR sudah selesai. Kalau laporan, akan saya tulis nanti malam.",
+              "penjelasan_partikel": "レポート (yang aslinya objek 'レポートを書きます') diangkat menjadi topik dengan は."
+            }
+          ]
+        },
+        {
+          "kode": "2-C",
+          "judul": "Menandai Unsur yang Disangkal pada Kalimat Negatif",
+          "pola": "<〜が〜ない> / <〜を〜ない> ⇒ <〜は〜ない>",
+          "penjelasan_indonesia": "Dalam kalimat negatif (〜ません / 〜ではない), partikel が atau を sering diganti menjadi は. Penggantian ini memberi penegasan pada hal yang disangkal (sering menyiratkan 'kalau yang ini tidak, meski hal lain mungkin iya'). Contoh: 'にくを食べますか' → 'いいえ、にくは食べません'.",
+          "catatan_penting": "《が》 dan 《を》 diganti menjadi 《は》 pada kalimat negatif untuk menegaskan objek penyangkalan.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "「にくを食べますか。」「いいえ、にくは食べません。」",
+              "romaji": "'Niku o tabemasu ka.' 'Iie, niku wa tabemasen.'",
+              "terjemahan": "'Apakah kamu makan daging?' 'Tidak, saya tidak makan daging.'"
+            },
+            {
+              "jepang": "わたしは車はもっていません。",
+              "romaji": "Watashi wa kuruma wa motte imasen.",
+              "terjemahan": "Saya tidak punya mobil."
+            },
+            {
+              "jepang": "母はおんがくがすきです。でも、クラシックはすきではありません。",
+              "romaji": "Haha wa ongaku ga suki desu. Demo, kurashikku wa suki dewa arimasen.",
+              "terjemahan": "Ibu suka musik. Tetapi, beliau tidak suka musik klasik."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "お酒は飲みませんが、お茶はよく飲みます。",
+              "hiragana": "おさけ は のみません が、おちゃ は よく のみます。",
+              "romaji": "Osake wa nomimasen ga, ocha wa yoku nomimasu.",
+              "terjemahan": "Saya tidak minum alkohol, tetapi sering minum teh.",
+              "penjelasan_partikel": "を pada 'お酒を飲みます' diganti は karena kalimatnya negatif ('飲みません')."
+            },
+            {
+              "jepang": "辛い料理はあまり好きではありません。",
+              "hiragana": "からい りょうり は あまり すき では ありません。",
+              "romaji": "Karai ryouri wa amari suki dewa arimasen.",
+              "terjemahan": "Saya kurang begitu suka masakan pedas.",
+              "penjelasan_partikel": "が sebelum '好き' berubah menjadi は karena bentuknya negatif ('好きではありません')."
+            }
+          ]
+        },
+        {
+          "kode": "2-D",
+          "judul": "Membandingkan atau Mengontraskan Dua Hal (Kalimat Kontras)",
+          "pola": "X は 〜 が、Y は 〜",
+          "penjelasan_indonesia": "Ketika menggabungkan dua hal yang berlawanan atau berbeda dengan kata hubung が ('tetapi'), kedua hal yang dibandingkan (X dan Y) ditandai dengan partikel は. Contoh: 'バナナがすきです' + 'メロンがきらいです' → 'バナナはすきですが、メロンはきらいです'.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "兄はスキーは上手ですが、テニスは下手です。",
+              "romaji": "Ani wa sukii wa jouzu desu ga, tenisu wa heta desu.",
+              "terjemahan": "Kakak saya jago bermain ski, tetapi payah bermain tenis."
+            },
+            {
+              "jepang": "バナナはすきですが、メロンはきらいです。",
+              "romaji": "Banana wa suki desu ga, meron wa kirai desu.",
+              "terjemahan": "Saya suka pisang, tetapi tidak suka melon."
+            },
+            {
+              "jepang": "英語はわかりますが、中国語はわかりません。",
+              "romaji": "Eigo wa wakarimasu ga, chuugokugo wa wakarimasen.",
+              "terjemahan": "Saya mengerti bahasa Inggris, tetapi tidak mengerti bahasa Mandarin."
+            },
+            {
+              "jepang": "テニスはできますが、ゴルフはできません。",
+              "romaji": "Tenisu wa dekimasu ga, gorufu wa dekimasen.",
+              "terjemahan": "Saya bisa bermain tenis, tetapi tidak bisa bermain golf."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "コーヒーは好きですが、紅茶はあまり好きではありません。",
+              "hiragana": "コーヒー は すき です が、こうちゃ は あまり すき では ありません。",
+              "romaji": "Koohii wa suki desu ga, koucha wa amari suki dewa arimasen.",
+              "terjemahan": "Saya suka kopi, tetapi kurang suka teh hitam.",
+              "penjelasan_partikel": "は dipakai pada 'コーヒー' dan '紅茶' untuk mengontraskan dua minuman tersebut."
+            },
+            {
+              "jepang": "ひらがなは書けますが、漢字はまだ難しいです。",
+              "hiragana": "ひらがな は かけます が、かんじ は まだ むずかしい です。",
+              "romaji": "Hiragana wa kakemasu ga, kanji wa mada muzukashii desu.",
+              "terjemahan": "Hiragana bisa saya tulis, tetapi kanji masih sulit.",
+              "penjelasan_partikel": "は membandingkan kemampuan pada 'ひらがな' dengan kesulitan pada '漢字'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 3,
+      "partikel": "を",
+      "romaji": "o (ditulis dengan huruf hiragana を / wo)",
+      "halaman_buku": "58–59",
+      "halaman_pdf": 3,
+      "ringkasan_singkat": "Partikel を tidak hanya menandai objek langsung kata kerja, tetapi juga tempat yang dilalui saat bergerak, kendaraan yang dituruni (おります), serta tempat yang ditinggalkan/dikeluari (出ます).",
+      "penggunaan": [
+        {
+          "kode": "3-A",
+          "judul": "Penanda Objek Langsung Kata Kerja Transitif",
+          "pola": "[Objek] + を + 読みます / 食べます / 休みます / しっています / dll.",
+          "penjelasan_indonesia": "Fungsi paling dasar dari を adalah menandai benda, orang, atau hal yang dikenai langsung oleh tindakan kata kerja. Perhatikan bahwa dalam bahasa Jepang, 'libur/absen dari kantor/sekolah' juga memakai を (会社を休みます).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "毎あさパンとたまごを食べます。",
+              "romaji": "Maiasa pan to tamago o tabemasu.",
+              "terjemahan": "Setiap pagi saya makan roti dan telur."
+            },
+            {
+              "jepang": "キムさんは日本語の本をたくさん読みます。",
+              "romaji": "Kimu-san wa nihongo no hon o takusan yomimasu.",
+              "terjemahan": "Kim membaca banyak buku bahasa Jepang."
+            },
+            {
+              "jepang": "かぜをひいて会社を休みました。",
+              "romaji": "Kaze o hiite kaisha o yasumimashita.",
+              "terjemahan": "Saya masuk angin lalu libur (tidak masuk) kerja."
+            },
+            {
+              "jepang": "あの人をしっていますか。",
+              "romaji": "Ano hito o shitte imasu ka.",
+              "terjemahan": "Apakah kamu mengenal orang itu?"
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "毎晩寝る前に音楽を聴きます。",
+              "hiragana": "まいばん ねる まえ に おんがく を ききます。",
+              "romaji": "Maiban neru mae ni ongaku o kikimasu.",
+              "terjemahan": "Setiap malam sebelum tidur saya mendengarkan musik.",
+              "penjelasan_partikel": "を menandai '音楽' (musik) sebagai objek langsung dari kata kerja '聴きます' (mendengarkan)."
+            },
+            {
+              "jepang": "熱があったので、今日学校を休みました。",
+              "hiragana": "ねつ が あった ので、きょう がっこう を やすみました。",
+              "romaji": "Netsu ga atta node, kyou gakkou o yasumimashita.",
+              "terjemahan": "Karena demam, hari ini saya tidak masuk sekolah.",
+              "penjelasan_partikel": "を menandai '学校' sebagai objek dari kata kerja '休みます' (libur/absen dari)."
+            }
+          ]
+        },
+        {
+          "kode": "3-B",
+          "judul": "Penanda Tempat yang Dilalui / Dilewati Saat Bergerak",
+          "pola": "[Jalan / Tempat] + を + あるきます / わたります / さんぽします / はしります / とびます",
+          "penjelasan_indonesia": "Jika kata kerjanya berupa gerakan melintasi atau menyusuri suatu ruang—seperti berjalan (あるきます), menyeberang (わたります), berjalan-jalan santai (さんぽします), berlari (はしります), atau terbang (とびます)—tempat yang dilalui tersebut ditandai dengan を, BUKAN で.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "この道をあるいて学校へ行きます。",
+              "romaji": "Kono michi o aruite gakkou e ikimasu.",
+              "terjemahan": "Saya berjalan melewati jalan ini menuju sekolah."
+            },
+            {
+              "jepang": "あのはしをわたります。びょういんは左がわにあります。",
+              "romaji": "Ano hashi o watarimasu. Byouin wa hidarigawa ni arimasu.",
+              "terjemahan": "Seberangi jembatan itu. Rumah sakitnya ada di sebelah kiri."
+            },
+            {
+              "jepang": "いぬといっしょにこうえんをさんぽしました。",
+              "romaji": "Inu to issho ni kouen o sanpo shimashita.",
+              "terjemahan": "Saya jalan-jalan di taman bersama anjing."
+            },
+            {
+              "jepang": "とりになって空をとびたいです。",
+              "romaji": "Tori ni natte sora o tobitai desu.",
+              "terjemahan": "Saya ingin menjadi burung dan terbang di langit."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "毎朝川のそばの道を走ります。",
+              "hiragana": "まいあさ かわ の そば の みち を はしります。",
+              "romaji": "Maiasa kawa no soba no michi o hashirimasu.",
+              "terjemahan": "Setiap pagi saya berlari menyusuri jalan di dekat sungai.",
+              "penjelasan_partikel": "を dipakai setelah '道' karena merupakan rute yang dilalui saat berlari ('走ります')."
+            },
+            {
+              "jepang": "そこの交差点を渡ってください。",
+              "hiragana": "そこ の こうさてん を わたって ください。",
+              "romaji": "Soko no kousaten o watatte kudasai.",
+              "terjemahan": "Tolong seberangi persimpangan di situ.",
+              "penjelasan_partikel": "を menandai '交差点' (persimpangan) sebagai tempat yang diseberangi ('渡ります')."
+            }
+          ]
+        },
+        {
+          "kode": "3-C",
+          "judul": "Menandai Kendaraan yang Dituruni (おります)",
+          "pola": "[電車 / バス / 車 / dll.] + を + おります",
+          "penjelasan_indonesia": "Saat naik kendaraan digunakan partikel に (電車にのります), tetapi saat TURUN dari kendaraan digunakan partikel を (電車をおります). Bayangkan を sebagai gerak 'meninggalkan' kendaraan tersebut.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "新宿で電車をおります。",
+              "romaji": "Shinjuku de densha o orimasu.",
+              "terjemahan": "Turun dari kereta di Shinjuku."
+            },
+            {
+              "jepang": "ちかてつをおりて、バスにのります。",
+              "romaji": "Chikatetsu o orite, basu ni norimasu.",
+              "terjemahan": "Turun dari kereta bawah tanah, lalu naik bus."
+            },
+            {
+              "jepang": "バスをおりて、5分くらいあるきます。",
+              "romaji": "Basu o orite, gofun kurai arukimasu.",
+              "terjemahan": "Turun dari bus, lalu berjalan kaki sekitar 5 menit."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "次の駅で新幹線をおります。",
+              "hiragana": "つぎ の えき で しんかんせん を おります。",
+              "romaji": "Tsugi no eki de shinkansen o orimasu.",
+              "terjemahan": "Saya akan turun dari Shinkansen di stasiun berikutnya.",
+              "penjelasan_partikel": "を dipakai sebelum kata kerja 'おります' untuk menandai kendaraan yang dituruni."
+            },
+            {
+              "jepang": "ホテルの前でタクシーをおりました。",
+              "hiragana": "ホテル の まえ で タクシー を おりました。",
+              "romaji": "Hoteru no mae de takushii o orimashita.",
+              "terjemahan": "Saya turun dari taksi di depan hotel.",
+              "penjelasan_partikel": "を menandai 'タクシー' sebagai kendaraan tempat kita turun."
+            }
+          ]
+        },
+        {
+          "kode": "3-D",
+          "judul": "Menandai Tempat Asal yang Ditinggalkan / Keluar Dari (出ます)",
+          "pola": "[Tempat] + を + 出ます (でます)",
+          "penjelasan_indonesia": "Sebelum kata kerja 出ます (keluar dari / berangkat meninggalkan suatu tempat), gunakan partikel を. Lawan katanya adalah 入ります (masuk ke) yang memakai partikel に.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "毎あさ8時にいえを出ます。",
+              "romaji": "Maiasa hachiji ni ie o demasu.",
+              "terjemahan": "Setiap pagi jam 8 saya berangkat keluar dari rumah."
+            },
+            {
+              "jepang": "しごとがおわって、会社を出ました。",
+              "romaji": "Shigoto ga owatte, kaisha o demashita.",
+              "terjemahan": "Setelah pekerjaan selesai, saya keluar meninggalkan kantor."
+            },
+            {
+              "jepang": "トイレはこのへやを出て、左がわにあります。",
+              "romaji": "Toire wa kono heya o dete, hidarigawa ni arimasu.",
+              "terjemahan": "Toilet ada di sebelah kiri setelah keluar dari ruangan ini."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "会議が終わったら、すぐ会議室を出ました。",
+              "hiragana": "かいぎ が おわったら、すぐ かいぎしつ を でました。",
+              "romaji": "Kaigi ga owattara, sugu kaigishitsu o demashita.",
+              "terjemahan": "Setelah rapat selesai, saya langsung keluar dari ruang rapat.",
+              "penjelasan_partikel": "を dipakai sebelum '出ました' untuk menandai tempat yang ditinggalkan ('会議室')."
+            },
+            {
+              "jepang": "あしたは早いので、6時にホテルを出ます。",
+              "hiragana": "あした は はやい ので、6じ に ホテル を でます。",
+              "romaji": "Ashita wa hayai node, rokuji ni hoteru o demasu.",
+              "terjemahan": "Karena besok pagi sekali, saya berangkat keluar dari hotel jam 6.",
+              "penjelasan_partikel": "を menandai 'ホテル' sebagai tempat titik berangkat ('出ます')."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 4,
+      "partikel": "に",
+      "romaji": "ni",
+      "halaman_buku": "60–63 (Bagian 4-1 & 4-2)",
+      "halaman_pdf": "4–5",
+      "ringkasan_singkat": "Partikel に adalah salah satu partikel paling serbaguna: menandai tempat keberadaan, titik waktu spesifik, lawan arah tindakan, pasangan kata kerja khusus (bertemu/tinggal/naik/bekerja di/menulis di/duduk), arah tujuan, masuk ke tempat, frekuensi per periode waktu, serta tujuan saat pergi/datang/pulang.",
+      "penggunaan": [
+        {
+          "kode": "4-1-A",
+          "judul": "Penanda Tempat Keberadaan (います / あります)",
+          "pola": "[Tempat] + に + います / あります",
+          "penjelasan_indonesia": "Untuk menyatakan di mana orang, hewan, atau benda BERADA (tidak melakukan aksi, hanya eksis), gunakan partikel に setelah nama tempat. Ingat: います untuk makhluk hidup, あります untuk benda mati/tumbuhan/bangunan.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "駅の前にデパートがあります。",
+              "romaji": "Eki no mae ni depaato ga arimasu.",
+              "terjemahan": "Di depan stasiun ada department store."
+            },
+            {
+              "jepang": "わたしのかぞくは香港にいます。",
+              "romaji": "Watashi no kazoku wa Honkon ni imasu.",
+              "terjemahan": "Keluarga saya berada di Hong Kong."
+            },
+            {
+              "jepang": "会社は横浜にあります。",
+              "romaji": "Kaisha wa Yokohama ni arimasu.",
+              "terjemahan": "Perusahaan saya ada di Yokohama."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "机の上に辞書があります。",
+              "hiragana": "つくえ の うえ に じしょ が あります。",
+              "romaji": "Tsukue no ue ni jisho ga arimasu.",
+              "terjemahan": "Di atas meja ada kamus.",
+              "penjelasan_partikel": "に menandai lokasi keberadaan benda ('机の上') bersama kata kerja 'あります'."
+            },
+            {
+              "jepang": "先生は今、職員室にいます。",
+              "hiragana": "せんせい は いま、しょくいんしつ に います。",
+              "romaji": "Sensei wa ima, shokuinshitsu ni imasu.",
+              "terjemahan": "Guru sekarang berada di ruang guru.",
+              "penjelasan_partikel": "に menandai lokasi keberadaan orang ('職員室') bersama kata kerja 'います'."
+            }
+          ]
+        },
+        {
+          "kode": "4-1-B",
+          "judul": "Penanda Titik Waktu Spesifik",
+          "pola": "[〜時 / 〜日 / 〜月 / 〜年 / Hari] + に + 〜(し)ます",
+          "penjelasan_indonesia": "Partikel に diletakkan setelah keterangan waktu yang spesifik atau berangka/bernama hari (jam, tanggal, hari Senin–Minggu, bulan, tahun). Catatan: kata waktu relatif seperti 今日 (hari ini), あした (besok), 毎日 (setiap hari), きのう (kemarin) TIDAK memakai に.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "毎日6時にいえにかえります。",
+              "romaji": "Mainichi rokuji ni ie ni kaerimasu.",
+              "terjemahan": "Setiap hari saya pulang ke rumah jam 6."
+            },
+            {
+              "jepang": "ゆうべ12時にねました。",
+              "romaji": "Yuube juuniji ni nemashita.",
+              "terjemahan": "Tadi malam saya tidur jam 12."
+            },
+            {
+              "jepang": "日ようびにえいがを見に行きます。",
+              "romaji": "Nichiyoubi ni eiga o mi ni ikimasu.",
+              "terjemahan": "Hari Minggu saya akan pergi menonton film."
+            },
+            {
+              "jepang": "毎週金ようびにテストがあります。",
+              "romaji": "Maishuu kinyoubi ni tesuto ga arimasu.",
+              "terjemahan": "Setiap hari Jumat ada ujian."
+            },
+            {
+              "jepang": "来月の3日にあねが中国に行きます。",
+              "romaji": "Raigetsu no mikka ni ane ga Chuugoku ni ikimasu.",
+              "terjemahan": "Tanggal 3 bulan depan kakak perempuan saya pergi ke Tiongkok."
+            },
+            {
+              "jepang": "今年4月に日本へ来ました。",
+              "romaji": "Kotoshi shigatsu ni Nihon e kimashita.",
+              "terjemahan": "Bulan April tahun ini saya datang ke Jepang."
+            },
+            {
+              "jepang": "わたしは1975年に生まれました。",
+              "romaji": "Watashi wa sen-kyuuhyaku-nanajuugonen ni umaremashita.",
+              "terjemahan": "Saya lahir pada tahun 1975."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "土曜日に友達と買い物に行きます。",
+              "hiragana": "どようび に ともだち と かいもの に いきます。",
+              "romaji": "Doyoubi ni tomodachi to kaimono ni ikimasu.",
+              "terjemahan": "Pada hari Sabtu saya pergi berbelanja bersama teman.",
+              "penjelasan_partikel": "に menandai hari spesifik ('土曜日') kapan kegiatan dilakukan."
+            },
+            {
+              "jepang": "会議は午後2時半に始まります。",
+              "hiragana": "かいぎ は ごご 2じはん に はじまります。",
+              "romaji": "Kaigi wa gogo nijihan ni hajimarimasu.",
+              "terjemahan": "Rapat dimulai pada pukul 2.30 siang.",
+              "penjelasan_partikel": "に menandai titik jam spesifik ('午後2時半') dimulainya rapat."
+            }
+          ]
+        },
+        {
+          "kode": "4-1-C",
+          "judul": "Penanda Orang yang Menjadi Sasaran/Penerima Tindakan",
+          "pola": "[Orang] + に + 書きます / 聞きます / かけます / おしえます / dll.",
+          "penjelasan_indonesia": "Ketika sebuah tindakan ditujukan KEPADA seseorang—seperti menulis surat kepada ibu, bertanya kepada guru, menelepon teman, atau mengajar kepada orang asing—orang yang menjadi tujuan/sasaran tersebut ditandai dengan に.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "いもうとは母にてがみを書きました。",
+              "romaji": "Imouto wa haha ni tegami o kakimashita.",
+              "terjemahan": "Adik perempuan saya menulis surat kepada ibu."
+            },
+            {
+              "jepang": "わからないことばのいみを先生に聞きました。",
+              "romaji": "Wakaranai kotoba no imi o sensei ni kikimashita.",
+              "terjemahan": "Saya menanyakan arti kata yang tidak saya pahami kepada guru."
+            },
+            {
+              "jepang": "ともだちに電話をかけました。",
+              "romaji": "Tomodachi ni denwa o kakemashita.",
+              "terjemahan": "Saya menelepon teman."
+            },
+            {
+              "jepang": "南先生は外国人に日本語をおしえています。",
+              "romaji": "Minami-sensei wa gaikokujin ni nihongo o oshiete imasu.",
+              "terjemahan": "Guru Minami mengajar bahasa Jepang kepada orang asing."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "母の日に母に花をあげました。",
+              "hiragana": "はは の ひ に はは に はな を あげました。",
+              "romaji": "Haha no hi ni haha ni hana o agemashita.",
+              "terjemahan": "Pada Hari Ibu saya memberikan bunga kepada ibu.",
+              "penjelasan_partikel": "に kedua setelah '母' menandai penerima bunga."
+            },
+            {
+              "jepang": "駅員さんに道を聞きました。",
+              "hiragana": "えきいんさん に みち を ききました。",
+              "romaji": "Ekiin-san ni michi o kikimashita.",
+              "terjemahan": "Saya bertanya jalan kepada petugas stasiun.",
+              "penjelasan_partikel": "に menandai '駅員さん' sebagai orang yang ditanyai ('聞きました')."
+            }
+          ]
+        },
+        {
+          "kode": "4-1-D",
+          "judul": "Pasangan Tetap dengan Kata Kerja Tertentu",
+          "pola": "[Orang] に あいます / [Tempat] に すんでいます / [Kendaraan] に のります / [Perusahaan] に つとめています / [Kertas] に 書きます / [Kursi] に すわります",
+          "penjelasan_indonesia": "Ada enam kata kerja penting di PDF yang secara khusus selalu berpasangan dengan に, meskipun dalam bahasa Indonesia kadang terasa seperti objek atau tempat aktivitas: (1) あいます = bertemu, (2) すんでいます = tinggal menetap, (3) のります = naik kendaraan, (4) つとめています = bekerja di/menjadi karyawan perusahaan, (5) 書きます = menulis di permukaan kertas/buku, (6) すわります = duduk di kursi. Hafalkan pasangan kata kerja ini agar tidak tertukar dengan を atau で!",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "きのうわたしは西川さんにあいました。",
+              "romaji": "Kinou watashi wa Nishikawa-san ni aimashita.",
+              "terjemahan": "Kemarin saya bertemu dengan Nishikawa-san."
+            },
+            {
+              "jepang": "わたしは今東京にすんでいます。",
+              "romaji": "Watashi wa ima Toukyou ni sunde imasu.",
+              "terjemahan": "Saya sekarang tinggal di Tokyo."
+            },
+            {
+              "jepang": "あにはUNICOMにつとめています。",
+              "romaji": "Ani wa UNICOM ni tsutomete imasu.",
+              "terjemahan": "Kakak laki-laki saya bekerja di perusahaan UNICOM."
+            },
+            {
+              "jepang": "ここに名前を書いてください。",
+              "romaji": "Koko ni namae o kaite kudasai.",
+              "terjemahan": "Tolong tulis nama Anda di sini."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "毎朝7時のバスにのります。",
+              "hiragana": "まいあさ 7じ の バス に のります。",
+              "romaji": "Maiasa shichiji no basu ni norimasu.",
+              "terjemahan": "Setiap pagi saya naik bus jam 7.",
+              "penjelasan_partikel": "Kata kerja 'のります' (naik kendaraan) selalu berpasangan dengan に."
+            },
+            {
+              "jepang": "どうぞ、そのいすにすわってください。",
+              "hiragana": "どうぞ、その いす に すわって ください。",
+              "romaji": "Douzo, sono isu ni suwatte kudasai.",
+              "terjemahan": "Silakan duduk di kursi itu.",
+              "penjelasan_partikel": "Kata kerja 'すわります' (duduk) menggunakan に untuk menandai tempat yang diduduki ('いす')."
+            }
+          ]
+        },
+        {
+          "kode": "4-2-E",
+          "judul": "Penanda Arah atau Tujuan Perpindahan (に / へ)",
+          "pola": "[Tempat] + に / へ + 行きます / 来ます / かえります",
+          "penjelasan_indonesia": "Untuk menyatakan arah tujuan bersama kata kerja perpindahan 行きます (pergi), 来ます (datang), dan かえります (pulang), kita bisa memakai に maupun へ (dibaca 'e'). に sedikit lebih menekankan titik tujuan akhir, sedangkan へ menekankan arah gerak, namun dalam percakapan sehari-hari keduanya sering dapat saling menggantikan.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "来月父はアメリカに行きます。",
+              "romaji": "Raigetsu chichi wa Amerika ni ikimasu.",
+              "terjemahan": "Bulan depan ayah akan pergi ke Amerika."
+            },
+            {
+              "jepang": "毎日会社に行って、はたらいています。",
+              "romaji": "Mainichi kaisha ni itte, hataraite imasu.",
+              "terjemahan": "Setiap hari saya pergi ke kantor dan bekerja."
+            },
+            {
+              "jepang": "こんばん友だちがわたしのうちに来ます。",
+              "romaji": "Konban tomodachi ga watashi no uchi ni kimasu.",
+              "terjemahan": "Malam ini teman akan datang ke rumah saya."
+            },
+            {
+              "jepang": "よるいえにかえって、シャワーをあびます。",
+              "romaji": "Yoru ie ni kaette, shawaa o abimasu.",
+              "terjemahan": "Malam hari saya pulang ke rumah lalu mandi shower."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "来年の夏、京都に行きたいです。",
+              "hiragana": "らいねん の なつ、きょうと に いきたい です。",
+              "romaji": "Rainen no natsu, Kyouto ni ikitai desu.",
+              "terjemahan": "Musim panas tahun depan saya ingin pergi ke Kyoto.",
+              "penjelasan_partikel": "に menandai '京都' sebagai tempat tujuan kata kerja '行きたい' (ingin pergi)."
+            },
+            {
+              "jepang": "お正月に実家にかえります。",
+              "hiragana": "おしょうがつ に じっか に かえります。",
+              "romaji": "Oshougatsu ni jikka ni kaerimasu.",
+              "terjemahan": "Pada Tahun Baru saya pulang ke rumah orang tua.",
+              "penjelasan_partikel": "に kedua menandai '実家' sebagai tempat tujuan pulang ('かえります')."
+            }
+          ]
+        },
+        {
+          "kode": "4-2-F",
+          "judul": "Menandai Tempat yang Dimasuki (入ります)",
+          "pola": "[Tempat] + に + 入ります (はいります)",
+          "penjelasan_indonesia": "Saat masuk ke dalam ruangan, gedung, sekolah, universitas, atau bak mandi, gunakan partikel に sebelum kata kerja 入ります. (Ingat perbedaannya dengan 出ます/keluar yang memakai を).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "ぼうしをぬいでへやに入りました。",
+              "romaji": "Boushi o nuide heya ni hairimashita.",
+              "terjemahan": "Saya melepas topi lalu masuk ke ruangan."
+            },
+            {
+              "jepang": "はやくきょうしつに入ってください。",
+              "romaji": "Hayaku kyoushitsu ni haitte kudasai.",
+              "terjemahan": "Tolong cepat masuk ke kelas."
+            },
+            {
+              "jepang": "いもうとは去年大学に入りました。",
+              "romaji": "Imouto wa kyonen daigaku ni hairimashita.",
+              "terjemahan": "Adik perempuan saya masuk universitas tahun lalu."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "ノックをしてから社長室に入りました。",
+              "hiragana": "ノック を してから しゃちょうしつ に はいりました。",
+              "romaji": "Nokku o shite kara shachoushitsu ni hairimashita.",
+              "terjemahan": "Setelah mengetuk pintu, saya masuk ke ruang direktur.",
+              "penjelasan_partikel": "に menandai ruangan yang dimasuki sebelum kata kerja '入りました'."
+            },
+            {
+              "jepang": "疲れたので、すぐお風呂に入りたいです。",
+              "hiragana": "つかれた ので、すぐ おふろ に はいりたい です。",
+              "romaji": "Tsukareta node, sugu ofuro ni hairitai desu.",
+              "terjemahan": "Karena lelah, saya ingin segera berendam/mandi di bak mandi.",
+              "penjelasan_partikel": "に berpasangan dengan '入ります' pada ungkapan 'お風呂に入る' (mandi/berendam)."
+            }
+          ]
+        },
+        {
+          "kode": "4-2-G",
+          "judul": "Menyatakan Frekuensi dalam Periode Waktu Tertentu",
+          "pola": "[Rentang Waktu] + に + [Jumlah] かい / ど",
+          "penjelasan_indonesia": "Untuk menyatakan seberapa sering suatu hal dilakukan dalam jangka waktu tertentu (misalnya '3 kali sehari', '1 kali seminggu'), letakkan に setelah rentang waktunya, lalu diikuti jumlah kekerapan menggunakan かい (kai) atau ど (do).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "母は1週間に1かいびょういんへ行きます。",
+              "romaji": "Haha wa isshuukan ni ikkai byouin e ikimasu.",
+              "terjemahan": "Ibu pergi ke rumah sakit seminggu sekali."
+            },
+            {
+              "jepang": "この店は10日に1ど休みます。",
+              "romaji": "Kono mise wa tooka ni ichido yasumimasu.",
+              "terjemahan": "Toko ini libur sekali setiap 10 hari."
+            },
+            {
+              "jepang": "1日に3かいこのくすりを飲んでください。",
+              "romaji": "Ichinichi ni sankai kono kusuri o nonde kudasai.",
+              "terjemahan": "Tolong minum obat ini 3 kali sehari."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "1か月に2かい美容院へ行きます。",
+              "hiragana": "1かげつ に 2かい びよういん へ いきます。",
+              "romaji": "Ikkagetsu ni nikai biyouin e ikimasu.",
+              "terjemahan": "Saya pergi ke salon 2 kali dalam sebulan.",
+              "penjelasan_partikel": "に memisahkan periode waktu ('1か月') dengan jumlah frekuensinya ('2かい')."
+            },
+            {
+              "jepang": "1年に1ど家族で旅行をします。",
+              "hiragana": "1ねん に 1ど かぞく で りょこう を します。",
+              "romaji": "Ichinen ni ichido kazoku de ryokou o shimasu.",
+              "terjemahan": "Setahun sekali saya berwisata bersama keluarga.",
+              "penjelasan_partikel": "に menandai rasio/frekuensi 'sekali dalam setahun' (1年に1ど)."
+            }
+          ]
+        },
+        {
+          "kode": "4-2-H",
+          "judul": "Menyatakan Tujuan Pergi / Datang / Pulang",
+          "pola": "[Tempat] へ/に + [Kata Benda Aktivitas / Kata Kerja bentuk ます tanpa ます] + に + 行きます / 来ます / かえります",
+          "penjelasan_indonesia": "Jika kita pergi, datang, atau pulang DENGAN TUJUAN melakukan sesuatu (misalnya pergi untuk berbelanja, datang untuk mengajar, pulang untuk mengambil buku), letakkan に setelah kata benda aktivitas (べんきょう, しごと, 買いもの, れんしゅう) atau akar kata kerja bentuk ます (食べます → 食べ, 見ます → 見, 買います → 買い). Artinya setara dengan 'untuk ...' dalam bahasa Indonesia.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "デパートへ買いものに行きました。",
+              "romaji": "Depaato e kaimono ni ikimashita.",
+              "terjemahan": "Saya pergi ke department store untuk berbelanja."
+            },
+            {
+              "jepang": "アメリカへべんきょうに行きます。",
+              "romaji": "Amerika e benkyou ni ikimasu.",
+              "terjemahan": "Saya akan pergi ke Amerika untuk belajar."
+            },
+            {
+              "jepang": "ビルさんは日本へえい語をおしえに来ました。",
+              "romaji": "Biru-san wa Nihon e eigo o oshie ni kimashita.",
+              "terjemahan": "Bill datang ke Jepang untuk mengajar bahasa Inggris."
+            },
+            {
+              "jepang": "12時ですね。ごはんを食べに行きましょう。",
+              "romaji": "Juuniji desu ne. Gohan o tabe ni ikimashou.",
+              "terjemahan": "Sudah jam 12 ya. Ayo kita pergi makan siang."
+            },
+            {
+              "jepang": "ノートをわすれたから、いえにとりにかえりました。",
+              "romaji": "Nooto o wasureta kara, ie ni tori ni kaerimashita.",
+              "terjemahan": "Karena lupa buku catatan, saya pulang ke rumah untuk mengambilnya."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "週末に映画館へ新しい映画を見に行きます。",
+              "hiragana": "しゅうまつ に えいがかん へ あたらしい えいが を み に いきます。",
+              "romaji": "Shuumatsu ni eigakan e atarashii eiga o mi ni ikimasu.",
+              "terjemahan": "Akhir pekan saya akan pergi ke bioskop untuk menonton film baru.",
+              "penjelasan_partikel": "見 (akar dari 見ます) + に + 行きます berarti 'pergi untuk menonton'."
+            },
+            {
+              "jepang": "空港へ友達を迎えに行きました。",
+              "hiragana": "くうこう へ ともだち を むかえ に いきました。",
+              "romaji": "Kuukou e tomodachi o mukae ni ikimashita.",
+              "terjemahan": "Saya pergi ke bandara untuk menjemput teman.",
+              "penjelasan_partikel": "迎え (akar dari 迎えます) + に + 行きました menunjukkan tujuan keberangkatan ke bandara."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 5,
+      "partikel": "で",
+      "romaji": "de",
+      "halaman_buku": "64–68 (Bagian 5-1, 5-2, 5-3)",
+      "halaman_pdf": "6–8",
+      "ringkasan_singkat": "Partikel で menandai tempat terjadinya suatu aksi/kegiatan, alat/cara/bahasa yang dipakai, bahan pembuat sesuatu, sarana transportasi, batas jumlah/harga paket/total keseluruhan, serta penyebab atau alasan suatu kejadian.",
+      "penggunaan": [
+        {
+          "kode": "5-1-A",
+          "judul": "Tempat Terjadinya Suatu Aktivitas / Aksi",
+          "pola": "[Tempat] + で + [Kata Kerja Aktivitas]",
+          "penjelasan_indonesia": "Jika seseorang MELAKUKAN suatu kegiatan di suatu tempat (minum kopi, meminjam buku, bekerja, bermain, mengajar, bertemu teman), gunakan で setelah nama tempat. Beda dengan に yang hanya menyatakan keberadaan statis (あります/います).",
+          "catatan_penting": "Kesalahan umum: ×駅の前でデパートがあります → ○駅の前にデパートがあります (karena あります hanya menyatakan keberadaan, bukan aksi).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "きっさてんでコーヒーを飲みました。",
+              "romaji": "Kissaten de koohii o nomimashita.",
+              "terjemahan": "Saya minum kopi di kedai kopi."
+            },
+            {
+              "jepang": "としょかんで本を2さつかりました。",
+              "romaji": "Toshokan de hon o nisatsu karimashita.",
+              "terjemahan": "Saya meminjam 2 buku di perpustakaan."
+            },
+            {
+              "jepang": "駅の前で友だちに会いました。",
+              "romaji": "Eki no mae de tomodachi ni aimashita.",
+              "terjemahan": "Saya bertemu teman di depan stasiun."
+            },
+            {
+              "jepang": "毎日会社ではたらいています。",
+              "romaji": "Mainichi kaisha de hataraite imasu.",
+              "terjemahan": "Setiap hari saya bekerja di perusahaan."
+            },
+            {
+              "jepang": "子どもがにわであそんでいます。",
+              "romaji": "Kodomo ga niwa de asonde imasu.",
+              "terjemahan": "Anak-anak sedang bermain di halaman."
+            },
+            {
+              "jepang": "ブラウンさんは日本の大学でえい語をおしえています。",
+              "romaji": "Buraun-san wa Nihon no daigaku de eigo o oshiete imasu.",
+              "terjemahan": "Mr. Brown mengajar bahasa Inggris di universitas Jepang."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "スーパーで新鮮な野菜を買いました。",
+              "hiragana": "スーパー で しんせんな やさい を かいました。",
+              "romaji": "Suupaa de shinsenna yasai o kaimashita.",
+              "terjemahan": "Saya membeli sayuran segar di supermarket.",
+              "penjelasan_partikel": "で menandai 'スーパー' sebagai lokasi dilakukannya aktivitas membeli ('買いました')."
+            },
+            {
+              "jepang": "静かなカフェで日本語を勉強しています。",
+              "hiragana": "しずかな カフェ で にほんご を べんきょう しています。",
+              "romaji": "Shizukana kafe de nihongo o benkyou shite imasu.",
+              "terjemahan": "Saya sedang belajar bahasa Jepang di kafe yang tenang.",
+              "penjelasan_partikel": "で menandai 'カフェ' sebagai tempat terjadinya kegiatan belajar."
+            }
+          ]
+        },
+        {
+          "kode": "5-1-B",
+          "judul": "Penanda Alat, Cara, Sarana, atau Bahasa yang Digunakan",
+          "pola": "[Alat / Cara / Bahasa] + で + 〜(し)ます",
+          "penjelasan_indonesia": "で berarti 'dengan menggunakan ...'. Bisa dipakai untuk alat fisik (pensil, pisau, sumpit), sarana komunikasi (telepon, email), maupun bahasa/aksara (menulis dengan kanji, berbicara dalam bahasa Jepang).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "名前をえんぴつで書いてください。",
+              "romaji": "Namae o enpitsu de kaite kudasai.",
+              "terjemahan": "Tolong tulis nama dengan pensil."
+            },
+            {
+              "jepang": "ナイフでにくをきります。",
+              "romaji": "Naifu de niku o kirimasu.",
+              "terjemahan": "Memotong daging dengan pisau."
+            },
+            {
+              "jepang": "かんじで名前を書きます。",
+              "romaji": "Kanji de namae o kakimasu.",
+              "terjemahan": "Menulis nama dengan kanji."
+            },
+            {
+              "jepang": "友だちと電話で話しました。",
+              "romaji": "Tomodachi to denwa de hanashimashita.",
+              "terjemahan": "Saya berbicara dengan teman lewat telepon."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "はしでそばを食べます。",
+              "hiragana": "はし で そば を たべます。",
+              "romaji": "Hashi de soba o tabemasu.",
+              "terjemahan": "Saya makan soba menggunakan sumpit.",
+              "penjelasan_partikel": "で menandai 'はし' (sumpit) sebagai alat makan yang dipakai."
+            },
+            {
+              "jepang": "日本語でメールを送りました。",
+              "hiragana": "にほんご で メール を おくりました。",
+              "romaji": "Nihongo de meeru o okurimashita.",
+              "terjemahan": "Saya mengirim email dalam bahasa Jepang.",
+              "penjelasan_partikel": "で menandai '日本語' sebagai sarana bahasa yang dipakai menulis email."
+            }
+          ]
+        },
+        {
+          "kode": "5-1-C",
+          "judul": "Penanda Bahan Baku / Material Pembuat Sesuatu",
+          "pola": "[Bahan / Material] + で + 〜をつくります",
+          "penjelasan_indonesia": "Ketika membuat makanan atau barang dari bahan tertentu (bahan dasarnya masih bisa dikenali atau dipakai langsung untuk merakit/memasak seperti telur & gula, daging & sayur, kayu), gunakan で sebelum つくります (membuat).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "たまごとさとうでおかしをつくりました。",
+              "romaji": "Tamago to satou de okashi o tsukurimashita.",
+              "terjemahan": "Saya membuat kue/jajanan dari telur dan gula."
+            },
+            {
+              "jepang": "にくとやさいでりょうりをつくりました。",
+              "romaji": "Niku to yasai de ryouri o tsukurimashita.",
+              "terjemahan": "Saya memasak hidangan dari daging dan sayuran."
+            },
+            {
+              "jepang": "木でつくえやいすをつくります。",
+              "romaji": "Ki de tsukue ya isu o tsukurimasu.",
+              "terjemahan": "Membuat meja dan kursi dari kayu."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "紙で鶴を作りました。",
+              "hiragana": "かみ で つる を つくりました。",
+              "romaji": "Kami de tsuru o tsukurimashita.",
+              "terjemahan": "Saya membuat burung bangau (origami) dari kertas.",
+              "penjelasan_partikel": "で menandai '紙' (kertas) sebagai bahan pembuat bangau kertas."
+            },
+            {
+              "jepang": "バナナと牛乳でジュースを作ります。",
+              "hiragana": "バナナ と ぎゅうにゅう で ジュース を つくります。",
+              "romaji": "Banana to gyuunyuu de juusu o tsukurimasu.",
+              "terjemahan": "Saya membuat jus dari pisang dan susu.",
+              "penjelasan_partikel": "で menandai bahan-bahan ('バナナと牛乳') yang digunakan untuk membuat jus."
+            }
+          ]
+        },
+        {
+          "kode": "5-2-D",
+          "judul": "Penanda Alat Transportasi",
+          "pola": "[Kendaraan: 電車 / バス / 車 / ひこうき / ちかてつ / じてんしゃ / タクシー] + で + 行きます / 来ます / かえります",
+          "penjelasan_indonesia": "Untuk menyatakan 'naik/dengan (kendaraan) pergi/datang/pulang', letakkan で setelah nama kendaraan. Pengecualian penting di luar daftar kendaraan: kalau jalan kaki, cukup pakai '歩いて' (aruite) TANPA で.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "ちかてつで銀座まで行きます。",
+              "romaji": "Chikatetsu de Ginza made ikimasu.",
+              "terjemahan": "Saya pergi ke Ginza naik kereta bawah tanah."
+            },
+            {
+              "jepang": "電車でここへ来ました。",
+              "romaji": "Densha de koko e kimashita.",
+              "terjemahan": "Saya datang ke sini naik kereta."
+            },
+            {
+              "jepang": "車で来ましたから、はやかったです。",
+              "romaji": "Kuruma de kimashita kara, hayakatta desu.",
+              "terjemahan": "Karena datang naik mobil, jadi cepat."
+            },
+            {
+              "jepang": "駅からバスで大学へ行きます。",
+              "romaji": "Eki kara basu de daigaku e ikimasu.",
+              "terjemahan": "Saya pergi dari stasiun ke universitas naik bus."
+            },
+            {
+              "jepang": "にもつがおもいから、タクシーでかえりましょう。",
+              "romaji": "Nimotsu ga omoi kara, takushii de kaerimashou.",
+              "terjemahan": "Karena barang bawaannya berat, ayo pulang naik taksi."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "毎日自転車で会社へ通っています。",
+              "hiragana": "まいにち じてんしゃ で かいしゃ へ かよっています。",
+              "romaji": "Mainichi jitensha de kaisha e kayotte imasu.",
+              "terjemahan": "Setiap hari saya berangkat pulang-pergi ke kantor naik sepeda.",
+              "penjelasan_partikel": "で menandai '自転車' (sepeda) sebagai alat transportasi yang dipakai."
+            },
+            {
+              "jepang": "ジャカルタから東京まで飛行機で行きました。",
+              "hiragana": "ジャカルタ から とうきょう まで ひこうき で いきました。",
+              "romaji": "Jakaruta kara Toukyou made hikouki de ikimashita.",
+              "terjemahan": "Saya pergi dari Jakarta ke Tokyo dengan pesawat terbang.",
+              "penjelasan_partikel": "で menandai '飛行機' (pesawat) sebagai moda transportasi."
+            }
+          ]
+        },
+        {
+          "kode": "5-2-E",
+          "judul": "Menyatakan Batas Jumlah, Harga Paket, atau Total Keseluruhan",
+          "pola": "[Jumlah > 1 / みんなで / ぜんぶ] + で + [Harga / Total]",
+          "penjelasan_indonesia": "で dipakai untuk menyatukan beberapa barang menjadi satu paket harga (misal '3 buku seharga 500 yen', '5 apel 400 yen') atau menyatakan total keseluruhan seperti 'みんなで' (semuanya bersama-sama) dan 'ぜんぶで' (total semuanya). PENTING: Jangan pakai で kalau jumlahnya hanya SATU (1つ, 1こ, 1ぽん, 1さつ, 1まい)!",
+          "catatan_penting": "Aturan pengecualian: Untuk satuan 1 (1つ, 1こ, 1ぽん, 1さつ, 1まい) TIDAK memakai で. Contoh benar: 1こ100円です / 1まい3000円です.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "このノートは3さつで500円です。",
+              "romaji": "Kono nooto wa sansatsu de gohyakuen desu.",
+              "terjemahan": "Buku catatan ini 3 buah seharga 500 yen."
+            },
+            {
+              "jepang": "りんごは1こ100円ですが、5こで400円ですから、5こ買います。",
+              "romaji": "Ringo wa ikko hyakuen desu ga, goko de yonhyakuen desu kara, goko kaimasu.",
+              "terjemahan": "Apel 1 buah 100 yen, tetapi 5 buah 400 yen, jadi saya beli 5 buah."
+            },
+            {
+              "jepang": "学生はみんなで130人です。",
+              "romaji": "Gakusei wa minna de hyakusanjuunin desu.",
+              "terjemahan": "Siswanya secara keseluruhan berjumlah 130 orang."
+            },
+            {
+              "jepang": "にくとやさいを買いました。ぜんぶで1500円でした。",
+              "romaji": "Niku to yasai o kaimashita. Zenbu de sengohyakuyen deshita.",
+              "terjemahan": "Saya membeli daging dan sayuran. Total semuanya 1.500 yen."
+            },
+            {
+              "jepang": "そのシャツは1まい3000円です。",
+              "romaji": "Sono shatsu wa ichimai sanzenen desu.",
+              "terjemahan": "Kemeja itu 1 potongnya 3.000 yen. (Contoh tanpa で untuk jumlah 1)"
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "このみかんは4つで300円です。",
+              "hiragana": "この みかん は よっつ で 300えん です。",
+              "romaji": "Kono mikan wa yottsu de sanbyakuen desu.",
+              "terjemahan": "Jeruk ini 4 buah harganya 300 yen.",
+              "penjelasan_partikel": "で menyatukan 4 buah jeruk sebagai satu paket harga 300 yen."
+            },
+            {
+              "jepang": "家族はみんなで5人です。",
+              "hiragana": "かぞく は みんな で 5にん です。",
+              "romaji": "Kazoku wa minna de gonin desu.",
+              "terjemahan": "Keluarga saya total semuanya berjumlah 5 orang.",
+              "penjelasan_partikel": "みんなで berarti 'secara keseluruhan / total semua anggota'."
+            }
+          ]
+        },
+        {
+          "kode": "5-3-F",
+          "judul": "Penanda Sebab, Penyebab, atau Alasan (Kata Benda)",
+          "pola": "[Kata Benda Penyebab/Alasan] + で + 〜(し)ます",
+          "penjelasan_indonesia": "Letakkan で setelah kata benda yang menjadi penyebab atau alasan terjadinya suatu peristiwa—misalnya sakit/masuk angin, salju, angin kencang, atau urusan pekerjaan. Artinya mirip 'karena ...' atau 'untuk urusan ...'.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "かぜで会社を休みました。",
+              "romaji": "Kaze de kaisha o yasumimashita.",
+              "terjemahan": "Saya tidak masuk kerja karena masuk angin."
+            },
+            {
+              "jepang": "びょうきで学校を休みました。",
+              "romaji": "Byouki de gakkou o yasumimashita.",
+              "terjemahan": "Saya tidak masuk sekolah karena sakit."
+            },
+            {
+              "jepang": "ゆきで電車がとまりました。",
+              "romaji": "Yuki de densha ga tomarimashita.",
+              "terjemahan": "Kereta berhenti karena salju."
+            },
+            {
+              "jepang": "つよいかぜでドアがあきました。",
+              "romaji": "Tsuyoi kaze de doa ga akimashita.",
+              "terjemahan": "Pintu terbuka karena angin kencang."
+            },
+            {
+              "jepang": "来週しごとで神戸に行きます。",
+              "romaji": "Raishuu shigoto de Koube ni ikimasu.",
+              "terjemahan": "Minggu depan saya pergi ke Kobe untuk urusan pekerjaan."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "大雨で試合が中止になりました。",
+              "hiragana": "おおあめ で しあい が ちゅうし に なりました。",
+              "romaji": "Ooame de shiai ga chuushi ni narimashita.",
+              "terjemahan": "Pertandingan dibatalkan karena hujan deras.",
+              "penjelasan_partikel": "で menandai '大雨' (hujan deras) sebagai penyebab dibatalkannya pertandingan."
+            },
+            {
+              "jepang": "事故で道路がとても混んでいます。",
+              "hiragana": "じこ で どうろ が とても こんでいます。",
+              "romaji": "Jiko de douro ga totemo konde imasu.",
+              "terjemahan": "Jalanan sangat macet karena kecelakaan.",
+              "penjelasan_partikel": "で menandai '事故' (kecelakaan) sebagai penyebab kemacetan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 6,
+      "partikel": "も & か・も",
+      "romaji": "mo & ka / mo",
+      "halaman_buku": "69–70 (Bagian 6-1 & 6-2)",
+      "halaman_pdf": "8–9",
+      "ringkasan_singkat": "Partikel も menggantikan は, が, dan を untuk menyatakan 'juga' atau 'baik X maupun Y'. Selain itu, gabungan kata tanya + か (sesuatu/seseorang/suatu tempat) berpasangan dengan kata tanya + も + bentuk negatif (tidak ada apa-apa/siapa-siapa/ke mana-mana).",
+      "penggunaan": [
+        {
+          "kode": "6-1",
+          "judul": "Partikel も ('Juga' / 'Baik X Maupun Y')",
+          "pola": "《は》《が》《を》 → 《も》 | X も Y も 〜",
+          "penjelasan_indonesia": "Saat suatu keadaan atau pernyataan berlaku sama untuk hal lain, ganti partikel は, が, atau を menjadi も ('juga'). Jangan pernah menggabungkan はも, がも, atau をも! Jika digunakan dua kali (X も Y も), artinya 'baik X maupun Y' (kalimat positif) atau 'baik X maupun Y sama-sama tidak' (kalimat negatif).",
+          "catatan_penting": "も selalu MENGGANTIKAN (menghapus) は, が, dan を.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "いぬはかわいいです。ねこもかわいいです。どちらもかわいいです。",
+              "romaji": "Inu wa kawaii desu. Neko mo kawaii desu. Dochira mo kawaii desu.",
+              "terjemahan": "Anjing lucu. Kucing juga lucu. Keduanya lucu."
+            },
+            {
+              "jepang": "1月はさむいです。2月もさむいです。1月も2月もさむいですよ。",
+              "romaji": "Ichigatsu wa samui desu. Nigatsu mo samui desu. Ichigatsu mo nigatsu mo samui desu yo.",
+              "terjemahan": "Januari dingin. Februari juga dingin. Baik Januari maupun Februari sama-sama dingin lho."
+            },
+            {
+              "jepang": "にくも魚もすきです。どちらもすきです。",
+              "romaji": "Niku mo sakana mo suki desu. Dochira mo suki desu.",
+              "terjemahan": "Saya suka baik daging maupun ikan. Saya suka keduanya."
+            },
+            {
+              "jepang": "わたしは中国語もかんこく語もわかりません。",
+              "romaji": "Watashi wa chuugokugo mo kankokugo mo wakarimasen.",
+              "terjemahan": "Saya tidak mengerti baik bahasa Mandarin maupun bahasa Korea."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "田中さんは学生です。わたしも学生です。",
+              "hiragana": "たなかさん は がくせい です。わたし も がくせい です。",
+              "romaji": "Tanaka-san wa gakusei desu. Watashi mo gakusei desu.",
+              "terjemahan": "Tanaka adalah mahasiswa. Saya juga mahasiswa.",
+              "penjelasan_partikel": "も menggantikan は setelah 'わたし' karena memiliki status yang sama."
+            },
+            {
+              "jepang": "朝はパンも食べました。りんごも食べました。",
+              "hiragana": "あさ は パン も たべました。りんご も たべました。",
+              "romaji": "Asa wa pan mo tabemashita. Ringo mo tabemashita.",
+              "terjemahan": "Pagi hari saya makan roti, dan juga makan apel.",
+              "penjelasan_partikel": "も menggantikan を pada objek yang dimakan secara berurutan."
+            }
+          ]
+        },
+        {
+          "kode": "6-2",
+          "judul": "Pasangan Kata Tanya + か (Tanya/Positif) vs Kata Tanya + も + Negatif (Penyangkalan Total)",
+          "pola": "Q: 何/だれ/どこ + か 〜(し)ますか。 | A: (いいえ) 何/だれ/どこ(へ) + も 〜(し)ません。",
+          "penjelasan_indonesia": "Pola ini sangat sering dipakai dalam tanya jawab:\n- 何か (nanika = sesuatu), だれか (dareka = seseorang), どこか (dokoka = suatu tempat) dipakai di kalimat tanya atau positif.\n- 何も (nanimo = tidak ada apa-apa), だれも (daremo = tidak ada siapa-siapa), どこへも / どこにも (doko e mo = tidak ke mana-mana) WAJIB diikuti kata kerja bentuk NEGATIF (〜ません / 〜ませんでした).",
+          "catatan_penting": "Pada 何か/何も dan だれか/だれも, partikel が dan を biasanya dihilangkan. Untuk どこ, partikel へ boleh dipertahankan sebelum も (どこへも).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "「つくえの下に何かありますか。」「いいえ、何もありません。」",
+              "romaji": "'Tsukue no shita ni nanika arimasu ka.' 'Iie, nanimo arimasen.'",
+              "terjemahan": "'Apakah ada sesuatu di bawah meja?' 'Tidak, tidak ada apa-apa.'"
+            },
+            {
+              "jepang": "A「きのうどこかへ行きましたか。」 B「ええ、デパートへ買いものに行きました。」",
+              "romaji": "A: Kinou dokoka e ikimashita ka. B: Ee, depaato e kaimono ni ikimashita.",
+              "terjemahan": "A: Kemarin pergi ke suatu tempat? B: Ya, saya pergi berbelanja ke department store."
+            },
+            {
+              "jepang": "A「きのうどこかへ行きましたか。」 B「いいえ、どこへも行きませんでした。あたまがいたかったから、うちでねていました。」",
+              "romaji": "A: Kinou dokoka e ikimashita ka. B: Iie, doko e mo ikimasen deshita. Atama ga itakatta kara, uchi de nete imashita.",
+              "terjemahan": "A: Kemarin pergi ke mana-mana? B: Tidak, saya tidak pergi ke mana-mana. Karena sakit kepala, saya tidur di rumah."
+            },
+            {
+              "jepang": "A「となりのへやにだれかいますか。」 B「いいえ、だれもいません。」",
+              "romaji": "A: Tonari no heya ni dareka imasu ka. B: Iie, daremo imasen.",
+              "terjemahan": "A: Apakah ada seseorang di kamar sebelah? B: Tidak, tidak ada siapa-siapa."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "冷蔵庫の中に何かありますか。— いいえ、何もありません。",
+              "hiragana": "れいぞうこ の なか に なにか ありますか。— いいえ、なにも ありません。",
+              "romaji": "Reizouko no naka ni nanika arimasu ka. — Iie, nanimo arimasen.",
+              "terjemahan": "Apakah ada sesuatu di dalam kulkas? — Tidak, tidak ada apa-apa.",
+              "penjelasan_partikel": "何か menanyakan 'sesuatu', dijawab dengan 何も + ありません (penyangkalan total)."
+            },
+            {
+              "jepang": "休みの日にだれかに会いましたか。— いいえ、だれにも会いませんでした。",
+              "hiragana": "やすみ の ひ に だれか に あいましたか。— いいえ、だれにも あいませんでした。",
+              "romaji": "Yasumi no hi ni dareka ni aimashita ka. — Iie, darenimo aimasen deshita.",
+              "terjemahan": "Apakah kamu bertemu seseorang saat hari libur? — Tidak, saya tidak bertemu siapa pun.",
+              "penjelasan_partikel": "だれか (seseorang) dijawab dengan だれにも + 会いませんでした (tidak bertemu siapa pun)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 7,
+      "partikel": "に・で・へ・と・から + も",
+      "romaji": "nimo / demo / hemo / tomo / karamo",
+      "halaman_buku": "71",
+      "halaman_pdf": 9,
+      "ringkasan_singkat": "Berbeda dengan は, が, dan を yang langsung diganti oleh も, partikel に, で, へ, と, dan から TIDAK boleh dihapus—partikel も langsung ditempelkan di belakangnya menjadi にも, でも, へも, とも, dan からも.",
+      "penggunaan": [
+        {
+          "kode": "7-A",
+          "judul": "Menambahkan Makna 'Juga' pada Partikel に, で, へ, と, から",
+          "pola": "に/で/へ/と/から + も → にも / でも / へも / とも / からも",
+          "penjelasan_indonesia": "Karena partikel に, で, へ, と, dan から membawa makna penting (ke/kepada, di, menuju, bersama/dengan, dari), jika kita menghapusnya maka arti kalimat akan rusak. Oleh sebab itu, untuk menambahkan arti 'juga' atau 'baik ... maupun ...', tempelkan も tepat di belakang partikel tersebut:\n- にも = di/ke/kepada ... juga\n- でも = di (tempat aktivitas) / dengan ... juga\n- へも = ke arah ... juga\n- とも = dengan/bersama ... juga\n- からも = dari ... juga",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "毎日学校で4時間べんきょうします。うちでも4時間ぐらいべんきょうします。",
+              "romaji": "Mainichi gakkou de yojikan benkyou shimasu. Uchi demo yojikan gurai benkyou shimasu.",
+              "terjemahan": "Setiap hari saya belajar 4 jam di sekolah. Di rumah juga saya belajar sekitar 4 jam."
+            },
+            {
+              "jepang": "京都にも日光にも行きます。",
+              "romaji": "Kyouto nimo Nikkou nimo ikimasu.",
+              "terjemahan": "Saya akan pergi baik ke Kyoto maupun ke Nikko."
+            },
+            {
+              "jepang": "友だちにも先生にも聞きましたが、わかりませんでした。",
+              "romaji": "Tomodachi nimo sensei nimo kikimashita ga, wakarimasen deshita.",
+              "terjemahan": "Saya sudah bertanya kepada teman maupun guru, tetapi tetap tidak tahu."
+            },
+            {
+              "jepang": "あねはりょこうがすきです。アメリカへもヨーロッパへも行きました。",
+              "romaji": "Ane wa ryokou ga suki desu. Amerika e mo Yooroppa e mo ikimashita.",
+              "terjemahan": "Kakak perempuan saya suka jalan-jalan. Ia sudah pergi baik ke Amerika maupun ke Eropa."
+            },
+            {
+              "jepang": "ビルさんと話しました。それから、キムさんとも話しました。",
+              "romaji": "Biru-san to hanashimashita. Sore kara, Kimu-san tomo hanashimashita.",
+              "terjemahan": "Saya berbicara dengan Bill. Setelah itu, saya juga berbicara dengan Kim."
+            },
+            {
+              "jepang": "アメリカからも中国からもりゅう学生が来ます。",
+              "romaji": "Amerika karamo Chuugoku karamo ryuugakusei ga kimasu.",
+              "terjemahan": "Mahasiswa asing datang baik dari Amerika maupun dari Tiongkok."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "この町には駅の前にも公園の近くにもコンビニがあります。",
+              "hiragana": "この まち には えき の まえ にも こうえん の ちかく にも コンビニ が あります。",
+              "romaji": "Kono machi niwa eki no mae nimo kouen no chikaku nimo konbini ga arimasu.",
+              "terjemahan": "Di kota ini, baik di depan stasiun maupun di dekat taman ada minimarket.",
+              "penjelasan_partikel": "にも mempertahankan に (lokasi keberadaan) sambil menambahkan arti 'baik ... maupun ...'."
+            },
+            {
+              "jepang": "土曜日だけでなく、日曜日でもこのお店は開いています。",
+              "hiragana": "どようび だけ でなく、にちようび でも この おみせ は あいています。",
+              "romaji": "Doyoubi dake de naku, nichiyoubi demo kono omise wa aite imasu.",
+              "terjemahan": "Bukan hanya Sabtu, di hari Minggu pun toko ini buka.",
+              "penjelasan_partikel": "でも memberikan makna 'bahkan pada / di ... juga'."
+            },
+            {
+              "jepang": "先輩とも後輩とも仲がいいです。",
+              "hiragana": "せんぱい とも こうはい とも なか が いい です。",
+              "romaji": "Senpai tomo kouhai tomo naka ga ii desu.",
+              "terjemahan": "Saya akrab baik dengan senior maupun dengan junior.",
+              "penjelasan_partikel": "とも menggabungkan と (dengan) + も (baik ... maupun ...)."
+            },
+            {
+              "jepang": "父からも母からもお祝いのメッセージをもらいました。",
+              "hiragana": "ちち からも はは からも おいわい の メッセージ を もらいました。",
+              "romaji": "Chichi karamo haha karamo oiwai no messeeji o moraimashita.",
+              "terjemahan": "Saya mendapat pesan ucapan selamat baik dari ayah maupun dari ibu.",
+              "penjelasan_partikel": "からも mempertahankan から (dari) lalu menambahkan も (keduanya/juga)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 8,
+      "partikel": "に・で・へ・と・から + は",
+      "romaji": "niwa / dewa / hewa / towa / karawa",
+      "halaman_buku": "72",
+      "halaman_pdf": 10,
+      "ringkasan_singkat": "Menempelkan は di belakang に, で, へ, と, atau から berfungsi menjadikan keterangan tempat/lawan/asal tersebut sebagai topik pembanding (kontras) atau menegaskan bagian yang disangkal dalam kalimat negatif.",
+      "penggunaan": [
+        {
+          "kode": "8-A",
+          "judul": "Menambahkan は untuk Kontras atau Penegasan Negatif pada に, で, へ, と, から",
+          "pola": "に/で/へ/と/から + は → には / では / へは / とは / からは",
+          "penjelasan_indonesia": "Sama seperti aturan pada も, partikel に, で, へ, と, dan から tetap dipertahankan saat bertemu は. Gabungan ini sangat sering dipakai dalam dua situasi:\n1. Membandingkan dua hal (misal: di sekolah belajar 4 jam, kalau di rumah [うちでは] sekitar 2 jam; dengan ibu [母とは] sering pergi, tapi dengan ayah [父とは] jarang).\n2. Menjawab negatif dengan membedakan tempat/kondisi (misal: di kantor ada komputer, tapi di rumah [いえには] tidak ada).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "毎日学校で4時間べんきょうします。うちでは2時間ぐらいべんきょうします。",
+              "romaji": "Mainichi gakkou de yojikan benkyou shimasu. Uchi dewa nijikan gurai benkyou shimasu.",
+              "terjemahan": "Setiap hari saya belajar 4 jam di sekolah. Kalau di rumah, saya belajar sekitar 2 jam."
+            },
+            {
+              "jepang": "A「いえにもありますか。」 B「いいえ、いえにはありません。」",
+              "romaji": "A: Ie nimo arimasu ka. B: Iie, ie niwa arimasen.",
+              "terjemahan": "A: Apakah di rumah juga ada? B: Tidak, kalau di rumah tidak ada."
+            },
+            {
+              "jepang": "A「ひるごはんはレストランで食べますか。」 B「いいえ、レストランでは食べません。会社のしょくどうで食べます。」",
+              "romaji": "A: Hirugohan wa resutoran de tabemasu ka. B: Iie, resutoran dewa tabemasen. Kaisha no shokudou de tabemasu.",
+              "terjemahan": "A: Apakah kamu makan siang di restoran? B: Tidak, saya tidak makan di restoran. Saya makan di kantin perusahaan."
+            },
+            {
+              "jepang": "母とはよくデパートへ行きますが、父とはあまり行きません。",
+              "romaji": "Haha towa yoku depaato e ikimasu ga, chichi towa amari ikimasen.",
+              "terjemahan": "Dengan ibu saya sering pergi ke department store, tetapi dengan ayah jarang pergi."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "この部屋にはエアコンがありますが、隣の部屋にはありません。",
+              "hiragana": "この へや には エアコン が あります が、となり の へや には ありません。",
+              "romaji": "Kono heya niwa eakon ga arimasu ga, tonari no heya niwa arimasen.",
+              "terjemahan": "Di kamar ini ada AC, tetapi di kamar sebelah tidak ada.",
+              "penjelasan_partikel": "には mengontraskan keberadaan AC di kamar ini dengan kamar sebelah."
+            },
+            {
+              "jepang": "図書館では静かにしてください。",
+              "hiragana": "としょかん では しずか に して ください。",
+              "romaji": "Toshokan dewa shizuka ni shite kudasai.",
+              "terjemahan": "Di dalam perpustakaan, harap tenang.",
+              "penjelasan_partikel": "では menyoroti 'di perpustakaan' sebagai konteks/aturan khusus."
+            },
+            {
+              "jepang": "東京へは行ったことがありますが、北海道へはまだ行ったことがありません。",
+              "hiragana": "とうきょう へは いった こと が あります が、ほっかいどう へは まだ いった こと が ありません。",
+              "romaji": "Toukyou e wa itta koto ga arimasu ga, Hokkaidou e wa mada itta koto ga arimasen.",
+              "terjemahan": "Ke Tokyo saya sudah pernah pergi, tetapi ke Hokkaido saya belum pernah pergi.",
+              "penjelasan_partikel": "へは dipakai untuk membandingkan dua tempat tujuan (sudah pernah vs belum pernah)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 9,
+      "partikel": "から・まで",
+      "romaji": "kara / made",
+      "halaman_buku": "73",
+      "halaman_pdf": 10,
+      "ringkasan_singkat": "から menandai titik awal tempat maupun waktu ('dari / sejak / mulai'), sedangkan まで menandai titik akhir tempat maupun waktu ('sampai / hingga'). Keduanya bisa dipakai terpisah maupun berpasangan dalam pola 〜から〜まで.",
+      "penggunaan": [
+        {
+          "kode": "9-A",
+          "judul": "から — Titik Awal Tempat dan Titik Awal Waktu ('Dari / Mulai')",
+          "pola": "[Tempat] から | [Waktu] から",
+          "penjelasan_indonesia": "から menyatakan asal atau permulaan:\n- Setelah tempat: artinya 'dari [tempat]' (asal negara, tempat bus berangkat, dsb.).\n- Setelah waktu: artinya 'mulai / dari jam/hari/tanggal [waktu]' (jam buka bank, jam mulai menonton TV).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "わたしはキムです。韓国から来ました。",
+              "romaji": "Watashi wa Kimu desu. Kankoku kara kimashita.",
+              "terjemahan": "Saya Kim. Saya datang dari Korea."
+            },
+            {
+              "jepang": "来週国から父が来ます。",
+              "romaji": "Raishuu kuni kara chichi ga kimasu.",
+              "terjemahan": "Minggu depan ayah datang dari negara asal saya."
+            },
+            {
+              "jepang": "バスは駅の前から出ます。",
+              "romaji": "Basu wa eki no mae kara demasu.",
+              "terjemahan": "Bus berangkat dari depan stasiun."
+            },
+            {
+              "jepang": "今ばん8時からテレビを見ます。",
+              "romaji": "Konban hachiji kara terebi o mimasu.",
+              "terjemahan": "Malam ini saya akan menonton TV mulai jam 8."
+            },
+            {
+              "jepang": "ぎんこうはあさ9時からです。",
+              "romaji": "Ginkou wa asa kuji kara desu.",
+              "terjemahan": "Bank buka mulai jam 9 pagi."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "わたしはインドネシアのバンドンから来ました。",
+              "hiragana": "わたし は インドネシア の バンドン から きました。",
+              "romaji": "Watashi wa Indoneshia no Bandon kara kimashita.",
+              "terjemahan": "Saya berasal/datang dari Bandung, Indonesia.",
+              "penjelasan_partikel": "から menunjukkan tempat asal ('バンドン')."
+            },
+            {
+              "jepang": "授業は午前8時半から始まります。",
+              "hiragana": "じゅぎょう は ごぜん 8じはん から はじまります。",
+              "romaji": "Jugyou wa gozen hachijihan kara hajimarimasu.",
+              "terjemahan": "Pelajaran dimulai dari pukul 8.30 pagi.",
+              "penjelasan_partikel": "から menandai waktu permulaan pelajaran."
+            }
+          ]
+        },
+        {
+          "kode": "9-B",
+          "judul": "まで — Titik Akhir Tempat dan Batas Waktu ('Sampai / Hingga')",
+          "pola": "[Tempat] まで | [Waktu] まで",
+          "penjelasan_indonesia": "まで menyatakan batas akhir suatu jarak perjalanan atau rentang waktu berlangsungnya aktivitas:\n- Setelah tempat: artinya 'sampai ke [tempat]' (menekankan jarak/tujuan akhir).\n- Setelah waktu: artinya 'sampai/hingga [waktu]' (aktivitas terus berlangsung sampai jam/bulan tersebut).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "あの電車は大阪まで3時間で行きます。",
+              "romaji": "Ano densha wa Oosaka made sanjikan de ikimasu.",
+              "terjemahan": "Kereta itu pergi sampai Osaka dalam 3 jam."
+            },
+            {
+              "jepang": "このひこうきはロンドンまで行きます。",
+              "romaji": "Kono hikouki wa Rondon made ikimasu.",
+              "terjemahan": "Pesawat ini terbang sampai London."
+            },
+            {
+              "jepang": "駅までじてんしゃで行きます。",
+              "romaji": "Eki made jitensha de ikimasu.",
+              "terjemahan": "Saya pergi sampai ke stasiun naik sepeda."
+            },
+            {
+              "jepang": "5時半まで会社ではたらきます。",
+              "romaji": "Gojihan made kaisha de hatarakimasu.",
+              "terjemahan": "Saya bekerja di kantor sampai jam 5.30."
+            },
+            {
+              "jepang": "9月まで日本にいます。10月に国へかえります。",
+              "romaji": "Kugatsu made Nihon ni imasu. Juugatsu ni kuni e kaerimasu.",
+              "terjemahan": "Saya berada di Jepang sampai bulan September. Bulan Oktober saya pulang ke negara asal."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "空港までバスで行きました。",
+              "hiragana": "くうこう まで バス で いきました。",
+              "romaji": "Kuukou made basu de ikimashita.",
+              "terjemahan": "Saya pergi sampai ke bandara naik bus.",
+              "penjelasan_partikel": "まで menandai titik akhir tujuan perjalanan ('空港')."
+            },
+            {
+              "jepang": "きのうの夜11時までレポートを書きました。",
+              "hiragana": "きのう の よる 11じ まで レポート を かきました。",
+              "romaji": "Kinou no yoru juuichiji made repooto o kakimashita.",
+              "terjemahan": "Kemarin malam saya menulis laporan terus sampai jam 11.",
+              "penjelasan_partikel": "まで menunjukkan batas akhir berlangsungnya kegiatan menulis."
+            }
+          ]
+        },
+        {
+          "kode": "9-C",
+          "judul": "Pola Berpasangan 〜から〜まで ('Dari ... Sampai ...')",
+          "pola": "[Tempat/Waktu A] から [Tempat/Waktu B] まで",
+          "penjelasan_indonesia": "Menggabungkan から dan まで untuk menyatakan rentang penuh jarak/waktu tempuh maupun jadwal (misalnya dari rumah ke sekolah, atau masa liburan dari tanggal A sampai tanggal B).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "うちから学校まで40分くらいかかります。",
+              "romaji": "Uchi kara gakkou made yonjuppun kurai kakarimasu.",
+              "terjemahan": "Dari rumah sampai sekolah memakan waktu sekitar 40 menit."
+            },
+            {
+              "jepang": "なつ休みは7月20日から8月31日までです。",
+              "romaji": "Natsuyasumi wa shichigatsu hatsuka kara hachigatsu sanjuuichinichi made desu.",
+              "terjemahan": "Libur musim panas adalah dari 20 Juli sampai 31 Agustus."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "このスーパーは朝9時から夜10時まで開いています。",
+              "hiragana": "この スーパー は あさ 9じ から よる 10じ まで あいています。",
+              "romaji": "Kono suupaa wa asa kuji kara yoru juuji made aite imasu.",
+              "terjemahan": "Supermarket ini buka dari jam 9 pagi sampai jam 10 malam.",
+              "penjelasan_partikel": "から〜まで menyatakan rentang jam operasional secara utuh."
+            },
+            {
+              "jepang": "家から駅まで歩いて15分くらいかかります。",
+              "hiragana": "いえ から えき まで あるいて 15ふん くらい かかります。",
+              "romaji": "Ie kara eki made aruite juugofun kurai kakarimasu.",
+              "terjemahan": "Dari rumah sampai stasiun memakan waktu sekitar 15 menit jalan kaki.",
+              "penjelasan_partikel": "から〜まで menunjukkan jarak titik berangkat ('家') hingga tujuan ('駅')."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 10,
+      "partikel": "と",
+      "romaji": "to",
+      "halaman_buku": "74",
+      "halaman_pdf": 11,
+      "ringkasan_singkat": "Partikel と digunakan untuk menghubungkan kata benda secara lengkap ('dan'), menyatakan teman melakukan aktivitas bersama ('bersama ...'), dan menandai lawan interaksi timbal balik (bertemu, berbicara, menikah).",
+      "penggunaan": [
+        {
+          "kode": "10-A",
+          "judul": "Menghubungkan Kata Benda Secara Lengkap ('Dan')",
+          "pola": "[Kata Benda A] と [Kata Benda B]",
+          "penjelasan_indonesia": "と menghubungkan dua atau lebih kata benda dan menyiratkan bahwa daftar yang disebut itu LENGKAP (tidak ada yang disembunyikan). PENTING: と hanya boleh menghubungkan KATA BENDA, tidak boleh menghubungkan dua kalimat!",
+          "catatan_penting": "Kesalahan umum: ×いぬがいますとねこがいます → ○いぬとねこがいます.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "本とノートを買いました。",
+              "romaji": "Hon to nooto o kaimashita.",
+              "terjemahan": "Saya membeli buku dan buku catatan."
+            },
+            {
+              "jepang": "けさパンとやさいを食べました。",
+              "romaji": "Kesa pan to yasai o tabemashita.",
+              "terjemahan": "Tadi pagi saya makan roti dan sayuran."
+            },
+            {
+              "jepang": "れいぞうことテレビを買いに行きます。",
+              "romaji": "Reizouko to terebi o kai ni ikimasu.",
+              "terjemahan": "Saya pergi untuk membeli kulkas dan TV."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "かばんの中に財布と鍵が入っています。",
+              "hiragana": "かばん の なか に さいふ と かぎ が はいっています。",
+              "romaji": "Kaban no naka ni saifu to kagi ga haitte imasu.",
+              "terjemahan": "Di dalam tas ada dompet dan kunci.",
+              "penjelasan_partikel": "と menghubungkan kata benda '財布' dan '鍵' secara lengkap."
+            },
+            {
+              "jepang": "休みの日は土曜日と日曜日です。",
+              "hiragana": "やすみ の ひ は どようび と にちようび です。",
+              "romaji": "Yasumi no hi wa doyoubi to nichiyoubi desu.",
+              "terjemahan": "Hari liburnya adalah hari Sabtu dan Minggu.",
+              "penjelasan_partikel": "と menyebutkan secara persis seluruh hari libur yang ada."
+            }
+          ]
+        },
+        {
+          "kode": "10-B",
+          "judul": "Menyatakan Teman Melakukan Aktivitas Bersama ('Bersama ...')",
+          "pola": "[Orang] + と + (いっしょに) + 〜(し)ます",
+          "penjelasan_indonesia": "Untuk menyatakan melakukan suatu kegiatan bersama seseorang (pergi ke Tiongkok bersama ibu, bermain bersama anak), gunakan と setelah orang tersebut. Kata いっしょに ('bersama-sama') boleh ditambahkan untuk memperjelas, atau boleh dihilangkan.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "あねは来月母と中国に行きます。",
+              "romaji": "Ane wa raigetsu haha to Chuugoku ni ikimasu.",
+              "terjemahan": "Bulan depan kakak perempuan saya pergi ke Tiongkok bersama ibu."
+            },
+            {
+              "jepang": "きのう山下さんがおくさんとここへ来ました。",
+              "romaji": "Kinou Yamashita-san ga okusan to koko e kimashita.",
+              "terjemahan": "Kemarin Pak Yamashita datang ke sini bersama istrinya."
+            },
+            {
+              "jepang": "休みの日は子どもといっしょにあそびます。",
+              "romaji": "Yasumi no hi wa kodomo to issho ni asobimasu.",
+              "terjemahan": "Di hari libur saya bermain bersama anak."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "週末、友達といっしょに山へ登りました。",
+              "hiragana": "しゅうまつ、ともだち と いっしょに やま へ のぼりました。",
+              "romaji": "Shuumatsu, tomodachi to issho ni yama e noborimashita.",
+              "terjemahan": "Akhir pekan lalu saya mendaki gunung bersama teman.",
+              "penjelasan_partikel": "と (いっしょに) menunjukkan rekan yang ikut melakukan kegiatan mendaki."
+            },
+            {
+              "jepang": "同僚と昼ごはんを食べました。",
+              "hiragana": "どうりょう と ひるごはん を たべました。",
+              "romaji": "Douryou to hirugohan o tabemashita.",
+              "terjemahan": "Saya makan siang bersama rekan kerja.",
+              "penjelasan_partikel": "と menandai '同僚' sebagai teman makan siang."
+            }
+          ]
+        },
+        {
+          "kode": "10-C",
+          "judul": "Menyatakan Lawan Interaksi Timbal Balik (あいます・話します・けっこんします)",
+          "pola": "[Orang] + と + あいます / 話します / けっこんします",
+          "penjelasan_indonesia": "Untuk kata kerja yang secara alami membutuhkan lawan bicara/interaksi dua arah—seperti bertemu (あいます), berbicara/mengobrol (話します), dan menikah (けっこんします)—orang yang menjadi lawan interaksi ditandai dengan と. PENTING: Jangan tambahkan いっしょに sebelum あいます karena 'bertemu' tidak bermakna 'bertemu bersama-sama'.",
+          "catatan_penting": "Kesalahan umum: ×[Orang] といっしょにあいます → ○[Orang] とあいます.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "わたしは電話でパクさんと話しました。",
+              "romaji": "Watashi wa denwa de Paku-san to hanashimashita.",
+              "terjemahan": "Saya berbicara dengan Park lewat telepon."
+            },
+            {
+              "jepang": "北山さんといろいろ話しました。",
+              "romaji": "Kitayama-san to iroiro hanashimashita.",
+              "terjemahan": "Saya mengobrol macam-macam dengan Kitayama."
+            },
+            {
+              "jepang": "いもうとは会社の人とけっこんします。",
+              "romaji": "Imouto wa kaisha no hito to kekkon shimasu.",
+              "terjemahan": "Adik perempuan saya akan menikah dengan orang sekantornya."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "あした喫茶店で高校の友達と会います。",
+              "hiragana": "あした きっさてん で こうこう の ともだち と あいます。",
+              "romaji": "Ashita kissaten de koukou no tomodachi to aimasu.",
+              "terjemahan": "Besok saya akan bertemu dengan teman SMA di kafe.",
+              "penjelasan_partikel": "と menandai lawan temu ('高校の友達') tanpa memakai いっしょに."
+            },
+            {
+              "jepang": "将来のことについて両親と話しました。",
+              "hiragana": "しょうらい の こと について りょうしん と はなしました。",
+              "romaji": "Shourai no koto ni tsuite ryoushin to hanashimashita.",
+              "terjemahan": "Saya berbincang dengan orang tua tentang masa depan.",
+              "penjelasan_partikel": "と menandai '両親' sebagai lawan bicara ('話しました')."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 11,
+      "partikel": "や・など",
+      "romaji": "ya / nado",
+      "halaman_buku": "75",
+      "halaman_pdf": 11,
+      "ringkasan_singkat": "Partikel や (sering dipadukan dengan など di akhir daftar) dipakai saat menyebutkan hanya 2 atau 3 contoh benda/orang saja dari sekian banyak yang sebenarnya ada ('...dan..., dan lain-lain').",
+      "penggunaan": [
+        {
+          "kode": "11-A",
+          "judul": "Menyebutkan Contoh Tidak Lengkap dengan 〜や〜",
+          "pola": "[Kata Benda A] や [Kata Benda B] (や [Kata Benda C])",
+          "penjelasan_indonesia": "Berbeda dengan と yang menyebutkan daftar secara tuntas, や digunakan untuk memberi contoh sebagian saja dari banyak hal lain yang masih ada. Misalnya 'デパートやぎんこう' artinya 'department store, bank, dan tempat-tempat lain juga ada'.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "駅のそばにデパートやぎんこうがあります。",
+              "romaji": "Eki no soba ni depaato ya ginkou ga arimasu.",
+              "terjemahan": "Di dekat stasiun ada department store, bank, dan lain-lain."
+            },
+            {
+              "jepang": "きのうのパーティーで山下さんやブラウンさんにあいました。",
+              "romaji": "Kinou no paatii de Yamashita-san ya Buraun-san ni aimashita.",
+              "terjemahan": "Di pesta kemarin saya bertemu Yamashita, Brown, dan beberapa orang lainnya."
+            },
+            {
+              "jepang": "にわにあかい花やきいろい花がさいています。",
+              "romaji": "Niwa ni akai hana ya kiiroi hana ga saite imasu.",
+              "terjemahan": "Di taman bermekaran bunga merah, bunga kuning, dan warna lainnya."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "休みの日は読書や映画鑑賞をします。",
+              "hiragana": "やすみ の ひ は どくしょ や えいがかんしょう を します。",
+              "romaji": "Yasumi no hi wa dokusho ya eiga kanshou o shimasu.",
+              "terjemahan": "Pada hari libur saya membaca buku, menonton film, dan kegiatan lainnya.",
+              "penjelasan_partikel": "や menyiratkan bahwa selain membaca dan menonton film, masih ada hobi/kegiatan lain."
+            },
+            {
+              "jepang": "この店ではすしやてんぷらが食べられます。",
+              "hiragana": "この みせ では すし や てんぷら が たべられます。",
+              "romaji": "Kono mise dewa sushi ya tenpura ga taberaremasu.",
+              "terjemahan": "Di restoran ini kita bisa makan sushi, tempura, dan menu lainnya.",
+              "penjelasan_partikel": "や menyebutkan dua contoh menu dari sekian banyak hidangan yang tersedia."
+            }
+          ]
+        },
+        {
+          "kode": "11-B",
+          "judul": "Menegaskan 'Dan Lain-Lain' dengan 〜や〜など",
+          "pola": "[Kata Benda A] や [Kata Benda B] (や [Kata Benda C]) など",
+          "penjelasan_indonesia": "Menambahkan など di belakang daftar 〜や〜 semakin mempertegas makna 'dan lain sebagainya / dll.'. Catatan posisi partikel: partikel utama seperti が atau を diletakkan SETELAH など (misalnya: くつなどを買いました).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "デパートでワイシャツやくつなどを買いました。",
+              "romaji": "Depaato de waishatsu ya kutsu nado o kaimashita.",
+              "terjemahan": "Saya membeli kemeja, sepatu, dan lain-lain di department store."
+            },
+            {
+              "jepang": "かばんの中にハンカチやめがねやかぎなどがあります。",
+              "romaji": "Kaban no naka ni hankachi ya megane ya kagi nado ga arimasu.",
+              "terjemahan": "Di dalam tas ada saputangan, kacamata, kunci, dan lain-lain."
+            },
+            {
+              "jepang": "道をバスやタクシーなどがはしっています。",
+              "romaji": "Michi o basu ya takushii nado ga hashitte imasu.",
+              "terjemahan": "Di jalan melaju bus, taksi, dan kendaraan lainnya."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "スーパーでりんごやバナナやぶどうなどを買いました。",
+              "hiragana": "スーパー で りんご や バナナ や ぶどう など を かいました。",
+              "romaji": "Suupaa de ringo ya banana ya budou nado o kaimashita.",
+              "terjemahan": "Saya membeli apel, pisang, anggur, dan lain-lain di supermarket.",
+              "penjelasan_partikel": "や〜など memberi contoh sebagian buah yang dibeli, lalu diikuti を."
+            },
+            {
+              "jepang": "旅行のためにカメラや充電器などを準備しました。",
+              "hiragana": "りょこう の ため に カメラ や じゅうでんき など を じゅんび しました。",
+              "romaji": "Ryokou no tame ni kamera ya juudenki nado o junbi shimashita.",
+              "terjemahan": "Untuk wisata, saya menyiapkan kamera, charger, dan barang lainnya.",
+              "penjelasan_partikel": "や〜など menegaskan masih ada perlengkapan lain selain kamera dan charger."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 12,
+      "partikel": "か",
+      "romaji": "ka",
+      "halaman_buku": "76–77",
+      "halaman_pdf": 12,
+      "ringkasan_singkat": "Selain sebagai penanda kalimat tanya di akhir kalimat, partikel か berfungsi menyatakan pilihan ('atau'), membentuk kata ganti tak tentu (sesuatu/suatu tempat/seseorang), serta membentuk anak kalimat ketidakpastian ('tidak tahu apakah X atau Y' dan 'tidak tahu kapan/siapa/apa/di mana').",
+      "penggunaan": [
+        {
+          "kode": "12-A",
+          "judul": "Menyatakan Pilihan ('Atau')",
+          "pola": "X か Y",
+          "penjelasan_indonesia": "Letakkan か di antara dua kata benda (X か Y) untuk menyatakan pilihan salah satu, setara dengan kata 'atau' dalam bahasa Indonesia.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "あしたは雨かゆきがふるでしょう。",
+              "romaji": "Ashita wa ame ka yuki ga furu deshou.",
+              "terjemahan": "Besok mungkin akan turun hujan atau salju."
+            },
+            {
+              "jepang": "なつ休みにうみか山へ行きます。",
+              "romaji": "Natsuyasumi ni umi ka yama e ikimasu.",
+              "terjemahan": "Saat libur musim panas saya akan pergi ke laut atau ke gunung."
+            },
+            {
+              "jepang": "来月ソウルへ行きます。父か母といっしょに行きます。",
+              "romaji": "Raigetsu Souru e ikimasu. Chichi ka haha to issho ni ikimasu.",
+              "terjemahan": "Bulan depan saya pergi ke Seoul. Saya pergi bersama ayah atau ibu."
+            },
+            {
+              "jepang": "えんぴつかボールペンで書いてください。",
+              "romaji": "Enpitsu ka boorupen de kaite kudasai.",
+              "terjemahan": "Tolong tulis dengan pensil atau pulpen."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "飲み物はコーヒーかお茶にします。",
+              "hiragana": "のみもの は コーヒー か おちゃ に します。",
+              "romaji": "Nomimono wa koohii ka ocha ni shimasu.",
+              "terjemahan": "Untuk minumannya, saya pilih kopi atau teh.",
+              "penjelasan_partikel": "か menghubungkan dua pilihan minuman ('コーヒー' atau 'お茶')."
+            },
+            {
+              "jepang": "土曜日か日曜日に会いましょう。",
+              "hiragana": "どようび か にちようび に あいましょう。",
+              "romaji": "Doyoubi ka nichiyoubi ni aimashou.",
+              "terjemahan": "Ayo kita bertemu hari Sabtu atau Minggu.",
+              "penjelasan_partikel": "か memberi dua opsi hari pertemuan."
+            }
+          ]
+        },
+        {
+          "kode": "12-B",
+          "judul": "Kata Ganti Tidak Tentu (何か・どこか・だれか)",
+          "pola": "何か (sesuatu) / どこか (suatu tempat) / だれか (seseorang)",
+          "penjelasan_indonesia": "Menempelkan か pada kata tanya mengubahnya menjadi kata tidak spesifik: 何 + か = 何か (sesuatu), どこ + か = どこか (di/ke suatu tempat), だれ + か = だれか (seseorang). Sangat berguna saat menawarkan sesuatu atau menanyakan rencana secara umum.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "つかれましたね。どこかで、何か飲みませんか。",
+              "romaji": "Tsukaremashita ne. Dokoka de, nanika nomimasen ka.",
+              "terjemahan": "Capek ya. Mau minum sesuatu di suatu tempat?"
+            },
+            {
+              "jepang": "A「何か飲みますか。」 B「ええ。」 A「何がいいですか。」 B「そうですね。じゃ、ジュースをおねがいします。」",
+              "romaji": "A: Nanika nomimasu ka. B: Ee. A: Nani ga ii desu ka. B: Sou desu ne. Ja, juusu o onegaishimasu.",
+              "terjemahan": "A: Mau minum sesuatu? B: Ya. A: Mau apa? B: Hmm, kalau begitu jus saja ya."
+            },
+            {
+              "jepang": "A「なつ休みにどこかへ行きますか。」 B「はい。」 A「どこへ行きますか。」 B「北海道へ行きます。」",
+              "romaji": "A: Natsuyasumi ni dokoka e ikimasu ka. B: Hai. A: Doko e ikimasu ka. B: Hokkaidou e ikimasu.",
+              "terjemahan": "A: Libur musim panas mau pergi ke suatu tempat? B: Ya. A: Pergi ke mana? B: Pergi ke Hokkaido."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "おなかが空きました。何か食べましょう。",
+              "hiragana": "おなか が すきました。なにか たべましょう。",
+              "romaji": "Onaka ga sukimashita. Nanika tabemashou.",
+              "terjemahan": "Saya lapar. Ayo kita makan sesuatu.",
+              "penjelasan_partikel": "何か berarti 'sesuatu (makanan apa saja yang belum ditentukan)'."
+            },
+            {
+              "jepang": "外でだれかが呼んでいますよ。",
+              "hiragana": "そと で だれか が よんでいます よ。",
+              "romaji": "Soto de dareka ga yonde imasu yo.",
+              "terjemahan": "Di luar ada seseorang yang memanggil lho.",
+              "penjelasan_partikel": "だれか berarti 'seseorang (yang belum diketahui siapa orangnya)'."
+            }
+          ]
+        },
+        {
+          "kode": "12-C",
+          "judul": "Menyatakan Ketidakpastian 'Apakah X atau Y' (X か Y か わかりません)",
+          "pola": "[Bentuk Biasa positif] か [Bentuk Biasa negatif] か、わかりません",
+          "penjelasan_indonesia": "Untuk mengatakan 'saya tidak tahu apakah (dia melakukan) atau tidak', ubah kata kerja ke bentuk biasa (kamus/nai), lalu masukkan ke pola '[Positif] か [Negatif] か わかりません'. Contoh: 飲むか飲まないかわかりません (tidak tahu apakah minum atau tidak).",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "「高山さんはおさけを飲みますか。」「さあ、飲むか飲まないか、わかりません。」",
+              "romaji": "'Takayama-san wa osake o nomimasu ka.' 'Saa, nomu ka nomanai ka, wakarimasen.'",
+              "terjemahan": "'Apakah Takayama minum alkohol?' 'Entahlah, saya tidak tahu apakah dia minum atau tidak.'"
+            },
+            {
+              "jepang": "A「サリさんは今日来ますか、来ませんか。」 B「さあ、来るか来ないかわかりません。」",
+              "romaji": "A: Sari-san wa kyou kimasu ka, kimasen ka. B: Saa, kuru ka konai ka wakarimasen.",
+              "terjemahan": "A: Apakah Sari datang hari ini atau tidak? B: Entahlah, saya tidak tahu apakah dia datang atau tidak."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "あした雨が降るか降らないか、わかりません。",
+              "hiragana": "あした あめ が ふる か ふらない か、わかりません。",
+              "romaji": "Ashita ame ga furu ka furanai ka, wakarimasen.",
+              "terjemahan": "Saya tidak tahu apakah besok turun hujan atau tidak.",
+              "penjelasan_partikel": "降るか降らないか menyisipkan pertanyaan ya/tidak ke dalam kalimat 'わかりません'."
+            },
+            {
+              "jepang": "この店がおいしいかおいしくないか、まだわかりません。",
+              "hiragana": "この みせ が おいしい か おいしくない か、まだ わかりません。",
+              "romaji": "Kono mise ga oishii ka oishikunai ka, mada wakarimasen.",
+              "terjemahan": "Saya belum tahu apakah restoran ini enak atau tidak enak.",
+              "penjelasan_partikel": "か memisahkan kemungkinan positif dan negatif sebelum 'わかりません'."
+            }
+          ]
+        },
+        {
+          "kode": "12-D",
+          "judul": "Menyatakan Ketidakpastian dengan Kata Tanya (何・だれ・いつ・どこ〜か わかりません)",
+          "pola": "[Kata Tanya: 何 / だれ / いつ / どこ / 何時] + [Bentuk Biasa] + か + わかりません",
+          "penjelasan_indonesia": "Jika ketidakpastiannya mengandung kata tanya (apa, siapa, kapan, di mana, jam berapa), jadikan anak kalimat tanya dalam bentuk biasa lalu tutup dengan か sebelum わかりません. Perhatikan: jika berakhiran kata benda/kata tanya langsung (seperti いつ), hilangkan だ sehingga cukup 'いつかわかりません'.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "「南さんはいつ来ますか。」「いつ来るかわかりません。」",
+              "romaji": "'Minami-san wa itsu kimasu ka.' 'Itsu kuru ka wakarimasen.'",
+              "terjemahan": "'Kapan Minami akan datang?' 'Saya tidak tahu kapan dia akan datang.'"
+            },
+            {
+              "jepang": "A「テストはいつですか。」 B「さあ、いつかわかりません。」",
+              "romaji": "A: Tesuto wa itsu desu ka. B: Saa, itsu ka wakarimasen.",
+              "terjemahan": "A: Ujiannya kapan? B: Entahlah, saya tidak tahu kapan."
+            },
+            {
+              "jepang": "A「しごとは何時におわりますか。」 B「何時におわるかわかりません。」",
+              "romaji": "A: Shigoto wa nanji ni owarimasu ka. B: Nanji ni owaru ka wakarimasen.",
+              "terjemahan": "A: Pekerjaan selesai jam berapa? B: Saya tidak tahu selesai jam berapa."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "かぎをどこに置いたかわかりません。",
+              "hiragana": "かぎ を どこ に おいた か わかりません。",
+              "romaji": "Kagi o doko ni oita ka wakarimasen.",
+              "terjemahan": "Saya tidak tahu di mana saya menaruh kunci.",
+              "penjelasan_partikel": "どこに置いたか adalah klausa tanya yang disisipkan sebelum 'わかりません'."
+            },
+            {
+              "jepang": "だれがケーキを食べたかわかりません。",
+              "hiragana": "だれ が ケーキ を たべた か わかりません。",
+              "romaji": "Dare ga keeki o tabeta ka wakarimasen.",
+              "terjemahan": "Saya tidak tahu siapa yang memakan kuenya.",
+              "penjelasan_partikel": "だれが〜食べたか menyatakan ketidakpastian mengenai pelaku."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 13,
+      "partikel": "ね・よ",
+      "romaji": "ne / yo",
+      "halaman_buku": "78–79",
+      "halaman_pdf": 13,
+      "ringkasan_singkat": "ね dan よ adalah partikel akhir kalimat (終助詞) yang menyampaikan sikap pembicara: ね untuk meminta persetujuan/konfirmasi atas hal yang sama-sama dirasakan ('...ya / ...kan?'), sedangkan よ untuk memberi tahu informasi baru yang belum diketahui lawan bicara ('...lho!').",
+      "penggunaan": [
+        {
+          "kode": "13-A",
+          "judul": "Partikel Akhir ね ('...ya / ...kan?' — Konfirmasi & Berbagi Perasaan)",
+          "pola": "[Kalimat] + ね。",
+          "penjelasan_indonesia": "ね dipakai di akhir kalimat saat pembicara merasa lawan bicaranya tahu atau merasakan hal yang sama, lalu ingin mencari persetujuan, simpati, atau konfirmasi. Sangat umum untuk basa-basi cuaca atau memuji makanan. Dalam bahasa Indonesia terasa seperti '...ya', '...kan?', atau '...banget ya'.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "「このおかし、おいしいですね。」「ええ、とてもおいしいですね。」",
+              "romaji": "'Kono okashi, oishii desu ne.' 'Ee, totemo oishii desu ne.'",
+              "terjemahan": "'Kue ini enak ya.' 'Ya, enak sekali ya.'"
+            },
+            {
+              "jepang": "A「今日はさむいですね。」 B「ええ、さむいですね。」",
+              "romaji": "A: Kyou wa samui desu ne. B: Ee, samui desu ne.",
+              "terjemahan": "A: Hari ini dingin ya. B: Ya, benar-benar dingin ya."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "今日はいい天気ですね。",
+              "hiragana": "きょう は いい てんき です ね。",
+              "romaji": "Kyou wa ii tenki desu ne.",
+              "terjemahan": "Hari ini cuacanya cerah ya.",
+              "penjelasan_partikel": "ね dipakai untuk mengajak lawan bicara menyetujui hal yang sama-sama dilihat."
+            },
+            {
+              "jepang": "日本語の発音はきれいですね。",
+              "hiragana": "にほんご の はつおん は きれい です ね。",
+              "romaji": "Nihongo no hatsuon wa kirei desu ne.",
+              "terjemahan": "Pelafalan bahasa Jepangmu bagus ya.",
+              "penjelasan_partikel": "ね memberi kesan ramah, hangat, dan mencari kesepakatan."
+            }
+          ]
+        },
+        {
+          "kode": "13-B",
+          "judul": "Partikel Akhir よ ('...lho!' — Memberi Tahu Informasi Baru / Menegaskan)",
+          "pola": "[Kalimat] + よ。",
+          "penjelasan_indonesia": "よ dipakai di akhir kalimat ketika pembicara menyampaikan informasi yang menurutnya BELUM diketahui oleh lawan bicara (misalnya memberi petunjuk lokasi kantor pos, mengabarkan cuaca di kota lain), atau ingin menegaskan suatu fakta. Dalam bahasa Indonesia nuansanya mirip '...lho!' atau '...kok'.",
+          "contoh_dari_pdf": [
+            {
+              "jepang": "「このちかくにゆうびんきょくがありますか。」「ありますよ。あのぎんこうのとなりです。」",
+              "romaji": "'Kono chikaku ni yuubinkyoku ga arimasu ka.' 'Arimasu yo. Ano ginkou no tonari desu.'",
+              "terjemahan": "'Apakah ada kantor pos di dekat sini?' 'Ada kok/lho! Di sebelah bank itu.'"
+            },
+            {
+              "jepang": "めぐみ「あたたかいですよ。東京は?」 ひろし「東京はとてもさむいですよ。」",
+              "romaji": "Megumi: Atatakai desu yo. Toukyou wa? Hiroshi: Toukyou wa totemo samui desu yo.",
+              "terjemahan": "Megumi: Hangat lho. Kalau Tokyo? Hiroshi: Di Tokyo sangat dingin lho."
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "あ、財布を忘れましたよ。",
+              "hiragana": "あ、さいふ を わすれました よ。",
+              "romaji": "A, saifu o wasuremashita yo.",
+              "terjemahan": "Eh, dompetmu ketinggalan lho!",
+              "penjelasan_partikel": "よ dipakai karena lawan bicara belum menyadari bahwa dompetnya tertinggal."
+            },
+            {
+              "jepang": "この映画、とても面白いですよ。",
+              "hiragana": "この えいが、とても おもしろい です よ。",
+              "romaji": "Kono eiga, totemo omoshiroi desu yo.",
+              "terjemahan": "Film ini seru banget lho!",
+              "penjelasan_partikel": "よ dipakai untuk merekomendasikan informasi baru kepada lawan bicara."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nomor": 14,
+      "partikel": "わ",
+      "romaji": "wa (partikel akhir kalimat)",
+      "halaman_buku": "80",
+      "halaman_pdf": 14,
+      "ringkasan_singkat": "Partikel akhir kalimat わ bernuansa lembut/feminin yang digunakan perempuan ketika berbicara santai dengan teman akrab atau keluarga. Partikel ini ditempelkan pada kalimat bentuk biasa (普通形), dan sering juga dikombinasikan dengan ね/よ menjadi わね atau わよ.",
+      "penggunaan": [
+        {
+          "kode": "14-A",
+          "judul": "Partikel Akhir Kalimat わ (Bahasa Santai Perempuan) & Aturan Konjugasinya",
+          "pola": "[Kata Kerja / Kata Sifat-i / Kata Sifat-na + だ / Kata Benda + だ (bentuk biasa)] + わ (ね / よ)",
+          "penjelasan_indonesia": "Berbeda dengan partikel topik は (yang juga dibaca 'wa'), partikel わ ditulis dengan huruf わ dan diletakkan di AKHIR kalimat. Fungsinya melunakkan pernyataan atau menyampaikan kesan perasaan dengan lembut—lazim digunakan perempuan saat berbicara akrab dengan teman atau keluarga.\nAturan penyambungan (menggunakan bentuk biasa / kasual):\n- Kata Kerja: 行きます → 行くわ | 行きました → 行ったわ\n- Kata Sifat-i: おいしいです → おいしいわ | おいしかったです → おいしかったわ\n- Kata Sifat-na: きれいです → きれいだわ | きれいでした → きれいだったわ\n- Kata Benda: 日本人です → 日本人だわ | 日本人でした → 日本人だったわ | 日本人ではない → 日本人じゃないわ\nCatatan budaya: Di bahasa Jepang modern sehari-hari, penggunaannya lebih banyak terdengar pada generasi lebih dewasa atau dalam drama/anime/novel untuk menonjolkan gaya tutur feminin yang halus.",
+          "tabel_konjugasi_dari_pdf": [
+            {
+              "kategori": "Kata Kerja (Non-lampau)",
+              "bentuk_sopan": "行きます",
+              "bentuk_dengan_wa": "行くわ",
+              "romaji": "iku wa"
+            },
+            {
+              "kategori": "Kata Kerja (Lampau)",
+              "bentuk_sopan": "行きました",
+              "bentuk_dengan_wa": "行ったわ",
+              "romaji": "itta wa"
+            },
+            {
+              "kategori": "Kata Sifat-i (Non-lampau)",
+              "bentuk_sopan": "おいしいです",
+              "bentuk_dengan_wa": "おいしいわ",
+              "romaji": "oishii wa"
+            },
+            {
+              "kategori": "Kata Sifat-i (Lampau)",
+              "bentuk_sopan": "おいしかったです",
+              "bentuk_dengan_wa": "おいしかったわ",
+              "romaji": "oishikatta wa"
+            },
+            {
+              "kategori": "Kata Sifat-na (Non-lampau)",
+              "bentuk_sopan": "きれいです",
+              "bentuk_dengan_wa": "きれいだわ",
+              "romaji": "kirei da wa"
+            },
+            {
+              "kategori": "Kata Sifat-na (Lampau)",
+              "bentuk_sopan": "きれいでした",
+              "bentuk_dengan_wa": "きれいだったわ",
+              "romaji": "kirei datta wa"
+            },
+            {
+              "kategori": "Kata Benda (Non-lampau)",
+              "bentuk_sopan": "日本人です",
+              "bentuk_dengan_wa": "日本人だわ",
+              "romaji": "Nihonjin da wa"
+            },
+            {
+              "kategori": "Kata Benda (Lampau)",
+              "bentuk_sopan": "日本人でした",
+              "bentuk_dengan_wa": "日本人だったわ",
+              "romaji": "Nihonjin datta wa"
+            },
+            {
+              "kategori": "Kata Benda (Negatif)",
+              "bentuk_sopan": "日本人ではない",
+              "bentuk_dengan_wa": "日本人じゃないわ",
+              "romaji": "Nihonjin ja nai wa"
+            }
+          ],
+          "contoh_dari_pdf": [
+            {
+              "jepang": "男「けさテレビで富士山を見たよ。」 女「あ、わたしも見たわ。きれいだったわね。」",
+              "romaji": "Otoko: 'Kesa terebi de Fujisan o mita yo.' Onna: 'A, watashi mo mita wa. Kirei datta wa ne.'",
+              "terjemahan": "Pria: 'Tadi pagi aku melihat Gunung Fuji di TV lho.' Wanita: 'Oh, aku juga melihatnya. Indah sekali ya.'"
+            }
+          ],
+          "contoh_kalimat_baru": [
+            {
+              "jepang": "もう遅いから、そろそろ帰るわね。",
+              "hiragana": "もう おそい から、そろそろ かえる わね。",
+              "romaji": "Mou osoi kara, sorosoro kaeru wa ne.",
+              "terjemahan": "Karena sudah malam, aku pulang duluan ya.",
+              "penjelasan_partikel": "帰る (bentuk biasa) + わね memberi kesan pamit yang lembut dan akrab."
+            },
+            {
+              "jepang": "このケーキ、すごくおいしいわ！",
+              "hiragana": "この ケーキ、すごく おいしい わ！",
+              "romaji": "Kono keeki, sugoku oishii wa!",
+              "terjemahan": "Kue ini enak banget deh!",
+              "penjelasan_partikel": "Kata sifat-i 'おいしい' langsung ditempeli わ untuk mengungkapkan rasa kagum dengan halus."
+            },
+            {
+              "jepang": "あの花、本当にきれいだわ。",
+              "hiragana": "あの はな、ほんとうに きれい だわ。",
+              "romaji": "Ano hana, hontou ni kirei da wa.",
+              "terjemahan": "Bunga itu sungguh indah ya.",
+              "penjelasan_partikel": "Kata sifat-na 'きれい' wajib memakai だ sebelum わ menjadi 'きれいだわ'."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "latihan_soal_pdf": {
+    "judul": "助詞 練習問題 (Soal Latihan Partikel — Halaman 81)",
+    "daftar_soal": [
+      {
+        "nomor": 1,
+        "soal": "山川さんは ぎんこう （　　） つとめています。",
+        "pilihan": [
+          "1. を",
+          "2. に",
+          "3. で",
+          "4. が"
+        ],
+        "jawaban_benar": "2. に",
+        "kalimat_lengkap": "山川さんはぎんこうにつとめています。",
+        "romaji": "Yamakawa-san wa ginkou ni tsutomete imasu.",
+        "terjemahan": "Yamakawa bekerja di sebuah bank.",
+        "pembahasan_indonesia": "Kata kerja つとめています (bekerja untuk/menjadi karyawan suatu instansi) selalu berpasangan dengan partikel に (lihat materi 4-1-D)."
+      },
+      {
+        "nomor": 2,
+        "soal": "このりょうりは とりにく （　　） つくりました。",
+        "pilihan": [
+          "1. で",
+          "2. を",
+          "3. が",
+          "4. に"
+        ],
+        "jawaban_benar": "1. で",
+        "kalimat_lengkap": "このりょうりはとりにくでつくりました。",
+        "romaji": "Kono ryouri wa toriniku de tsukurimashita.",
+        "terjemahan": "Masakan ini dibuat dari daging ayam.",
+        "pembahasan_indonesia": "Partikel で digunakan untuk menandai bahan baku atau bahan masakan sebelum つくりました (lihat materi 5-1-C)."
+      },
+      {
+        "nomor": 3,
+        "soal": "おとうとは 友だち （　　） あそんでいます。",
+        "pilihan": [
+          "1. が",
+          "2. を",
+          "3. と",
+          "4. で"
+        ],
+        "jawaban_benar": "3. と",
+        "kalimat_lengkap": "おとうとは友だちとあそんでいます。",
+        "romaji": "Otouto wa tomodachi to asonde imasu.",
+        "terjemahan": "Adik laki-laki saya sedang bermain bersama teman.",
+        "pembahasan_indonesia": "Partikel と digunakan setelah orang untuk menyatakan melakukan kegiatan 'bersama' seseorang (lihat materi 10-B)."
+      },
+      {
+        "nomor": 4,
+        "soal": "1週間 （　　） 2かい テストがあります。",
+        "pilihan": [
+          "1. に",
+          "2. で",
+          "3. は",
+          "4. から"
+        ],
+        "jawaban_benar": "1. に",
+        "kalimat_lengkap": "1週間に2かいテストがあります。",
+        "romaji": "Isshuukan ni nikai tesuto ga arimasu.",
+        "terjemahan": "Dalam seminggu ada ujian 2 kali.",
+        "pembahasan_indonesia": "Pola frekuensi per periode waktu adalah '[Rentang waktu] に [Jumlah] かい/ど' (lihat materi 4-2-G)."
+      },
+      {
+        "nomor": 5,
+        "soal": "駅まで じてんしゃ （　　） 行きました。",
+        "pilihan": [
+          "1. が",
+          "2. から",
+          "3. で",
+          "4. (tidak terbaca pada hasil scan PDF)"
+        ],
+        "jawaban_benar": "3. で",
+        "kalimat_lengkap": "駅までじてんしゃで行きました。",
+        "romaji": "Eki made jitensha de ikimashita.",
+        "terjemahan": "Saya pergi sampai ke stasiun naik sepeda.",
+        "pembahasan_indonesia": "Partikel で digunakan setelah sarana transportasi ('じてんしゃ') bersama kata kerja pergi/datang/pulang (lihat materi 5-2-D)."
+      },
+      {
+        "nomor": 6,
+        "soal": "つよい かぜ （　　） ふいています。",
+        "pilihan": [
+          "1. は",
+          "2. を",
+          "3. に",
+          "4. が"
+        ],
+        "jawaban_benar": "4. が",
+        "kalimat_lengkap": "つよいかぜがふいています。",
+        "romaji": "Tsuyoi kaze ga fuite imasu.",
+        "terjemahan": "Angin kencang sedang bertiup.",
+        "pembahasan_indonesia": "Partikel が menandai subjek fenomena alam ('つよいかぜ') pada kata kerja intransitif ふいています (bertiup) (lihat materi 1-A)."
+      },
+      {
+        "nomor": 7,
+        "soal": "日ようびに こうえん （　　） さんぽします。",
+        "pilihan": [
+          "1. は",
+          "2. に",
+          "3. を",
+          "4. が"
+        ],
+        "jawaban_benar": "3. を",
+        "kalimat_lengkap": "日ようびにこうえんをさんぽします。",
+        "romaji": "Nichiyoubi ni kouen o sanpo shimasu.",
+        "terjemahan": "Pada hari Minggu saya jalan-jalan santai di taman.",
+        "pembahasan_indonesia": "Kata kerja gerak menyusuri tempat seperti さんぽします (jalan-jalan santai) menggunakan partikel を setelah tempatnya (lihat materi 3-B)."
+      }
+    ]
+  }
+}

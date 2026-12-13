@@ -3,6 +3,7 @@ import {
   AppView,
   ConfidenceRating,
   Flashcard,
+  JlptLevel,
   KanjiItem,
   StudySettings,
   StudySubMode,
@@ -16,6 +17,18 @@ import { DecksLibrary } from './components/DecksLibrary';
 import { QuizMode } from './components/QuizMode';
 import { CardModal } from './components/CardModal';
 import { playTone, speakJapanese } from './utils/speech';
+import {
+  computeUnlockedLevels,
+  DEFAULT_UNLOCKED_LEVELS,
+  isCardLevelUnlocked,
+  JLPT_LEVELS_ORDERED,
+  SingleQuizScoresMap,
+  STORAGE_SINGLE_QUIZ_SCORES_KEY,
+  STORAGE_TIER_PROGRESS_KEY,
+  STORAGE_UNLOCKED_LEVELS_KEY,
+  TierProgressMap,
+  UnlockedLevelsMap,
+} from './utils/levelProgress';
 
 const STORAGE_CARDS_KEY = 'kotonoha_cards_id_v1';
 const STORAGE_CUSTOM_KANJI_KEY = 'kotonoha_custom_kanji_v1';
@@ -101,6 +114,52 @@ export function App() {
     return [];
   });
 
+  const [tierProgress, setTierProgress] = useState<TierProgressMap>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_TIER_PROGRESS_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch {
+      // Fallback
+    }
+    return {};
+  });
+
+  const [singleQuizScores, setSingleQuizScores] = useState<SingleQuizScoresMap>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_SINGLE_QUIZ_SCORES_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch {
+      // Fallback
+    }
+    return {};
+  });
+
+  const [unlockedLevels, setUnlockedLevels] = useState<UnlockedLevelsMap>(() => {
+    try {
+      const savedUnlocked = localStorage.getItem(STORAGE_UNLOCKED_LEVELS_KEY);
+      const parsedUnlocked = savedUnlocked ? JSON.parse(savedUnlocked) : undefined;
+      const savedTier = localStorage.getItem(STORAGE_TIER_PROGRESS_KEY);
+      const parsedTier = savedTier ? JSON.parse(savedTier) : {};
+      const savedSingle = localStorage.getItem(STORAGE_SINGLE_QUIZ_SCORES_KEY);
+      const parsedSingle = savedSingle ? JSON.parse(savedSingle) : {};
+      return computeUnlockedLevels(
+        parsedTier && typeof parsedTier === 'object' ? parsedTier : {},
+        parsedSingle && typeof parsedSingle === 'object' ? parsedSingle : {},
+        parsedUnlocked && typeof parsedUnlocked === 'object'
+          ? parsedUnlocked
+          : DEFAULT_UNLOCKED_LEVELS
+      );
+    } catch {
+      return DEFAULT_UNLOCKED_LEVELS;
+    }
+  });
+
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCard, setEditingCard] = useState<Flashcard | null>(null);
   const [newCardDefaultLevel, setNewCardDefaultLevel] = useState<string>('JLPT N5');
@@ -121,16 +180,99 @@ export function App() {
     localStorage.setItem(STORAGE_STARS_KEY, String(starsEarned));
   }, [starsEarned]);
 
+  useEffect(() => {
+    localStorage.setItem(STORAGE_TIER_PROGRESS_KEY, JSON.stringify(tierProgress));
+  }, [tierProgress]);
+
+  useEffect(() => {
+    localStorage.setItem(
+      STORAGE_SINGLE_QUIZ_SCORES_KEY,
+      JSON.stringify(singleQuizScores)
+    );
+  }, [singleQuizScores]);
+
+  useEffect(() => {
+    setUnlockedLevels((prev) => {
+      const next = computeUnlockedLevels(tierProgress, singleQuizScores, prev);
+      const changed = JLPT_LEVELS_ORDERED.some((lvl) => next[lvl] !== prev[lvl]);
+      return changed ? next : prev;
+    });
+  }, [tierProgress, singleQuizScores]);
+
+  useEffect(() => {
+    localStorage.setItem(
+      STORAGE_UNLOCKED_LEVELS_KEY,
+      JSON.stringify(unlockedLevels)
+    );
+  }, [unlockedLevels]);
+
+  const handleRecordTierScore = useCallback(
+    (
+      category: 'kanji' | 'vocab',
+      level: JlptLevel,
+      tier: number,
+      scorePercent: number
+    ) => {
+      setTierProgress((prev) => {
+        const key = `${category}:${level}`;
+        const current = prev[key] ?? {
+          unlockedTier: 1,
+          bestScores: {},
+        };
+        const prevBest = current.bestScores[tier] ?? 0;
+        const nextBest = Math.max(prevBest, scorePercent);
+        const nextUnlocked =
+          scorePercent >= 85 && tier < 5
+            ? Math.max(current.unlockedTier, tier + 1)
+            : current.unlockedTier;
+
+        return {
+          ...prev,
+          [key]: {
+            unlockedTier: nextUnlocked,
+            bestScores: {
+              ...current.bestScores,
+              [tier]: nextBest,
+            },
+          },
+        };
+      });
+    },
+    []
+  );
+
+  const handleRecordSingleQuizScore = useCallback(
+    (
+      category: 'listening' | 'verb',
+      level: JlptLevel,
+      scorePercent: number
+    ) => {
+      setSingleQuizScores((prev) => {
+        const key = `${category}:${level}`;
+        const prevBest = prev[key] ?? 0;
+        return {
+          ...prev,
+          [key]: Math.max(prevBest, scorePercent),
+        };
+      });
+    },
+    []
+  );
+
   const deckNames = useMemo(() => {
     const set = new Set<string>(DECK_CATEGORIES);
     cards.forEach((c) => set.add(c.deck));
     return Array.from(set);
   }, [cards]);
 
+  const unlockedCards = useMemo(() => {
+    return cards.filter((c) => isCardLevelUnlocked(c.level, unlockedLevels));
+  }, [cards, unlockedLevels]);
+
   const activeCards = useMemo(() => {
-    if (activeDeck === 'All') return cards;
-    return cards.filter((c) => c.deck === activeDeck);
-  }, [cards, activeDeck]);
+    if (activeDeck === 'All') return unlockedCards;
+    return unlockedCards.filter((c) => c.deck === activeDeck);
+  }, [unlockedCards, activeDeck]);
 
   const safeIndex = Math.min(currentIndex, Math.max(0, activeCards.length - 1));
   const currentCard = activeCards[safeIndex] ?? null;
@@ -349,14 +491,14 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F9FA] text-[#333740] pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#F7F9FA] text-[#333740] pb-20 md:pb-0">
       <TopBar
         activeView={activeView}
         onSelectView={handleSelectView}
         isLocked={isQuizSessionLocked}
       />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 overflow-x-clip">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 overflow-x-clip">
         <div key={`${activeView}-${transitionCount}`} className="relative">
           {transitionCount > 0 && (
             <div
@@ -415,6 +557,7 @@ export function App() {
                     activeDeck={activeDeck}
                     onSelectDeck={handleSelectDeck}
                     allCards={cards}
+                    unlockedLevels={unlockedLevels}
                     currentCard={currentCard}
                     settings={settings}
                     onToggleSetting={handleToggleSetting}
@@ -423,13 +566,16 @@ export function App() {
               </div>
             )}
 
-            {activeView === 'courses' && <KanaLab />}
+            {activeView === 'courses' && (
+              <KanaLab unlockedLevels={unlockedLevels} />
+            )}
 
             {activeView === 'notebook' && (
               <DecksLibrary
                 cards={cards}
                 customKanji={customKanji}
                 decks={deckNames}
+                unlockedLevels={unlockedLevels}
                 slowAudio={settings.slowAudio}
                 onAddCard={(defaultLevel) => {
                   setEditingCard(null);
@@ -478,6 +624,10 @@ export function App() {
                 customKanji={customKanji}
                 slowAudio={settings.slowAudio}
                 soundEffects={settings.soundEffects}
+                unlockedLevels={unlockedLevels}
+                tierProgress={tierProgress}
+                onRecordTierScore={handleRecordTierScore}
+                onRecordSingleQuizScore={handleRecordSingleQuizScore}
                 onOpenVocabularyList={() => handleSelectView('notebook')}
                 onEarnStars={(n) => setStarsEarned((s) => s + n)}
                 onSessionLockChange={setIsQuizSessionLocked}
@@ -499,6 +649,7 @@ export function App() {
         editingCard={editingCard}
         decks={deckNames}
         defaultLevel={newCardDefaultLevel}
+        unlockedLevels={unlockedLevels}
         onClose={() => setModalOpen(false)}
         onSave={handleSaveCard}
       />

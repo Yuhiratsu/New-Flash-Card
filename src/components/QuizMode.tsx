@@ -14,10 +14,12 @@ import {
   Play,
   Square,
   Lock,
+  Sparkles,
 } from 'lucide-react';
 import { Flashcard, JlptLevel, KanjiItem } from '../types/flashcard';
 import { JLPT_KANJI_LIST } from '../data/kanjiData';
 import { JLPT_QUESTIONS_BY_LEVEL } from '../data/jlptQuestions';
+import { JLPT_VERB_LIST, VerbItem } from '../data/verbData';
 import { playTone, speakJapanese } from '../utils/speech';
 import {
   evaluateKanjiDrawing,
@@ -25,17 +27,36 @@ import {
   StrokePoint,
 } from '../utils/kanjiMatcher';
 
+import {
+  TierProgressEntry,
+  TierProgressMap,
+  UnlockedLevelsMap,
+} from '../utils/levelProgress';
+
 interface QuizModeProps {
   cards: Flashcard[];
   customKanji?: KanjiItem[];
   slowAudio: boolean;
   soundEffects: boolean;
+  unlockedLevels: UnlockedLevelsMap;
+  tierProgress: TierProgressMap;
+  onRecordTierScore: (
+    category: 'kanji' | 'vocab',
+    level: JlptLevel,
+    tier: number,
+    scorePercent: number
+  ) => void;
+  onRecordSingleQuizScore: (
+    category: 'listening' | 'verb',
+    level: JlptLevel,
+    scorePercent: number
+  ) => void;
   onOpenVocabularyList: () => void;
   onEarnStars: (stars: number) => void;
   onSessionLockChange?: (locked: boolean) => void;
 }
 
-type QuizCategory = 'kanji' | 'vocab' | 'jlpt';
+type QuizCategory = 'kanji' | 'vocab' | 'verb' | 'jlpt';
 type VocabSubMode = 'meaning' | 'listening';
 
 interface KanjiQuizQuestion {
@@ -44,24 +65,34 @@ interface KanjiQuizQuestion {
   choices: KanjiItem[];
 }
 
-interface TierProgressEntry {
-  unlockedTier: number;
-  bestScores: Record<number, number>;
+interface VerbQuizQuestion {
+  kind: 'meaning' | 'masu' | 'te';
+  target: VerbItem;
+  choices: VerbItem[];
 }
-
-type TierProgressMap = Record<string, TierProgressEntry>;
 
 const JLPT_LEVELS: JlptLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const QUESTION_TIME_LIMIT = 10;
 const PASSING_SCORE_PERCENT = 85;
-const STORAGE_TIER_PROGRESS_KEY = 'kotonoha_quiz_tier_progress_v1';
+
+const LEVEL_TIER1_QUESTIONS: Record<JlptLevel, number> = {
+  N5: 10,
+  N4: 20,
+  N3: 40,
+  N2: 80,
+  N1: 160,
+};
+
+function getTierTargetQuestions(level: JlptLevel, tier: number): number {
+  return LEVEL_TIER1_QUESTIONS[level] * Math.pow(2, tier - 1);
+}
 
 const TIER_DEFINITIONS = [
-  { tier: 1, label: 'Tingkat 1', targetQuestions: 5 },
-  { tier: 2, label: 'Tingkat 2', targetQuestions: 10 },
-  { tier: 3, label: 'Tingkat 3', targetQuestions: 20 },
-  { tier: 4, label: 'Tingkat 4', targetQuestions: 40 },
-  { tier: 5, label: 'Tingkat 5', targetQuestions: 80 },
+  { tier: 1, label: 'Tingkat 1' },
+  { tier: 2, label: 'Tingkat 2' },
+  { tier: 3, label: 'Tingkat 3' },
+  { tier: 4, label: 'Tingkat 4' },
+  { tier: 5, label: 'Tingkat 5' },
 ] as const;
 
 function matchesJlptLevel(cardLevel: string, target: JlptLevel): boolean {
@@ -128,33 +159,22 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   customKanji = [],
   slowAudio,
   soundEffects,
+  unlockedLevels,
+  tierProgress,
+  onRecordTierScore,
+  onRecordSingleQuizScore,
   onOpenVocabularyList,
   onEarnStars,
   onSessionLockChange,
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(true);
+  const [showQuizMenuCards, setShowQuizMenuCards] = useState(false);
+  const [revealAnimKey, setRevealAnimKey] = useState(0);
   const [hasStartedSession, setHasStartedSession] = useState(false);
   const [quizCategory, setQuizCategory] = useState<QuizCategory>('kanji');
   const [selectedLevel, setSelectedLevel] = useState<JlptLevel>('N5');
   const [vocabSubMode, setVocabSubMode] = useState<VocabSubMode>('meaning');
   const [selectedTier, setSelectedTier] = useState<number>(1);
-
-  const [tierProgress, setTierProgress] = useState<TierProgressMap>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_TIER_PROGRESS_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === 'object') return parsed;
-      }
-    } catch {
-      // Fallback
-    }
-    return {};
-  });
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_TIER_PROGRESS_KEY, JSON.stringify(tierProgress));
-  }, [tierProgress]);
 
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -246,6 +266,42 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     return Array.from(map.values());
   }, [cards, customKanji, selectedLevel, knownKanjiLevels]);
 
+  // Pool Kata Kerja sesuai level N5–N1 (terpisah ketat per level)
+  const verbPool = useMemo(() => {
+    const map = new Map<string, VerbItem>();
+
+    JLPT_VERB_LIST.filter((v) => v.level === selectedLevel).forEach((v) => {
+      map.set(v.dictionary, v);
+    });
+
+    cards
+      .filter(
+        (c) =>
+          matchesJlptLevel(c.level, selectedLevel) &&
+          c.partOfSpeech === 'kata kerja'
+      )
+      .forEach((c) => {
+        if (!map.has(c.japanese)) {
+          map.set(c.japanese, {
+            id: c.id,
+            level: selectedLevel,
+            dictionary: c.japanese,
+            reading: c.reading,
+            romaji: c.romaji,
+            meaning: c.meaning,
+            masuForm: '',
+            teForm: '',
+            group: 'Godan',
+            exampleJapanese: c.example.japanese,
+            exampleReading: c.example.reading,
+            exampleMeaning: c.example.indonesian,
+          });
+        }
+      });
+
+    return Array.from(map.values());
+  }, [cards, selectedLevel]);
+
   const jlptQuestions = useMemo(() => {
     return JLPT_QUESTIONS_BY_LEVEL[selectedLevel];
   }, [selectedLevel]);
@@ -265,7 +321,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     TIER_DEFINITIONS.find((t) => t.tier === selectedTier) ?? TIER_DEFINITIONS[0];
 
   const activeTargetQuestions = hasTierSystem
-    ? activeTierDef.targetQuestions
+    ? getTierTargetQuestions(selectedLevel, activeTierDef.tier)
     : 10;
 
   const activePoolLength =
@@ -273,7 +329,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
       ? kanjiPool.length
       : quizCategory === 'vocab'
         ? vocabPool.length
-        : jlptQuestions.length;
+        : quizCategory === 'verb'
+          ? verbPool.length
+          : jlptQuestions.length;
 
   const totalQuestions = Math.min(activeTargetQuestions, activePoolLength);
   const isMaterialShort =
@@ -358,9 +416,49 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     return { promptCard, choices };
   }, [quizCategory, vocabPool, questionIndex, seed, totalQuestions, sessionOrder]);
 
+  // Generate soal Kuis Kata Kerja
+  const currentVerbQuestion = useMemo<VerbQuizQuestion | null>(() => {
+    if (quizCategory !== 'verb' || verbPool.length < 4 || totalQuestions === 0) {
+      return null;
+    }
+
+    const mappedIdx =
+      sessionOrder[questionIndex] !== undefined
+        ? sessionOrder[questionIndex] % verbPool.length
+        : (questionIndex + Math.max(0, seed - 1)) % verbPool.length;
+    const target = verbPool[mappedIdx];
+
+    const hasConjugations = Boolean(target.masuForm && target.teForm);
+    const kindPool: VerbQuizQuestion['kind'][] = hasConjugations
+      ? ['meaning', 'masu', 'te']
+      : ['meaning'];
+    const kind = kindPool[questionIndex % kindPool.length];
+
+    const validDistractorPool = verbPool.filter(
+      (v) =>
+        v.id !== target.id &&
+        (kind === 'meaning' || Boolean(v.masuForm && v.teForm))
+    );
+
+    const distractors = validDistractorPool
+      .sort((a, b) => {
+        const hashA =
+          (a.dictionary.charCodeAt(0) + questionIndex * 9 + seed * 3) % 23;
+        const hashB =
+          (b.dictionary.charCodeAt(0) + questionIndex * 9 + seed * 3) % 23;
+        return hashA - hashB;
+      })
+      .slice(0, 3);
+
+    const choices = [target, ...distractors].sort((a, b) => {
+      return a.id.localeCompare(b.id) + ((questionIndex + seed) % 2 === 0 ? 1 : -1);
+    });
+
+    return { kind, target, choices };
+  }, [quizCategory, verbPool, questionIndex, seed, totalQuestions, sessionOrder]);
+
   const totalScore =
     totalQuestions > 0 ? Math.floor((correctCount * 100) / totalQuestions) : 0;
-  const passedCurrentTier = totalScore >= PASSING_SCORE_PERCENT;
   const starsEarned = correctCount;
 
   const resetCanvasState = () => {
@@ -404,37 +502,26 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   }, [onSessionLockChange]);
 
   const finishSession = (finalCorrect: number) => {
-    if (hasTierSystem && totalQuestions > 0) {
+    if (totalQuestions > 0) {
       const finalPercent = Math.floor((finalCorrect * 100) / totalQuestions);
-      setTierProgress((prev) => {
-        const current = prev[tierProgressKey] ?? {
-          unlockedTier: 1,
-          bestScores: {},
-        };
-        const prevBest = current.bestScores[selectedTier] ?? 0;
-        const nextBest = Math.max(prevBest, finalPercent);
-        const nextUnlocked =
-          finalPercent >= PASSING_SCORE_PERCENT && selectedTier < 5
-            ? Math.max(current.unlockedTier, selectedTier + 1)
-            : current.unlockedTier;
-
-        return {
-          ...prev,
-          [tierProgressKey]: {
-            unlockedTier: nextUnlocked,
-            bestScores: {
-              ...current.bestScores,
-              [selectedTier]: nextBest,
-            },
-          },
-        };
-      });
+      if (hasTierSystem) {
+        onRecordTierScore(
+          quizCategory === 'kanji' ? 'kanji' : 'vocab',
+          selectedLevel,
+          selectedTier,
+          finalPercent
+        );
+      } else if (quizCategory === 'verb') {
+        onRecordSingleQuizScore('verb', selectedLevel, finalPercent);
+      } else if (quizCategory === 'vocab' && vocabSubMode === 'listening') {
+        onRecordSingleQuizScore('listening', selectedLevel, finalPercent);
+      }
     }
     setIsFinished(true);
   };
 
   const handleOpenSetFromMenu = (cat: QuizCategory, subMode?: VocabSubMode) => {
-    if (isSessionLocked) return;
+    if (isSessionLocked || !unlockedLevels[selectedLevel]) return;
     const isTierCat = cat === 'kanji' || (cat === 'vocab' && subMode === 'meaning');
     if (isTierCat) {
       const key = `${cat}:${selectedLevel}`;
@@ -514,7 +601,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   };
 
   const handleChangeLevel = (lvl: JlptLevel) => {
-    if (isSessionLocked) return;
+    if (isSessionLocked || !unlockedLevels[lvl]) return;
     setSelectedLevel(lvl);
     setHasStartedSession(false);
     resetQuizState(0);
@@ -540,6 +627,17 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   const isWriteQuestion =
     quizCategory === 'kanji' && currentKanjiQuestion?.kind === 'write';
 
+  const handleToggleQuizMenuCards = () => {
+    if (!showQuizMenuCards) {
+      setShowQuizMenuCards(true);
+      setRevealAnimKey((k) => k + 1);
+      playTone('good', soundEffects);
+    } else {
+      setShowQuizMenuCards(false);
+      playTone('soft', soundEffects);
+    }
+  };
+
   const isTimerActive =
     !isMenuOpen &&
     hasStartedSession &&
@@ -547,7 +645,8 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     quizCategory !== 'jlpt' &&
     !isWriteQuestion &&
     ((quizCategory === 'kanji' && Boolean(currentKanjiQuestion)) ||
-      (quizCategory === 'vocab' && Boolean(currentVocabQuestion))) &&
+      (quizCategory === 'vocab' && Boolean(currentVocabQuestion)) ||
+      (quizCategory === 'verb' && Boolean(currentVerbQuestion))) &&
     !hasAnsweredCurrent &&
     !timedOut;
 
@@ -803,145 +902,214 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   };
 
   return (
-    <section className="max-w-3xl mx-auto space-y-5">
+    <section className="w-full space-y-5 sm:space-y-6">
       {isMenuOpen ? (
-        /* ================= MENU UTAMA KUIS (GAYA KARTU BERMAIN) ================= */
-        <div className="max-w-md sm:max-w-xl mx-auto relative overflow-hidden rounded-[30px] border-4 border-white bg-gradient-to-b from-[#45A8F5] via-[#3796EC] to-[#2A82DC] shadow-[0_14px_34px_rgba(39,130,220,0.22)] px-4 pt-4 pb-14 sm:px-6 sm:pt-5 sm:pb-16">
-          {/* Awan latar lembut */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-4 -right-6 w-36 h-20 rounded-full bg-white/15 blur-[1px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-44 -left-8 w-32 h-16 rounded-full bg-white/12"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-24 -right-6 w-28 h-14 rounded-full bg-white/12"
-          />
-
-          <div className="relative z-10 space-y-4">
-            {/* Bar Atas: Avatar + Judul & Pemilih Level JLPT N5-N1 */}
-            <div className="bg-[#CBEFFF] border-2 border-white/80 rounded-full px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 shadow-xs">
-              <div className="flex items-center gap-2.5 pl-0.5">
-                <div className="w-8 h-8 rounded-full bg-[#FFE6D5] border-2 border-[#0F2B46] flex items-center justify-center shrink-0">
-                  <svg viewBox="0 0 32 32" className="w-6 h-6" aria-hidden="true">
-                    <circle cx="16" cy="17" r="9" fill="#FDE1C8" />
-                    <path
-                      d="M7 16c0-6 4-10 9-10s9 4 9 10c-2-3-5-4-9-4s-7 1-9 4z"
-                      fill="#5A3322"
-                    />
-                    <circle cx="13" cy="17" r="1.2" fill="#0F2B46" />
-                    <circle cx="19" cy="17" r="1.2" fill="#0F2B46" />
-                    <path
-                      d="M14 20.5c1.2 1 2.8 1 4 0"
-                      stroke="#E84E40"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                    <circle cx="22.5" cy="9.5" r="2.6" fill="#F4B41A" />
-                  </svg>
-                </div>
-                <span className="text-xs sm:text-sm font-extrabold text-[#0F2B46] whitespace-nowrap">
-                  Kotonoha Kuis
-                </span>
-              </div>
-
-              <div
-                className="flex items-center gap-0.5 bg-[#FDE047] border border-[#0F2B46]/20 rounded-full p-0.5"
-                role="group"
-                aria-label="Pilih level JLPT"
-              >
-                {JLPT_LEVELS.map((lvl) => (
-                  <button
-                    key={lvl}
-                    type="button"
-                    onClick={() => handleChangeLevel(lvl)}
-                    className={`px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors whitespace-nowrap shrink-0 ${
-                      selectedLevel === lvl
-                        ? 'bg-[#0F2B46] text-[#FDE047]'
-                        : 'text-[#0F2B46]/80 hover:text-[#0F2B46]'
-                    }`}
-                  >
-                    {lvl}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Kartu Hero Selamat Datang */}
-            <div className="relative rounded-[26px] bg-gradient-to-br from-[#9CE9F6] via-[#7DE1F2] to-[#56CFE9] border-2 border-[#0F2B46] shadow-[0_5px_0_#0F2B46] px-5 py-5 sm:px-6 sm:py-6 flex items-center justify-between gap-3 overflow-hidden">
-              <div className="space-y-1.5 z-10 max-w-[58%]">
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F2B46] leading-tight text-balance">
-                  Ayo Latihan Kuis!
-                </h2>
-                <p className="text-xs sm:text-sm font-semibold text-[#134666]">
-                  Level aktif: JLPT {selectedLevel}
-                </p>
-              </div>
-
-              {/* Ilustrasi Trio Maskot Belajar */}
-              <div className="shrink-0 w-32 h-24 sm:w-40 sm:h-28 -my-2">
-                <svg viewBox="0 0 180 120" className="w-full h-full" aria-hidden="true">
-                  {/* Karakter Kuning Kiri */}
-                  <ellipse cx="44" cy="84" rx="28" ry="26" fill="#FDE047" stroke="#0F2B46" strokeWidth="2.5" />
-                  <circle cx="35" cy="78" r="3" fill="#0F2B46" />
-                  <circle cx="52" cy="78" r="3" fill="#0F2B46" />
-                  <ellipse cx="29" cy="85" rx="4.5" ry="3" fill="#FB7185" opacity="0.7" />
-                  <ellipse cx="58" cy="85" rx="4.5" ry="3" fill="#FB7185" opacity="0.7" />
-                  <path d="M40 84l4 4 4-4z" fill="#F97316" />
-
-                  {/* Karakter Ungu Kecil Tengah */}
-                  <ellipse cx="88" cy="95" rx="18" ry="15" fill="#A855F7" stroke="#0F2B46" strokeWidth="2.5" />
-                  <circle cx="83" cy="92" r="2.2" fill="#FFFFFF" />
-                  <circle cx="93" cy="92" r="2.2" fill="#FFFFFF" />
-                  <circle cx="83" cy="92" r="1" fill="#0F2B46" />
-                  <circle cx="93" cy="92" r="1" fill="#0F2B46" />
-
-                  {/* Maskot Hijau Utama Kanan */}
+        /* ================= MENU UTAMA KUIS (RESPONSIF DI SEMUA LAYAR) ================= */
+        <div className="w-full space-y-5 sm:space-y-6">
+          {/* Bar Kontrol Atas: Identitas Menu & Pemilih Level JLPT N5-N1 */}
+          <div className="bg-white border border-[#E5E8EC] rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 shadow-[0_2px_12px_rgba(15,43,70,0.04)]">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-[#FFF6DF] border border-[#F4B41A]/50 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 32 32" className="w-7 h-7" aria-hidden="true">
+                  <circle cx="16" cy="17" r="9" fill="#FDE1C8" />
                   <path
-                    d="M116 112c0-26 6-52 14-66-10-2-18-10-18-20 0-12 10-21 23-21 15 0 25 11 25 26v81z"
-                    fill="#34B34A"
-                    stroke="#0F2B46"
-                    strokeWidth="2.5"
-                    strokeLinejoin="round"
+                    d="M7 16c0-6 4-10 9-10s9 4 9 10c-2-3-5-4-9-4s-7 1-9 4z"
+                    fill="#5A3322"
                   />
-                  <ellipse cx="131" cy="27" rx="5.5" ry="7" fill="#0F2B46" />
-                  <circle cx="133" cy="24" r="2" fill="#FFFFFF" />
-                  <circle cx="118" cy="28" r="1.6" fill="#0F2B46" />
+                  <circle cx="13" cy="17" r="1.2" fill="#0F2B46" />
+                  <circle cx="19" cy="17" r="1.2" fill="#0F2B46" />
                   <path
-                    d="M123 36c3 2.5 7 2 9 0"
-                    stroke="#0F2B46"
-                    strokeWidth="2"
+                    d="M14 20.5c1.2 1 2.8 1 4 0"
+                    stroke="#E84E40"
+                    strokeWidth="1.5"
                     strokeLinecap="round"
                     fill="none"
                   />
-                  <circle cx="151" cy="76" r="4" fill="#1E8232" />
-                  <circle cx="145" cy="92" r="3" fill="#1E8232" />
+                  <circle cx="22.5" cy="9.5" r="2.6" fill="#F4B41A" />
                 </svg>
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-base sm:text-lg font-bold text-[#333740] leading-tight truncate">
+                  Menu Kuis Kotonoha
+                </h1>
+                <p className="text-xs text-[#7B828E] truncate">
+                  Materi disesuaikan otomatis untuk JLPT {selectedLevel}
+                </p>
               </div>
             </div>
 
-            {/* Grid 2x2 Kartu Pilihan Kuis */}
-            <div className="grid grid-cols-2 gap-3.5 sm:gap-4 pt-1">
+            <div
+              className="grid grid-cols-5 sm:inline-flex items-center gap-1 bg-[#F3F6F8] border border-[#E5E8EC] rounded-xl p-1 w-full sm:w-auto"
+              role="group"
+              aria-label="Pilih level JLPT"
+            >
+              {JLPT_LEVELS.map((lvl) => {
+                const isLocked = !unlockedLevels[lvl];
+                const isSelected = selectedLevel === lvl;
+                return (
+                  <button
+                    key={lvl}
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => handleChangeLevel(lvl)}
+                    className={`min-h-[40px] sm:min-h-[36px] inline-flex items-center justify-center gap-1 px-2 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
+                      isLocked
+                        ? 'text-[#A0A7B3] cursor-not-allowed opacity-70'
+                        : isSelected
+                          ? 'bg-[#1C9FAF] text-white shadow-xs'
+                          : 'text-[#5A6270] hover:text-[#333740] hover:bg-white/70'
+                    }`}
+                  >
+                    {isLocked && (
+                      <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>{lvl}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Kartu Hero Pembuka Menu Kuis */}
+          <div className="relative">
+            {revealAnimKey > 0 && showQuizMenuCards && (
+              <div
+                key={`sparkles-${revealAnimKey}`}
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-2 z-20"
+              >
+                <span
+                  className="quiz-sparkle-pop absolute top-2 left-8 w-3 h-3 rounded-full bg-[#F4B41A]"
+                  style={{ animationDelay: '0ms' }}
+                />
+                <span
+                  className="quiz-sparkle-pop absolute top-0 right-1/4 w-2.5 h-2.5 rounded-full bg-[#E84E40]"
+                  style={{ animationDelay: '70ms' }}
+                />
+                <span
+                  className="quiz-sparkle-pop absolute bottom-4 left-1/2 w-3 h-3 rounded-full bg-[#1C9FAF]"
+                  style={{ animationDelay: '110ms' }}
+                />
+                <span
+                  className="quiz-sparkle-pop absolute top-1/2 right-6 w-2.5 h-2.5 rounded-full bg-[#34B34A]"
+                  style={{ animationDelay: '40ms' }}
+                />
+              </div>
+            )}
+
+            <div className="relative rounded-2xl sm:rounded-3xl bg-white border border-[#E5E8EC] shadow-[0_8px_28px_rgba(15,43,70,0.05)] p-5 sm:p-7 lg:px-10 lg:py-8 flex flex-col-reverse sm:flex-row items-center justify-between gap-6 sm:gap-8 overflow-hidden">
+              {revealAnimKey > 0 && showQuizMenuCards && (
+                <span
+                  key={`ring-${revealAnimKey}`}
+                  aria-hidden="true"
+                  className="quiz-hero-ring pointer-events-none absolute left-10 -bottom-12 w-56 h-56 rounded-full border-4 border-[#1C9FAF]/25"
+                />
+              )}
+
+              <div className="space-y-4 z-10 w-full sm:w-auto sm:max-w-lg text-center sm:text-left">
+                <div className="space-y-1.5">
+                  <h2 className="text-2xl sm:text-3xl lg:text-[2rem] font-extrabold text-[#1F242D] leading-tight tracking-tight text-balance">
+                    Ayo Latihan Kuis!
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#666E7A] leading-relaxed">
+                    Level aktif: <span className="font-semibold text-[#1C9FAF]">JLPT {selectedLevel}</span>
+                    <span className="mx-1.5" aria-hidden="true">·</span>
+                    <span>5 kategori latihan interaktif siap dipilih</span>
+                  </p>
+                </div>
+
+                <div className="flex justify-center sm:justify-start">
+                  <button
+                    type="button"
+                    onClick={handleToggleQuizMenuCards}
+                    aria-expanded={showQuizMenuCards}
+                    className={`inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[48px] px-6 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-[0.98] whitespace-nowrap shrink-0 ${
+                      showQuizMenuCards
+                        ? 'bg-[#F3F6F8] hover:bg-[#E8EDF2] text-[#333740] border border-[#D7DDE4]'
+                        : 'bg-[#1C9FAF] hover:bg-[#178998] text-white shadow-[0_4px_14px_rgba(28,159,175,0.28)]'
+                    }`}
+                  >
+                    <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      {showQuizMenuCards ? 'Tutup Pilihan Kuis' : 'Mulai Kuis'}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Ilustrasi Trio Maskot Belajar */}
+              <div className="w-full sm:w-auto flex justify-center shrink-0">
+                <div
+                  key={`mascot-${revealAnimKey}`}
+                  className={`rounded-2xl bg-[#F7FAFC] border border-[#EDF2F6] px-6 py-3 sm:px-7 sm:py-4 w-48 h-28 sm:w-52 sm:h-32 lg:w-60 lg:h-36 flex items-center justify-center ${
+                    revealAnimKey > 0 && showQuizMenuCards ? 'quiz-mascot-jump' : ''
+                  }`}
+                >
+                  <svg viewBox="0 0 180 120" className="w-full h-full" aria-hidden="true">
+                    {/* Karakter Kuning Kiri */}
+                    <ellipse cx="44" cy="84" rx="28" ry="26" fill="#FDE047" stroke="#0F2B46" strokeWidth="2.5" />
+                    <circle cx="35" cy="78" r="3" fill="#0F2B46" />
+                    <circle cx="52" cy="78" r="3" fill="#0F2B46" />
+                    <ellipse cx="29" cy="85" rx="4.5" ry="3" fill="#FB7185" opacity="0.7" />
+                    <ellipse cx="58" cy="85" rx="4.5" ry="3" fill="#FB7185" opacity="0.7" />
+                    <path d="M40 84l4 4 4-4z" fill="#F97316" />
+
+                    {/* Karakter Ungu Kecil Tengah */}
+                    <ellipse cx="88" cy="95" rx="18" ry="15" fill="#A855F7" stroke="#0F2B46" strokeWidth="2.5" />
+                    <circle cx="83" cy="92" r="2.2" fill="#FFFFFF" />
+                    <circle cx="93" cy="92" r="2.2" fill="#FFFFFF" />
+                    <circle cx="83" cy="92" r="1" fill="#0F2B46" />
+                    <circle cx="93" cy="92" r="1" fill="#0F2B46" />
+
+                    {/* Maskot Hijau Utama Kanan */}
+                    <path
+                      d="M116 112c0-26 6-52 14-66-10-2-18-10-18-20 0-12 10-21 23-21 15 0 25 11 25 26v81z"
+                      fill="#34B34A"
+                      stroke="#0F2B46"
+                      strokeWidth="2.5"
+                      strokeLinejoin="round"
+                    />
+                    <ellipse cx="131" cy="27" rx="5.5" ry="7" fill="#0F2B46" />
+                    <circle cx="133" cy="24" r="2" fill="#FFFFFF" />
+                    <circle cx="118" cy="28" r="1.6" fill="#0F2B46" />
+                    <path
+                      d="M123 36c3 2.5 7 2 9 0"
+                      stroke="#0F2B46"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      fill="none"
+                    />
+                    <circle cx="151" cy="76" r="4" fill="#1E8232" />
+                    <circle cx="145" cy="92" r="3" fill="#1E8232" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Grid Pilihan Kuis (Muncul setelah tombol ditekan, responsif Ponsel / Tablet / Komputer) */}
+          {showQuizMenuCards && (
+            <div
+              key={`cards-${revealAnimKey}`}
+              className="quiz-menu-unfold grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 sm:gap-4 lg:gap-5"
+            >
               {/* 1. Kuis Kanji */}
               <button
                 type="button"
                 onClick={() => handleOpenSetFromMenu('kanji')}
-                className="rounded-[24px] bg-[#E8F6FF] hover:bg-[#DCF1FF] border-2 border-[#0F2B46] shadow-[0_5px_0_#0F2B46] active:translate-y-1 active:shadow-[0_1px_0_#0F2B46] transition-all p-4 sm:p-5 flex flex-col items-center justify-between text-center min-h-[168px] sm:min-h-[188px] group"
+                style={{ animationDelay: '0ms' }}
+                className="quiz-card-spring lg:col-span-2 rounded-2xl bg-[#F4FAFC] hover:bg-[#EBF6FA] border border-[#D4EBF2] hover:border-[#1C9FAF] shadow-[0_3px_12px_rgba(15,43,70,0.04)] hover:shadow-[0_10px_24px_rgba(28,159,175,0.12)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:p-6 flex flex-row sm:flex-col items-center justify-between text-left sm:text-center gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[216px] group"
               >
-                <div className="space-y-0.5">
-                  <p className="text-sm sm:text-base font-extrabold text-[#0F2B46]">
+                <div className="space-y-1">
+                  <p className="text-base sm:text-lg font-bold text-[#1F242D]">
                     Kuis Kanji
                   </p>
-                  <p className="text-[11px] font-semibold text-[#476480] font-mono-num">
+                  <p className="text-xs text-[#5A6675] font-mono-num">
                     5 Tingkat · {kanjiPool.length} kanji
                   </p>
                 </div>
 
-                <div className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <div className="w-16 h-16 sm:w-22 sm:h-22 lg:w-24 lg:h-24 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <svg viewBox="0 0 96 96" className="w-full h-full" aria-hidden="true">
                     <rect x="16" y="22" width="64" height="54" rx="10" fill="#DC2626" stroke="#0F2B46" strokeWidth="2.5" />
                     <rect x="24" y="30" width="48" height="38" rx="6" fill="#FFF7ED" />
@@ -970,30 +1138,28 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               <button
                 type="button"
                 onClick={() => handleOpenSetFromMenu('vocab', 'meaning')}
-                className="rounded-[24px] bg-[#F1FAE9] hover:bg-[#E7F7D8] border-2 border-[#0F2B46] shadow-[0_5px_0_#0F2B46] active:translate-y-1 active:shadow-[0_1px_0_#0F2B46] transition-all p-4 sm:p-5 flex flex-col items-center justify-between text-center min-h-[168px] sm:min-h-[188px] group"
+                style={{ animationDelay: '75ms' }}
+                className="quiz-card-spring lg:col-span-2 rounded-2xl bg-[#F4FAF2] hover:bg-[#EBF6E8] border border-[#D4EAD0] hover:border-[#34B34A] shadow-[0_3px_12px_rgba(15,43,70,0.04)] hover:shadow-[0_10px_24px_rgba(52,179,74,0.12)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:p-6 flex flex-row sm:flex-col items-center justify-between text-left sm:text-center gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[216px] group"
               >
-                <div className="space-y-0.5">
-                  <p className="text-sm sm:text-base font-extrabold text-[#0F2B46]">
+                <div className="space-y-1">
+                  <p className="text-base sm:text-lg font-bold text-[#1F242D]">
                     Kuis Kosakata
                   </p>
-                  <p className="text-[11px] font-semibold text-[#476480] font-mono-num">
+                  <p className="text-xs text-[#5A6675] font-mono-num">
                     5 Tingkat · {vocabPool.length} kata
                   </p>
                 </div>
 
-                <div className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <div className="w-16 h-16 sm:w-22 sm:h-22 lg:w-24 lg:h-24 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <svg viewBox="0 0 96 96" className="w-full h-full" aria-hidden="true">
-                    {/* Blok Atas */}
                     <rect x="33" y="14" width="30" height="30" rx="6" fill="#22C5D4" stroke="#0F2B46" strokeWidth="2.5" />
                     <text x="48" y="36" textAnchor="middle" fill="#0F2B46" fontSize="18" fontWeight="700">
                       あ
                     </text>
-                    {/* Blok Kiri Bawah */}
                     <rect x="16" y="48" width="30" height="30" rx="6" fill="#F9735B" stroke="#0F2B46" strokeWidth="2.5" />
                     <text x="31" y="70" textAnchor="middle" fill="#FFFFFF" fontSize="18" fontWeight="700">
                       い
                     </text>
-                    {/* Blok Kanan Bawah */}
                     <rect x="50" y="48" width="30" height="30" rx="6" fill="#F4B41A" stroke="#0F2B46" strokeWidth="2.5" />
                     <text x="65" y="70" textAnchor="middle" fill="#0F2B46" fontSize="18" fontWeight="700">
                       う
@@ -1006,20 +1172,20 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               <button
                 type="button"
                 onClick={() => handleOpenSetFromMenu('vocab', 'listening')}
-                className="rounded-[24px] bg-[#F4EEFF] hover:bg-[#ECE2FF] border-2 border-[#0F2B46] shadow-[0_5px_0_#0F2B46] active:translate-y-1 active:shadow-[0_1px_0_#0F2B46] transition-all p-4 sm:p-5 flex flex-col items-center justify-between text-center min-h-[168px] sm:min-h-[188px] group"
+                style={{ animationDelay: '150ms' }}
+                className="quiz-card-spring lg:col-span-2 rounded-2xl bg-[#F7F4FD] hover:bg-[#EFEAFC] border border-[#E2DAF7] hover:border-[#8B5CF6] shadow-[0_3px_12px_rgba(15,43,70,0.04)] hover:shadow-[0_10px_24px_rgba(139,92,246,0.12)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:p-6 flex flex-row sm:flex-col items-center justify-between text-left sm:text-center gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[216px] group"
               >
-                <div className="space-y-0.5">
-                  <p className="text-sm sm:text-base font-extrabold text-[#0F2B46]">
+                <div className="space-y-1">
+                  <p className="text-base sm:text-lg font-bold text-[#1F242D]">
                     Kuis Mendengar
                   </p>
-                  <p className="text-[11px] font-semibold text-[#476480] font-mono-num">
+                  <p className="text-xs text-[#5A6675] font-mono-num">
                     {vocabPool.length} kata · Mode Audio
                   </p>
                 </div>
 
-                <div className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <div className="w-16 h-16 sm:w-22 sm:h-22 lg:w-24 lg:h-24 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <svg viewBox="0 0 96 96" className="w-full h-full" aria-hidden="true">
-                    {/* Buku Terbuka */}
                     <path
                       d="M14 26c12-4 24-2 34 4 10-6 22-8 34-4v44c-12-4-24-2-34 4-10-6-22-8-34-4z"
                       fill="#A78BFA"
@@ -1031,12 +1197,8 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     <text x="31" y="57" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="700">
                       音
                     </text>
-                    {/* Ikon Gelombang Suara */}
                     <circle cx="65" cy="50" r="8" fill="#1C9FAF" stroke="#0F2B46" strokeWidth="2" />
-                    <path
-                      d="M63 47l4 3-4 3z"
-                      fill="#FFFFFF"
-                    />
+                    <path d="M63 47l4 3-4 3z" fill="#FFFFFF" />
                   </svg>
                 </div>
               </button>
@@ -1045,28 +1207,26 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               <button
                 type="button"
                 onClick={() => handleOpenSetFromMenu('jlpt')}
-                className="rounded-[24px] bg-[#FFF2E4] hover:bg-[#FFE8D1] border-2 border-[#0F2B46] shadow-[0_5px_0_#0F2B46] active:translate-y-1 active:shadow-[0_1px_0_#0F2B46] transition-all p-4 sm:p-5 flex flex-col items-center justify-between text-center min-h-[168px] sm:min-h-[188px] group"
+                style={{ animationDelay: '225ms' }}
+                className="quiz-card-spring lg:col-span-3 rounded-2xl bg-[#FFF8F0] hover:bg-[#FFF1E2] border border-[#F5E0C5] hover:border-[#F4B41A] shadow-[0_3px_12px_rgba(15,43,70,0.04)] hover:shadow-[0_10px_24px_rgba(244,180,26,0.14)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:px-7 lg:py-6 flex flex-row sm:flex-col lg:flex-row items-center justify-between text-left sm:text-center lg:text-left gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[156px] group"
               >
-                <div className="space-y-0.5">
-                  <p className="text-sm sm:text-base font-extrabold text-[#0F2B46]">
+                <div className="space-y-1">
+                  <p className="text-base sm:text-lg font-bold text-[#1F242D]">
                     Kuis Soal JLPT
                   </p>
-                  <p className="text-[11px] font-semibold text-[#476480] font-mono-num">
+                  <p className="text-xs text-[#6B5B47] font-mono-num">
                     Paket Soal {selectedLevel}
                   </p>
                 </div>
 
-                <div className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <div className="w-16 h-16 sm:w-22 sm:h-22 lg:w-24 lg:h-24 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <svg viewBox="0 0 96 96" className="w-full h-full" aria-hidden="true">
-                    {/* Teman Belajar Pink */}
                     <ellipse cx="36" cy="54" rx="18" ry="15" fill="#F472B6" stroke="#0F2B46" strokeWidth="2.5" />
                     <circle cx="31" cy="52" r="2.2" fill="#0F2B46" />
                     <circle cx="41" cy="52" r="2.2" fill="#0F2B46" />
-                    {/* Teman Belajar Kuning */}
                     <ellipse cx="62" cy="64" rx="19" ry="16" fill="#FACC15" stroke="#0F2B46" strokeWidth="2.5" />
                     <circle cx="57" cy="62" r="2.2" fill="#0F2B46" />
                     <circle cx="67" cy="62" r="2.2" fill="#0F2B46" />
-                    {/* Lencana N5 */}
                     <rect x="40" y="18" width="32" height="18" rx="6" fill="#FFFFFF" stroke="#0F2B46" strokeWidth="2" />
                     <text x="56" y="31" textAnchor="middle" fill="#0F2B46" fontSize="11" fontWeight="800">
                       {selectedLevel}
@@ -1074,38 +1234,51 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   </svg>
                 </div>
               </button>
-            </div>
-          </div>
 
-          {/* Hiasan Rumput & Bunga Bawah Frame */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-11 overflow-hidden"
-          >
-            <svg
-              viewBox="0 0 400 44"
-              preserveAspectRatio="none"
-              className="w-full h-full"
-            >
-              <path
-                d="M0 24 Q100 6 200 22 T400 18 L400 44 L0 44 Z"
-                fill="#7ED356"
-              />
-              <circle cx="34" cy="24" r="5" fill="#FFFFFF" />
-              <circle cx="34" cy="24" r="2" fill="#FACC15" />
-              <circle cx="115" cy="28" r="4.5" fill="#FFFFFF" />
-              <circle cx="115" cy="28" r="1.8" fill="#FACC15" />
-              <circle cx="290" cy="25" r="5" fill="#FFFFFF" />
-              <circle cx="290" cy="25" r="2" fill="#FACC15" />
-              <circle cx="360" cy="26" r="4.5" fill="#FFFFFF" />
-              <circle cx="360" cy="26" r="1.8" fill="#FACC15" />
-            </svg>
-          </div>
+              {/* 5. Kuis Kata Kerja */}
+              <button
+                type="button"
+                onClick={() => handleOpenSetFromMenu('verb')}
+                style={{ animationDelay: '300ms' }}
+                className="quiz-card-spring sm:col-span-2 lg:col-span-3 rounded-2xl bg-[#F2FBF8] hover:bg-[#E7F7F2] border border-[#CCEBE1] hover:border-[#14B8A6] shadow-[0_3px_12px_rgba(15,43,70,0.04)] hover:shadow-[0_10px_24px_rgba(20,184,166,0.14)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:px-7 sm:py-5 lg:px-7 lg:py-6 flex flex-row items-center justify-between text-left gap-4 min-h-[88px] sm:min-h-[136px] lg:min-h-[156px] group"
+              >
+                <div className="space-y-1">
+                  <p className="text-base sm:text-lg font-bold text-[#1F242D]">
+                    Kuis Kata Kerja
+                  </p>
+                  <p className="text-xs text-[#44665F] font-mono-num">
+                    {verbPool.length} kata kerja · Arti &amp; Konjugasi
+                  </p>
+                </div>
+
+                <div className="w-20 h-16 sm:w-24 sm:h-20 lg:w-28 lg:h-20 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <svg viewBox="0 0 112 80" className="w-full h-full" aria-hidden="true">
+                    <rect x="8" y="14" width="44" height="52" rx="10" fill="#14B8A6" stroke="#0F2B46" strokeWidth="2.5" />
+                    <text x="30" y="48" textAnchor="middle" fill="#FFFFFF" fontSize="24" fontWeight="700">
+                      動
+                    </text>
+                    <path
+                      d="M56 40h14m-5-6l6 6-6 6"
+                      stroke="#0F2B46"
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                    <rect x="74" y="20" width="32" height="40" rx="8" fill="#FACC15" stroke="#0F2B46" strokeWidth="2.5" />
+                    <text x="90" y="44" textAnchor="middle" fill="#0F2B46" fontSize="11" fontWeight="800">
+                      ます
+                    </text>
+                  </svg>
+                </div>
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <>
           {/* Bar Navigasi Kembali ke Menu */}
-          <div className="bg-white border border-[#E5E8EC] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="max-w-4xl mx-auto bg-white border border-[#E5E8EC] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -1116,7 +1289,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     ? 'Selesaikan atau hentikan kuis terlebih dahulu'
                     : undefined
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E5E8EC] hover:border-[#1C9FAF] text-xs font-semibold text-[#333740] hover:text-[#1C9FAF] transition-colors whitespace-nowrap shrink-0 disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:border-[#E5E8EC] disabled:hover:text-[#333740]"
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded border border-[#E5E8EC] hover:border-[#1C9FAF] text-xs font-semibold text-[#333740] hover:text-[#1C9FAF] transition-colors whitespace-nowrap shrink-0 disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:border-[#E5E8EC] disabled:hover:text-[#333740]"
               >
                 {isSessionLocked ? (
                   <Lock className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1133,7 +1306,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     ? vocabSubMode === 'listening'
                       ? 'Kuis Mendengar'
                       : 'Kuis Kosakata'
-                    : 'Kuis Soal JLPT'}
+                    : quizCategory === 'verb'
+                      ? 'Kuis Kata Kerja'
+                      : 'Kuis Soal JLPT'}
               </span>
             </div>
 
@@ -1144,11 +1319,11 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
           {/* ================= 1. KUIS SOAL JLPT (KOSONG UNTUK NANTI) ================= */}
           {quizCategory === 'jlpt' && (
-            <div className="bg-white border-[1.5px] border-[#F4B41A]">
+            <div className="max-w-4xl mx-auto bg-white border-[1.5px] border-[#F4B41A]">
               <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 px-4 text-center tracking-wide">
                 Kuis Soal JLPT {selectedLevel}
               </div>
-              <div className="p-10 text-center space-y-3">
+              <div className="p-8 sm:p-10 text-center space-y-3">
                 <div className="w-12 h-12 rounded-full bg-[#E8F7F9] text-[#1C9FAF] flex items-center justify-center mx-auto">
                   <FileText className="w-6 h-6" aria-hidden="true" />
                 </div>
@@ -1165,32 +1340,31 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
           {/* ================= LAYAR MULAI & 5 TINGKAT (KHUSUS KANJI & KOSAKATA) ================= */}
           {quizCategory !== 'jlpt' && !hasStartedSession && !isFinished && (
-            <div className="space-y-5">
+            <div className="max-w-4xl mx-auto space-y-5">
               {hasTierSystem && (
                 <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h3 className="text-sm font-bold text-[#333740]">
-                        Pilih Tingkat Kuis ({selectedLevel})
-                      </h3>
-                      <p className="text-xs text-[#7B828E]">
-                        Raih skor minimal {PASSING_SCORE_PERCENT}% untuk membuka tingkat berikutnya.
-                      </p>
-                    </div>
+                    <h3 className="text-sm font-bold text-[#333740]">
+                      Pilih Tingkat Kuis ({selectedLevel})
+                    </h3>
                     <span className="text-xs font-mono-num font-semibold text-[#1C9FAF]">
                       Terbuka: {unlockedTier}/5
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                     {TIER_DEFINITIONS.map((t) => {
                       const isLocked = t.tier > unlockedTier;
                       const isSelected = selectedTier === t.tier;
                       const best = currentTierProgress.bestScores[t.tier];
                       const hasPassed =
                         best !== undefined && best >= PASSING_SCORE_PERCENT;
+                      const tierTargetQuestions = getTierTargetQuestions(
+                        selectedLevel,
+                        t.tier
+                      );
                       const availableForTier = Math.min(
-                        t.targetQuestions,
+                        tierTargetQuestions,
                         activePoolLength
                       );
 
@@ -1224,14 +1398,14 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
                           <div className="space-y-0.5">
                             <p className="text-xs font-mono-num font-semibold">
-                              {availableForTier < t.targetQuestions &&
+                              {availableForTier < tierTargetQuestions &&
                               activePoolLength >= 4
-                                ? `${availableForTier}/${t.targetQuestions} Soal`
-                                : `${t.targetQuestions} Soal`}
+                                ? `${availableForTier}/${tierTargetQuestions} Soal`
+                                : `${tierTargetQuestions} Soal`}
                             </p>
                             <p className="text-[11px] leading-tight text-[#7B828E]">
                               {isLocked
-                                ? `Butuh ≥${PASSING_SCORE_PERCENT}% di Tingkat ${t.tier - 1}`
+                                ? 'Terkunci'
                                 : hasPassed
                                   ? `Lulus · ${best}%`
                                   : best !== undefined
@@ -1263,14 +1437,16 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 </div>
               )}
 
-              <div className="max-w-lg mx-auto bg-white border-[1.5px] border-[#F4B41A]">
+              <div className="max-w-xl mx-auto bg-white border-[1.5px] border-[#F4B41A]">
                 <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between">
                   <span>
                     {quizCategory === 'kanji'
                       ? `Kuis Kanji JLPT ${selectedLevel} · ${activeTierDef.label}`
-                      : vocabSubMode === 'listening'
-                        ? `Kuis Mendengar JLPT ${selectedLevel}`
-                        : `Kuis Kosakata JLPT ${selectedLevel} · ${activeTierDef.label}`}
+                      : quizCategory === 'verb'
+                        ? `Kuis Kata Kerja JLPT ${selectedLevel}`
+                        : vocabSubMode === 'listening'
+                          ? `Kuis Mendengar JLPT ${selectedLevel}`
+                          : `Kuis Kosakata JLPT ${selectedLevel} · ${activeTierDef.label}`}
                   </span>
                   <span>{totalQuestions} Soal</span>
                 </div>
@@ -1278,8 +1454,13 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 {!isSetPlayable ? (
                   <div className="p-10 text-center space-y-3">
                     <p className="text-base font-semibold text-[#333740]">
-                      Butuh minimal 4 {quizCategory === 'kanji' ? 'kanji' : 'kosakata'} di
-                      level {selectedLevel} untuk memulai kuis
+                      Butuh minimal 4{' '}
+                      {quizCategory === 'kanji'
+                        ? 'kanji'
+                        : quizCategory === 'verb'
+                          ? 'kata kerja'
+                          : 'kosakata'}{' '}
+                      di level {selectedLevel} untuk memulai kuis
                     </p>
                     <p className="text-xs text-[#7B828E]">
                       Tambahkan materi {selectedLevel} di menu Catatan agar soal otomatis
@@ -1322,7 +1503,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
             </div>
           )}
 
-          {/* ================= 2. HASIL KUIS KANJI / KOSAKATA ================= */}
+          {/* ================= 2. HASIL KUIS KANJI / KOSAKATA / KATA KERJA ================= */}
           {quizCategory !== 'jlpt' && isFinished && (
             <div className="max-w-md mx-auto space-y-6">
               <div className="bg-white border border-[#E5E8EC] px-4 py-2.5 flex items-center justify-between text-xs font-mono-num text-[#333740]">
@@ -1336,21 +1517,17 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               </div>
 
               <div className="py-4 text-center space-y-5">
-                <h2 className="text-2xl font-medium text-[#333740]">
-                  {hasTierSystem
-                    ? passedCurrentTier
-                      ? 'Selamat, Syarat Terpenuhi!'
-                      : 'Belum Memenuhi Syarat'
-                    : 'Selamat!'}
-                </h2>
+                <h2 className="text-2xl font-medium text-[#333740]">Selamat!</h2>
 
                 <div className="bg-[#1C9FAF] text-white px-6 py-7 rounded-xs shadow-sm space-y-3.5 text-left max-w-xs mx-auto">
                   <p className="text-xs uppercase tracking-wider text-white/80">
                     {quizCategory === 'kanji'
                       ? `Kuis Kanji · ${selectedLevel} · ${activeTierDef.label}`
-                      : vocabSubMode === 'listening'
-                        ? `Kuis Mendengar · JLPT ${selectedLevel}`
-                        : `Kuis Kosakata · ${selectedLevel} · ${activeTierDef.label}`}
+                      : quizCategory === 'verb'
+                        ? `Kuis Kata Kerja · JLPT ${selectedLevel}`
+                        : vocabSubMode === 'listening'
+                          ? `Kuis Mendengar · JLPT ${selectedLevel}`
+                          : `Kuis Kosakata · ${selectedLevel} · ${activeTierDef.label}`}
                   </p>
                   <p className="text-sm font-medium font-mono-num">
                     Skor Anda : {totalScore}% ({correctCount}/{totalQuestions})
@@ -1362,40 +1539,6 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     Bintang Diperoleh : {starsEarned}
                   </p>
                 </div>
-
-                {hasTierSystem && (
-                  <div
-                    className={`max-w-sm mx-auto px-4 py-3 rounded border text-xs leading-relaxed ${
-                      passedCurrentTier
-                        ? 'bg-[#E8F7F9] border-[#1C9FAF]/40 text-[#0F4C5C]'
-                        : 'bg-[#FFF5F4] border-[#E84E40]/35 text-[#B42318]'
-                    }`}
-                  >
-                    {passedCurrentTier ? (
-                      selectedTier < 5 ? (
-                        <span>
-                          Skor Anda mencapai ≥{PASSING_SCORE_PERCENT}%. Tingkat{' '}
-                          {selectedTier + 1} kini telah terbuka!
-                        </span>
-                      ) : (
-                        <span>
-                          Luar biasa! Anda telah menuntaskan seluruh 5 tingkat untuk
-                          JLPT {selectedLevel}.
-                        </span>
-                      )
-                    ) : (
-                      <span className="inline-flex items-start gap-2 text-left">
-                        <Lock className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>
-                          Skor di bawah {PASSING_SCORE_PERCENT}% ({totalScore}%).{' '}
-                          {selectedTier < 5
-                            ? `Tingkat ${selectedTier + 1} tetap terkunci hingga Anda meraih skor minimal ${PASSING_SCORE_PERCENT}% pada Tingkat ${selectedTier}.`
-                            : `Raih minimal ${PASSING_SCORE_PERCENT}% untuk menuntaskan tingkat ini.`}
-                        </span>
-                      </span>
-                    )}
-                  </div>
-                )}
 
                 <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                   <button
@@ -1446,7 +1589,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               </p>
             </div>
           ) : (
-            <div className="max-w-lg mx-auto space-y-4">
+            <div className="max-w-xl lg:max-w-2xl mx-auto space-y-4">
               {/* Bar Skor */}
               <div className="bg-white border border-[#E5E8EC] px-4 py-2.5 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-mono-num text-[#333740] font-semibold">
@@ -1738,9 +1881,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                                   currentKanjiQuestion.target.kanji
                                 )
                               }
-                              className="w-full flex items-start gap-3 text-left py-1.5 group disabled:cursor-default"
+                              className="w-full min-h-[44px] flex items-center gap-3 text-left px-3 py-2.5 rounded-lg border border-transparent hover:border-[#E5E8EC] hover:bg-[#FAFBFD] transition-colors group disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent"
                             >
-                              <span className="mt-0.5 shrink-0">
+                              <span className="shrink-0">
                                 {showOutcome && isCorrect ? (
                                   <span className="w-5 h-5 rounded-full bg-[#1C9FAF] text-white flex items-center justify-center">
                                     <Check className="w-3.5 h-3.5" />
@@ -1870,7 +2013,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               </p>
             </div>
           ) : (
-            <div className="max-w-lg mx-auto space-y-4">
+            <div className="max-w-xl lg:max-w-2xl mx-auto space-y-4">
               {/* Bar Skor & Tombol Hentikan */}
               <div className="bg-white border border-[#E5E8EC] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-mono-num text-[#333740] font-semibold">
@@ -1988,9 +2131,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                               currentVocabQuestion.promptCard.id
                             )
                           }
-                          className="w-full flex items-start gap-3 text-left py-1.5 group disabled:cursor-default"
+                          className="w-full min-h-[44px] flex items-center gap-3 text-left px-3 py-2.5 rounded-lg border border-transparent hover:border-[#E5E8EC] hover:bg-[#FAFBFD] transition-colors group disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent"
                         >
-                          <span className="mt-0.5 shrink-0">
+                          <span className="shrink-0">
                             {showOutcome && isCorrect ? (
                               <span className="w-5 h-5 rounded-full bg-[#1C9FAF] text-white flex items-center justify-center">
                                 <Check className="w-3.5 h-3.5" />
@@ -2047,6 +2190,232 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                         <span className="text-xs font-medium text-[#E84E40]">
                           {selectedId === '__TIMEOUT__' ? 'Waktu habis! ' : ''}
                           Jawaban benar: {currentVocabQuestion.promptCard.meaning}
+                        </span>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold"
+                      >
+                        <span>
+                          {questionIndex + 1 >= totalQuestions ? 'Selesai' : 'Lanjut'}
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={selectedId ? handleNext : undefined}
+                  className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide"
+                >
+                  {selectedId
+                    ? questionIndex + 1 >= totalQuestions
+                      ? 'Menampilkan hasil...'
+                      : 'Lanjut ke soal berikutnya...'
+                    : 'Pilih jawaban'}
+                </button>
+              </div>
+
+              {/* Progress Track */}
+              <div className="space-y-1.5 pt-1">
+                <div className="flex justify-between text-xs font-mono-num text-[#7B828E]">
+                  <span>
+                    {questionIndex + 1}/{totalQuestions}
+                  </span>
+                </div>
+                <div className="relative h-1.5 bg-[#E2E6EB] rounded-full">
+                  <div
+                    className="h-full bg-[#1C9FAF] rounded-full transition-all duration-200"
+                    style={{ width: `${((questionIndex + 1) / totalQuestions) * 100}%` }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E84E40]"
+                    style={{ left: `${((questionIndex + 1) / totalQuestions) * 100}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
+      {/* ================= 5. KUIS KATA KERJA (PER LEVEL N5–N1) ================= */}
+      {quizCategory === 'verb' && hasStartedSession && !isFinished && (
+        <>
+          {!currentVerbQuestion ? (
+            <div className="bg-white border-[1.5px] border-[#F4B41A] p-10 text-center max-w-md mx-auto">
+              <p className="text-base font-semibold text-[#333740]">
+                Butuh minimal 4 kata kerja di level {selectedLevel} untuk memulai kuis
+              </p>
+            </div>
+          ) : (
+            <div className="max-w-xl lg:max-w-2xl mx-auto space-y-4">
+              {/* Bar Skor & Tombol Hentikan */}
+              <div className="bg-white border border-[#E5E8EC] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-mono-num text-[#333740] font-semibold">
+                  <Star className="w-4 h-4 fill-[#333740] text-[#333740]" aria-hidden="true" />
+                  <span>Skor : {totalScore}%</span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded font-mono-num text-xs font-semibold ${
+                      timeLeft <= 3 && !selectedId
+                        ? 'bg-[#E84E40] text-white'
+                        : 'bg-[#F3F6F8] text-[#333740]'
+                    }`}
+                  >
+                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{timeLeft} dtk</span>
+                  </span>
+
+                  <span className="text-xs font-medium text-[#7B828E]">
+                    Kata Kerja {selectedLevel}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={handleStopSession}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E84E40] hover:bg-[#D54033] text-white text-xs font-semibold transition-colors"
+                    title="Hentikan sesi kuis"
+                  >
+                    <Square className="w-3 h-3 fill-white" aria-hidden="true" />
+                    <span>Hentikan</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Kartu Soal Kata Kerja */}
+              <div className="bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between">
+                <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between">
+                  <span>
+                    {currentVerbQuestion.kind === 'masu'
+                      ? 'Bentuk Sopan (-masu)'
+                      : currentVerbQuestion.kind === 'te'
+                        ? 'Bentuk Sambung (-te)'
+                        : 'Arti Kata Kerja'}
+                  </span>
+                  <span>
+                    Soal {questionIndex + 1} / {totalQuestions}
+                  </span>
+                </div>
+
+                {/* Indikator Waktu 10 Detik */}
+                <div className="h-1 bg-[#F1F3F6]">
+                  <div
+                    className={`h-full transition-all duration-1000 linear ${
+                      timeLeft <= 3 ? 'bg-[#E84E40]' : 'bg-[#1C9FAF]'
+                    }`}
+                    style={{ width: `${(timeLeft / QUESTION_TIME_LIMIT) * 100}%` }}
+                  />
+                </div>
+
+                <div className="p-6 space-y-5">
+                  <div className="text-center space-y-2">
+                    <h2 className="font-jp text-3xl sm:text-4xl font-normal text-[#333740]">
+                      {currentVerbQuestion.target.dictionary}
+                    </h2>
+                    <p className="text-xs text-[#7B828E] font-mono-num">
+                      {currentVerbQuestion.target.reading !==
+                      currentVerbQuestion.target.dictionary
+                        ? `${currentVerbQuestion.target.reading} · `
+                        : ''}
+                      {currentVerbQuestion.target.romaji} · Kelompok{' '}
+                      {currentVerbQuestion.target.group}
+                    </p>
+                    <p className="text-xs font-semibold text-[#1C9FAF]">
+                      {currentVerbQuestion.kind === 'masu'
+                        ? 'Pilih bentuk sopan (-masu) yang tepat:'
+                        : currentVerbQuestion.kind === 'te'
+                          ? 'Pilih bentuk -te yang tepat:'
+                          : 'Pilih arti kata kerja yang tepat:'}
+                    </p>
+                  </div>
+
+                  <div className="space-y-3">
+                    {currentVerbQuestion.choices.map((choice) => {
+                      const isSelected = selectedId === choice.id;
+                      const isCorrect =
+                        choice.id === currentVerbQuestion.target.id;
+                      const showOutcome = selectedId !== null;
+                      const choiceLabel =
+                        currentVerbQuestion.kind === 'masu'
+                          ? choice.masuForm
+                          : currentVerbQuestion.kind === 'te'
+                            ? choice.teForm
+                            : choice.meaning;
+
+                      return (
+                        <button
+                          key={choice.id}
+                          type="button"
+                          disabled={showOutcome}
+                          onClick={() =>
+                            handleChoiceAnswer(
+                              choice.id,
+                              currentVerbQuestion.target.id
+                            )
+                          }
+                          className="w-full min-h-[44px] flex items-center gap-3 text-left px-3 py-2.5 rounded-lg border border-transparent hover:border-[#E5E8EC] hover:bg-[#FAFBFD] transition-colors group disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent"
+                        >
+                          <span className="shrink-0">
+                            {showOutcome && isCorrect ? (
+                              <span className="w-5 h-5 rounded-full bg-[#1C9FAF] text-white flex items-center justify-center">
+                                <Check className="w-3.5 h-3.5" />
+                              </span>
+                            ) : showOutcome && isSelected && !isCorrect ? (
+                              <span className="w-5 h-5 rounded-full bg-[#E84E40] text-white flex items-center justify-center">
+                                <X className="w-3.5 h-3.5" />
+                              </span>
+                            ) : (
+                              <span className="w-5 h-5 rounded-full border border-[#9AA1AC] group-hover:border-[#1C9FAF] block" />
+                            )}
+                          </span>
+
+                          <span
+                            className={`text-sm leading-snug ${
+                              currentVerbQuestion.kind !== 'meaning' ? 'font-jp' : ''
+                            } ${
+                              showOutcome && isCorrect
+                                ? 'font-semibold text-[#1C9FAF]'
+                                : showOutcome && isSelected && !isCorrect
+                                  ? 'text-[#E84E40]'
+                                  : 'text-[#4A505C] group-hover:text-[#333740]'
+                            }`}
+                          >
+                            {choiceLabel}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {selectedId && (
+                    <div className="pt-3 border-t border-[#ECEEF2] flex items-center justify-between gap-2">
+                      {selectedId === currentVerbQuestion.target.id ? (
+                        <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#333740]">
+                          <span>Benar!</span>
+                          <span className="w-6 h-6 rounded-full bg-[#F4B41A] text-white inline-flex items-center justify-center">
+                            <Star
+                              className="w-3.5 h-3.5 fill-white"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="text-xs font-medium text-[#E84E40]">
+                          {selectedId === '__TIMEOUT__' ? 'Waktu habis! ' : ''}
+                          Jawaban benar:{' '}
+                          {currentVerbQuestion.kind === 'masu'
+                            ? currentVerbQuestion.target.masuForm
+                            : currentVerbQuestion.kind === 'te'
+                              ? currentVerbQuestion.target.teForm
+                              : currentVerbQuestion.target.meaning}
                         </span>
                       )}
 

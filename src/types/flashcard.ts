@@ -70,9 +70,26 @@ export interface KanaItem {
   exampleMeaning: string;
 }
 
+export interface KanjiVocabItem {
+  word: string;
+  reading: string;
+  romaji: string;
+  meaning: string;
+}
+
+export interface KanjiExampleSentence {
+  japanese: string;
+  reading: string;
+  romaji: string;
+  indonesian: string;
+  note?: string;
+}
+
 export interface KanjiItem {
   kanji: string;
   level: JlptLevel;
+  rank?: number;
+  category?: string;
   onyomi: string;
   kunyomi: string;
   meaning: string;
@@ -81,6 +98,8 @@ export interface KanjiItem {
   exampleWord: string;
   exampleReading: string;
   exampleMeaning: string;
+  commonVocab?: KanjiVocabItem[];
+  exampleSentences?: KanjiExampleSentence[];
 }
 
 export interface GrammarExample {
@@ -88,10 +107,29 @@ export interface GrammarExample {
   reading: string;
   romaji: string;
   indonesian: string;
+  note?: string;
+}
+
+export interface GrammarSubPoint {
+  code: string;
+  title: string;
+  pattern: string;
+  explanation: string;
+  pdfExamples: GrammarExample[];
+  newExamples: GrammarExample[];
+}
+
+export interface GrammarConjugationRow {
+  kategori: string;
+  bentukSopan: string;
+  bentukDenganWa: string;
+  romaji: string;
 }
 
 export interface GrammarPoint {
   id: string;
+  chapterNumber?: number;
+  bookPages?: string;
   title: string;
   category: 'Partikel' | 'Pola Kalimat';
   level: JlptLevel;
@@ -100,4 +138,7 @@ export interface GrammarPoint {
   explanation: string;
   comparisonTip?: string;
   examples: GrammarExample[];
+  subPoints?: GrammarSubPoint[];
+  conjugationTable?: GrammarConjugationRow[];
 }
+
