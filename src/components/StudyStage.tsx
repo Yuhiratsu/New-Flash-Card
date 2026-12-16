@@ -125,11 +125,11 @@ export const StudyStage: React.FC<StudyStageProps> = ({
 
   if (!card) {
     return (
-      <div className="bg-white border-[1.5px] border-[#F4B41A] rounded-md p-10 text-center">
-        <p className="text-base font-semibold text-[#333740]">
+      <div className="bg-white border-[1.5px] border-[#E5B347] rounded-md p-10 text-center">
+        <p className="text-base font-semibold text-[#1B2B40]">
           Belum ada kartu di dek ini
         </p>
-        <p className="text-sm text-[#7B828E] mt-1">
+        <p className="text-sm text-[#68778C] mt-1">
           Pilih dek lain di panel samping atau pulihkan kartu bawaan dari menu Catatan.
         </p>
       </div>
@@ -141,12 +141,12 @@ export const StudyStage: React.FC<StudyStageProps> = ({
   const renderJapaneseText = () => {
     if (settings.showFurigana && card.segments && card.segments.length > 0) {
       return (
-        <span className="font-jp font-normal text-[#333740] leading-relaxed">
+        <span className="font-jp font-normal text-[#1B2B40] leading-relaxed">
           {card.segments.map((seg, idx) =>
             seg.reading ? (
               <ruby key={`${seg.text}-${idx}`} className="mx-[1px]">
                 {seg.text}
-                <rt className="text-[#1C9FAF]">{seg.reading}</rt>
+                <rt className="text-[#E35B59]">{seg.reading}</rt>
               </ruby>
             ) : (
               <span key={`${seg.text}-${idx}`}>{seg.text}</span>
@@ -155,7 +155,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
         </span>
       );
     }
-    return <span className="font-jp font-normal text-[#333740]">{card.japanese}</span>;
+    return <span className="font-jp font-normal text-[#1B2B40]">{card.japanese}</span>;
   };
 
   const handleToggleRecord = () => {
@@ -249,11 +249,11 @@ export const StudyStage: React.FC<StudyStageProps> = ({
     <section aria-label="Area belajar kartu flash" className="flex flex-col gap-4">
       {/* Sub-header strip */}
       {subMode === 'flashcard' ? (
-        <div className="bg-white border border-[#E5E8EC] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#7B828E]">
+        <div className="bg-white border border-[#E2E7F0] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#68778C]">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-semibold text-[#333740]">Bahasa Jepang</span>
-            <ChevronRight className="w-3.5 h-3.5 text-[#7B828E]" aria-hidden="true" />
-            <span className="font-medium text-[#333740]">{card.deck}</span>
+            <span className="font-semibold text-[#1B2B40]">Bahasa Jepang</span>
+            <ChevronRight className="w-3.5 h-3.5 text-[#68778C]" aria-hidden="true" />
+            <span className="font-medium text-[#1B2B40]">{card.deck}</span>
             <span aria-hidden="true">·</span>
             <span>{card.level}</span>
             <span aria-hidden="true">·</span>
@@ -265,25 +265,25 @@ export const StudyStage: React.FC<StudyStageProps> = ({
           <button
             type="button"
             onClick={() => onChangeSubMode('pronounce')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold transition-colors whitespace-nowrap"
           >
             <Mic className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Rekam Pelafalan</span>
           </button>
         </div>
       ) : (
-        <div className="bg-white border border-[#E5E8EC] px-4 py-2 flex items-center justify-between gap-3">
+        <div className="bg-white border border-[#E2E7F0] px-4 py-2 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => onChangeSubMode('flashcard')}
-            className="w-8 h-8 rounded-full bg-[#E84E40] hover:bg-[#D54033] text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-full bg-[#E35B59] hover:bg-[#C94644] text-white flex items-center justify-center transition-colors"
             title="Keluar dari latihan pelafalan"
             aria-label="Keluar dari latihan pelafalan"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <span className="text-sm font-semibold text-[#333740]">
+          <span className="text-sm font-semibold text-[#1B2B40]">
             Latihan Pelafalan
           </span>
 
@@ -293,7 +293,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
               if (recordedScore !== null) handleSaveScore();
               onChangeSubMode('flashcard');
             }}
-            className="w-8 h-8 rounded-full bg-[#1C9FAF] hover:bg-[#178998] text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-full bg-[#1D3B5E] hover:bg-[#152C48] text-white flex items-center justify-center transition-colors"
             title="Simpan dan kembali"
             aria-label="Simpan dan kembali"
           >
@@ -310,12 +310,12 @@ export const StudyStage: React.FC<StudyStageProps> = ({
           onClick={onPrev}
           disabled={!prevCard}
           aria-label="Kartu sebelumnya"
-          className={`hidden sm:flex flex-col justify-between w-10 h-[360px] bg-white border-[1.5px] border-[#F4B41A] opacity-65 hover:opacity-100 transition-opacity shrink-0 overflow-hidden ${
+          className={`hidden sm:flex flex-col justify-between w-10 h-[360px] bg-white border-[1.5px] border-[#E5B347] opacity-65 hover:opacity-100 transition-opacity shrink-0 overflow-hidden ${
             !prevCard ? 'invisible pointer-events-none' : 'cursor-pointer'
           }`}
         >
-          <span className="w-full h-7 bg-[#F4B41A]" />
-          <span className="w-full h-7 bg-[#F4B41A]" />
+          <span className="w-full h-7 bg-[#E5B347]" />
+          <span className="w-full h-7 bg-[#E5B347]" />
         </button>
 
         {/* Main Center Card */}
@@ -332,13 +332,13 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                     onFlip();
                   }
                 }}
-                className={`card-inner cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C9FAF] ${
+                className={`card-inner cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D3B5E] ${
                   isFlipped ? 'is-flipped' : ''
                 }`}
               >
                 {/* SISI DEPAN */}
-                <div className="card-face bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between">
-                  <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide">
+                <div className="card-face bg-white border-[1.5px] border-[#E5B347] flex flex-col justify-between">
+                  <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 text-center tracking-wide">
                     Depan
                   </div>
 
@@ -350,7 +350,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                       <button
                         type="button"
                         onClick={() => onEditCard(card)}
-                        className="p-1.5 text-[#9AA1AC] hover:text-[#333740] transition-colors"
+                        className="p-1.5 text-[#9AA1AC] hover:text-[#1B2B40] transition-colors"
                         title="Ubah kartu"
                         aria-label="Ubah kartu"
                       >
@@ -360,13 +360,13 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                       <button
                         type="button"
                         onClick={() => onToggleFavorite(card.id)}
-                        className="p-1.5 text-[#E84E40] transition-transform active:scale-90"
+                        className="p-1.5 text-[#E35B59] transition-transform active:scale-90"
                         title={card.favorite ? 'Hapus dari favorit' : 'Tandai favorit'}
                         aria-label={card.favorite ? 'Hapus dari favorit' : 'Tandai favorit'}
                       >
                         <Heart
                           className="w-5 h-5"
-                          fill={card.favorite ? '#E84E40' : 'none'}
+                          fill={card.favorite ? '#E35B59' : 'none'}
                         />
                       </button>
                     </div>
@@ -382,7 +382,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                           e.stopPropagation();
                           onSpeakCard(card.reading || card.japanese, settings.slowAudio);
                         }}
-                        className="w-16 h-16 rounded-full bg-[#1C9FAF] hover:bg-[#178998] text-white flex items-center justify-center transition-transform active:scale-95 shadow-xs"
+                        className="w-16 h-16 rounded-full bg-[#1D3B5E] hover:bg-[#152C48] text-white flex items-center justify-center transition-transform active:scale-95 shadow-xs"
                         title="Putar pelafalan bahasa Jepang (A)"
                         aria-label="Putar pelafalan bahasa Jepang"
                       >
@@ -390,7 +390,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                       </button>
 
                       <div className="space-y-1">
-                        <p className="text-sm text-[#7B828E] font-mono-num">
+                        <p className="text-sm text-[#68778C] font-mono-num">
                           {card.partOfSpeech ? `${card.partOfSpeech} · ` : ''}
                           {settings.showFurigana && card.reading !== card.japanese
                             ? `${card.reading} · `
@@ -409,20 +409,20 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                     <div className="h-2" />
                   </div>
 
-                  <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide">
+                  <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 text-center tracking-wide">
                     Balik
                   </div>
                 </div>
 
                 {/* SISI BELAKANG */}
-                <div className="card-face card-face-back bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between">
-                  <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide">
+                <div className="card-face card-face-back bg-white border-[1.5px] border-[#E5B347] flex flex-col justify-between">
+                  <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 text-center tracking-wide">
                     Belakang
                   </div>
 
                   <div className="flex-1 px-6 py-4 overflow-y-auto flex flex-col justify-between gap-3">
-                    <div className="flex items-center justify-between text-xs text-[#7B828E]">
-                      <span className="font-jp font-semibold text-[#333740]">
+                    <div className="flex items-center justify-between text-xs text-[#68778C]">
+                      <span className="font-jp font-semibold text-[#1B2B40]">
                         {card.japanese} ({card.romaji})
                       </span>
                       <button
@@ -431,7 +431,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                           e.stopPropagation();
                           onSpeakCard(card.reading || card.japanese, settings.slowAudio);
                         }}
-                        className="inline-flex items-center gap-1 text-[#1C9FAF] font-semibold hover:underline"
+                        className="inline-flex items-center gap-1 text-[#1D3B5E] font-semibold hover:underline"
                       >
                         <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Dengar</span>
@@ -440,26 +440,26 @@ export const StudyStage: React.FC<StudyStageProps> = ({
 
                     <div className="my-auto space-y-3.5">
                       <div>
-                        <p className="text-[11px] text-[#7B828E] uppercase tracking-wider">
+                        <p className="text-[11px] text-[#68778C] uppercase tracking-wider">
                           Arti
                         </p>
-                        <h2 className="text-2xl font-bold text-[#333740] mt-0.5">
+                        <h2 className="text-2xl font-bold text-[#1B2B40] mt-0.5">
                           {card.meaning}
                         </h2>
                       </div>
 
                       {card.breakdown && (
-                        <div className="pt-3 border-t border-[#ECEEF2]">
-                          <p className="text-[11px] text-[#7B828E]">Struktur</p>
-                          <p className="text-xs sm:text-sm text-[#333740] mt-0.5">
+                        <div className="pt-3 border-t border-[#EBF0F6]">
+                          <p className="text-[11px] text-[#68778C]">Struktur</p>
+                          <p className="text-xs sm:text-sm text-[#1B2B40] mt-0.5">
                             {card.breakdown}
                           </p>
                         </div>
                       )}
 
-                      <div className="pt-3 border-t border-[#ECEEF2]">
+                      <div className="pt-3 border-t border-[#EBF0F6]">
                         <div className="flex items-center justify-between">
-                          <p className="text-[11px] text-[#7B828E]">Contoh Kalimat</p>
+                          <p className="text-[11px] text-[#68778C]">Contoh Kalimat</p>
                           <button
                             type="button"
                             onClick={(e) => {
@@ -469,28 +469,28 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                                 settings.slowAudio
                               );
                             }}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-[#1C9FAF] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#1D3B5E] hover:underline"
                           >
                             <Volume2 className="w-3 h-3" aria-hidden="true" />
                             <span>Dengar kalimat</span>
                           </button>
                         </div>
-                        <p className="font-jp text-sm font-semibold text-[#333740] mt-1">
+                        <p className="font-jp text-sm font-semibold text-[#1B2B40] mt-1">
                           {card.example.japanese}
                         </p>
-                        <p className="text-xs text-[#7B828E]">{card.example.indonesian}</p>
+                        <p className="text-xs text-[#68778C]">{card.example.indonesian}</p>
                       </div>
 
-                      <div className="pt-3 border-t border-[#ECEEF2]">
-                        <p className="text-[11px] text-[#7B828E]">Tips Mengingat</p>
-                        <p className="text-xs sm:text-sm text-[#4A505C] mt-0.5 leading-relaxed">
+                      <div className="pt-3 border-t border-[#EBF0F6]">
+                        <p className="text-[11px] text-[#68778C]">Tips Mengingat</p>
+                        <p className="text-xs sm:text-sm text-[#3B4B5E] mt-0.5 leading-relaxed">
                           {card.mnemonic}
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide">
+                  <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 text-center tracking-wide">
                     Balik
                   </div>
                 </div>
@@ -498,8 +498,8 @@ export const StudyStage: React.FC<StudyStageProps> = ({
             </div>
           ) : (
             /* KARTU LATIHAN PELAFALAN */
-            <div className="w-full h-[390px] sm:h-[420px] bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between">
-              <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide">
+            <div className="w-full h-[390px] sm:h-[420px] bg-white border-[1.5px] border-[#E5B347] flex flex-col justify-between">
+              <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 text-center tracking-wide">
                 Depan
               </div>
 
@@ -510,7 +510,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                     onClick={() =>
                       onSpeakCard(card.reading || card.japanese, settings.slowAudio)
                     }
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#1C9FAF] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#1D3B5E] hover:underline"
                   >
                     <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Dengar contoh</span>
@@ -519,30 +519,30 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                   <button
                     type="button"
                     onClick={() => onToggleFavorite(card.id)}
-                    className="p-1 text-[#E84E40]"
+                    className="p-1 text-[#E35B59]"
                     aria-label="Tandai favorit"
                   >
                     <Heart
                       className="w-5 h-5"
-                      fill={card.favorite ? '#E84E40' : 'none'}
+                      fill={card.favorite ? '#E35B59' : 'none'}
                     />
                   </button>
                 </div>
 
                 <div className="text-center">
-                  <div className="text-3xl sm:text-4xl font-jp text-[#333740]">
+                  <div className="text-3xl sm:text-4xl font-jp text-[#1B2B40]">
                     {renderJapaneseText()}
                   </div>
-                  <p className="text-xs text-[#7B828E] mt-1 font-mono-num">
+                  <p className="text-xs text-[#68778C] mt-1 font-mono-num">
                     {card.romaji} · {card.meaning}
                   </p>
                 </div>
 
-                {/* Microphone Circle with Teal Soundwave Lines */}
+                {/* Microphone Circle with Deep Navy Soundwave Lines */}
                 <div className="w-full flex items-center justify-center gap-3">
                   <svg
                     viewBox="0 0 80 28"
-                    className={`w-16 h-7 text-[#1C9FAF] ${isRecording ? 'animate-pulse' : ''}`}
+                    className={`w-16 h-7 text-[#1D3B5E] ${isRecording ? 'animate-pulse' : ''}`}
                     aria-hidden="true"
                   >
                     <path
@@ -559,8 +559,8 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                     onClick={handleToggleRecord}
                     className={`w-16 h-16 rounded-full flex items-center justify-center text-white transition-transform active:scale-95 ${
                       isRecording
-                        ? 'bg-[#E84E40] ring-4 ring-[#E84E40]/25'
-                        : 'bg-[#1C9FAF] hover:bg-[#178998]'
+                        ? 'bg-[#E35B59] ring-4 ring-[#E35B59]/25'
+                        : 'bg-[#1D3B5E] hover:bg-[#152C48]'
                     }`}
                     title={isRecording ? 'Hentikan rekaman' : 'Ketuk untuk merekam pelafalan'}
                     aria-label={isRecording ? 'Hentikan rekaman' : 'Rekam pelafalan'}
@@ -570,7 +570,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
 
                   <svg
                     viewBox="0 0 80 28"
-                    className={`w-16 h-7 text-[#1C9FAF] ${isRecording ? 'animate-pulse' : ''}`}
+                    className={`w-16 h-7 text-[#1D3B5E] ${isRecording ? 'animate-pulse' : ''}`}
                     aria-hidden="true"
                   >
                     <path
@@ -583,18 +583,18 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                   </svg>
                 </div>
 
-                {/* Coral Red Score Badge + Simpan / Ulangi */}
+                {/* Sakura Coral Score Badge + Simpan / Ulangi */}
                 <div className="min-h-[82px] flex flex-col items-center justify-center gap-2">
                   {isRecording ? (
-                    <p className="text-xs font-medium text-[#1C9FAF] text-center">
+                    <p className="text-xs font-medium text-[#1D3B5E] text-center">
                       Mendengarkan… ucapkan &ldquo;{card.romaji}&rdquo; (ketuk mikrofon untuk berhenti)
                     </p>
                   ) : recordedScore !== null ? (
                     <>
-                      <div className="w-10 h-10 rounded-full bg-[#E84E40] text-white font-bold text-sm font-mono-num flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-[#E35B59] text-white font-bold text-sm font-mono-num flex items-center justify-center">
                         {recordedScore}
                       </div>
-                      <p className="text-xs font-medium text-[#E84E40] text-center">
+                      <p className="text-xs font-medium text-[#E35B59] text-center">
                         {savedBanner
                           ? 'Skor tersimpan!'
                           : recordedScore >= 85
@@ -606,7 +606,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                         <button
                           type="button"
                           onClick={handleSaveScore}
-                          className="px-4 py-1 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold"
+                          className="px-4 py-1 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold"
                         >
                           Simpan
                         </button>
@@ -620,7 +620,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                       </div>
                     </>
                   ) : (
-                    <p className="text-xs text-[#7B828E] text-center">
+                    <p className="text-xs text-[#68778C] text-center">
                       Ketuk mikrofon dan ucapkan frasa bahasa Jepang ini
                     </p>
                   )}
@@ -633,7 +633,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
                   onChangeSubMode('flashcard');
                   onFlip();
                 }}
-                className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide"
+                className="bg-[#E5B347] text-white text-xs font-semibold py-2 text-center tracking-wide"
               >
                 Balik
               </button>
@@ -647,18 +647,18 @@ export const StudyStage: React.FC<StudyStageProps> = ({
           onClick={onNext}
           disabled={!nextCard}
           aria-label="Kartu berikutnya"
-          className={`hidden sm:flex flex-col justify-between w-10 h-[360px] bg-white border-[1.5px] border-[#F4B41A] opacity-65 hover:opacity-100 transition-opacity shrink-0 overflow-hidden ${
+          className={`hidden sm:flex flex-col justify-between w-10 h-[360px] bg-white border-[1.5px] border-[#E5B347] opacity-65 hover:opacity-100 transition-opacity shrink-0 overflow-hidden ${
             !nextCard ? 'invisible pointer-events-none' : 'cursor-pointer'
           }`}
         >
-          <span className="w-full h-7 bg-[#F4B41A]" />
-          <span className="w-full h-7 bg-[#F4B41A]" />
+          <span className="w-full h-7 bg-[#E5B347]" />
+          <span className="w-full h-7 bg-[#E5B347]" />
         </button>
       </div>
 
-      {/* Thin Progress Track with Coral Red Indicator Dot */}
+      {/* Thin Progress Track with Sakura Coral Indicator Dot */}
       <div className="max-w-[440px] w-full mx-auto space-y-3">
-        <div className="flex items-center justify-between text-xs font-mono-num text-[#7B828E]">
+        <div className="flex items-center justify-between text-xs font-mono-num text-[#68778C]">
           <span>
             {currentIndex + 1}/{totalCards}
           </span>
@@ -667,14 +667,14 @@ export const StudyStage: React.FC<StudyStageProps> = ({
           )}
         </div>
 
-        <div className="relative h-1.5 bg-[#E2E6EB] rounded-full">
+        <div className="relative h-1.5 bg-[#DCE3ED] rounded-full">
           <div
-            className="h-full bg-[#1C9FAF] rounded-full transition-all duration-200"
+            className="h-full bg-[#1D3B5E] rounded-full transition-all duration-200"
             style={{ width: `${progressPct}%` }}
           />
           <span
             aria-hidden="true"
-            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E84E40]"
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E35B59]"
             style={{ left: `${progressPct}%` }}
           />
         </div>
@@ -686,7 +686,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
               type="button"
               onClick={onPrev}
               disabled={currentIndex === 0}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded border border-[#E2E6EB] bg-white text-xs font-semibold text-[#333740] hover:bg-[#F7F9FA] disabled:opacity-40 disabled:pointer-events-none"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded border border-[#DCE3ED] bg-white text-xs font-semibold text-[#1B2B40] hover:bg-[#F7F8FB] disabled:opacity-40 disabled:pointer-events-none"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Sblm</span>
@@ -695,7 +695,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
               type="button"
               onClick={onNext}
               disabled={currentIndex >= totalCards - 1}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded border border-[#E2E6EB] bg-white text-xs font-semibold text-[#333740] hover:bg-[#F7F9FA] disabled:opacity-40 disabled:pointer-events-none"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded border border-[#DCE3ED] bg-white text-xs font-semibold text-[#1B2B40] hover:bg-[#F7F8FB] disabled:opacity-40 disabled:pointer-events-none"
             >
               <span>Lanjut</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -703,7 +703,7 @@ export const StudyStage: React.FC<StudyStageProps> = ({
             <button
               type="button"
               onClick={onShuffle}
-              className="p-2 rounded border border-[#E2E6EB] bg-white text-[#7B828E] hover:text-[#333740]"
+              className="p-2 rounded border border-[#DCE3ED] bg-white text-[#68778C] hover:text-[#1B2B40]"
               title="Acak dek"
               aria-label="Acak dek"
             >
@@ -715,14 +715,14 @@ export const StudyStage: React.FC<StudyStageProps> = ({
             <button
               type="button"
               onClick={() => onRate('again')}
-              className="px-2.5 py-2 rounded border border-[#E84E40]/35 text-[#E84E40] hover:bg-[#E84E40]/10 text-xs font-semibold"
+              className="px-2.5 py-2 rounded border border-[#E35B59]/40 text-[#E35B59] hover:bg-[#E35B59]/10 text-xs font-semibold"
             >
               Ulangi
             </button>
             <button
               type="button"
               onClick={() => onRate('good')}
-              className="px-3 py-2 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold"
+              className="px-3 py-2 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold"
             >
               Hafal (+1 ★)
             </button>

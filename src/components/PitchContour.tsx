@@ -55,7 +55,7 @@ export const PitchContour: React.FC<PitchContourProps> = ({ reading, pattern }) 
         {count > 1 && (
           <polyline
             fill="none"
-            stroke="#1C9FAF"
+            stroke="#1D3B5E"
             strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -73,15 +73,21 @@ export const PitchContour: React.FC<PitchContourProps> = ({ reading, pattern }) 
                 cx={pt.x}
                 cy={pt.y}
                 r={isDrop ? 4 : 3.2}
-                fill={pt.level === 'H' ? '#1C9FAF' : '#FFFFFF'}
-                stroke="#1C9FAF"
+                fill={
+                  pt.level === 'H'
+                    ? isDrop
+                      ? '#E35B59'
+                      : '#1D3B5E'
+                    : '#FFFFFF'
+                }
+                stroke={isDrop ? '#E35B59' : '#1D3B5E'}
                 strokeWidth={2}
               />
               <text
                 x={pt.x}
                 y={40}
                 textAnchor="middle"
-                className="font-jp fill-[#7B828E] text-[10px]"
+                className="font-jp fill-[#68778C] text-[10px]"
               >
                 {pt.kana}
               </text>

@@ -54,8 +54,8 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-[#1C9FAF] text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-13 md:h-14 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-30 bg-[#1D3B5E] text-white shadow-[0_2px_10px_rgba(29,59,94,0.16)]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 md:h-15 flex items-center justify-between gap-6">
           <button
             type="button"
             disabled={isLocked}
@@ -63,13 +63,27 @@ export const TopBar: React.FC<TopBarProps> = ({
             title={
               isLocked
                 ? 'Selesaikan atau hentikan kuis terlebih dahulu'
-                : undefined
+                : 'RETRY NIHONGO — Ayo Belajar Bersama!'
             }
-            className={`text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
-              isLocked ? 'cursor-not-allowed opacity-75' : ''
+            className={`inline-flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
+              isLocked ? 'cursor-not-allowed opacity-75' : 'group'
             }`}
           >
-            Kotonoha
+            <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-0.5 ring-1 ring-[#E5B347]/80 shadow-xs flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-150 group-hover:scale-[1.03]">
+              <img
+                src="/assets/aistudio/Gemini_Generated_Image_02bf55fd.png"
+                alt="RETRY NIHONGO"
+                className="w-full h-full object-contain"
+              />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="text-sm sm:text-base font-extrabold tracking-tight text-white">
+                RETRY NIHONGO
+              </span>
+              <span className="text-[10px] font-semibold text-[#FAF2E1]/90 mt-0.5 tracking-wide">
+                リトライ · Ayo Belajar Bersama!
+              </span>
+            </span>
           </button>
 
           <nav
@@ -93,9 +107,9 @@ export const TopBar: React.FC<TopBarProps> = ({
                       ? 'Selesaikan atau hentikan kuis terlebih dahulu'
                       : undefined
                   }
-                  className={`relative py-4 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                  className={`relative py-4.5 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                     isActive
-                      ? 'text-white'
+                      ? 'text-white font-semibold'
                       : isLocked
                         ? 'text-white/45 cursor-not-allowed'
                         : 'text-white/80 hover:text-white'
@@ -106,10 +120,10 @@ export const TopBar: React.FC<TopBarProps> = ({
               );
             })}
 
-            {/* Gliding Amber Underline */}
+            {/* Gliding Sparkle Gold Underline */}
             <span
               aria-hidden="true"
-              className="absolute bottom-0 h-[3px] bg-[#F4B41A] transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              className="absolute bottom-0 h-[3px] bg-[#E5B347] transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
               style={{
                 left: `${indicatorStyle.left}px`,
                 width: `${indicatorStyle.width}px`,
@@ -117,8 +131,14 @@ export const TopBar: React.FC<TopBarProps> = ({
             />
           </nav>
 
-          <span className="hidden md:inline-block text-xs text-white/85 whitespace-nowrap shrink-0">
-            {isLocked ? 'Sesi Kuis Berlangsung' : 'Belajar Bahasa Jepang'}
+          <span className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-[#FAF2E1] whitespace-nowrap shrink-0">
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                isLocked ? 'bg-[#E35B59] animate-pulse' : 'bg-[#E5B347]'
+              }`}
+              aria-hidden="true"
+            />
+            <span>{isLocked ? 'Sesi Kuis Berlangsung' : 'Ayo Belajar Bersama!'}</span>
           </span>
         </div>
       </header>
@@ -126,12 +146,12 @@ export const TopBar: React.FC<TopBarProps> = ({
       {/* Bar Navigasi Bawah Mobile */}
       <nav
         aria-label="Navigasi Mobile"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#1C9FAF] text-white border-t border-white/15"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#1D3B5E] text-white border-t border-white/15"
       >
         <div className="relative grid grid-cols-4 h-14">
           <span
             aria-hidden="true"
-            className="absolute top-0 h-[3px] w-1/4 bg-[#F4B41A] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            className="absolute top-0 h-[3px] w-1/4 bg-[#E5B347] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
             style={{ transform: `translateX(${activeMobileIndex * 100}%)` }}
           />
           {NAV_ITEMS.map((item) => {

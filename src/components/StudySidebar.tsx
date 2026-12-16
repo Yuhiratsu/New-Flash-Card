@@ -45,10 +45,10 @@ export const StudySidebar: React.FC<StudySidebarProps> = ({
   };
 
   return (
-    <aside className="bg-white border border-[#E5E8EC] p-5 space-y-6">
+    <aside className="bg-white border border-[#E2E7F0] p-5 space-y-6">
       {/* Pilihan Dek */}
       <div>
-        <h3 className="text-sm font-semibold text-[#333740] mb-3">
+        <h3 className="text-sm font-semibold text-[#1B2B40] mb-3">
           Dek Belajar
         </h3>
         <div className="space-y-1">
@@ -65,10 +65,10 @@ export const StudySidebar: React.FC<StudySidebarProps> = ({
                 }}
                 className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded text-left text-sm transition-colors ${
                   stats.isLocked
-                    ? 'text-[#A0A7B3] bg-[#FAFBFD] cursor-not-allowed opacity-75'
+                    ? 'text-[#A0A7B3] bg-[#F8FAFD] cursor-not-allowed opacity-75'
                     : isSelected
-                      ? 'bg-[#1C9FAF] text-white'
-                      : 'text-[#4A505C] hover:bg-[#F3F6F8]'
+                      ? 'bg-[#1D3B5E] text-white'
+                      : 'text-[#3B4B5E] hover:bg-[#F1F4F9]'
                 }`}
               >
                 <span className="truncate font-medium">
@@ -79,7 +79,7 @@ export const StudySidebar: React.FC<StudySidebarProps> = ({
                 ) : (
                   <span
                     className={`text-xs font-mono-num shrink-0 ${
-                      isSelected ? 'text-white/85' : 'text-[#7B828E]'
+                      isSelected ? 'text-white/85' : 'text-[#68778C]'
                     }`}
                   >
                     {stats.mastered}/{stats.total}
@@ -93,12 +93,12 @@ export const StudySidebar: React.FC<StudySidebarProps> = ({
 
       {/* Rincian Suku Kata Interaktif */}
       {morae.length > 0 && (
-        <div className="pt-5 border-t border-[#ECEEF2]">
+        <div className="pt-5 border-t border-[#EBF0F6]">
           <div className="flex items-center justify-between mb-2.5">
-            <h3 className="text-sm font-semibold text-[#333740]">
+            <h3 className="text-sm font-semibold text-[#1B2B40]">
               Pemecah Suku Kata
             </h3>
-            <span className="text-xs text-[#7B828E]">Ketuk untuk dengar</span>
+            <span className="text-xs text-[#68778C]">Ketuk untuk dengar</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {morae.map((tile, idx) => (
@@ -106,13 +106,13 @@ export const StudySidebar: React.FC<StudySidebarProps> = ({
                 key={`${tile.kana}-${idx}`}
                 type="button"
                 onClick={() => speakJapanese(tile.kana, settings.slowAudio)}
-                className="flex flex-col items-center justify-center min-w-[42px] px-2 py-1.5 rounded border border-[#E5E8EC] hover:border-[#1C9FAF] bg-[#FAFBFD] transition-colors"
+                className="flex flex-col items-center justify-center min-w-[42px] px-2 py-1.5 rounded border border-[#E2E7F0] hover:border-[#1D3B5E] bg-[#F8FAFD] transition-colors"
                 title={`Dengarkan "${tile.romaji}"`}
               >
-                <span className="font-jp text-base font-semibold text-[#333740]">
+                <span className="font-jp text-base font-semibold text-[#1B2B40]">
                   {tile.kana}
                 </span>
-                <span className="text-[11px] font-mono-num text-[#7B828E]">
+                <span className="text-[11px] font-mono-num text-[#68778C]">
                   {tile.romaji}
                 </span>
               </button>
@@ -122,8 +122,8 @@ export const StudySidebar: React.FC<StudySidebarProps> = ({
       )}
 
       {/* Pengaturan Bantuan Baca */}
-      <div className="pt-5 border-t border-[#ECEEF2]">
-        <h3 className="text-sm font-semibold text-[#333740] mb-3">
+      <div className="pt-5 border-t border-[#EBF0F6]">
+        <h3 className="text-sm font-semibold text-[#1B2B40] mb-3">
           Bantuan Membaca
         </h3>
 
@@ -141,11 +141,11 @@ export const StudySidebar: React.FC<StudySidebarProps> = ({
             return (
               <label
                 key={item.key}
-                className="flex items-center justify-between gap-3 cursor-pointer text-sm text-[#4A505C]"
+                className="flex items-center justify-between gap-3 cursor-pointer text-sm text-[#3B4B5E]"
               >
                 <span className="flex items-center gap-2">
                   {item.key === 'slowAudio' && (
-                    <Volume2 className="w-3.5 h-3.5 text-[#1C9FAF]" aria-hidden="true" />
+                    <Volume2 className="w-3.5 h-3.5 text-[#1D3B5E]" aria-hidden="true" />
                   )}
                   <span>{item.label}</span>
                 </span>
@@ -155,7 +155,7 @@ export const StudySidebar: React.FC<StudySidebarProps> = ({
                   aria-checked={active}
                   onClick={() => onToggleSetting(item.key)}
                   className={`relative w-10 h-5.5 rounded-full transition-colors duration-150 shrink-0 ${
-                    active ? 'bg-[#1C9FAF]' : 'bg-[#D7DCE2]'
+                    active ? 'bg-[#1D3B5E]' : 'bg-[#D7DCE2]'
                   }`}
                 >
                   <span

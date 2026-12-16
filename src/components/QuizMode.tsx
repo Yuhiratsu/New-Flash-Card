@@ -802,7 +802,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
     // Garis bantu kuadran tipis
     ctx.save();
-    ctx.strokeStyle = '#E2E6EB';
+    ctx.strokeStyle = '#DCE3ED';
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
@@ -816,7 +816,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     const drawPath = (pts: StrokePoint[]) => {
       if (pts.length < 2) return;
       ctx.save();
-      ctx.strokeStyle = '#333740';
+      ctx.strokeStyle = '#1B2B40';
       ctx.lineWidth = 7;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -967,39 +967,27 @@ export const QuizMode: React.FC<QuizModeProps> = ({
         /* ================= MENU UTAMA KUIS (RESPONSIF DI SEMUA LAYAR) ================= */
         <div className="w-full space-y-5 sm:space-y-6">
           {/* Bar Kontrol Atas: Identitas Menu & Pemilih Level JLPT N5-N1 */}
-          <div className="bg-white border border-[#E5E8EC] rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 shadow-[0_2px_12px_rgba(15,43,70,0.04)]">
+          <div className="bg-white border border-[#E2E7F0] rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 shadow-[0_2px_12px_rgba(29,59,94,0.05)]">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#FFF6DF] border border-[#F4B41A]/50 flex items-center justify-center shrink-0">
-                <svg viewBox="0 0 32 32" className="w-7 h-7" aria-hidden="true">
-                  <circle cx="16" cy="17" r="9" fill="#FDE1C8" />
-                  <path
-                    d="M7 16c0-6 4-10 9-10s9 4 9 10c-2-3-5-4-9-4s-7 1-9 4z"
-                    fill="#5A3322"
-                  />
-                  <circle cx="13" cy="17" r="1.2" fill="#0F2B46" />
-                  <circle cx="19" cy="17" r="1.2" fill="#0F2B46" />
-                  <path
-                    d="M14 20.5c1.2 1 2.8 1 4 0"
-                    stroke="#E84E40"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    fill="none"
-                  />
-                  <circle cx="22.5" cy="9.5" r="2.6" fill="#F4B41A" />
-                </svg>
+              <div className="w-11 h-11 rounded-xl bg-white border border-[#E5B347]/75 p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+                <img
+                  src="/assets/aistudio/Gemini_Generated_Image_02bf55fd.png"
+                  alt="RETRY NIHONGO"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div className="min-w-0">
-                <h1 className="text-base sm:text-lg font-bold text-[#333740] leading-tight truncate">
-                  Menu Kuis Kotonoha
+                <h1 className="text-base sm:text-lg font-bold text-[#1B2B40] leading-tight truncate">
+                  Menu Kuis RETRY NIHONGO
                 </h1>
-                <p className="text-xs text-[#7B828E] truncate">
+                <p className="text-xs text-[#68778C] truncate">
                   Materi disesuaikan otomatis untuk JLPT {selectedLevel}
                 </p>
               </div>
             </div>
 
             <div
-              className="grid grid-cols-5 sm:inline-flex items-center gap-1 bg-[#F3F6F8] border border-[#E5E8EC] rounded-xl p-1 w-full sm:w-auto"
+              className="grid grid-cols-5 sm:inline-flex items-center gap-1 bg-[#F1F4F9] border border-[#E2E7F0] rounded-xl p-1 w-full sm:w-auto"
               role="group"
               aria-label="Pilih level JLPT"
             >
@@ -1014,10 +1002,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     onClick={() => handleChangeLevel(lvl)}
                     className={`min-h-[40px] sm:min-h-[36px] inline-flex items-center justify-center gap-1 px-2 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                       isLocked
-                        ? 'text-[#A0A7B3] cursor-not-allowed opacity-70'
+                        ? 'text-[#A5B0C0] cursor-not-allowed opacity-70'
                         : isSelected
-                          ? 'bg-[#1C9FAF] text-white shadow-xs'
-                          : 'text-[#5A6270] hover:text-[#333740] hover:bg-white/70'
+                          ? 'bg-[#1D3B5E] text-white shadow-xs'
+                          : 'text-[#5A6B82] hover:text-[#1B2B40] hover:bg-white/75'
                     }`}
                   >
                     {isLocked && (
@@ -1039,40 +1027,40 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 className="pointer-events-none absolute -inset-2 z-20"
               >
                 <span
-                  className="quiz-sparkle-pop absolute top-2 left-8 w-3 h-3 rounded-full bg-[#F4B41A]"
+                  className="quiz-sparkle-pop absolute top-2 left-8 w-3 h-3 rounded-full bg-[#E5B347]"
                   style={{ animationDelay: '0ms' }}
                 />
                 <span
-                  className="quiz-sparkle-pop absolute top-0 right-1/4 w-2.5 h-2.5 rounded-full bg-[#E84E40]"
+                  className="quiz-sparkle-pop absolute top-0 right-1/4 w-2.5 h-2.5 rounded-full bg-[#E35B59]"
                   style={{ animationDelay: '70ms' }}
                 />
                 <span
-                  className="quiz-sparkle-pop absolute bottom-4 left-1/2 w-3 h-3 rounded-full bg-[#1C9FAF]"
+                  className="quiz-sparkle-pop absolute bottom-4 left-1/2 w-3 h-3 rounded-full bg-[#1D3B5E]"
                   style={{ animationDelay: '110ms' }}
                 />
                 <span
-                  className="quiz-sparkle-pop absolute top-1/2 right-6 w-2.5 h-2.5 rounded-full bg-[#34B34A]"
+                  className="quiz-sparkle-pop absolute top-1/2 right-6 w-2.5 h-2.5 rounded-full bg-[#F497A9]"
                   style={{ animationDelay: '40ms' }}
                 />
               </div>
             )}
 
-            <div className="relative rounded-2xl sm:rounded-3xl bg-white border border-[#E5E8EC] shadow-[0_8px_28px_rgba(15,43,70,0.05)] p-5 sm:p-7 lg:px-10 lg:py-8 flex flex-col-reverse sm:flex-row items-center justify-between gap-6 sm:gap-8 overflow-hidden">
+            <div className="relative rounded-2xl sm:rounded-3xl bg-white border border-[#E2E7F0] shadow-[0_8px_28px_rgba(29,59,94,0.06)] p-5 sm:p-7 lg:px-10 lg:py-8 flex flex-col-reverse sm:flex-row items-center justify-between gap-6 sm:gap-8 overflow-hidden">
               {revealAnimKey > 0 && showQuizMenuCards && (
                 <span
                   key={`ring-${revealAnimKey}`}
                   aria-hidden="true"
-                  className="quiz-hero-ring pointer-events-none absolute left-10 -bottom-12 w-56 h-56 rounded-full border-4 border-[#1C9FAF]/25"
+                  className="quiz-hero-ring pointer-events-none absolute left-10 -bottom-12 w-56 h-56 rounded-full border-4 border-[#1D3B5E]/25"
                 />
               )}
 
               <div className="space-y-4 z-10 w-full sm:w-auto sm:max-w-lg text-center sm:text-left">
                 <div className="space-y-1.5">
-                  <h2 className="text-2xl sm:text-3xl lg:text-[2rem] font-extrabold text-[#1F242D] leading-tight tracking-tight text-balance">
+                  <h2 className="text-2xl sm:text-3xl lg:text-[2rem] font-extrabold text-[#1B2B40] leading-tight tracking-tight text-balance">
                     Ayo Latihan Kuis!
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#666E7A] leading-relaxed">
-                    Level aktif: <span className="font-semibold text-[#1C9FAF]">JLPT {selectedLevel}</span>
+                  <p className="text-xs sm:text-sm text-[#68778C] leading-relaxed">
+                    Level aktif: <span className="font-semibold text-[#1D3B5E]">JLPT {selectedLevel}</span>
                     <span className="mx-1.5" aria-hidden="true">·</span>
                     <span>5 kategori latihan interaktif siap dipilih</span>
                   </p>
@@ -1085,8 +1073,8 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     aria-expanded={showQuizMenuCards}
                     className={`inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[48px] px-6 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-[0.98] whitespace-nowrap shrink-0 ${
                       showQuizMenuCards
-                        ? 'bg-[#F3F6F8] hover:bg-[#E8EDF2] text-[#333740] border border-[#D7DDE4]'
-                        : 'bg-[#1C9FAF] hover:bg-[#178998] text-white shadow-[0_4px_14px_rgba(28,159,175,0.28)]'
+                        ? 'bg-[#F1F4F9] hover:bg-[#E2E7F0] text-[#1B2B40] border border-[#DCE3ED]'
+                        : 'bg-[#1D3B5E] hover:bg-[#152C48] text-white shadow-[0_4px_14px_rgba(29,59,94,0.28)]'
                     }`}
                   >
                     <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -1097,51 +1085,19 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 </div>
               </div>
 
-              {/* Ilustrasi Trio Maskot Belajar */}
+              {/* Ilustrasi Emblem RETRY NIHONGO */}
               <div className="w-full sm:w-auto flex justify-center shrink-0">
                 <div
                   key={`mascot-${revealAnimKey}`}
-                  className={`rounded-2xl bg-[#F7FAFC] border border-[#EDF2F6] px-6 py-3 sm:px-7 sm:py-4 w-48 h-28 sm:w-52 sm:h-32 lg:w-60 lg:h-36 flex items-center justify-center ${
+                  className={`rounded-2xl bg-gradient-to-br from-white via-[#FAF2E1]/65 to-[#EEF3F9]/75 border border-[#E5B347]/55 p-2.5 sm:p-3 w-44 h-32 sm:w-48 sm:h-36 lg:w-52 lg:h-40 shadow-[0_6px_18px_rgba(29,59,94,0.08)] flex items-center justify-center overflow-hidden ${
                     revealAnimKey > 0 && showQuizMenuCards ? 'quiz-mascot-jump' : ''
                   }`}
                 >
-                  <svg viewBox="0 0 180 120" className="w-full h-full" aria-hidden="true">
-                    {/* Karakter Kuning Kiri */}
-                    <ellipse cx="44" cy="84" rx="28" ry="26" fill="#FDE047" stroke="#0F2B46" strokeWidth="2.5" />
-                    <circle cx="35" cy="78" r="3" fill="#0F2B46" />
-                    <circle cx="52" cy="78" r="3" fill="#0F2B46" />
-                    <ellipse cx="29" cy="85" rx="4.5" ry="3" fill="#FB7185" opacity="0.7" />
-                    <ellipse cx="58" cy="85" rx="4.5" ry="3" fill="#FB7185" opacity="0.7" />
-                    <path d="M40 84l4 4 4-4z" fill="#F97316" />
-
-                    {/* Karakter Ungu Kecil Tengah */}
-                    <ellipse cx="88" cy="95" rx="18" ry="15" fill="#A855F7" stroke="#0F2B46" strokeWidth="2.5" />
-                    <circle cx="83" cy="92" r="2.2" fill="#FFFFFF" />
-                    <circle cx="93" cy="92" r="2.2" fill="#FFFFFF" />
-                    <circle cx="83" cy="92" r="1" fill="#0F2B46" />
-                    <circle cx="93" cy="92" r="1" fill="#0F2B46" />
-
-                    {/* Maskot Hijau Utama Kanan */}
-                    <path
-                      d="M116 112c0-26 6-52 14-66-10-2-18-10-18-20 0-12 10-21 23-21 15 0 25 11 25 26v81z"
-                      fill="#34B34A"
-                      stroke="#0F2B46"
-                      strokeWidth="2.5"
-                      strokeLinejoin="round"
-                    />
-                    <ellipse cx="131" cy="27" rx="5.5" ry="7" fill="#0F2B46" />
-                    <circle cx="133" cy="24" r="2" fill="#FFFFFF" />
-                    <circle cx="118" cy="28" r="1.6" fill="#0F2B46" />
-                    <path
-                      d="M123 36c3 2.5 7 2 9 0"
-                      stroke="#0F2B46"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                    <circle cx="151" cy="76" r="4" fill="#1E8232" />
-                    <circle cx="145" cy="92" r="3" fill="#1E8232" />
-                  </svg>
+                  <img
+                    src="/assets/aistudio/Gemini_Generated_Image_02bf55fd.png"
+                    alt="RETRY NIHONGO — Ayo Belajar Bersama!"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
               </div>
             </div>
@@ -1159,26 +1115,26 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 type="button"
                 onClick={() => handleOpenSetFromMenu('kanji')}
                 style={{ animationDelay: '0ms' }}
-                className="quiz-card-spring lg:col-span-2 rounded-2xl bg-[#F4FAFC] hover:bg-[#EBF6FA] border border-[#D4EBF2] hover:border-[#1C9FAF] shadow-[0_3px_12px_rgba(15,43,70,0.04)] hover:shadow-[0_10px_24px_rgba(28,159,175,0.12)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:p-6 flex flex-row sm:flex-col items-center justify-between text-left sm:text-center gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[216px] group"
+                className="quiz-card-spring lg:col-span-2 rounded-2xl bg-[#FDF1F1] hover:bg-[#FCE6E6] border border-[#F3C4C6] hover:border-[#E35B59] shadow-[0_3px_12px_rgba(29,59,94,0.04)] hover:shadow-[0_10px_24px_rgba(227,91,89,0.14)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:p-6 flex flex-row sm:flex-col items-center justify-between text-left sm:text-center gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[216px] group"
               >
                 <div className="space-y-1">
-                  <p className="text-base sm:text-lg font-bold text-[#1F242D]">
+                  <p className="text-base sm:text-lg font-bold text-[#1B2B40]">
                     Kuis Kanji
                   </p>
-                  <p className="text-xs text-[#5A6675] font-mono-num">
+                  <p className="text-xs text-[#68778C] font-mono-num">
                     5 Tingkat · {kanjiPool.length} kanji
                   </p>
                 </div>
 
                 <div className="w-16 h-16 sm:w-22 sm:h-22 lg:w-24 lg:h-24 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <svg viewBox="0 0 96 96" className="w-full h-full" aria-hidden="true">
-                    <rect x="16" y="22" width="64" height="54" rx="10" fill="#DC2626" stroke="#0F2B46" strokeWidth="2.5" />
-                    <rect x="24" y="30" width="48" height="38" rx="6" fill="#FFF7ED" />
+                    <rect x="16" y="22" width="64" height="54" rx="10" fill="#E35B59" stroke="#1D3B5E" strokeWidth="2.5" />
+                    <rect x="24" y="30" width="48" height="38" rx="6" fill="#FAF2E1" />
                     <text
                       x="48"
                       y="58"
                       textAnchor="middle"
-                      fill="#0F2B46"
+                      fill="#1D3B5E"
                       fontSize="26"
                       fontWeight="700"
                     >
@@ -1186,8 +1142,8 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     </text>
                     <path
                       d="M66 16l12 12-22 22-12-12z"
-                      fill="#FACC15"
-                      stroke="#0F2B46"
+                      fill="#E5B347"
+                      stroke="#1D3B5E"
                       strokeWidth="2"
                       strokeLinejoin="round"
                     />
@@ -1200,29 +1156,29 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 type="button"
                 onClick={() => handleOpenSetFromMenu('vocab', 'meaning')}
                 style={{ animationDelay: '75ms' }}
-                className="quiz-card-spring lg:col-span-2 rounded-2xl bg-[#F4FAF2] hover:bg-[#EBF6E8] border border-[#D4EAD0] hover:border-[#34B34A] shadow-[0_3px_12px_rgba(15,43,70,0.04)] hover:shadow-[0_10px_24px_rgba(52,179,74,0.12)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:p-6 flex flex-row sm:flex-col items-center justify-between text-left sm:text-center gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[216px] group"
+                className="quiz-card-spring lg:col-span-2 rounded-2xl bg-[#EEF3F9] hover:bg-[#E4ECF6] border border-[#CFDCEB] hover:border-[#1D3B5E] shadow-[0_3px_12px_rgba(29,59,94,0.04)] hover:shadow-[0_10px_24px_rgba(29,59,94,0.14)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:p-6 flex flex-row sm:flex-col items-center justify-between text-left sm:text-center gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[216px] group"
               >
                 <div className="space-y-1">
-                  <p className="text-base sm:text-lg font-bold text-[#1F242D]">
+                  <p className="text-base sm:text-lg font-bold text-[#1B2B40]">
                     Kuis Kosakata
                   </p>
-                  <p className="text-xs text-[#5A6675] font-mono-num">
+                  <p className="text-xs text-[#68778C] font-mono-num">
                     5 Tingkat · {vocabPool.length} kata
                   </p>
                 </div>
 
                 <div className="w-16 h-16 sm:w-22 sm:h-22 lg:w-24 lg:h-24 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <svg viewBox="0 0 96 96" className="w-full h-full" aria-hidden="true">
-                    <rect x="33" y="14" width="30" height="30" rx="6" fill="#22C5D4" stroke="#0F2B46" strokeWidth="2.5" />
-                    <text x="48" y="36" textAnchor="middle" fill="#0F2B46" fontSize="18" fontWeight="700">
+                    <rect x="33" y="14" width="30" height="30" rx="6" fill="#1D3B5E" stroke="#1D3B5E" strokeWidth="2.5" />
+                    <text x="48" y="36" textAnchor="middle" fill="#FFFFFF" fontSize="18" fontWeight="700">
                       あ
                     </text>
-                    <rect x="16" y="48" width="30" height="30" rx="6" fill="#F9735B" stroke="#0F2B46" strokeWidth="2.5" />
+                    <rect x="16" y="48" width="30" height="30" rx="6" fill="#E35B59" stroke="#1D3B5E" strokeWidth="2.5" />
                     <text x="31" y="70" textAnchor="middle" fill="#FFFFFF" fontSize="18" fontWeight="700">
                       い
                     </text>
-                    <rect x="50" y="48" width="30" height="30" rx="6" fill="#F4B41A" stroke="#0F2B46" strokeWidth="2.5" />
-                    <text x="65" y="70" textAnchor="middle" fill="#0F2B46" fontSize="18" fontWeight="700">
+                    <rect x="50" y="48" width="30" height="30" rx="6" fill="#E5B347" stroke="#1D3B5E" strokeWidth="2.5" />
+                    <text x="65" y="70" textAnchor="middle" fill="#1B2B40" fontSize="18" fontWeight="700">
                       う
                     </text>
                   </svg>
@@ -1234,13 +1190,13 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 type="button"
                 onClick={() => handleOpenSetFromMenu('vocab', 'listening')}
                 style={{ animationDelay: '150ms' }}
-                className="quiz-card-spring lg:col-span-2 rounded-2xl bg-[#F7F4FD] hover:bg-[#EFEAFC] border border-[#E2DAF7] hover:border-[#8B5CF6] shadow-[0_3px_12px_rgba(15,43,70,0.04)] hover:shadow-[0_10px_24px_rgba(139,92,246,0.12)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:p-6 flex flex-row sm:flex-col items-center justify-between text-left sm:text-center gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[216px] group"
+                className="quiz-card-spring lg:col-span-2 rounded-2xl bg-[#FDF4F6] hover:bg-[#FCEAF0] border border-[#F3D1DA] hover:border-[#F497A9] shadow-[0_3px_12px_rgba(29,59,94,0.04)] hover:shadow-[0_10px_24px_rgba(244,151,169,0.18)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:p-6 flex flex-row sm:flex-col items-center justify-between text-left sm:text-center gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[216px] group"
               >
                 <div className="space-y-1">
-                  <p className="text-base sm:text-lg font-bold text-[#1F242D]">
+                  <p className="text-base sm:text-lg font-bold text-[#1B2B40]">
                     Kuis Mendengar
                   </p>
-                  <p className="text-xs text-[#5A6675] font-mono-num">
+                  <p className="text-xs text-[#68778C] font-mono-num">
                     {vocabPool.length} kata · Mode Audio
                   </p>
                 </div>
@@ -1249,16 +1205,16 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   <svg viewBox="0 0 96 96" className="w-full h-full" aria-hidden="true">
                     <path
                       d="M14 26c12-4 24-2 34 4 10-6 22-8 34-4v44c-12-4-24-2-34 4-10-6-22-8-34-4z"
-                      fill="#A78BFA"
-                      stroke="#0F2B46"
+                      fill="#F497A9"
+                      stroke="#1D3B5E"
                       strokeWidth="2.5"
                       strokeLinejoin="round"
                     />
-                    <line x1="48" y1="30" x2="48" y2="74" stroke="#0F2B46" strokeWidth="2" />
+                    <line x1="48" y1="30" x2="48" y2="74" stroke="#1D3B5E" strokeWidth="2" />
                     <text x="31" y="57" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="700">
                       音
                     </text>
-                    <circle cx="65" cy="50" r="8" fill="#1C9FAF" stroke="#0F2B46" strokeWidth="2" />
+                    <circle cx="65" cy="50" r="8" fill="#1D3B5E" stroke="#1D3B5E" strokeWidth="2" />
                     <path d="M63 47l4 3-4 3z" fill="#FFFFFF" />
                   </svg>
                 </div>
@@ -1269,27 +1225,27 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 type="button"
                 onClick={() => handleOpenSetFromMenu('jlpt')}
                 style={{ animationDelay: '225ms' }}
-                className="quiz-card-spring lg:col-span-3 rounded-2xl bg-[#FFF8F0] hover:bg-[#FFF1E2] border border-[#F5E0C5] hover:border-[#F4B41A] shadow-[0_3px_12px_rgba(15,43,70,0.04)] hover:shadow-[0_10px_24px_rgba(244,180,26,0.14)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:px-7 lg:py-6 flex flex-row sm:flex-col lg:flex-row items-center justify-between text-left sm:text-center lg:text-left gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[156px] group"
+                className="quiz-card-spring lg:col-span-3 rounded-2xl bg-[#FAF2E1]/80 hover:bg-[#FAF2E1] border border-[#E5B347]/45 hover:border-[#E5B347] shadow-[0_3px_12px_rgba(29,59,94,0.04)] hover:shadow-[0_10px_24px_rgba(229,179,71,0.18)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:px-7 lg:py-6 flex flex-row sm:flex-col lg:flex-row items-center justify-between text-left sm:text-center lg:text-left gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[156px] group"
               >
                 <div className="space-y-1">
-                  <p className="text-base sm:text-lg font-bold text-[#1F242D]">
+                  <p className="text-base sm:text-lg font-bold text-[#1B2B40]">
                     Kuis Soal JLPT
                   </p>
-                  <p className="text-xs text-[#6B5B47] font-mono-num">
+                  <p className="text-xs text-[#7D6637] font-mono-num">
                     Paket Soal {selectedLevel}
                   </p>
                 </div>
 
                 <div className="w-16 h-16 sm:w-22 sm:h-22 lg:w-24 lg:h-24 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <svg viewBox="0 0 96 96" className="w-full h-full" aria-hidden="true">
-                    <ellipse cx="36" cy="54" rx="18" ry="15" fill="#F472B6" stroke="#0F2B46" strokeWidth="2.5" />
-                    <circle cx="31" cy="52" r="2.2" fill="#0F2B46" />
-                    <circle cx="41" cy="52" r="2.2" fill="#0F2B46" />
-                    <ellipse cx="62" cy="64" rx="19" ry="16" fill="#FACC15" stroke="#0F2B46" strokeWidth="2.5" />
-                    <circle cx="57" cy="62" r="2.2" fill="#0F2B46" />
-                    <circle cx="67" cy="62" r="2.2" fill="#0F2B46" />
-                    <rect x="40" y="18" width="32" height="18" rx="6" fill="#FFFFFF" stroke="#0F2B46" strokeWidth="2" />
-                    <text x="56" y="31" textAnchor="middle" fill="#0F2B46" fontSize="11" fontWeight="800">
+                    <ellipse cx="36" cy="54" rx="18" ry="15" fill="#F497A9" stroke="#1D3B5E" strokeWidth="2.5" />
+                    <circle cx="31" cy="52" r="2.2" fill="#1D3B5E" />
+                    <circle cx="41" cy="52" r="2.2" fill="#1D3B5E" />
+                    <ellipse cx="62" cy="64" rx="19" ry="16" fill="#E5B347" stroke="#1D3B5E" strokeWidth="2.5" />
+                    <circle cx="57" cy="62" r="2.2" fill="#1D3B5E" />
+                    <circle cx="67" cy="62" r="2.2" fill="#1D3B5E" />
+                    <rect x="40" y="18" width="32" height="18" rx="6" fill="#FFFFFF" stroke="#1D3B5E" strokeWidth="2" />
+                    <text x="56" y="31" textAnchor="middle" fill="#1D3B5E" fontSize="11" fontWeight="800">
                       {selectedLevel}
                     </text>
                   </svg>
@@ -1301,33 +1257,33 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 type="button"
                 onClick={() => handleOpenSetFromMenu('verb')}
                 style={{ animationDelay: '300ms' }}
-                className="quiz-card-spring sm:col-span-2 lg:col-span-3 rounded-2xl bg-[#F2FBF8] hover:bg-[#E7F7F2] border border-[#CCEBE1] hover:border-[#14B8A6] shadow-[0_3px_12px_rgba(15,43,70,0.04)] hover:shadow-[0_10px_24px_rgba(20,184,166,0.14)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:px-7 sm:py-5 lg:px-7 lg:py-6 flex flex-row items-center justify-between text-left gap-4 min-h-[88px] sm:min-h-[136px] lg:min-h-[156px] group"
+                className="quiz-card-spring sm:col-span-2 lg:col-span-3 rounded-2xl bg-[#F4F7FB] hover:bg-[#EAF0F7] border border-[#CFDCEB] hover:border-[#1D3B5E] shadow-[0_3px_12px_rgba(29,59,94,0.04)] hover:shadow-[0_10px_24px_rgba(29,59,94,0.14)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:px-7 sm:py-5 lg:px-7 lg:py-6 flex flex-row items-center justify-between text-left gap-4 min-h-[88px] sm:min-h-[136px] lg:min-h-[156px] group"
               >
                 <div className="space-y-1">
-                  <p className="text-base sm:text-lg font-bold text-[#1F242D]">
+                  <p className="text-base sm:text-lg font-bold text-[#1B2B40]">
                     Kuis Kata Kerja
                   </p>
-                  <p className="text-xs text-[#44665F] font-mono-num">
+                  <p className="text-xs text-[#68778C] font-mono-num">
                     5 Tingkat · {verbPool.length} kata kerja
                   </p>
                 </div>
 
                 <div className="w-20 h-16 sm:w-24 sm:h-20 lg:w-28 lg:h-20 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <svg viewBox="0 0 112 80" className="w-full h-full" aria-hidden="true">
-                    <rect x="8" y="14" width="44" height="52" rx="10" fill="#14B8A6" stroke="#0F2B46" strokeWidth="2.5" />
+                    <rect x="8" y="14" width="44" height="52" rx="10" fill="#1D3B5E" stroke="#1D3B5E" strokeWidth="2.5" />
                     <text x="30" y="48" textAnchor="middle" fill="#FFFFFF" fontSize="24" fontWeight="700">
                       動
                     </text>
                     <path
                       d="M56 40h14m-5-6l6 6-6 6"
-                      stroke="#0F2B46"
+                      stroke="#E35B59"
                       strokeWidth="2.8"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       fill="none"
                     />
-                    <rect x="74" y="20" width="32" height="40" rx="8" fill="#FACC15" stroke="#0F2B46" strokeWidth="2.5" />
-                    <text x="90" y="44" textAnchor="middle" fill="#0F2B46" fontSize="11" fontWeight="800">
+                    <rect x="74" y="20" width="32" height="40" rx="8" fill="#E5B347" stroke="#1D3B5E" strokeWidth="2.5" />
+                    <text x="90" y="44" textAnchor="middle" fill="#1B2B40" fontSize="11" fontWeight="800">
                       ます
                     </text>
                   </svg>
@@ -1341,7 +1297,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
           {/* Bar Navigasi Kembali ke Menu */}
           <div
             ref={quizNavBarRef}
-            className="scroll-mt-20 max-w-4xl mx-auto bg-white border border-[#E5E8EC] px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+            className="scroll-mt-20 max-w-4xl mx-auto bg-white border border-[#E2E7F0] px-4 py-3 flex flex-wrap items-center justify-between gap-3"
           >
             <div className="flex items-center gap-3">
               <button
@@ -1353,7 +1309,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     ? 'Selesaikan atau hentikan kuis terlebih dahulu'
                     : undefined
                 }
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded border border-[#E5E8EC] hover:border-[#1C9FAF] text-xs font-semibold text-[#333740] hover:text-[#1C9FAF] transition-colors whitespace-nowrap shrink-0 disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:border-[#E5E8EC] disabled:hover:text-[#333740]"
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded border border-[#E2E7F0] hover:border-[#1D3B5E] text-xs font-semibold text-[#1B2B40] hover:text-[#1D3B5E] transition-colors whitespace-nowrap shrink-0 disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:border-[#E2E7F0] disabled:hover:text-[#1B2B40]"
               >
                 {isSessionLocked ? (
                   <Lock className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1363,7 +1319,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 <span>Menu Kuis</span>
               </button>
 
-              <span className="text-sm font-bold text-[#333740]">
+              <span className="text-sm font-bold text-[#1B2B40]">
                 {quizCategory === 'kanji'
                   ? 'Kuis Kanji'
                   : quizCategory === 'vocab'
@@ -1376,25 +1332,25 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               </span>
             </div>
 
-            <span className="text-xs font-semibold text-[#7B828E]">
+            <span className="text-xs font-semibold text-[#68778C]">
               JLPT {selectedLevel}
             </span>
           </div>
 
           {/* ================= 1. KUIS SOAL JLPT (KOSONG UNTUK NANTI) ================= */}
           {quizCategory === 'jlpt' && (
-            <div className="max-w-4xl mx-auto bg-white border-[1.5px] border-[#F4B41A]">
-              <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 px-4 text-center tracking-wide">
+            <div className="max-w-4xl mx-auto bg-white border-[1.5px] border-[#E5B347]">
+              <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 px-4 text-center tracking-wide">
                 Kuis Soal JLPT {selectedLevel}
               </div>
               <div className="p-8 sm:p-10 text-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-[#E8F7F9] text-[#1C9FAF] flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-full bg-[#EEF3F9] text-[#1D3B5E] flex items-center justify-center mx-auto">
                   <FileText className="w-6 h-6" aria-hidden="true" />
                 </div>
-                <h3 className="text-base font-bold text-[#333740]">
+                <h3 className="text-base font-bold text-[#1B2B40]">
                   Belum ada soal untuk JLPT {selectedLevel}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#7B828E] max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#68778C] max-w-md mx-auto leading-relaxed">
                   Menu Kuis Soal JLPT {selectedLevel} sudah siap dan sengaja dikosongkan
                   terlebih dahulu. Soal latihan dapat ditambahkan nanti.
                 </p>
@@ -1409,12 +1365,12 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               className="scroll-mt-20 max-w-4xl mx-auto space-y-5"
             >
               {hasTierSystem && (
-                <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 space-y-3">
+                <div className="bg-white border border-[#E2E7F0] p-4 sm:p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-sm font-bold text-[#333740]">
+                    <h3 className="text-sm font-bold text-[#1B2B40]">
                       Pilih Tingkat Kuis ({selectedLevel})
                     </h3>
-                    <span className="text-xs font-mono-num font-semibold text-[#1C9FAF]">
+                    <span className="text-xs font-mono-num font-semibold text-[#1D3B5E]">
                       Terbuka: {unlockedTier}/5
                     </span>
                   </div>
@@ -1443,21 +1399,21 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                           onClick={() => handleSelectTier(t.tier)}
                           className={`p-3 rounded border text-left transition-all flex flex-col justify-between gap-2 ${
                             isLocked
-                              ? 'bg-[#F8FAFC] border-[#E5E8EC] text-[#9AA1AC] cursor-not-allowed opacity-75'
+                              ? 'bg-[#F8FAFD] border-[#E2E7F0] text-[#99A5B7] cursor-not-allowed opacity-75'
                               : isSelected
-                                ? 'bg-[#E8F7F9] border-[#1C9FAF] ring-1 ring-[#1C9FAF] text-[#333740]'
-                                : 'bg-white border-[#E5E8EC] hover:border-[#F4B41A] text-[#333740]'
+                                ? 'bg-[#EEF3F9] border-[#1D3B5E] ring-1 ring-[#1D3B5E] text-[#1B2B40]'
+                                : 'bg-white border-[#E2E7F0] hover:border-[#E5B347] text-[#1B2B40]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1.5">
                             <span className="text-xs font-bold">{t.label}</span>
                             {isLocked ? (
                               <Lock
-                                className="w-3.5 h-3.5 text-[#9AA1AC] shrink-0"
+                                className="w-3.5 h-3.5 text-[#99A5B7] shrink-0"
                                 aria-hidden="true"
                               />
                             ) : hasPassed ? (
-                              <span className="w-4 h-4 rounded-full bg-[#1C9FAF] text-white inline-flex items-center justify-center shrink-0">
+                              <span className="w-4 h-4 rounded-full bg-[#1D3B5E] text-white inline-flex items-center justify-center shrink-0">
                                 <Check className="w-2.5 h-2.5" aria-hidden="true" />
                               </span>
                             ) : null}
@@ -1470,7 +1426,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                                 ? `${availableForTier}/${tierTargetQuestions} Soal`
                                 : `${tierTargetQuestions} Soal`}
                             </p>
-                            <p className="text-[11px] leading-tight text-[#7B828E]">
+                            <p className="text-[11px] leading-tight text-[#68778C]">
                               {isLocked
                                 ? 'Terkunci'
                                 : hasPassed
@@ -1486,7 +1442,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   </div>
 
                   {isMaterialShort && (
-                    <div className="pt-2 border-t border-[#ECEEF2] flex flex-wrap items-center justify-between gap-2 text-xs text-[#7B828E]">
+                    <div className="pt-2 border-t border-[#EBF0F6] flex flex-wrap items-center justify-between gap-2 text-xs text-[#68778C]">
                       <span>
                         Materi {selectedLevel} saat ini tersedia untuk {activePoolLength} dari{' '}
                         {activeTargetQuestions} soal. Kekurangan soal otomatis ditambahkan
@@ -1495,7 +1451,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                       <button
                         type="button"
                         onClick={onOpenVocabularyList}
-                        className="px-3 py-1 rounded border border-[#1C9FAF] text-[#1C9FAF] hover:bg-[#E8F7F9] font-semibold shrink-0"
+                        className="px-3 py-1 rounded border border-[#1D3B5E] text-[#1D3B5E] hover:bg-[#EEF3F9] font-semibold shrink-0"
                       >
                         Buka Catatan
                       </button>
@@ -1506,9 +1462,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
               <div
                 ref={quizStartCardRef}
-                className="scroll-mt-20 max-w-xl mx-auto bg-white border-[1.5px] border-[#F4B41A]"
+                className="scroll-mt-20 max-w-xl mx-auto bg-white border-[1.5px] border-[#E5B347]"
               >
-                <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between">
+                <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between">
                   <span>
                     {quizCategory === 'kanji'
                       ? `Kuis Kanji JLPT ${selectedLevel} · ${activeTierDef.label}`
@@ -1523,7 +1479,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
                 {!isSetPlayable ? (
                   <div className="p-10 text-center space-y-3">
-                    <p className="text-base font-semibold text-[#333740]">
+                    <p className="text-base font-semibold text-[#1B2B40]">
                       Butuh minimal 4{' '}
                       {quizCategory === 'kanji'
                         ? 'kanji'
@@ -1532,14 +1488,14 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                           : 'kosakata'}{' '}
                       di level {selectedLevel} untuk memulai kuis
                     </p>
-                    <p className="text-xs text-[#7B828E]">
+                    <p className="text-xs text-[#68778C]">
                       Tambahkan materi {selectedLevel} di menu Catatan agar soal otomatis
                       tersedia.
                     </p>
                     <button
                       type="button"
                       onClick={onOpenVocabularyList}
-                      className="inline-flex items-center px-4 py-2 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold"
+                      className="inline-flex items-center px-4 py-2 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold"
                     >
                       Buka Catatan
                     </button>
@@ -1547,10 +1503,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 ) : (
                   <div className="p-6 sm:p-8 text-center space-y-5">
                     <div className="space-y-1.5">
-                      <h2 className="text-xl font-bold text-[#333740]">
+                      <h2 className="text-xl font-bold text-[#1B2B40]">
                         Siap Memulai Paket Soal?
                       </h2>
-                      <p className="text-xs sm:text-sm text-[#7B828E]">
+                      <p className="text-xs sm:text-sm text-[#68778C]">
                         {quizCategory === 'kanji'
                           ? 'Batas waktu menjawab 10 detik per soal pilihan ganda (soal menulis kanji tanpa batas waktu).'
                           : 'Batas waktu menjawab 10 detik per soal.'}
@@ -1561,7 +1517,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                       <button
                         type="button"
                         onClick={() => handleBeginSession(0)}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-sm font-bold transition-colors shadow-xs"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-sm font-bold transition-colors shadow-xs"
                       >
                         <Play className="w-4 h-4 fill-white" aria-hidden="true" />
                         <span>Mulai</span>
@@ -1576,9 +1532,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
           {/* ================= 2. HASIL KUIS KANJI / KOSAKATA / KATA KERJA ================= */}
           {quizCategory !== 'jlpt' && isFinished && (
             <div className="max-w-md mx-auto space-y-6">
-              <div className="bg-white border border-[#E5E8EC] px-4 py-2.5 flex items-center justify-between text-xs font-mono-num text-[#333740]">
+              <div className="bg-white border border-[#E2E7F0] px-4 py-2.5 flex items-center justify-between text-xs font-mono-num text-[#1B2B40]">
                 <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Star className="w-4 h-4 fill-[#333740] text-[#333740]" aria-hidden="true" />
+                  <Star className="w-4 h-4 fill-[#E5B347] text-[#E5B347]" aria-hidden="true" />
                   <span>Skor : {totalScore}%</span>
                 </span>
                 <span>
@@ -1587,9 +1543,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               </div>
 
               <div className="py-4 text-center space-y-5">
-                <h2 className="text-2xl font-medium text-[#333740]">Selamat!</h2>
+                <h2 className="text-2xl font-medium text-[#1B2B40]">Selamat!</h2>
 
-                <div className="bg-[#1C9FAF] text-white px-6 py-7 rounded-xs shadow-sm space-y-3.5 text-left max-w-xs mx-auto">
+                <div className="bg-[#1D3B5E] text-white px-6 py-7 rounded-xs shadow-sm space-y-3.5 text-left max-w-xs mx-auto">
                   <p className="text-xs uppercase tracking-wider text-white/80">
                     {quizCategory === 'kanji'
                       ? `Kuis Kanji · ${selectedLevel} · ${activeTierDef.label}`
@@ -1614,21 +1570,21 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   <button
                     type="button"
                     onClick={handleBackToMenu}
-                    className="px-4 py-2 rounded-xs border border-[#E5E8EC] bg-white hover:bg-[#F3F6F8] text-[#333740] text-xs font-semibold transition-colors"
+                    className="px-4 py-2 rounded-xs border border-[#E2E7F0] bg-white hover:bg-[#F1F4F9] text-[#1B2B40] text-xs font-semibold transition-colors"
                   >
                     Menu Kuis
                   </button>
                   <button
                     type="button"
                     onClick={onOpenVocabularyList}
-                    className="px-4 py-2 rounded-xs bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold transition-colors"
+                    className="px-4 py-2 rounded-xs bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold transition-colors"
                   >
                     Buka Catatan
                   </button>
                   <button
                     type="button"
                     onClick={() => handleBeginSession(3)}
-                    className="px-4 py-2 rounded-xs bg-[#B4BBC4] hover:bg-[#9CA4AF] text-white text-xs font-semibold transition-colors"
+                    className="px-4 py-2 rounded-xs bg-[#8C99AC] hover:bg-[#758398] text-white text-xs font-semibold transition-colors"
                   >
                     Uji Lagi
                   </button>
@@ -1638,7 +1594,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                       <button
                         type="button"
                         onClick={() => handleSelectTier(selectedTier + 1)}
-                        className="inline-flex items-center gap-1 px-4 py-2 rounded-xs bg-[#F4B41A] hover:bg-[#E0A312] text-white text-xs font-semibold transition-colors"
+                        className="inline-flex items-center gap-1 px-4 py-2 rounded-xs bg-[#E5B347] hover:bg-[#CF9D32] text-white text-xs font-semibold transition-colors"
                       >
                         <span>Lanjut ke Tingkat {selectedTier + 1}</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1653,17 +1609,17 @@ export const QuizMode: React.FC<QuizModeProps> = ({
       {quizCategory === 'kanji' && hasStartedSession && !isFinished && (
         <>
           {!currentKanjiQuestion ? (
-            <div className="bg-white border-[1.5px] border-[#F4B41A] p-10 text-center max-w-md mx-auto">
-              <p className="text-base font-semibold text-[#333740]">
+            <div className="bg-white border-[1.5px] border-[#E5B347] p-10 text-center max-w-md mx-auto">
+              <p className="text-base font-semibold text-[#1B2B40]">
                 Butuh minimal 4 kanji di level {selectedLevel} untuk memulai kuis
               </p>
             </div>
           ) : (
             <div className="max-w-xl lg:max-w-2xl mx-auto space-y-4">
               {/* Bar Skor */}
-              <div className="bg-white border border-[#E5E8EC] px-4 py-2.5 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-mono-num text-[#333740] font-semibold">
-                  <Star className="w-4 h-4 fill-[#333740] text-[#333740]" aria-hidden="true" />
+              <div className="bg-white border border-[#E2E7F0] px-4 py-2.5 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-mono-num text-[#1B2B40] font-semibold">
+                  <Star className="w-4 h-4 fill-[#E5B347] text-[#E5B347]" aria-hidden="true" />
                   <span>Skor : {totalScore}%</span>
                 </div>
 
@@ -1672,25 +1628,25 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     <span
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded font-mono-num text-xs font-semibold ${
                         timeLeft <= 3 && !hasAnsweredCurrent
-                          ? 'bg-[#E84E40] text-white'
-                          : 'bg-[#F3F6F8] text-[#333740]'
+                          ? 'bg-[#E35B59] text-white'
+                          : 'bg-[#F1F4F9] text-[#1B2B40]'
                       }`}
                     >
                       <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{timeLeft} dtk</span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E8F7F9] text-[#1C9FAF] text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#EEF3F9] text-[#1D3B5E] text-xs font-semibold">
                       Tanpa batas waktu
                     </span>
                   )}
-                  <span className="text-xs font-medium text-[#7B828E]">
+                  <span className="text-xs font-medium text-[#68778C]">
                     Kanji {selectedLevel} · {activeTierDef.label}
                   </span>
                   <button
                     type="button"
                     onClick={handleStopSession}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E84E40] hover:bg-[#D54033] text-white text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E35B59] hover:bg-[#C94644] text-white text-xs font-semibold transition-colors"
                     title="Hentikan sesi kuis"
                   >
                     <Square className="w-3 h-3 fill-white" aria-hidden="true" />
@@ -1700,8 +1656,8 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               </div>
 
               {/* Kartu Soal Kanji */}
-              <div className="bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between">
-                <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between">
+              <div className="bg-white border-[1.5px] border-[#E5B347] flex flex-col justify-between">
+                <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between">
                   <span>
                     {currentKanjiQuestion.kind === 'write'
                       ? 'Menulis Kanji'
@@ -1716,10 +1672,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
                 {/* Indikator Waktu 10 Detik (hanya untuk soal pilihan ganda) */}
                 {currentKanjiQuestion.kind !== 'write' && (
-                  <div className="h-1 bg-[#F1F3F6]">
+                  <div className="h-1 bg-[#EBF0F6]">
                     <div
                       className={`h-full transition-all duration-1000 linear ${
-                        timeLeft <= 3 ? 'bg-[#E84E40]' : 'bg-[#1C9FAF]'
+                        timeLeft <= 3 ? 'bg-[#E35B59]' : 'bg-[#1D3B5E]'
                       }`}
                       style={{ width: `${(timeLeft / QUESTION_TIME_LIMIT) * 100}%` }}
                     />
@@ -1731,17 +1687,17 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     /* SOAL MENULIS KANJI */
                     <div className="space-y-4">
                       <div className="text-center space-y-1.5">
-                        <p className="text-xs font-semibold text-[#1C9FAF]">
+                        <p className="text-xs font-semibold text-[#1D3B5E]">
                           Tuliskan kanji yang sesuai dengan arti & bacaan berikut:
                         </p>
-                        <h3 className="text-2xl font-bold text-[#333740]">
+                        <h3 className="text-2xl font-bold text-[#1B2B40]">
                           {currentKanjiQuestion.target.meaning}
                         </h3>
-                        <p className="text-xs text-[#7B828E] font-mono-num">
+                        <p className="text-xs text-[#68778C] font-mono-num">
                           {formatKanjiReading(currentKanjiQuestion.target)} ·{' '}
                           {currentKanjiQuestion.target.strokes} goresan
                         </p>
-                        <p className="text-[11px] text-[#7B828E]">
+                        <p className="text-[11px] text-[#68778C]">
                           Petunjuk contoh: {currentKanjiQuestion.target.exampleReading} (
                           {currentKanjiQuestion.target.exampleMeaning})
                         </p>
@@ -1750,7 +1706,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                       {!writeChecked ? (
                         <div className="flex flex-col items-center gap-3">
                           {hasUsedRewrite && (
-                            <span className="px-2.5 py-0.5 rounded bg-[#FFF7DF] border border-[#F4B41A]/60 text-[11px] font-semibold text-[#9A6E04]">
+                            <span className="px-2.5 py-0.5 rounded bg-[#FAF2E1] border border-[#E5B347]/65 text-[11px] font-semibold text-[#8F6815]">
                               Kesempatan menulis ulang terakhir (0 tersisa setelah ini)
                             </span>
                           )}
@@ -1763,18 +1719,18 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                             onPointerMove={handlePointerMove}
                             onPointerUp={handlePointerUp}
                             onPointerCancel={handlePointerUp}
-                            className="w-[220px] h-[220px] border-[1.5px] border-[#E5E8EC] bg-[#FAFBFD] touch-none cursor-crosshair"
+                            className="w-[220px] h-[220px] border-[1.5px] border-[#E2E7F0] bg-[#F8FAFD] touch-none cursor-crosshair"
                           />
 
                           <div className="flex flex-wrap items-center justify-center gap-2">
-                            <span className="text-xs font-mono-num text-[#7B828E] mr-1">
+                            <span className="text-xs font-mono-num text-[#68778C] mr-1">
                               Goresan: {strokes.length}/{currentKanjiQuestion.target.strokes}
                             </span>
                             <button
                               type="button"
                               onClick={() => setStrokes((prev) => prev.slice(0, -1))}
                               disabled={strokes.length === 0}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E5E8EC] text-xs font-medium text-[#333740] hover:bg-[#F3F6F8] disabled:opacity-40"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E2E7F0] text-xs font-medium text-[#1B2B40] hover:bg-[#F1F4F9] disabled:opacity-40"
                             >
                               <Undo2 className="w-3.5 h-3.5" aria-hidden="true" />
                               <span>Urung</span>
@@ -1783,7 +1739,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                               type="button"
                               onClick={() => setStrokes([])}
                               disabled={strokes.length === 0}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E5E8EC] text-xs font-medium text-[#7B828E] hover:text-[#333740] hover:bg-[#F3F6F8] disabled:opacity-40"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E2E7F0] text-xs font-medium text-[#68778C] hover:text-[#1B2B40] hover:bg-[#F1F4F9] disabled:opacity-40"
                             >
                               <Eraser className="w-3.5 h-3.5" aria-hidden="true" />
                               <span>Hapus</span>
@@ -1792,7 +1748,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                               type="button"
                               onClick={handleCheckWriting}
                               disabled={strokes.length === 0}
-                              className="px-4 py-1.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold disabled:opacity-40"
+                              className="px-4 py-1.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold disabled:opacity-40"
                             >
                               Periksa Tulisan
                             </button>
@@ -1808,8 +1764,8 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                                 : 'grid-cols-1 max-w-[180px]'
                             }`}
                           >
-                            <div className="border border-[#E5E8EC] bg-[#FAFBFD] p-3 text-center space-y-1 flex flex-col justify-between">
-                              <p className="text-[11px] font-semibold text-[#7B828E]">
+                            <div className="border border-[#E2E7F0] bg-[#F8FAFD] p-3 text-center space-y-1 flex flex-col justify-between">
+                              <p className="text-[11px] font-semibold text-[#68778C]">
                                 Tulisan Anda
                               </p>
                               {snapshotUrl ? (
@@ -1819,24 +1775,24 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                                   className="w-28 h-28 mx-auto object-contain"
                                 />
                               ) : (
-                                <p className="text-xs text-[#E84E40] my-auto py-8">
+                                <p className="text-xs text-[#E35B59] my-auto py-8">
                                   Tidak sempat ditulis
                                 </p>
                               )}
-                              <p className="text-[11px] font-mono-num text-[#7B828E]">
+                              <p className="text-[11px] font-mono-num text-[#68778C]">
                                 {strokes.length} goresan
                               </p>
                             </div>
 
                             {writeOutcome !== null && (
-                              <div className="border border-[#1C9FAF]/40 bg-[#E8F7F9]/40 p-3 text-center space-y-1 flex flex-col justify-between">
-                                <p className="text-[11px] font-semibold text-[#1C9FAF]">
+                              <div className="border border-[#1D3B5E]/35 bg-[#EEF3F9]/60 p-3 text-center space-y-1 flex flex-col justify-between">
+                                <p className="text-[11px] font-semibold text-[#1D3B5E]">
                                   Kanji Benar
                                 </p>
-                                <div className="font-jp text-6xl text-[#333740] leading-none my-auto py-2">
+                                <div className="font-jp text-6xl text-[#1B2B40] leading-none my-auto py-2">
                                   {currentKanjiQuestion.target.kanji}
                                 </div>
-                                <p className="text-[11px] font-mono-num text-[#7B828E]">
+                                <p className="text-[11px] font-mono-num text-[#68778C]">
                                   {currentKanjiQuestion.target.strokes} goresan
                                 </p>
                               </div>
@@ -1847,8 +1803,8 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                             <p
                               className={`text-xs text-center font-medium ${
                                 autoCheckResult.isMatch
-                                  ? 'text-[#1C9FAF]'
-                                  : 'text-[#E84E40]'
+                                  ? 'text-[#1D3B5E]'
+                                  : 'text-[#E35B59]'
                               }`}
                             >
                               {writeOutcome === null
@@ -1863,7 +1819,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                                 type="button"
                                 onClick={handleRewriteKanji}
                                 disabled={hasUsedRewrite}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold disabled:opacity-40"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold disabled:opacity-40"
                               >
                                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                                 <span>Tulis Ulang (1 Kesempatan)</span>
@@ -1871,22 +1827,22 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                               <button
                                 type="button"
                                 onClick={handleFinalizeWrongWriting}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-[#E5E8EC] text-[#4A505C] hover:bg-[#F3F6F8] text-xs font-semibold"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-[#E2E7F0] text-[#3B4B5E] hover:bg-[#F1F4F9] text-xs font-semibold"
                               >
                                 <span>Lihat Jawaban & Lanjut</span>
                               </button>
                             </div>
                           ) : (
-                            <div className="pt-3 border-t border-[#ECEEF2] flex flex-wrap items-center justify-between gap-2">
+                            <div className="pt-3 border-t border-[#EBF0F6] flex flex-wrap items-center justify-between gap-2">
                               {writeOutcome === 'correct' ? (
-                                <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#333740]">
+                                <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B2B40]">
                                   <span>Benar!</span>
-                                  <span className="w-6 h-6 rounded-full bg-[#F4B41A] text-white inline-flex items-center justify-center">
+                                  <span className="w-6 h-6 rounded-full bg-[#E5B347] text-white inline-flex items-center justify-center">
                                     <Star className="w-3.5 h-3.5 fill-white" aria-hidden="true" />
                                   </span>
                                 </div>
                               ) : (
-                                <span className="text-xs font-medium text-[#E84E40]">
+                                <span className="text-xs font-medium text-[#E35B59]">
                                   Kanji yang tepat: {currentKanjiQuestion.target.kanji} (
                                   {currentKanjiQuestion.target.exampleWord})
                                 </span>
@@ -1897,7 +1853,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                                   <button
                                     type="button"
                                     disabled
-                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E5E8EC] text-[11px] font-medium text-[#9AA1AC] cursor-not-allowed"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E2E7F0] text-[11px] font-medium text-[#99A5B7] cursor-not-allowed"
                                   >
                                     <RotateCcw className="w-3 h-3" aria-hidden="true" />
                                     <span>Tulis Ulang (0/1)</span>
@@ -1906,7 +1862,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                                 <button
                                   type="button"
                                   onClick={handleNext}
-                                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold"
+                                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold"
                                 >
                                   <span>
                                     {questionIndex + 1 >= totalQuestions ? 'Selesai' : 'Lanjut'}
@@ -1923,10 +1879,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     /* SOAL PILIHAN GANDA KANJI */
                     <>
                       <div className="text-center space-y-2">
-                        <h2 className="font-jp text-5xl font-normal text-[#333740]">
+                        <h2 className="font-jp text-5xl font-normal text-[#1B2B40]">
                           {currentKanjiQuestion.target.kanji}
                         </h2>
-                        <p className="text-xs text-[#7B828E]">
+                        <p className="text-xs text-[#68778C]">
                           {currentKanjiQuestion.kind === 'choice-reading'
                             ? `Arti: ${currentKanjiQuestion.target.meaning} — pilih cara bacanya`
                             : `Pilih arti yang tepat (${currentKanjiQuestion.target.strokes} goresan)`}
@@ -1951,29 +1907,29 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                                   currentKanjiQuestion.target.kanji
                                 )
                               }
-                              className="w-full min-h-[44px] flex items-center gap-3 text-left px-3 py-2.5 rounded-lg border border-transparent hover:border-[#E5E8EC] hover:bg-[#FAFBFD] transition-colors group disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent"
+                              className="w-full min-h-[44px] flex items-center gap-3 text-left px-3 py-2.5 rounded-lg border border-transparent hover:border-[#E2E7F0] hover:bg-[#F8FAFD] transition-colors group disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent"
                             >
                               <span className="shrink-0">
                                 {showOutcome && isCorrect ? (
-                                  <span className="w-5 h-5 rounded-full bg-[#1C9FAF] text-white flex items-center justify-center">
+                                  <span className="w-5 h-5 rounded-full bg-[#1D3B5E] text-white flex items-center justify-center">
                                     <Check className="w-3.5 h-3.5" />
                                   </span>
                                 ) : showOutcome && isSelected && !isCorrect ? (
-                                  <span className="w-5 h-5 rounded-full bg-[#E84E40] text-white flex items-center justify-center">
+                                  <span className="w-5 h-5 rounded-full bg-[#E35B59] text-white flex items-center justify-center">
                                     <X className="w-3.5 h-3.5" />
                                   </span>
                                 ) : (
-                                  <span className="w-5 h-5 rounded-full border border-[#9AA1AC] group-hover:border-[#1C9FAF] block" />
+                                  <span className="w-5 h-5 rounded-full border border-[#99A5B7] group-hover:border-[#1D3B5E] block" />
                                 )}
                               </span>
 
                               <span
                                 className={`text-sm leading-snug ${
                                   showOutcome && isCorrect
-                                    ? 'font-semibold text-[#1C9FAF]'
+                                    ? 'font-semibold text-[#1D3B5E]'
                                     : showOutcome && isSelected && !isCorrect
-                                      ? 'text-[#E84E40]'
-                                      : 'text-[#4A505C] group-hover:text-[#333740]'
+                                      ? 'text-[#E35B59]'
+                                      : 'text-[#3B4B5E] group-hover:text-[#1B2B40]'
                                 }`}
                               >
                                 {currentKanjiQuestion.kind === 'choice-reading' ? (
@@ -1990,11 +1946,11 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                       </div>
 
                       {selectedId && (
-                        <div className="pt-3 border-t border-[#ECEEF2] flex items-center justify-between gap-2">
+                        <div className="pt-3 border-t border-[#EBF0F6] flex items-center justify-between gap-2">
                           {selectedId === currentKanjiQuestion.target.kanji ? (
-                            <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#333740]">
+                            <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B2B40]">
                               <span>Benar!</span>
-                              <span className="w-6 h-6 rounded-full bg-[#F4B41A] text-white inline-flex items-center justify-center">
+                              <span className="w-6 h-6 rounded-full bg-[#E5B347] text-white inline-flex items-center justify-center">
                                 <Star
                                   className="w-3.5 h-3.5 fill-white"
                                   aria-hidden="true"
@@ -2002,7 +1958,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                               </span>
                             </div>
                           ) : (
-                            <span className="text-xs font-medium text-[#E84E40]">
+                            <span className="text-xs font-medium text-[#E35B59]">
                               {selectedId === '__TIMEOUT__' ? 'Waktu habis! ' : ''}
                               Jawaban benar:{' '}
                               {currentKanjiQuestion.kind === 'choice-reading'
@@ -2014,7 +1970,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                           <button
                             type="button"
                             onClick={handleNext}
-                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold"
+                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold"
                           >
                             <span>
                               {questionIndex + 1 >= totalQuestions ? 'Selesai' : 'Lanjut'}
@@ -2030,7 +1986,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 <button
                   type="button"
                   onClick={hasAnsweredCurrent ? handleNext : undefined}
-                  className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide"
+                  className="bg-[#E5B347] text-white text-xs font-semibold py-2 text-center tracking-wide"
                 >
                   {hasAnsweredCurrent
                     ? questionIndex + 1 >= totalQuestions
@@ -2048,19 +2004,19 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
               {/* Progress Track */}
               <div className="space-y-1.5 pt-1">
-                <div className="flex justify-between text-xs font-mono-num text-[#7B828E]">
+                <div className="flex justify-between text-xs font-mono-num text-[#68778C]">
                   <span>
                     {questionIndex + 1}/{totalQuestions}
                   </span>
                 </div>
-                <div className="relative h-1.5 bg-[#E2E6EB] rounded-full">
+                <div className="relative h-1.5 bg-[#DCE3ED] rounded-full">
                   <div
-                    className="h-full bg-[#1C9FAF] rounded-full transition-all duration-200"
+                    className="h-full bg-[#1D3B5E] rounded-full transition-all duration-200"
                     style={{ width: `${((questionIndex + 1) / totalQuestions) * 100}%` }}
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E84E40]"
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E35B59]"
                     style={{ left: `${((questionIndex + 1) / totalQuestions) * 100}%` }}
                   />
                 </div>
@@ -2074,20 +2030,20 @@ export const QuizMode: React.FC<QuizModeProps> = ({
       {quizCategory === 'vocab' && hasStartedSession && !isFinished && (
         <>
           {!currentVocabQuestion ? (
-            <div className="bg-white border-[1.5px] border-[#F4B41A] p-10 text-center max-w-md mx-auto">
-              <p className="text-base font-semibold text-[#333740]">
+            <div className="bg-white border-[1.5px] border-[#E5B347] p-10 text-center max-w-md mx-auto">
+              <p className="text-base font-semibold text-[#1B2B40]">
                 Butuh minimal 4 kosakata di Catatan untuk level {selectedLevel}
               </p>
-              <p className="text-sm text-[#7B828E] mt-1">
+              <p className="text-sm text-[#68778C] mt-1">
                 Kembali ke Menu Kuis untuk memilih level JLPT lain atau periksa daftar kosakata di menu Catatan.
               </p>
             </div>
           ) : (
             <div className="max-w-xl lg:max-w-2xl mx-auto space-y-4">
               {/* Bar Skor & Tombol Hentikan */}
-              <div className="bg-white border border-[#E5E8EC] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-mono-num text-[#333740] font-semibold">
-                  <Star className="w-4 h-4 fill-[#333740] text-[#333740]" aria-hidden="true" />
+              <div className="bg-white border border-[#E2E7F0] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-mono-num text-[#1B2B40] font-semibold">
+                  <Star className="w-4 h-4 fill-[#E5B347] text-[#E5B347]" aria-hidden="true" />
                   <span>Skor : {totalScore}%</span>
                 </div>
 
@@ -2095,15 +2051,15 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   <span
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded font-mono-num text-xs font-semibold ${
                       timeLeft <= 3 && !selectedId
-                        ? 'bg-[#E84E40] text-white'
-                        : 'bg-[#F3F6F8] text-[#333740]'
+                        ? 'bg-[#E35B59] text-white'
+                        : 'bg-[#F1F4F9] text-[#1B2B40]'
                     }`}
                   >
                     <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{timeLeft} dtk</span>
                   </span>
 
-                  <span className="text-xs font-medium text-[#7B828E]">
+                  <span className="text-xs font-medium text-[#68778C]">
                     {vocabSubMode === 'listening'
                       ? `Mendengar ${selectedLevel}`
                       : `Kosakata ${selectedLevel} · ${activeTierDef.label}`}
@@ -2112,7 +2068,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   <button
                     type="button"
                     onClick={handleStopSession}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E84E40] hover:bg-[#D54033] text-white text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E35B59] hover:bg-[#C94644] text-white text-xs font-semibold transition-colors"
                     title="Hentikan sesi kuis"
                   >
                     <Square className="w-3 h-3 fill-white" aria-hidden="true" />
@@ -2122,8 +2078,8 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               </div>
 
               {/* Kartu Soal Kosakata */}
-              <div className="bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between">
-                <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between">
+              <div className="bg-white border-[1.5px] border-[#E5B347] flex flex-col justify-between">
+                <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between">
                   <span>
                     {vocabSubMode === 'listening'
                       ? `Mendengar JLPT ${selectedLevel}`
@@ -2135,10 +2091,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 </div>
 
                 {/* Indikator Waktu 10 Detik */}
-                <div className="h-1 bg-[#F1F3F6]">
+                <div className="h-1 bg-[#EBF0F6]">
                   <div
                     className={`h-full transition-all duration-1000 linear ${
-                      timeLeft <= 3 ? 'bg-[#E84E40]' : 'bg-[#1C9FAF]'
+                      timeLeft <= 3 ? 'bg-[#E35B59]' : 'bg-[#1D3B5E]'
                     }`}
                     style={{ width: `${(timeLeft / QUESTION_TIME_LIMIT) * 100}%` }}
                   />
@@ -2147,10 +2103,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 <div className="p-6 space-y-5">
                   {vocabSubMode === 'meaning' ? (
                     <div className="text-center space-y-2">
-                      <h2 className="font-jp text-3xl sm:text-4xl font-normal text-[#333740]">
+                      <h2 className="font-jp text-3xl sm:text-4xl font-normal text-[#1B2B40]">
                         {currentVocabQuestion.promptCard.japanese}
                       </h2>
-                      <p className="text-xs text-[#7B828E] font-mono-num">
+                      <p className="text-xs text-[#68778C] font-mono-num">
                         {currentVocabQuestion.promptCard.reading !==
                         currentVocabQuestion.promptCard.japanese
                           ? `${currentVocabQuestion.promptCard.reading} · `
@@ -2169,13 +2125,13 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                             slowAudio
                           )
                         }
-                        className="w-14 h-14 rounded-full bg-[#1C9FAF] hover:bg-[#178998] text-white inline-flex items-center justify-center"
+                        className="w-14 h-14 rounded-full bg-[#1D3B5E] hover:bg-[#152C48] text-white inline-flex items-center justify-center"
                         title="Putar audio"
                         aria-label="Putar audio bahasa Jepang"
                       >
                         <Volume2 className="w-6 h-6" />
                       </button>
-                      <p className="text-xs text-[#7B828E]">
+                      <p className="text-xs text-[#68778C]">
                         {selectedId
                           ? `${currentVocabQuestion.promptCard.japanese} (${currentVocabQuestion.promptCard.romaji})`
                           : 'Dengarkan dan pilih frasa yang tepat'}
@@ -2201,39 +2157,39 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                               currentVocabQuestion.promptCard.id
                             )
                           }
-                          className="w-full min-h-[44px] flex items-center gap-3 text-left px-3 py-2.5 rounded-lg border border-transparent hover:border-[#E5E8EC] hover:bg-[#FAFBFD] transition-colors group disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent"
+                          className="w-full min-h-[44px] flex items-center gap-3 text-left px-3 py-2.5 rounded-lg border border-transparent hover:border-[#E2E7F0] hover:bg-[#F8FAFD] transition-colors group disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent"
                         >
                           <span className="shrink-0">
                             {showOutcome && isCorrect ? (
-                              <span className="w-5 h-5 rounded-full bg-[#1C9FAF] text-white flex items-center justify-center">
+                              <span className="w-5 h-5 rounded-full bg-[#1D3B5E] text-white flex items-center justify-center">
                                 <Check className="w-3.5 h-3.5" />
                               </span>
                             ) : showOutcome && isSelected && !isCorrect ? (
-                              <span className="w-5 h-5 rounded-full bg-[#E84E40] text-white flex items-center justify-center">
+                              <span className="w-5 h-5 rounded-full bg-[#E35B59] text-white flex items-center justify-center">
                                 <X className="w-3.5 h-3.5" />
                               </span>
                             ) : (
-                              <span className="w-5 h-5 rounded-full border border-[#9AA1AC] group-hover:border-[#1C9FAF] block" />
+                              <span className="w-5 h-5 rounded-full border border-[#99A5B7] group-hover:border-[#1D3B5E] block" />
                             )}
                           </span>
 
                           <span
                             className={`text-sm leading-snug ${
                               showOutcome && isCorrect
-                                ? 'font-semibold text-[#1C9FAF]'
+                                ? 'font-semibold text-[#1D3B5E]'
                                 : showOutcome && isSelected && !isCorrect
-                                  ? 'text-[#E84E40]'
-                                  : 'text-[#4A505C] group-hover:text-[#333740]'
+                                  ? 'text-[#E35B59]'
+                                  : 'text-[#3B4B5E] group-hover:text-[#1B2B40]'
                             }`}
                           >
                             {vocabSubMode === 'meaning' ? (
                               choice.meaning
                             ) : (
                               <>
-                                <span className="font-jp font-semibold text-[#333740]">
+                                <span className="font-jp font-semibold text-[#1B2B40]">
                                   {choice.japanese}
                                 </span>{' '}
-                                <span className="text-xs text-[#7B828E]">
+                                <span className="text-xs text-[#68778C]">
                                   — {choice.meaning}
                                 </span>
                               </>
@@ -2245,11 +2201,11 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   </div>
 
                   {selectedId && (
-                    <div className="pt-3 border-t border-[#ECEEF2] flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-[#EBF0F6] flex items-center justify-between gap-2">
                       {selectedId === currentVocabQuestion.promptCard.id ? (
-                        <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#333740]">
+                        <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B2B40]">
                           <span>Benar!</span>
-                          <span className="w-6 h-6 rounded-full bg-[#F4B41A] text-white inline-flex items-center justify-center">
+                          <span className="w-6 h-6 rounded-full bg-[#E5B347] text-white inline-flex items-center justify-center">
                             <Star
                               className="w-3.5 h-3.5 fill-white"
                               aria-hidden="true"
@@ -2257,7 +2213,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                           </span>
                         </div>
                       ) : (
-                        <span className="text-xs font-medium text-[#E84E40]">
+                        <span className="text-xs font-medium text-[#E35B59]">
                           {selectedId === '__TIMEOUT__' ? 'Waktu habis! ' : ''}
                           Jawaban benar: {currentVocabQuestion.promptCard.meaning}
                         </span>
@@ -2266,7 +2222,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                       <button
                         type="button"
                         onClick={handleNext}
-                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold"
+                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold"
                       >
                         <span>
                           {questionIndex + 1 >= totalQuestions ? 'Selesai' : 'Lanjut'}
@@ -2280,7 +2236,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 <button
                   type="button"
                   onClick={selectedId ? handleNext : undefined}
-                  className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide"
+                  className="bg-[#E5B347] text-white text-xs font-semibold py-2 text-center tracking-wide"
                 >
                   {selectedId
                     ? questionIndex + 1 >= totalQuestions
@@ -2292,19 +2248,19 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
               {/* Progress Track */}
               <div className="space-y-1.5 pt-1">
-                <div className="flex justify-between text-xs font-mono-num text-[#7B828E]">
+                <div className="flex justify-between text-xs font-mono-num text-[#68778C]">
                   <span>
                     {questionIndex + 1}/{totalQuestions}
                   </span>
                 </div>
-                <div className="relative h-1.5 bg-[#E2E6EB] rounded-full">
+                <div className="relative h-1.5 bg-[#DCE3ED] rounded-full">
                   <div
-                    className="h-full bg-[#1C9FAF] rounded-full transition-all duration-200"
+                    className="h-full bg-[#1D3B5E] rounded-full transition-all duration-200"
                     style={{ width: `${((questionIndex + 1) / totalQuestions) * 100}%` }}
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E84E40]"
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E35B59]"
                     style={{ left: `${((questionIndex + 1) / totalQuestions) * 100}%` }}
                   />
                 </div>
@@ -2318,17 +2274,17 @@ export const QuizMode: React.FC<QuizModeProps> = ({
       {quizCategory === 'verb' && hasStartedSession && !isFinished && (
         <>
           {!currentVerbQuestion ? (
-            <div className="bg-white border-[1.5px] border-[#F4B41A] p-10 text-center max-w-md mx-auto">
-              <p className="text-base font-semibold text-[#333740]">
+            <div className="bg-white border-[1.5px] border-[#E5B347] p-10 text-center max-w-md mx-auto">
+              <p className="text-base font-semibold text-[#1B2B40]">
                 Butuh minimal 4 kata kerja di level {selectedLevel} untuk memulai kuis
               </p>
             </div>
           ) : (
             <div className="max-w-xl lg:max-w-2xl mx-auto space-y-4">
               {/* Bar Skor & Tombol Hentikan */}
-              <div className="bg-white border border-[#E5E8EC] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-mono-num text-[#333740] font-semibold">
-                  <Star className="w-4 h-4 fill-[#333740] text-[#333740]" aria-hidden="true" />
+              <div className="bg-white border border-[#E2E7F0] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-mono-num text-[#1B2B40] font-semibold">
+                  <Star className="w-4 h-4 fill-[#E5B347] text-[#E5B347]" aria-hidden="true" />
                   <span>Skor : {totalScore}%</span>
                 </div>
 
@@ -2336,22 +2292,22 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   <span
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded font-mono-num text-xs font-semibold ${
                       timeLeft <= 3 && !selectedId
-                        ? 'bg-[#E84E40] text-white'
-                        : 'bg-[#F3F6F8] text-[#333740]'
+                        ? 'bg-[#E35B59] text-white'
+                        : 'bg-[#F1F4F9] text-[#1B2B40]'
                     }`}
                   >
                     <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{timeLeft} dtk</span>
                   </span>
 
-                  <span className="text-xs font-medium text-[#7B828E]">
+                  <span className="text-xs font-medium text-[#68778C]">
                     Kata Kerja {selectedLevel} · {activeTierDef.label}
                   </span>
 
                   <button
                     type="button"
                     onClick={handleStopSession}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E84E40] hover:bg-[#D54033] text-white text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E35B59] hover:bg-[#C94644] text-white text-xs font-semibold transition-colors"
                     title="Hentikan sesi kuis"
                   >
                     <Square className="w-3 h-3 fill-white" aria-hidden="true" />
@@ -2361,8 +2317,8 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               </div>
 
               {/* Kartu Soal Kata Kerja */}
-              <div className="bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between">
-                <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between">
+              <div className="bg-white border-[1.5px] border-[#E5B347] flex flex-col justify-between">
+                <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between">
                   <span>
                     {currentVerbQuestion.kind === 'masu'
                       ? 'Bentuk Sopan (-masu)'
@@ -2376,10 +2332,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 </div>
 
                 {/* Indikator Waktu 10 Detik */}
-                <div className="h-1 bg-[#F1F3F6]">
+                <div className="h-1 bg-[#EBF0F6]">
                   <div
                     className={`h-full transition-all duration-1000 linear ${
-                      timeLeft <= 3 ? 'bg-[#E84E40]' : 'bg-[#1C9FAF]'
+                      timeLeft <= 3 ? 'bg-[#E35B59]' : 'bg-[#1D3B5E]'
                     }`}
                     style={{ width: `${(timeLeft / QUESTION_TIME_LIMIT) * 100}%` }}
                   />
@@ -2387,10 +2343,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
                 <div className="p-6 space-y-5">
                   <div className="text-center space-y-2">
-                    <h2 className="font-jp text-3xl sm:text-4xl font-normal text-[#333740]">
+                    <h2 className="font-jp text-3xl sm:text-4xl font-normal text-[#1B2B40]">
                       {currentVerbQuestion.target.dictionary}
                     </h2>
-                    <p className="text-xs text-[#7B828E] font-mono-num">
+                    <p className="text-xs text-[#68778C] font-mono-num">
                       {currentVerbQuestion.target.reading !==
                       currentVerbQuestion.target.dictionary
                         ? `${currentVerbQuestion.target.reading} · `
@@ -2398,7 +2354,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                       {currentVerbQuestion.target.romaji} · Kelompok{' '}
                       {currentVerbQuestion.target.group}
                     </p>
-                    <p className="text-xs font-semibold text-[#1C9FAF]">
+                    <p className="text-xs font-semibold text-[#1D3B5E]">
                       {currentVerbQuestion.kind === 'masu'
                         ? 'Pilih bentuk sopan (-masu) yang tepat:'
                         : currentVerbQuestion.kind === 'te'
@@ -2431,19 +2387,19 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                               currentVerbQuestion.target.id
                             )
                           }
-                          className="w-full min-h-[44px] flex items-center gap-3 text-left px-3 py-2.5 rounded-lg border border-transparent hover:border-[#E5E8EC] hover:bg-[#FAFBFD] transition-colors group disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent"
+                          className="w-full min-h-[44px] flex items-center gap-3 text-left px-3 py-2.5 rounded-lg border border-transparent hover:border-[#E2E7F0] hover:bg-[#F8FAFD] transition-colors group disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent"
                         >
                           <span className="shrink-0">
                             {showOutcome && isCorrect ? (
-                              <span className="w-5 h-5 rounded-full bg-[#1C9FAF] text-white flex items-center justify-center">
+                              <span className="w-5 h-5 rounded-full bg-[#1D3B5E] text-white flex items-center justify-center">
                                 <Check className="w-3.5 h-3.5" />
                               </span>
                             ) : showOutcome && isSelected && !isCorrect ? (
-                              <span className="w-5 h-5 rounded-full bg-[#E84E40] text-white flex items-center justify-center">
+                              <span className="w-5 h-5 rounded-full bg-[#E35B59] text-white flex items-center justify-center">
                                 <X className="w-3.5 h-3.5" />
                               </span>
                             ) : (
-                              <span className="w-5 h-5 rounded-full border border-[#9AA1AC] group-hover:border-[#1C9FAF] block" />
+                              <span className="w-5 h-5 rounded-full border border-[#99A5B7] group-hover:border-[#1D3B5E] block" />
                             )}
                           </span>
 
@@ -2452,10 +2408,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                               currentVerbQuestion.kind !== 'meaning' ? 'font-jp' : ''
                             } ${
                               showOutcome && isCorrect
-                                ? 'font-semibold text-[#1C9FAF]'
+                                ? 'font-semibold text-[#1D3B5E]'
                                 : showOutcome && isSelected && !isCorrect
-                                  ? 'text-[#E84E40]'
-                                  : 'text-[#4A505C] group-hover:text-[#333740]'
+                                  ? 'text-[#E35B59]'
+                                  : 'text-[#3B4B5E] group-hover:text-[#1B2B40]'
                             }`}
                           >
                             {choiceLabel}
@@ -2466,11 +2422,11 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   </div>
 
                   {selectedId && (
-                    <div className="pt-3 border-t border-[#ECEEF2] flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-[#EBF0F6] flex items-center justify-between gap-2">
                       {selectedId === currentVerbQuestion.target.id ? (
-                        <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#333740]">
+                        <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B2B40]">
                           <span>Benar!</span>
-                          <span className="w-6 h-6 rounded-full bg-[#F4B41A] text-white inline-flex items-center justify-center">
+                          <span className="w-6 h-6 rounded-full bg-[#E5B347] text-white inline-flex items-center justify-center">
                             <Star
                               className="w-3.5 h-3.5 fill-white"
                               aria-hidden="true"
@@ -2478,7 +2434,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                           </span>
                         </div>
                       ) : (
-                        <span className="text-xs font-medium text-[#E84E40]">
+                        <span className="text-xs font-medium text-[#E35B59]">
                           {selectedId === '__TIMEOUT__' ? 'Waktu habis! ' : ''}
                           Jawaban benar:{' '}
                           {currentVerbQuestion.kind === 'masu'
@@ -2492,7 +2448,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                       <button
                         type="button"
                         onClick={handleNext}
-                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold"
+                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold"
                       >
                         <span>
                           {questionIndex + 1 >= totalQuestions ? 'Selesai' : 'Lanjut'}
@@ -2506,7 +2462,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 <button
                   type="button"
                   onClick={selectedId ? handleNext : undefined}
-                  className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide"
+                  className="bg-[#E5B347] text-white text-xs font-semibold py-2 text-center tracking-wide"
                 >
                   {selectedId
                     ? questionIndex + 1 >= totalQuestions
@@ -2518,19 +2474,19 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
               {/* Progress Track */}
               <div className="space-y-1.5 pt-1">
-                <div className="flex justify-between text-xs font-mono-num text-[#7B828E]">
+                <div className="flex justify-between text-xs font-mono-num text-[#68778C]">
                   <span>
                     {questionIndex + 1}/{totalQuestions}
                   </span>
                 </div>
-                <div className="relative h-1.5 bg-[#E2E6EB] rounded-full">
+                <div className="relative h-1.5 bg-[#DCE3ED] rounded-full">
                   <div
-                    className="h-full bg-[#1C9FAF] rounded-full transition-all duration-200"
+                    className="h-full bg-[#1D3B5E] rounded-full transition-all duration-200"
                     style={{ width: `${((questionIndex + 1) / totalQuestions) * 100}%` }}
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E84E40]"
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E35B59]"
                     style={{ left: `${((questionIndex + 1) / totalQuestions) * 100}%` }}
                   />
                 </div>

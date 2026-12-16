@@ -515,7 +515,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F9FA] text-[#333740] pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#F7F8FB] text-[#1B2B40] pb-20 md:pb-0">
       <TopBar
         activeView={activeView}
         onSelectView={handleSelectView}
@@ -533,7 +533,7 @@ export function App() {
                   : 'shoji-edge-backward'
               }`}
             >
-              <div className="w-[3px] h-full bg-gradient-to-b from-[#F4B41A] via-[#F4B41A]/70 to-transparent" />
+              <div className="w-[3px] h-full bg-gradient-to-b from-[#E5B347] via-[#E35B59]/75 to-transparent" />
             </div>
           )}
 
@@ -637,9 +637,18 @@ export function App() {
         </div>
       </main>
 
-      <footer className="hidden md:block border-t border-[#E5E8EC] bg-white py-3.5 px-6 text-xs text-[#7B828E]">
+      <footer className="hidden md:block border-t border-[#E2E7F0] bg-white py-3.5 px-6 text-xs text-[#68778C]">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
-          <span>Kotonoha · Kartu Flash Bahasa Jepang</span>
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/assets/aistudio/Gemini_Generated_Image_02bf55fd.png"
+              alt="RETRY NIHONGO"
+              className="w-6 h-6 rounded object-contain"
+            />
+            <span className="font-semibold text-[#1D3B5E]">
+              RETRY NIHONGO · Ayo Belajar Bersama!
+            </span>
+          </div>
           <span>Pintasan: Spasi untuk balik · A untuk dengar · ← → untuk pindah</span>
         </div>
       </footer>

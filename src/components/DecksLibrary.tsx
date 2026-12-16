@@ -121,6 +121,13 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   const [shuffledKanjiKeys, setShuffledKanjiKeys] = useState<string[] | null>(null);
   const [kanjiSlideDir, setKanjiSlideDir] = useState<'next' | 'prev' | null>(null);
   const [kanjiSlideNonce, setKanjiSlideNonce] = useState(0);
+  const [outgoingKanjiCard, setOutgoingKanjiCard] = useState<{
+    note: KanjiItem & { isCustom: boolean };
+    wasFlipped: boolean;
+    dir: 'next' | 'prev';
+    nonce: number;
+  } | null>(null);
+  const kanjiSlideTimerRef = useRef<number | null>(null);
 
   // Tata Bahasa & Partikel state
   const [grammarFilter, setGrammarFilter] = useState<GrammarFilter>('Semua');
@@ -256,19 +263,46 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
       ? Math.round(((safeKanjiIndex + 1) / orderedKanjiNotes.length) * 100)
       : 0;
 
+  useEffect(() => {
+    return () => {
+      if (kanjiSlideTimerRef.current !== null) {
+        window.clearTimeout(kanjiSlideTimerRef.current);
+      }
+    };
+  }, []);
+
+  const triggerKanjiSlide = (dir: 'next' | 'prev') => {
+    const nextNonce = kanjiSlideNonce + 1;
+    if (currentKanjiNote) {
+      setOutgoingKanjiCard({
+        note: currentKanjiNote,
+        wasFlipped: isKanjiCardFlipped,
+        dir,
+        nonce: nextNonce,
+      });
+      if (kanjiSlideTimerRef.current !== null) {
+        window.clearTimeout(kanjiSlideTimerRef.current);
+      }
+      kanjiSlideTimerRef.current = window.setTimeout(() => {
+        setOutgoingKanjiCard(null);
+        kanjiSlideTimerRef.current = null;
+      }, 390);
+    }
+    setKanjiSlideDir(dir);
+    setKanjiSlideNonce(nextNonce);
+  };
+
   const handlePrevKanjiCard = () => {
     if (!hasPrevKanji) return;
+    triggerKanjiSlide('prev');
     setIsKanjiCardFlipped(false);
-    setKanjiSlideDir('prev');
-    setKanjiSlideNonce((n) => n + 1);
     setKanjiCardIndex((idx) => Math.max(0, idx - 1));
   };
 
   const handleNextKanjiCard = () => {
     if (!hasNextKanji) return;
+    triggerKanjiSlide('next');
     setIsKanjiCardFlipped(false);
-    setKanjiSlideDir('next');
-    setKanjiSlideNonce((n) => n + 1);
     setKanjiCardIndex((idx) =>
       Math.min(Math.max(0, orderedKanjiNotes.length - 1), idx + 1)
     );
@@ -280,19 +314,23 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
       setKanjiCardIndex(0);
       return;
     }
+    triggerKanjiSlide('next');
     const keys = filteredKanjiNotes.map((item) => `${item.level}-${item.kanji}`);
     for (let i = keys.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
       [keys[i], keys[j]] = [keys[j], keys[i]];
     }
     setShuffledKanjiKeys(keys);
-    setKanjiSlideDir('next');
-    setKanjiSlideNonce((n) => n + 1);
     setKanjiCardIndex(0);
     setIsKanjiCardFlipped(false);
   };
 
   useEffect(() => {
+    if (kanjiSlideTimerRef.current !== null) {
+      window.clearTimeout(kanjiSlideTimerRef.current);
+      kanjiSlideTimerRef.current = null;
+    }
+    setOutgoingKanjiCard(null);
     setKanjiCardIndex(0);
     setIsKanjiCardFlipped(false);
     setShuffledKanjiKeys(null);
@@ -316,20 +354,12 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
       if (e.key === 'ArrowLeft') {
         if (safeKanjiIndex > 0) {
           e.preventDefault();
-          setIsKanjiCardFlipped(false);
-          setKanjiSlideDir('prev');
-          setKanjiSlideNonce((n) => n + 1);
-          setKanjiCardIndex((idx) => Math.max(0, idx - 1));
+          handlePrevKanjiCard();
         }
       } else if (e.key === 'ArrowRight') {
         if (safeKanjiIndex < orderedKanjiNotes.length - 1) {
           e.preventDefault();
-          setIsKanjiCardFlipped(false);
-          setKanjiSlideDir('next');
-          setKanjiSlideNonce((n) => n + 1);
-          setKanjiCardIndex((idx) =>
-            Math.min(orderedKanjiNotes.length - 1, idx + 1)
-          );
+          handleNextKanjiCard();
         }
       } else if (e.key === ' ' && target?.tagName !== 'BUTTON') {
         e.preventDefault();
@@ -338,7 +368,113 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [section, safeKanjiIndex, orderedKanjiNotes.length]);
+  });
+
+  const renderKanjiCardFaces = (
+    note: KanjiItem & { isCustom: boolean },
+    interactive: boolean
+  ) => (
+    <>
+      {/* SISI DEPAN: Tanpa header atas, hanya Kanji, dan bar bawah 'Tap Kartu' */}
+      <div className="card-face bg-white border-[1.5px] border-[#E5B347] flex flex-col justify-between">
+        <div className="flex-1 px-6 py-5 flex flex-col items-center justify-between relative">
+          <div
+            className="w-full flex items-center justify-between text-xs text-[#68778C] font-mono-num"
+            onClick={interactive ? (e) => e.stopPropagation() : undefined}
+          >
+            <span>JLPT {note.level}</span>
+            {interactive && note.isCustom && (
+              <button
+                type="button"
+                onClick={() => onDeleteCustomKanji(note.kanji, note.level)}
+                className="p-1.5 text-[#99A5B7] hover:text-[#E35B59] transition-colors"
+                title="Hapus kanji tambahan"
+                aria-label={`Hapus ${note.kanji}`}
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-col items-center text-center my-auto">
+            <span className="font-jp text-7xl sm:text-8xl font-bold text-[#1B2B40] leading-none select-none">
+              {note.kanji}
+            </span>
+          </div>
+
+          <div className="h-2" />
+        </div>
+
+        <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 text-center tracking-wide">
+          Tap Kartu
+        </div>
+      </div>
+
+      {/* SISI BELAKANG: Tanpa header atas & tanpa tulisan 'Belakang', contoh kata beserta Kun-yomi & On-yomi */}
+      <div className="card-face card-face-back bg-white border-[1.5px] border-[#E5B347] flex flex-col justify-between">
+        <div className="flex-1 px-6 py-5 overflow-y-auto flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between text-xs text-[#68778C]">
+            <span className="font-jp font-semibold text-[#1B2B40]">
+              Kanji {note.kanji}
+            </span>
+            <span className="font-mono-num">JLPT {note.level}</span>
+          </div>
+
+          <div className="my-auto space-y-3.5">
+            <div>
+              <p className="text-[11px] text-[#68778C] uppercase tracking-wider">
+                Arti
+              </p>
+              <h2 className="text-2xl font-bold text-[#1B2B40] mt-0.5">
+                {note.meaning}
+              </h2>
+            </div>
+
+            <div className="pt-3 border-t border-[#EBF0F6] grid grid-cols-2 gap-3">
+              <div>
+                <p className="text-[11px] text-[#68778C]">Kun-yomi</p>
+                <p className="font-jp text-sm font-semibold text-[#1B2B40] mt-0.5 break-words">
+                  {note.kunyomi}
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] text-[#68778C]">On-yomi</p>
+                <p className="font-jp text-sm font-semibold text-[#1B2B40] mt-0.5 break-words">
+                  {note.onyomi}
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-[#EBF0F6]">
+              <p className="text-[11px] text-[#68778C]">Contoh Kata</p>
+              <p className="font-jp text-sm font-semibold text-[#1B2B40] mt-1">
+                {note.exampleWord}{' '}
+                <span className="font-normal text-[#68778C]">
+                  ({note.exampleReading})
+                </span>
+              </p>
+              <p className="text-xs text-[#68778C] mt-0.5">
+                {note.exampleMeaning}
+              </p>
+            </div>
+
+            {note.mnemonic && (
+              <div className="pt-3 border-t border-[#EBF0F6]">
+                <p className="text-[11px] text-[#68778C]">Tips Mengingat</p>
+                <p className="text-xs sm:text-sm text-[#3B4B5E] mt-0.5 leading-relaxed">
+                  {note.mnemonic}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 text-center tracking-wide">
+          Tap Kartu
+        </div>
+      </div>
+    </>
+  );
 
   const filteredGrammar = useMemo(() => {
     if (section === 'vocab' || section === 'kanji') return [];
@@ -462,17 +598,17 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   return (
     <section className="space-y-6">
       {/* Sub-menu Catatan: Kosakata, Kanji N5-N1, & Tata Bahasa N5-N1 */}
-      <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 space-y-4">
+      <div className="bg-white border border-[#E2E7F0] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-bold text-[#333740]">
+            <h2 className="text-lg font-bold text-[#1B2B40]">
               {section === 'kanji'
                 ? `Catatan Kanji JLPT ${activeKanjiLevelFilter}`
                 : activeGrammarMeta
                   ? activeGrammarMeta.label
                   : 'Daftar Kosakata'}
             </h2>
-            <p className="text-xs text-[#7B828E] mt-0.5">
+            <p className="text-xs text-[#68778C] mt-0.5">
               {section === 'kanji'
                 ? 'Ringkasan kanji yang juga digunakan sebagai bahan soal Kuis Kanji'
                 : activeGrammarMeta
@@ -484,15 +620,15 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
 
         <nav
           aria-label="Menu Catatan Belajar"
-          className="flex flex-wrap items-center gap-1.5 p-1 rounded bg-[#F3F6F8]"
+          className="flex flex-wrap items-center gap-1.5 p-1 rounded bg-[#F1F4F9]"
         >
           <button
             type="button"
             onClick={() => handleSelectSection('vocab')}
             className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
               section === 'vocab'
-                ? 'bg-[#1C9FAF] text-white'
-                : 'text-[#7B828E] hover:text-[#333740]'
+                ? 'bg-[#1D3B5E] text-white'
+                : 'text-[#68778C] hover:text-[#1B2B40]'
             }`}
           >
             Kosakata ({unlockedCards.length})
@@ -503,8 +639,8 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
             onClick={() => handleSelectSection('kanji')}
             className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
               section === 'kanji'
-                ? 'bg-[#1C9FAF] text-white'
-                : 'text-[#7B828E] hover:text-[#333740]'
+                ? 'bg-[#1D3B5E] text-white'
+                : 'text-[#68778C] hover:text-[#1B2B40]'
             }`}
           >
             Kanji ({allKanjiNotes.length})
@@ -521,10 +657,10 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 onClick={() => handleSelectSection(level)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
                   isLocked
-                    ? 'text-[#A0A7B3] cursor-not-allowed opacity-70'
+                    ? 'text-[#A5B0C0] cursor-not-allowed opacity-70'
                     : isSelected
-                      ? 'bg-[#1C9FAF] text-white'
-                      : 'text-[#7B828E] hover:text-[#333740]'
+                      ? 'bg-[#1D3B5E] text-white'
+                      : 'text-[#68778C] hover:text-[#1B2B40]'
                 }`}
               >
                 {isLocked && <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />}
@@ -542,10 +678,10 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         {section === 'vocab' ? (
           <div className="space-y-6">
             {/* Toolbar Kosakata */}
-            <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 space-y-4">
+            <div className="bg-white border border-[#E2E7F0] p-4 sm:p-5 space-y-4">
               <div className="relative max-w-md">
                 <Search
-                  className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#7B828E]"
+                  className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#68778C]"
                   aria-hidden="true"
                 />
                 <input
@@ -553,13 +689,13 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari bahasa Jepang, kana, romaji, atau arti..."
-                  className="w-full pl-9 pr-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] placeholder-[#7B828E] focus:outline-none focus:border-[#1C9FAF]"
+                  className="w-full pl-9 pr-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-sm text-[#1B2B40] placeholder-[#68778C] focus:outline-none focus:border-[#1D3B5E]"
                 />
               </div>
 
               {/* Filter Level JLPT N5-N1 + Status */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#ECEEF2]">
-                <div className="flex items-center gap-1 p-1 rounded bg-[#F3F6F8] overflow-x-auto">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#EBF0F6]">
+                <div className="flex items-center gap-1 p-1 rounded bg-[#F1F4F9] overflow-x-auto">
                   {(['Semua', 'N5', 'N4', 'N3', 'N2', 'N1'] as LevelFilter[]).map(
                     (lvl) => {
                       const isLocked = lvl !== 'Semua' && !unlockedLevels[lvl];
@@ -574,10 +710,10 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                           }}
                           className={`inline-flex items-center gap-1 px-3 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
                             isLocked
-                              ? 'text-[#A0A7B3] cursor-not-allowed opacity-70'
+                              ? 'text-[#A5B0C0] cursor-not-allowed opacity-70'
                               : isSelected
-                                ? 'bg-[#F4B41A] text-white'
-                                : 'text-[#7B828E] hover:text-[#333740]'
+                                ? 'bg-[#E5B347] text-white'
+                                : 'text-[#68778C] hover:text-[#1B2B40]'
                           }`}
                         >
                           {isLocked && (
@@ -599,7 +735,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                         e.target.value as 'all' | 'favorites' | MasteryStatus
                       )
                     }
-                    className="px-3 py-1.5 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-xs font-medium text-[#333740]"
+                    className="px-3 py-1.5 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-xs font-medium text-[#1B2B40]"
                   >
                     <option value="all">Semua kartu</option>
                     <option value="favorites">Favorit ♥</option>
@@ -615,7 +751,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                         vocabCategoryFilter === 'Semua' ? 'All' : vocabCategoryFilter
                       )
                     }
-                    className="px-3.5 py-1.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                    className="px-3.5 py-1.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold transition-colors whitespace-nowrap"
                   >
                     Pelajari Pilihan ({filteredCards.length})
                   </button>
@@ -623,7 +759,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
               </div>
 
               {/* Filter Kategori Kata */}
-              <div className="flex items-center gap-1 p-1 rounded bg-[#F3F6F8] overflow-x-auto">
+              <div className="flex items-center gap-1 p-1 rounded bg-[#F1F4F9] overflow-x-auto">
                 {VOCAB_CATEGORY_OPTIONS.map((categoryName) => (
                   <button
                     key={categoryName}
@@ -631,8 +767,8 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     onClick={() => setVocabCategoryFilter(categoryName)}
                     className={`px-3 py-1.5 rounded text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       vocabCategoryFilter === categoryName
-                        ? 'bg-[#1C9FAF] text-white'
-                        : 'text-[#7B828E] hover:text-[#333740]'
+                        ? 'bg-[#1D3B5E] text-white'
+                        : 'text-[#68778C] hover:text-[#1B2B40]'
                     }`}
                   >
                     {categoryName}
@@ -643,11 +779,11 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
 
             {/* Grid Kosakata */}
             {filteredCards.length === 0 ? (
-              <div className="bg-white border border-[#E5E8EC] p-10 text-center">
-                <p className="text-sm font-semibold text-[#333740]">
+              <div className="bg-white border border-[#E2E7F0] p-10 text-center">
+                <p className="text-sm font-semibold text-[#1B2B40]">
                   Tidak ada kosakata yang cocok dengan pencarian Anda
                 </p>
-                <p className="text-xs text-[#7B828E] mt-1">
+                <p className="text-xs text-[#68778C] mt-1">
                   Coba hapus kata kunci pencarian atau pilih level/kategori lain.
                 </p>
               </div>
@@ -656,59 +792,59 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 {filteredCards.map((card) => (
                   <article
                     key={card.id}
-                    className="bg-white border border-[#E5E8EC] hover:border-[#F4B41A] transition-colors flex flex-col justify-between"
+                    className="bg-white border border-[#E2E7F0] hover:border-[#E5B347] transition-colors flex flex-col justify-between"
                   >
-                    <div className="h-1.5 bg-[#F4B41A]" />
+                    <div className="h-1.5 bg-[#E5B347]" />
 
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                       <div>
-                        <div className="flex items-center justify-between gap-2 text-xs text-[#7B828E] mb-3">
+                        <div className="flex items-center justify-between gap-2 text-xs text-[#68778C] mb-3">
                           <span className="truncate">
                             {card.deck} · {card.level}
                           </span>
                           <div className="flex items-center gap-2 shrink-0">
                             {card.pronunciationScore !== undefined && (
-                              <span className="font-mono-num text-[#E84E40] font-semibold">
+                              <span className="font-mono-num text-[#E35B59] font-semibold">
                                 {card.pronunciationScore}
                               </span>
                             )}
                             <button
                               type="button"
                               onClick={() => onToggleFavorite(card.id)}
-                              className="text-[#E84E40]"
+                              className="text-[#E35B59]"
                               aria-label="Favoritkan kartu"
                             >
                               <Heart
                                 className="w-4 h-4"
-                                fill={card.favorite ? '#E84E40' : 'none'}
+                                fill={card.favorite ? '#E35B59' : 'none'}
                               />
                             </button>
                           </div>
                         </div>
 
                         <div>
-                          <h3 className="font-jp text-2xl font-normal text-[#333740] leading-snug">
+                          <h3 className="font-jp text-2xl font-normal text-[#1B2B40] leading-snug">
                             {card.japanese}
                           </h3>
-                          <p className="text-xs text-[#7B828E] mt-0.5 font-mono-num">
+                          <p className="text-xs text-[#68778C] mt-0.5 font-mono-num">
                             {card.reading !== card.japanese ? `${card.reading} · ` : ''}
                             {card.romaji}
                           </p>
                         </div>
 
-                        <p className="text-sm font-semibold text-[#333740] mt-3">
+                        <p className="text-sm font-semibold text-[#1B2B40] mt-3">
                           {card.meaning}
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-[#ECEEF2] flex items-center justify-between gap-2">
+                      <div className="pt-3 border-t border-[#EBF0F6] flex items-center justify-between gap-2">
                         <button
                           type="button"
                           onClick={() => onToggleMastery(card.id)}
                           className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded transition-colors ${
                             card.mastery === 'mastered'
-                              ? 'bg-[#E8F7F9] text-[#1C9FAF]'
-                              : 'text-[#7B828E] hover:bg-[#F3F6F8]'
+                              ? 'bg-[#EEF3F9] text-[#1D3B5E]'
+                              : 'text-[#68778C] hover:bg-[#F1F4F9]'
                           }`}
                         >
                           <Check className="w-3.5 h-3.5" aria-hidden="true" />
@@ -723,7 +859,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                           <button
                             type="button"
                             onClick={() => onEditCard(card)}
-                            className="p-1.5 rounded text-[#7B828E] hover:text-[#333740] hover:bg-[#F3F6F8]"
+                            className="p-1.5 rounded text-[#68778C] hover:text-[#1B2B40] hover:bg-[#F1F4F9]"
                             title="Ubah kartu"
                             aria-label="Ubah kartu"
                           >
@@ -732,7 +868,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                           <button
                             type="button"
                             onClick={() => onDeleteCard(card.id)}
-                            className="p-1.5 rounded text-[#7B828E] hover:text-[#E84E40] hover:bg-[#E84E40]/10"
+                            className="p-1.5 rounded text-[#68778C] hover:text-[#E35B59] hover:bg-[#E35B59]/10"
                             title="Hapus kartu"
                             aria-label="Hapus kartu"
                           >
@@ -749,8 +885,8 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         ) : section === 'kanji' ? (
           /* CATATAN KANJI JLPT N5-N1 */
           <div className="space-y-5">
-            <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1 p-1 rounded bg-[#F3F6F8]">
+            <div className="bg-white border border-[#E2E7F0] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-1 p-1 rounded bg-[#F1F4F9]">
                 {(['N5', 'N4', 'N3', 'N2', 'N1'] as JlptLevel[]).map((lvl) => {
                   const isLocked = !unlockedLevels[lvl];
                   const isSelected = activeKanjiLevelFilter === lvl;
@@ -764,10 +900,10 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                       }}
                       className={`inline-flex items-center gap-1 px-3 py-1.5 rounded text-xs font-semibold transition-colors ${
                         isLocked
-                          ? 'text-[#A0A7B3] cursor-not-allowed opacity-70'
+                          ? 'text-[#A5B0C0] cursor-not-allowed opacity-70'
                           : isSelected
-                            ? 'bg-[#F4B41A] text-white'
-                            : 'text-[#7B828E] hover:text-[#333740]'
+                            ? 'bg-[#E5B347] text-white'
+                            : 'text-[#68778C] hover:text-[#1B2B40]'
                       }`}
                     >
                       {isLocked && (
@@ -781,7 +917,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
 
               <div className="relative w-full lg:w-72">
                 <Search
-                  className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#7B828E]"
+                  className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#68778C]"
                   aria-hidden="true"
                 />
                 <input
@@ -789,28 +925,28 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                   value={kanjiQuery}
                   onChange={(e) => setKanjiQuery(e.target.value)}
                   placeholder={`Cari kanji ${activeKanjiLevelFilter}, arti, atau bacaan...`}
-                  className="w-full pl-9 pr-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-xs text-[#333740] placeholder-[#7B828E] focus:outline-none focus:border-[#1C9FAF]"
+                  className="w-full pl-9 pr-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-xs text-[#1B2B40] placeholder-[#68778C] focus:outline-none focus:border-[#1D3B5E]"
                 />
               </div>
             </div>
 
             {!currentKanjiNote ? (
-              <div className="bg-white border border-[#E5E8EC] p-10 text-center">
-                <p className="text-sm font-semibold text-[#333740]">
+              <div className="bg-white border border-[#E2E7F0] p-10 text-center">
+                <p className="text-sm font-semibold text-[#1B2B40]">
                   Kanji tidak ditemukan untuk kata kunci tersebut
                 </p>
-                <p className="text-xs text-[#7B828E] mt-1">
+                <p className="text-xs text-[#68778C] mt-1">
                   Coba hapus kata kunci pencarian atau pilih level JLPT lain.
                 </p>
               </div>
             ) : (
               <div className="space-y-4">
                 {/* Sub-header strip seperti menu Beranda */}
-                <div className="bg-white border border-[#E5E8EC] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#7B828E]">
+                <div className="bg-white border border-[#E2E7F0] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#68778C]">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-semibold text-[#333740]">Catatan Kanji</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-[#7B828E]" aria-hidden="true" />
-                    <span className="font-medium text-[#333740]">
+                    <span className="font-semibold text-[#1B2B40]">Catatan Kanji</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-[#68778C]" aria-hidden="true" />
+                    <span className="font-medium text-[#1B2B40]">
                       JLPT {activeKanjiLevelFilter}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -818,7 +954,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                       {orderedKanjiNotes.length} Kanji
                     </span>
                   </div>
-                  <span className="font-mono-num text-[#7B828E]">
+                  <span className="font-mono-num text-[#68778C]">
                     Kartu {safeKanjiIndex + 1} dari {orderedKanjiNotes.length}
                   </span>
                 </div>
@@ -832,7 +968,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     disabled={!hasPrevKanji}
                     aria-label="Kembali ke kartu kanji sebelumnya"
                     title="Kartu sebelumnya"
-                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#E2E6EB] bg-white text-[#333740] hover:border-[#F4B41A] hover:bg-[#FFFBF0] flex items-center justify-center transition-colors shrink-0 shadow-xs disabled:opacity-35 disabled:pointer-events-none"
+                    className="relative z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#DCE3ED] bg-white text-[#1B2B40] hover:border-[#E5B347] hover:bg-[#FAF2E1]/55 flex items-center justify-center transition-colors shrink-0 shadow-xs disabled:opacity-35 disabled:pointer-events-none"
                   >
                     <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                   </button>
@@ -843,18 +979,38 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     onClick={handlePrevKanjiCard}
                     disabled={!hasPrevKanji}
                     aria-label="Kartu kanji sebelumnya"
-                    className={`hidden md:flex flex-col justify-end w-9 h-[360px] bg-white border-[1.5px] border-[#F4B41A] opacity-65 hover:opacity-100 transition-opacity shrink-0 overflow-hidden ${
+                    className={`relative z-20 hidden md:flex flex-col justify-end w-9 h-[360px] bg-white border-[1.5px] border-[#E5B347] opacity-65 hover:opacity-100 transition-opacity shrink-0 overflow-hidden ${
                       !hasPrevKanji ? 'invisible pointer-events-none' : 'cursor-pointer'
                     }`}
                   >
-                    <span className="w-full h-7 bg-[#F4B41A]" />
+                    <span className="w-full h-7 bg-[#E5B347]" />
                   </button>
 
-                  {/* Main Center Card dengan animasi slide */}
-                  <div className="w-full max-w-[440px] min-w-0">
+                  {/* Main Center Card dengan animasi cross-slide halus */}
+                  <div className="relative w-full max-w-[440px] min-w-0 h-[390px] sm:h-[420px]">
+                    {outgoingKanjiCard && (
+                      <div
+                        key={`out-${outgoingKanjiCard.nonce}`}
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 card-perspective w-full h-full ${
+                          outgoingKanjiCard.dir === 'next'
+                            ? 'kanji-slide-out-next'
+                            : 'kanji-slide-out-prev'
+                        }`}
+                      >
+                        <div
+                          className={`card-inner ${
+                            outgoingKanjiCard.wasFlipped ? 'is-flipped' : ''
+                          }`}
+                        >
+                          {renderKanjiCardFaces(outgoingKanjiCard.note, false)}
+                        </div>
+                      </div>
+                    )}
+
                     <div
                       key={`${currentKanjiNote.level}-${currentKanjiNote.kanji}-${kanjiSlideNonce}`}
-                      className={`card-perspective w-full h-[390px] sm:h-[420px] ${
+                      className={`relative z-10 card-perspective w-full h-full ${
                         kanjiSlideDir === 'next'
                           ? 'kanji-slide-next'
                           : kanjiSlideDir === 'prev'
@@ -874,121 +1030,11 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                             setIsKanjiCardFlipped((prev) => !prev);
                           }
                         }}
-                        className={`card-inner cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C9FAF] ${
+                        className={`card-inner cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D3B5E] ${
                           isKanjiCardFlipped ? 'is-flipped' : ''
                         }`}
                       >
-                        {/* SISI DEPAN: Tanpa header 'Depan', hanya Kanji, dan bar bawah 'Tap Kartu' */}
-                        <div className="card-face bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between">
-                          <div className="flex-1 px-6 py-5 flex flex-col items-center justify-between relative">
-                            <div
-                              className="w-full flex items-center justify-between text-xs text-[#7B828E] font-mono-num"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <span>JLPT {currentKanjiNote.level}</span>
-                              {currentKanjiNote.isCustom && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    onDeleteCustomKanji(
-                                      currentKanjiNote.kanji,
-                                      currentKanjiNote.level
-                                    )
-                                  }
-                                  className="p-1.5 text-[#9AA1AC] hover:text-[#E84E40] transition-colors"
-                                  title="Hapus kanji tambahan"
-                                  aria-label={`Hapus ${currentKanjiNote.kanji}`}
-                                >
-                                  <Trash2 className="w-4 h-4" />
-                                </button>
-                              )}
-                            </div>
-
-                            <div className="flex flex-col items-center text-center my-auto">
-                              <span className="font-jp text-7xl sm:text-8xl font-bold text-[#333740] leading-none select-none">
-                                {currentKanjiNote.kanji}
-                              </span>
-                            </div>
-
-                            <div className="h-2" />
-                          </div>
-
-                          <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide">
-                            Tap Kartu
-                          </div>
-                        </div>
-
-                        {/* SISI BELAKANG: Contoh kata beserta cara baca Kun-yomi & On-yomi */}
-                        <div className="card-face card-face-back bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between">
-                          <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide">
-                            Belakang
-                          </div>
-
-                          <div className="flex-1 px-6 py-4 overflow-y-auto flex flex-col justify-between gap-3">
-                            <div className="flex items-center justify-between text-xs text-[#7B828E]">
-                              <span className="font-jp font-semibold text-[#333740]">
-                                Kanji {currentKanjiNote.kanji}
-                              </span>
-                              <span className="font-mono-num">
-                                JLPT {currentKanjiNote.level}
-                              </span>
-                            </div>
-
-                            <div className="my-auto space-y-3.5">
-                              <div>
-                                <p className="text-[11px] text-[#7B828E] uppercase tracking-wider">
-                                  Arti
-                                </p>
-                                <h2 className="text-2xl font-bold text-[#333740] mt-0.5">
-                                  {currentKanjiNote.meaning}
-                                </h2>
-                              </div>
-
-                              <div className="pt-3 border-t border-[#ECEEF2] grid grid-cols-2 gap-3">
-                                <div>
-                                  <p className="text-[11px] text-[#7B828E]">Kun-yomi</p>
-                                  <p className="font-jp text-sm font-semibold text-[#333740] mt-0.5 break-words">
-                                    {currentKanjiNote.kunyomi}
-                                  </p>
-                                </div>
-                                <div>
-                                  <p className="text-[11px] text-[#7B828E]">On-yomi</p>
-                                  <p className="font-jp text-sm font-semibold text-[#333740] mt-0.5 break-words">
-                                    {currentKanjiNote.onyomi}
-                                  </p>
-                                </div>
-                              </div>
-
-                              <div className="pt-3 border-t border-[#ECEEF2]">
-                                <p className="text-[11px] text-[#7B828E]">Contoh Kata</p>
-                                <p className="font-jp text-sm font-semibold text-[#333740] mt-1">
-                                  {currentKanjiNote.exampleWord}{' '}
-                                  <span className="font-normal text-[#7B828E]">
-                                    ({currentKanjiNote.exampleReading})
-                                  </span>
-                                </p>
-                                <p className="text-xs text-[#7B828E] mt-0.5">
-                                  {currentKanjiNote.exampleMeaning}
-                                </p>
-                              </div>
-
-                              {currentKanjiNote.mnemonic && (
-                                <div className="pt-3 border-t border-[#ECEEF2]">
-                                  <p className="text-[11px] text-[#7B828E]">
-                                    Tips Mengingat
-                                  </p>
-                                  <p className="text-xs sm:text-sm text-[#4A505C] mt-0.5 leading-relaxed">
-                                    {currentKanjiNote.mnemonic}
-                                  </p>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-
-                          <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide">
-                            Tap Kartu
-                          </div>
-                        </div>
+                        {renderKanjiCardFaces(currentKanjiNote, true)}
                       </div>
                     </div>
                   </div>
@@ -999,11 +1045,11 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     onClick={handleNextKanjiCard}
                     disabled={!hasNextKanji}
                     aria-label="Kartu kanji berikutnya"
-                    className={`hidden md:flex flex-col justify-end w-9 h-[360px] bg-white border-[1.5px] border-[#F4B41A] opacity-65 hover:opacity-100 transition-opacity shrink-0 overflow-hidden ${
+                    className={`relative z-20 hidden md:flex flex-col justify-end w-9 h-[360px] bg-white border-[1.5px] border-[#E5B347] opacity-65 hover:opacity-100 transition-opacity shrink-0 overflow-hidden ${
                       !hasNextKanji ? 'invisible pointer-events-none' : 'cursor-pointer'
                     }`}
                   >
-                    <span className="w-full h-7 bg-[#F4B41A]" />
+                    <span className="w-full h-7 bg-[#E5B347]" />
                   </button>
 
                   {/* Panah Kanan untuk Lanjut ke Kartu Selanjutnya */}
@@ -1013,7 +1059,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     disabled={!hasNextKanji}
                     aria-label="Lanjut ke kartu kanji berikutnya"
                     title="Kartu berikutnya"
-                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#E2E6EB] bg-white text-[#333740] hover:border-[#F4B41A] hover:bg-[#FFFBF0] flex items-center justify-center transition-colors shrink-0 shadow-xs disabled:opacity-35 disabled:pointer-events-none"
+                    className="relative z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#DCE3ED] bg-white text-[#1B2B40] hover:border-[#E5B347] hover:bg-[#FAF2E1]/55 flex items-center justify-center transition-colors shrink-0 shadow-xs disabled:opacity-35 disabled:pointer-events-none"
                   >
                     <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                   </button>
@@ -1021,21 +1067,21 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
 
                 {/* Progress Track & Acak */}
                 <div className="max-w-[440px] w-full mx-auto space-y-3">
-                  <div className="flex items-center justify-between text-xs font-mono-num text-[#7B828E]">
+                  <div className="flex items-center justify-between text-xs font-mono-num text-[#68778C]">
                     <span>
                       {safeKanjiIndex + 1}/{orderedKanjiNotes.length}
                     </span>
                     <span>JLPT {activeKanjiLevelFilter}</span>
                   </div>
 
-                  <div className="relative h-1.5 bg-[#E2E6EB] rounded-full">
+                  <div className="relative h-1.5 bg-[#DCE3ED] rounded-full">
                     <div
-                      className="h-full bg-[#1C9FAF] rounded-full transition-all duration-200"
+                      className="h-full bg-[#1D3B5E] rounded-full transition-all duration-200"
                       style={{ width: `${kanjiProgressPct}%` }}
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E84E40]"
+                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E35B59]"
                       style={{ left: `${kanjiProgressPct}%` }}
                     />
                   </div>
@@ -1044,7 +1090,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     <button
                       type="button"
                       onClick={handleShuffleKanjiCards}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-[#E2E6EB] bg-white text-xs font-semibold text-[#7B828E] hover:text-[#333740] hover:bg-[#F7F9FA]"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-[#DCE3ED] bg-white text-xs font-semibold text-[#68778C] hover:text-[#1B2B40] hover:bg-[#F8FAFD]"
                       title="Acak kartu kanji"
                       aria-label="Acak kartu kanji"
                     >
@@ -1059,8 +1105,8 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         ) : (
           /* MATERI TATA BAHASA & PARTIKEL PER LEVEL JLPT (N5 – N1) */
           <div className="space-y-5">
-            <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-1 p-1 rounded bg-[#F3F6F8]">
+            <div className="bg-white border border-[#E2E7F0] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-1 p-1 rounded bg-[#F1F4F9]">
                 {(['Semua', 'Partikel', 'Pola Kalimat'] as GrammarFilter[]).map(
                   (cat) => (
                     <button
@@ -1072,8 +1118,8 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                       }}
                       className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors ${
                         grammarFilter === cat
-                          ? 'bg-[#F4B41A] text-white'
-                          : 'text-[#7B828E] hover:text-[#333740]'
+                          ? 'bg-[#E5B347] text-white'
+                          : 'text-[#68778C] hover:text-[#1B2B40]'
                       }`}
                     >
                       {cat}
@@ -1084,7 +1130,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
 
               <div className="relative flex-1 sm:max-w-xs">
                 <Search
-                  className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#7B828E]"
+                  className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#68778C]"
                   aria-hidden="true"
                 />
                 <input
@@ -1092,27 +1138,27 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                   value={grammarQuery}
                   onChange={(e) => setGrammarQuery(e.target.value)}
                   placeholder={`Cari materi ${section} (partikel atau pola)...`}
-                  className="w-full pl-9 pr-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-xs text-[#333740] placeholder-[#7B828E] focus:outline-none focus:border-[#1C9FAF]"
+                  className="w-full pl-9 pr-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-xs text-[#1B2B40] placeholder-[#68778C] focus:outline-none focus:border-[#1D3B5E]"
                 />
               </div>
             </div>
 
             {/* Ringkasan Cepat & Perbandingan Penting Partikel N5 */}
             {section === 'N5' && grammarFilter !== 'Pola Kalimat' && (
-              <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 space-y-3">
+              <div className="bg-white border border-[#E2E7F0] p-4 sm:p-5 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-sm font-bold text-[#333740]">
+                    <h3 className="text-sm font-bold text-[#1B2B40]">
                       Panduan Ringkas 14 Partikel N5 & Poin Perbandingan
                     </h3>
-                    <p className="text-xs text-[#7B828E] mt-0.5">
+                    <p className="text-xs text-[#68778C] mt-0.5">
                       Ikhtisar fungsi utama setiap partikel dan perbedaan penting agar tidak tertukar.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowParticleOverview((v) => !v)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E5E8EC] text-xs font-semibold text-[#1C9FAF] hover:bg-[#F3F6F8] self-start sm:self-auto whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E2E7F0] text-xs font-semibold text-[#1D3B5E] hover:bg-[#F1F4F9] self-start sm:self-auto whitespace-nowrap"
                   >
                     <span>
                       {showParticleOverview
@@ -1128,30 +1174,30 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 </div>
 
                 {showParticleOverview && (
-                  <div className="pt-3 border-t border-[#ECEEF2] space-y-4">
-                    <p className="text-xs text-[#4A505C] leading-relaxed">
+                  <div className="pt-3 border-t border-[#EBF0F6] space-y-4">
+                    <p className="text-xs text-[#3B4B5E] leading-relaxed">
                       {N5_PARTICLE_OVERVIEW.intro}
                     </p>
 
-                    <div className="overflow-x-auto border border-[#ECEEF2]">
+                    <div className="overflow-x-auto border border-[#EBF0F6]">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-[#FAFBFD] border-b border-[#ECEEF2] text-[#7B828E]">
+                        <thead className="bg-[#F8FAFD] border-b border-[#EBF0F6] text-[#68778C]">
                           <tr>
                             <th className="py-2 px-3 font-semibold w-12">No.</th>
                             <th className="py-2 px-3 font-semibold w-44">Partikel</th>
                             <th className="py-2 px-3 font-semibold">Fungsi Utama</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#F1F3F6] text-[#333740]">
+                        <tbody className="divide-y divide-[#EBF0F6] text-[#1B2B40]">
                           {N5_PARTICLE_OVERVIEW.quickTable.map((row) => (
                             <tr key={row.nomor}>
-                              <td className="py-2 px-3 font-mono-num text-[#7B828E]">
+                              <td className="py-2 px-3 font-mono-num text-[#68778C]">
                                 {row.nomor}
                               </td>
-                              <td className="py-2 px-3 font-jp font-semibold text-[#1C9FAF]">
+                              <td className="py-2 px-3 font-jp font-semibold text-[#1D3B5E]">
                                 {row.partikel}
                               </td>
-                              <td className="py-2 px-3 text-[#4A505C] leading-relaxed">
+                              <td className="py-2 px-3 text-[#3B4B5E] leading-relaxed">
                                 {row.fungsiUtama}
                               </td>
                             </tr>
@@ -1160,11 +1206,11 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                       </table>
                     </div>
 
-                    <div className="p-3.5 rounded bg-[#FFFBF2] border border-[#F4B41A]/35 space-y-1.5">
-                      <p className="text-xs font-bold text-[#333740]">
+                    <div className="p-3.5 rounded bg-[#FAF2E1]/70 border border-[#E5B347]/45 space-y-1.5">
+                      <p className="text-xs font-bold text-[#1B2B40]">
                         Poin Perbandingan Penting
                       </p>
-                      <ul className="space-y-1 text-xs text-[#4A505C] list-disc pl-4 leading-relaxed">
+                      <ul className="space-y-1 text-xs text-[#3B4B5E] list-disc pl-4 leading-relaxed">
                         {N5_PARTICLE_OVERVIEW.comparisonTips.map((tip, i) => (
                           <li key={i}>{tip}</li>
                         ))}
@@ -1176,11 +1222,11 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
             )}
 
             {filteredGrammar.length === 0 ? (
-              <div className="bg-white border border-[#E5E8EC] p-10 text-center">
-                <p className="text-sm font-semibold text-[#333740]">
+              <div className="bg-white border border-[#E2E7F0] p-10 text-center">
+                <p className="text-sm font-semibold text-[#1B2B40]">
                   Tidak ada materi tata bahasa yang cocok
                 </p>
-                <p className="text-xs text-[#7B828E] mt-1">
+                <p className="text-xs text-[#68778C] mt-1">
                   Coba ubah filter kategori atau hapus kata kunci pencarian.
                 </p>
               </div>
@@ -1189,18 +1235,18 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 {/* Daftar Isi Tata Bahasa (Partikel & Pola Kalimat) */}
                 <div
                   ref={grammarTocRef}
-                  className="scroll-mt-20 bg-white border border-[#E5E8EC]"
+                  className="scroll-mt-20 bg-white border border-[#E2E7F0]"
                 >
-                  <div className="px-4 sm:px-5 py-3.5 border-b border-[#ECEEF2] flex flex-wrap items-center justify-between gap-2">
+                  <div className="px-4 sm:px-5 py-3.5 border-b border-[#EBF0F6] flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-bold text-[#333740]">
+                      <h3 className="text-sm font-bold text-[#1B2B40]">
                         Daftar Isi Tata Bahasa {section}
                       </h3>
-                      <p className="text-xs text-[#7B828E] mt-0.5">
+                      <p className="text-xs text-[#68778C] mt-0.5">
                         Pilih materi partikel atau pola kalimat di bawah ini untuk membuka jendela penjelasan.
                       </p>
                     </div>
-                    <span className="text-xs font-mono-num text-[#7B828E]">
+                    <span className="text-xs font-mono-num text-[#68778C]">
                       {filteredGrammar.length} materi
                     </span>
                   </div>
@@ -1220,16 +1266,16 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     .filter((group) => group.items.length > 0)
                     .map((group) => (
                       <div key={group.key}>
-                        <div className="bg-[#FAFBFD] px-4 sm:px-5 py-2 border-b border-[#ECEEF2] flex items-center justify-between text-xs">
-                          <span className="font-bold text-[#333740]">
+                        <div className="bg-[#F8FAFD] px-4 sm:px-5 py-2 border-b border-[#EBF0F6] flex items-center justify-between text-xs">
+                          <span className="font-bold text-[#1B2B40]">
                             {group.heading}
                           </span>
-                          <span className="font-mono-num text-[#7B828E]">
+                          <span className="font-mono-num text-[#68778C]">
                             {group.items.length} materi
                           </span>
                         </div>
 
-                        <ol className="divide-y divide-[#ECEEF2]">
+                        <ol className="divide-y divide-[#EBF0F6]">
                           {group.items.map((point, idx) => {
                             const isSelected = selectedGrammarPoint?.id === point.id;
                             const numLabel = String(idx + 1).padStart(2, '0');
@@ -1240,16 +1286,16 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                   onClick={() => handleSelectGrammar(point.id)}
                                   className={`w-full text-left px-4 sm:px-5 py-3 flex items-center justify-between gap-3 transition-colors ${
                                     isSelected
-                                      ? 'bg-[#E8F7F9]'
-                                      : 'hover:bg-[#FAFBFD]'
+                                      ? 'bg-[#EEF3F9]'
+                                      : 'hover:bg-[#F8FAFD]'
                                   }`}
                                 >
                                   <div className="flex items-start gap-3 min-w-0">
                                     <span
                                       className={`font-mono-num text-xs font-semibold pt-0.5 w-6 shrink-0 ${
                                         isSelected
-                                          ? 'text-[#1C9FAF]'
-                                          : 'text-[#8C94A0]'
+                                          ? 'text-[#1D3B5E]'
+                                          : 'text-[#8C99AC]'
                                       }`}
                                     >
                                       {numLabel}
@@ -1258,19 +1304,19 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                       <p
                                         className={`text-sm font-semibold leading-snug ${
                                           isSelected
-                                            ? 'text-[#1C9FAF]'
-                                            : 'text-[#333740]'
+                                            ? 'text-[#1D3B5E]'
+                                            : 'text-[#1B2B40]'
                                         }`}
                                       >
                                         {point.title}
                                       </p>
-                                      <p className="text-xs text-[#7B828E] mt-0.5 line-clamp-1">
+                                      <p className="text-xs text-[#68778C] mt-0.5 line-clamp-1">
                                         {point.summary}
                                       </p>
                                     </div>
                                   </div>
 
-                                  <div className="flex items-center gap-2 shrink-0 text-xs text-[#7B828E]">
+                                  <div className="flex items-center gap-2 shrink-0 text-xs text-[#68778C]">
                                     <span className="hidden sm:inline font-mono-num">
                                       {point.subPoints && point.subPoints.length > 0
                                         ? `${point.subPoints.length} fungsi`
@@ -1281,8 +1327,8 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                     <ChevronRight
                                       className={`w-4 h-4 ${
                                         isSelected
-                                          ? 'text-[#1C9FAF]'
-                                          : 'text-[#9AA1AE]'
+                                          ? 'text-[#1D3B5E]'
+                                          : 'text-[#99A5B7]'
                                       }`}
                                       aria-hidden="true"
                                     />
@@ -1328,9 +1374,9 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                       <article
                         ref={grammarDetailRef}
                         tabIndex={-1}
-                        className="scroll-mt-20 bg-white border-[1.5px] border-[#F4B41A] outline-none"
+                        className="scroll-mt-20 bg-white border-[1.5px] border-[#E5B347] outline-none"
                       >
-                        <div className="bg-[#F4B41A] text-white px-4 sm:px-5 py-2 flex items-center justify-between gap-3 text-xs font-semibold">
+                        <div className="bg-[#E5B347] text-white px-4 sm:px-5 py-2 flex items-center justify-between gap-3 text-xs font-semibold">
                           <span className="truncate">
                             Penjelasan {point.category}
                             {point.chapterNumber
@@ -1352,22 +1398,22 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
 
                         <div className="p-4 sm:p-6 space-y-5">
                           <div>
-                            <h3 className="text-base sm:text-lg font-bold text-[#333740]">
+                            <h3 className="text-base sm:text-lg font-bold text-[#1B2B40]">
                               {point.title}
                             </h3>
                             {!hasSubPoints && (
-                              <p className="text-xs font-mono-num text-[#1C9FAF] font-semibold mt-1">
+                              <p className="text-xs font-mono-num text-[#1D3B5E] font-semibold mt-1">
                                 Pola: {point.pattern}
                               </p>
                             )}
-                            <p className="text-sm text-[#4A505C] mt-2 leading-relaxed">
+                            <p className="text-sm text-[#3B4B5E] mt-2 leading-relaxed">
                               {point.explanation}
                             </p>
                           </div>
 
                           {point.comparisonTip && (
-                            <div className="pt-3 border-t border-[#ECEEF2] text-xs text-[#4A505C] leading-relaxed">
-                              <strong className="text-[#333740]">
+                            <div className="pt-3 border-t border-[#EBF0F6] text-xs text-[#3B4B5E] leading-relaxed">
+                              <strong className="text-[#1B2B40]">
                                 Catatan perbedaan:{' '}
                               </strong>
                               {point.comparisonTip}
@@ -1375,9 +1421,9 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                           )}
 
                           {hasSubPoints && point.subPoints ? (
-                            <div className="pt-3 border-t border-[#ECEEF2] space-y-4">
+                            <div className="pt-3 border-t border-[#EBF0F6] space-y-4">
                               {/* Tab pemilih sub-poin A–H */}
-                              <div className="flex flex-wrap items-center gap-1 p-1 rounded bg-[#F3F6F8]">
+                              <div className="flex flex-wrap items-center gap-1 p-1 rounded bg-[#F1F4F9]">
                                 {point.subPoints.map((sp) => {
                                   const selected = activeSubCode === sp.code;
                                   return (
@@ -1392,8 +1438,8 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                       }
                                       className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
                                         selected
-                                          ? 'bg-[#1C9FAF] text-white'
-                                          : 'text-[#7B828E] hover:text-[#333740]'
+                                          ? 'bg-[#1D3B5E] text-white'
+                                          : 'text-[#68778C] hover:text-[#1B2B40]'
                                       }`}
                                     >
                                       {sp.code}
@@ -1411,8 +1457,8 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                     }
                                     className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
                                       activeSubCode === 'ALL'
-                                        ? 'bg-[#333740] text-white'
-                                        : 'text-[#7B828E] hover:text-[#333740]'
+                                        ? 'bg-[#1B2B40] text-white'
+                                        : 'text-[#68778C] hover:text-[#1B2B40]'
                                     }`}
                                   >
                                     Semua ({point.subPoints.length})
@@ -1424,16 +1470,16 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                 {visibleSubPoints.map((sp) => (
                                   <div
                                     key={sp.code}
-                                    className="space-y-3 pb-4 border-b last:border-b-0 last:pb-0 border-[#ECEEF2]"
+                                    className="space-y-3 pb-4 border-b last:border-b-0 last:pb-0 border-[#EBF0F6]"
                                   >
                                     <div>
-                                      <h4 className="text-sm font-bold text-[#333740]">
+                                      <h4 className="text-sm font-bold text-[#1B2B40]">
                                         {sp.code}. {sp.title}
                                       </h4>
-                                      <p className="text-xs font-mono-num text-[#1C9FAF] font-semibold mt-1">
+                                      <p className="text-xs font-mono-num text-[#1D3B5E] font-semibold mt-1">
                                         Pola: {sp.pattern}
                                       </p>
-                                      <p className="text-xs sm:text-sm text-[#4A505C] mt-1.5 leading-relaxed whitespace-pre-line">
+                                      <p className="text-xs sm:text-sm text-[#3B4B5E] mt-1.5 leading-relaxed whitespace-pre-line">
                                         {sp.explanation}
                                       </p>
                                     </div>
@@ -1441,32 +1487,32 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                     {/* Contoh kalimat dengan penjelasan penggunaan partikel */}
                                     {sp.newExamples.length > 0 && (
                                       <div className="space-y-2">
-                                        <p className="text-[11px] font-semibold text-[#1C9FAF]">
+                                        <p className="text-[11px] font-semibold text-[#1D3B5E]">
                                           Contoh Penggunaan Mudah Dipahami
                                         </p>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                                           {sp.newExamples.map((ex, idx) => (
                                             <div
                                               key={idx}
-                                              className="p-3 rounded bg-[#FAFBFD] border border-[#ECEEF2] space-y-1"
+                                              className="p-3 rounded bg-[#F8FAFD] border border-[#EBF0F6] space-y-1"
                                             >
-                                              <p className="font-jp text-sm font-semibold text-[#333740]">
+                                              <p className="font-jp text-sm font-semibold text-[#1B2B40]">
                                                 {ex.japanese}
                                               </p>
                                               {ex.reading &&
                                                 ex.reading !== ex.japanese && (
-                                                  <p className="font-jp text-[11px] text-[#7B828E]">
+                                                  <p className="font-jp text-[11px] text-[#68778C]">
                                                     {ex.reading}
                                                   </p>
                                                 )}
-                                              <p className="text-[11px] text-[#7B828E] font-mono-num">
+                                              <p className="text-[11px] text-[#68778C] font-mono-num">
                                                 {ex.romaji}
                                               </p>
-                                              <p className="text-xs font-medium text-[#333740]">
+                                              <p className="text-xs font-medium text-[#1B2B40]">
                                                 {ex.indonesian}
                                               </p>
                                               {ex.note && (
-                                                <p className="text-[11px] text-[#4A505C] leading-relaxed pt-1 border-t border-[#ECEEF2]">
+                                                <p className="text-[11px] text-[#3B4B5E] leading-relaxed pt-1 border-t border-[#EBF0F6]">
                                                   {ex.note}
                                                 </p>
                                               )}
@@ -1479,16 +1525,16 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                     {/* Contoh tambahan dari buku materi */}
                                     {sp.pdfExamples.length > 0 && (
                                       <div className="space-y-1.5">
-                                        <p className="text-[11px] font-semibold text-[#7B828E]">
+                                        <p className="text-[11px] font-semibold text-[#68778C]">
                                           Contoh Kalimat Tambahan
                                         </p>
-                                        <div className="divide-y divide-[#F1F3F6] border border-[#ECEEF2] rounded">
+                                        <div className="divide-y divide-[#EBF0F6] border border-[#EBF0F6] rounded">
                                           {sp.pdfExamples.map((ex, idx) => (
                                             <div key={idx} className="px-3 py-2">
-                                              <p className="font-jp text-xs sm:text-sm font-semibold text-[#333740]">
+                                              <p className="font-jp text-xs sm:text-sm font-semibold text-[#1B2B40]">
                                                 {ex.japanese}
                                               </p>
-                                              <p className="text-[11px] text-[#7B828E] font-mono-num">
+                                              <p className="text-[11px] text-[#68778C] font-mono-num">
                                                 {ex.romaji} — {ex.indonesian}
                                               </p>
                                             </div>
@@ -1502,13 +1548,13 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
 
                               {point.conjugationTable &&
                                 point.conjugationTable.length > 0 && (
-                                  <div className="pt-3 border-t border-[#ECEEF2] space-y-2">
-                                    <p className="text-xs font-bold text-[#333740]">
+                                  <div className="pt-3 border-t border-[#EBF0F6] space-y-2">
+                                    <p className="text-xs font-bold text-[#1B2B40]">
                                       Tabel Perubahan Bentuk dengan Partikel わ
                                     </p>
-                                    <div className="overflow-x-auto border border-[#ECEEF2]">
+                                    <div className="overflow-x-auto border border-[#EBF0F6]">
                                       <table className="w-full text-left text-xs">
-                                        <thead className="bg-[#FAFBFD] border-b border-[#ECEEF2] text-[#7B828E]">
+                                        <thead className="bg-[#F8FAFD] border-b border-[#EBF0F6] text-[#68778C]">
                                           <tr>
                                             <th className="py-2 px-3 font-semibold">
                                               Kategori
@@ -1524,19 +1570,19 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                             </th>
                                           </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-[#F1F3F6]">
+                                        <tbody className="divide-y divide-[#EBF0F6]">
                                           {point.conjugationTable.map((row, rIdx) => (
                                             <tr key={rIdx}>
-                                              <td className="py-2 px-3 text-[#4A505C]">
+                                              <td className="py-2 px-3 text-[#3B4B5E]">
                                                 {row.kategori}
                                               </td>
-                                              <td className="py-2 px-3 font-jp text-[#333740]">
+                                              <td className="py-2 px-3 font-jp text-[#1B2B40]">
                                                 {row.bentukSopan}
                                               </td>
-                                              <td className="py-2 px-3 font-jp font-semibold text-[#1C9FAF]">
+                                              <td className="py-2 px-3 font-jp font-semibold text-[#1D3B5E]">
                                                 {row.bentukDenganWa}
                                               </td>
-                                              <td className="py-2 px-3 font-mono-num text-[#7B828E]">
+                                              <td className="py-2 px-3 font-mono-num text-[#68778C]">
                                                 {row.romaji}
                                               </td>
                                             </tr>
@@ -1548,26 +1594,26 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                 )}
                             </div>
                           ) : (
-                            <div className="pt-3 border-t border-[#ECEEF2] space-y-3">
-                              <p className="text-xs font-semibold text-[#7B828E]">
+                            <div className="pt-3 border-t border-[#EBF0F6] space-y-3">
+                              <p className="text-xs font-semibold text-[#68778C]">
                                 Contoh Penggunaan
                               </p>
                               {point.examples.map((ex, idx) => (
                                 <div
                                   key={idx}
-                                  className="pb-2.5 border-b last:border-b-0 last:pb-0 border-[#F1F3F6]"
+                                  className="pb-2.5 border-b last:border-b-0 last:pb-0 border-[#EBF0F6]"
                                 >
-                                  <p className="font-jp text-sm font-semibold text-[#333740]">
+                                  <p className="font-jp text-sm font-semibold text-[#1B2B40]">
                                     {ex.japanese}
                                   </p>
-                                  <p className="text-[11px] text-[#7B828E] font-mono-num">
+                                  <p className="text-[11px] text-[#68778C] font-mono-num">
                                     {ex.romaji}
                                   </p>
-                                  <p className="text-xs text-[#4A505C] mt-0.5">
+                                  <p className="text-xs text-[#3B4B5E] mt-0.5">
                                     {ex.indonesian}
                                   </p>
                                   {ex.note && (
-                                    <p className="text-[11px] text-[#7B828E] mt-1">
+                                    <p className="text-[11px] text-[#68778C] mt-1">
                                       {ex.note}
                                     </p>
                                   )}
@@ -1577,7 +1623,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                           )}
 
                           {/* Navigasi antar materi & kembali ke daftar isi */}
-                          <div className="pt-4 border-t border-[#ECEEF2] flex flex-wrap items-center justify-between gap-2">
+                          <div className="pt-4 border-t border-[#EBF0F6] flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
                               <button
                                 type="button"
@@ -1585,7 +1631,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                 onClick={() => {
                                   if (prevPoint) handleSelectGrammar(prevPoint.id);
                                 }}
-                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#E5E8EC] text-xs font-semibold text-[#333740] hover:bg-[#F3F6F8] disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#E2E7F0] text-xs font-semibold text-[#1B2B40] hover:bg-[#F1F4F9] disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
                               >
                                 <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
                                 <span>Sebelumnya</span>
@@ -1596,7 +1642,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                 onClick={() => {
                                   if (nextPoint) handleSelectGrammar(nextPoint.id);
                                 }}
-                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#E5E8EC] text-xs font-semibold text-[#333740] hover:bg-[#F3F6F8] disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#E2E7F0] text-xs font-semibold text-[#1B2B40] hover:bg-[#F1F4F9] disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
                               >
                                 <span>Berikutnya</span>
                                 <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1606,7 +1652,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                             <button
                               type="button"
                               onClick={handleCloseGrammar}
-                              className="px-3 py-1.5 rounded bg-[#F3F6F8] hover:bg-[#E5E8EC] text-xs font-semibold text-[#333740] whitespace-nowrap"
+                              className="px-3 py-1.5 rounded bg-[#F1F4F9] hover:bg-[#E2E7F0] text-xs font-semibold text-[#1B2B40] whitespace-nowrap"
                             >
                               Kembali ke Daftar Isi
                             </button>
@@ -1620,20 +1666,20 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
 
             {/* Latihan Mandiri Partikel N5 (7 Soal dari Materi Partikel) */}
             {section === 'N5' && grammarFilter !== 'Pola Kalimat' && (
-              <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 space-y-4">
+              <div className="bg-white border border-[#E2E7F0] p-4 sm:p-5 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-sm font-bold text-[#333740]">
+                    <h3 className="text-sm font-bold text-[#1B2B40]">
                       Latihan Soal Partikel N5 ({N5_PARTICLE_PRACTICE.length} Soal)
                     </h3>
-                    <p className="text-xs text-[#7B828E] mt-0.5">
+                    <p className="text-xs text-[#68778C] mt-0.5">
                       Uji pemahaman penggunaan partikel dengan pilihan jawaban dan pembahasan langsung.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowParticlePractice((v) => !v)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold self-start sm:self-auto whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold self-start sm:self-auto whitespace-nowrap"
                   >
                     <span>
                       {showParticlePractice
@@ -1649,17 +1695,17 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 </div>
 
                 {showParticlePractice && (
-                  <div className="pt-3 border-t border-[#ECEEF2] space-y-4">
+                  <div className="pt-3 border-t border-[#EBF0F6] space-y-4">
                     {N5_PARTICLE_PRACTICE.map((q) => {
                       const picked = practiceAnswers[q.nomor];
                       const isCorrect = picked === q.jawabanBenar;
                       return (
                         <div
                           key={q.nomor}
-                          className="p-4 rounded border border-[#E5E8EC] bg-[#FAFBFD] space-y-3"
+                          className="p-4 rounded border border-[#E2E7F0] bg-[#F8FAFD] space-y-3"
                         >
-                          <p className="font-jp text-sm font-semibold text-[#333740]">
-                            <span className="font-mono-num text-[#1C9FAF] mr-2">
+                          <p className="font-jp text-sm font-semibold text-[#1B2B40]">
+                            <span className="font-mono-num text-[#1D3B5E] mr-2">
                               {q.nomor}.
                             </span>
                             {q.soal}
@@ -1670,14 +1716,14 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                               const selected = picked === opt;
                               const rightOpt = opt === q.jawabanBenar;
                               let btnStyle =
-                                'bg-white border-[#E5E8EC] text-[#333740] hover:border-[#1C9FAF]';
+                                'bg-white border-[#E2E7F0] text-[#1B2B40] hover:border-[#1D3B5E]';
                               if (picked) {
                                 if (rightOpt) {
                                   btnStyle =
-                                    'bg-[#E8F7F9] border-[#1C9FAF] text-[#1C9FAF] font-bold';
+                                    'bg-[#EEF3F9] border-[#1D3B5E] text-[#1D3B5E] font-bold';
                                 } else if (selected) {
                                   btnStyle =
-                                    'bg-[#FDECEC] border-[#E84E40] text-[#E84E40] font-semibold';
+                                    'bg-[#FDF1F1] border-[#E35B59] text-[#E35B59] font-semibold';
                                 }
                               }
                               return (
@@ -1699,26 +1745,26 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                           </div>
 
                           {picked && (
-                            <div className="pt-2 border-t border-[#ECEEF2] space-y-1 text-xs">
+                            <div className="pt-2 border-t border-[#EBF0F6] space-y-1 text-xs">
                               <p
                                 className={`font-semibold ${
-                                  isCorrect ? 'text-[#1C9FAF]' : 'text-[#E84E40]'
+                                  isCorrect ? 'text-[#1D3B5E]' : 'text-[#E35B59]'
                                 }`}
                               >
                                 {isCorrect
                                   ? 'Benar!'
                                   : `Kurang tepat — Jawaban benar: ${q.jawabanBenar}`}
                               </p>
-                              <p className="font-jp font-semibold text-[#333740]">
+                              <p className="font-jp font-semibold text-[#1B2B40]">
                                 {q.kalimatLengkap}{' '}
-                                <span className="font-normal font-mono-num text-[#7B828E]">
+                                <span className="font-normal font-mono-num text-[#68778C]">
                                   ({q.romaji})
                                 </span>
                               </p>
-                              <p className="text-[#4A505C]">
+                              <p className="text-[#3B4B5E]">
                                 Arti: {q.terjemahan}
                               </p>
-                              <p className="text-[#4A505C] leading-relaxed">
+                              <p className="text-[#3B4B5E] leading-relaxed">
                                 {q.pembahasanIndonesia}
                               </p>
                             </div>

@@ -119,8 +119,8 @@ export const CardModal: React.FC<CardModalProps> = ({
       aria-modal="true"
       aria-labelledby="card-modal-heading"
     >
-      <div className="bg-white border-[1.5px] border-[#F4B41A] w-full max-w-lg max-h-[90vh] overflow-y-auto">
-        <div className="bg-[#1C9FAF] text-white flex items-center justify-between px-6 py-3.5">
+      <div className="bg-white border-[1.5px] border-[#E5B347] w-full max-w-lg max-h-[90vh] overflow-y-auto">
+        <div className="bg-[#1D3B5E] text-white flex items-center justify-between px-6 py-3.5">
           <h2 id="card-modal-heading" className="text-base font-bold">
             {editingCard ? 'Ubah Kartu' : 'Tambah Kosakata Baru'}
           </h2>
@@ -137,7 +137,7 @@ export const CardModal: React.FC<CardModalProps> = ({
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#333740] mb-1">
+              <label className="block text-xs font-semibold text-[#1B2B40] mb-1">
                 Bahasa Jepang (Kanji atau Kana)
               </label>
               <input
@@ -146,12 +146,12 @@ export const CardModal: React.FC<CardModalProps> = ({
                 value={japanese}
                 onChange={(e) => setJapanese(e.target.value)}
                 placeholder="Contoh: ありがとう"
-                className="font-jp w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
+                className="font-jp w-full px-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-sm text-[#1B2B40] focus:outline-none focus:border-[#1D3B5E]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#333740] mb-1">
+              <label className="block text-xs font-semibold text-[#1B2B40] mb-1">
                 Cara Baca Kana (Hiragana)
               </label>
               <input
@@ -159,14 +159,14 @@ export const CardModal: React.FC<CardModalProps> = ({
                 value={reading}
                 onChange={(e) => setReading(e.target.value)}
                 placeholder="Contoh: ありがとう"
-                className="font-jp w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
+                className="font-jp w-full px-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-sm text-[#1B2B40] focus:outline-none focus:border-[#1D3B5E]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#333740] mb-1">
+              <label className="block text-xs font-semibold text-[#1B2B40] mb-1">
                 Romaji
               </label>
               <input
@@ -174,12 +174,12 @@ export const CardModal: React.FC<CardModalProps> = ({
                 value={romaji}
                 onChange={(e) => setRomaji(e.target.value)}
                 placeholder="Contoh: arigatō"
-                className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
+                className="w-full px-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-sm text-[#1B2B40] focus:outline-none focus:border-[#1D3B5E]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#333740] mb-1">
+              <label className="block text-xs font-semibold text-[#1B2B40] mb-1">
                 Arti Bahasa Indonesia
               </label>
               <input
@@ -188,14 +188,14 @@ export const CardModal: React.FC<CardModalProps> = ({
                 value={meaning}
                 onChange={(e) => setMeaning(e.target.value)}
                 placeholder="Contoh: Terima kasih"
-                className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
+                className="w-full px-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-sm text-[#1B2B40] focus:outline-none focus:border-[#1D3B5E]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#333740] mb-1">
+              <label className="block text-xs font-semibold text-[#1B2B40] mb-1">
                 Dek
               </label>
               <input
@@ -203,7 +203,7 @@ export const CardModal: React.FC<CardModalProps> = ({
                 list="deck-suggestions"
                 value={deck}
                 onChange={(e) => setDeck(e.target.value)}
-                className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
+                className="w-full px-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-sm text-[#1B2B40] focus:outline-none focus:border-[#1D3B5E]"
               />
               <datalist id="deck-suggestions">
                 {decks.map((d) => (
@@ -213,13 +213,13 @@ export const CardModal: React.FC<CardModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#333740] mb-1">
+              <label className="block text-xs font-semibold text-[#1B2B40] mb-1">
                 Level
               </label>
               <select
                 value={level}
                 onChange={(e) => setLevel(e.target.value)}
-                className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
+                className="w-full px-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-sm text-[#1B2B40] focus:outline-none focus:border-[#1D3B5E]"
               >
                 {!LEVEL_OPTIONS.includes(level) && level && (
                   <option value={level}>{level}</option>
@@ -237,7 +237,7 @@ export const CardModal: React.FC<CardModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#333740] mb-1">
+            <label className="block text-xs font-semibold text-[#1B2B40] mb-1">
               Contoh Kalimat (Bahasa Jepang)
             </label>
             <input
@@ -245,12 +245,12 @@ export const CardModal: React.FC<CardModalProps> = ({
               value={exampleJp}
               onChange={(e) => setExampleJp(e.target.value)}
               placeholder="Contoh kalimat bahasa Jepang (opsional)"
-              className="font-jp w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
+              className="font-jp w-full px-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-sm text-[#1B2B40] focus:outline-none focus:border-[#1D3B5E]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#333740] mb-1">
+            <label className="block text-xs font-semibold text-[#1B2B40] mb-1">
               Terjemahan Contoh (Bahasa Indonesia)
             </label>
             <input
@@ -258,12 +258,12 @@ export const CardModal: React.FC<CardModalProps> = ({
               value={exampleId}
               onChange={(e) => setExampleId(e.target.value)}
               placeholder="Terjemahan kalimat dalam bahasa Indonesia (opsional)"
-              className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
+              className="w-full px-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-sm text-[#1B2B40] focus:outline-none focus:border-[#1D3B5E]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#333740] mb-1">
+            <label className="block text-xs font-semibold text-[#1B2B40] mb-1">
               Tips Mengingat
             </label>
             <textarea
@@ -271,21 +271,21 @@ export const CardModal: React.FC<CardModalProps> = ({
               value={mnemonic}
               onChange={(e) => setMnemonic(e.target.value)}
               placeholder="Catatan atau trik menghafal..."
-              className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF] resize-none"
+              className="w-full px-3 py-2 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-sm text-[#1B2B40] focus:outline-none focus:border-[#1D3B5E] resize-none"
             />
           </div>
 
-          <div className="pt-3 border-t border-[#ECEEF2] flex items-center justify-end gap-2">
+          <div className="pt-3 border-t border-[#EBF0F6] flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded border border-[#E5E8EC] text-xs font-semibold text-[#7B828E] hover:bg-[#F3F6F8]"
+              className="px-4 py-2 rounded border border-[#E2E7F0] text-xs font-semibold text-[#68778C] hover:bg-[#F1F4F9]"
             >
               Batal
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold"
+              className="px-4 py-2 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold"
             >
               {editingCard ? 'Simpan Perubahan' : 'Tambah Kosakata'}
             </button>

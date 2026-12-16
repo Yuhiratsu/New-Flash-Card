@@ -332,7 +332,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 10;
-    ctx.strokeStyle = '#333740';
+    ctx.strokeStyle = '#1B2B40';
     ctx.beginPath();
     ctx.moveTo(x, y);
   };
@@ -410,30 +410,30 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
       {/* Tabel Hiragana, Katakana, atau Daftar Kanji N5-N1 */}
       <div
         ref={listPanelRef}
-        className="scroll-mt-20 bg-white border border-[#E5E8EC] p-4 sm:p-5 space-y-5"
+        className="scroll-mt-20 bg-white border border-[#E2E7F0] p-4 sm:p-5 space-y-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-bold text-[#333740]">
+            <h2 className="text-lg font-bold text-[#1B2B40]">
               {courseTab === 'hiragana' && 'Tabel Huruf Hiragana'}
               {courseTab === 'katakana' && 'Tabel Huruf Katakana'}
               {courseTab === 'kanji' && `Daftar Kanji JLPT ${activeKanjiLevel}`}
             </h2>
-            <p className="text-xs text-[#7B828E] mt-0.5">
+            <p className="text-xs text-[#68778C] mt-0.5">
               {courseTab === 'kanji'
                 ? 'Ketuk kanji untuk melihat bacaan furigana, contoh penggunaan, dan animasi urutan goresan'
                 : 'Ketuk huruf mana saja untuk melihat animasi goresan, panduan menulis, dan berlatih menulis'}
             </p>
           </div>
 
-          <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-lg bg-[#F3F6F8] w-full sm:w-auto">
+          <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-lg bg-[#F1F4F9] w-full sm:w-auto">
             <button
               type="button"
               onClick={() => setCourseTab('hiragana')}
               className={`min-h-[38px] px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap truncate ${
                 courseTab === 'hiragana'
-                  ? 'bg-[#1C9FAF] text-white'
-                  : 'text-[#7B828E] hover:text-[#333740]'
+                  ? 'bg-[#1D3B5E] text-white'
+                  : 'text-[#68778C] hover:text-[#1B2B40]'
               }`}
             >
               Hiragana (あ)
@@ -443,8 +443,8 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
               onClick={() => setCourseTab('katakana')}
               className={`min-h-[38px] px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap truncate ${
                 courseTab === 'katakana'
-                  ? 'bg-[#1C9FAF] text-white'
-                  : 'text-[#7B828E] hover:text-[#333740]'
+                  ? 'bg-[#1D3B5E] text-white'
+                  : 'text-[#68778C] hover:text-[#1B2B40]'
               }`}
             >
               Katakana (ア)
@@ -454,8 +454,8 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
               onClick={() => setCourseTab('kanji')}
               className={`min-h-[38px] px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap truncate ${
                 courseTab === 'kanji'
-                  ? 'bg-[#1C9FAF] text-white'
-                  : 'text-[#7B828E] hover:text-[#333740]'
+                  ? 'bg-[#1D3B5E] text-white'
+                  : 'text-[#68778C] hover:text-[#1B2B40]'
               }`}
             >
               Kanji (漢)
@@ -469,7 +469,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
               const items = kanaChart.filter((c) => c.row === rowName);
               return (
                 <div key={rowName} className="grid grid-cols-6 gap-2 items-center">
-                  <span className="text-xs font-medium text-[#7B828E]">{rowName}</span>
+                  <span className="text-xs font-medium text-[#68778C]">{rowName}</span>
                   {items.map((item) => {
                     const isActive = selectedKana?.kana === item.kana;
                     return (
@@ -479,8 +479,8 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                         onClick={() => handleSelectKana(item)}
                         className={`flex flex-col items-center justify-center py-2 rounded border transition-colors ${
                           isActive
-                            ? 'bg-[#1C9FAF] text-white border-[#1C9FAF]'
-                            : 'bg-[#FAFBFD] border-[#E5E8EC] text-[#333740] hover:border-[#F4B41A]'
+                            ? 'bg-[#1D3B5E] text-white border-[#1D3B5E]'
+                            : 'bg-[#F8FAFD] border-[#E2E7F0] text-[#1B2B40] hover:border-[#E5B347]'
                         }`}
                       >
                         <span className="font-jp text-lg font-semibold leading-tight">
@@ -488,7 +488,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                         </span>
                         <span
                           className={`text-[11px] font-mono-num ${
-                            isActive ? 'text-white/85' : 'text-[#7B828E]'
+                            isActive ? 'text-white/85' : 'text-[#68778C]'
                           }`}
                         >
                           {item.romaji}
@@ -504,7 +504,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
           <div className="space-y-4">
             {/* Filter Level JLPT N5 - N1 & Pencarian */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="grid grid-cols-5 sm:inline-flex items-center gap-1 p-1 rounded-lg bg-[#F3F6F8] w-full sm:w-auto">
+              <div className="grid grid-cols-5 sm:inline-flex items-center gap-1 p-1 rounded-lg bg-[#F1F4F9] w-full sm:w-auto">
                 {JLPT_LEVELS.map((lvl) => {
                   const count = JLPT_KANJI_LIST.filter((k) => k.level === lvl).length;
                   const isLocked = !unlockedLevels[lvl];
@@ -521,8 +521,8 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                         isLocked
                           ? 'text-[#A0A7B3] cursor-not-allowed opacity-70'
                           : isActive
-                            ? 'bg-[#F4B41A] text-white'
-                            : 'text-[#7B828E] hover:text-[#333740]'
+                            ? 'bg-[#E5B347] text-white'
+                            : 'text-[#68778C] hover:text-[#1B2B40]'
                       }`}
                     >
                       {isLocked && <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />}
@@ -537,7 +537,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
 
               <div className="relative flex-1 sm:max-w-[230px]">
                 <Search
-                  className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#7B828E]"
+                  className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#68778C]"
                   aria-hidden="true"
                 />
                 <input
@@ -545,13 +545,13 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                   value={kanjiQuery}
                   onChange={(e) => setKanjiQuery(e.target.value)}
                   placeholder="Cari kanji, bacaan, atau contoh kata..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-xs text-[#333740] placeholder-[#7B828E] focus:outline-none focus:border-[#1C9FAF]"
+                  className="w-full pl-8 pr-3 py-1.5 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-xs text-[#1B2B40] placeholder-[#68778C] focus:outline-none focus:border-[#1D3B5E]"
                 />
               </div>
             </div>
 
             {filteredKanji.length === 0 ? (
-              <div className="py-10 text-center text-xs text-[#7B828E] border border-[#ECEEF2] rounded">
+              <div className="py-10 text-center text-xs text-[#68778C] border border-[#EBF0F6] rounded">
                 Kanji tidak ditemukan untuk kata kunci tersebut.
               </div>
             ) : (
@@ -566,8 +566,8 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                       onClick={() => handleSelectKanji(item)}
                       className={`relative flex flex-col items-center justify-between p-2.5 rounded border transition-colors text-center ${
                         isActive
-                          ? 'bg-[#1C9FAF] text-white border-[#1C9FAF]'
-                          : 'bg-[#FAFBFD] border-[#E5E8EC] text-[#333740] hover:border-[#F4B41A]'
+                          ? 'bg-[#1D3B5E] text-white border-[#1D3B5E]'
+                          : 'bg-[#F8FAFD] border-[#E2E7F0] text-[#1B2B40] hover:border-[#E5B347]'
                       }`}
                     >
                       {item.rank !== undefined && (
@@ -584,7 +584,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                         {item.kanji}
                         <rt
                           className={`text-[11px] font-normal ${
-                            isActive ? 'text-white/95' : 'text-[#1C9FAF]'
+                            isActive ? 'text-[#FAF2E1]' : 'text-[#E35B59]'
                           }`}
                         >
                           {furigana}
@@ -594,7 +594,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                       <div className="w-full mt-2 space-y-0.5 text-[10px] leading-tight text-left">
                         <p
                           className={`truncate ${
-                            isActive ? 'text-white/95' : 'text-[#333740]'
+                            isActive ? 'text-white/95' : 'text-[#1B2B40]'
                           }`}
                         >
                           <span
@@ -610,7 +610,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                         </p>
                         <p
                           className={`truncate ${
-                            isActive ? 'text-white/90' : 'text-[#7B828E]'
+                            isActive ? 'text-white/90' : 'text-[#68778C]'
                           }`}
                         >
                           <span className="font-jp">{item.exampleReading}</span>
@@ -632,9 +632,9 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
         <div
           ref={detailPanelRef}
           tabIndex={-1}
-          className="scroll-mt-20 bg-white border-[1.5px] border-[#F4B41A] outline-none"
+          className="scroll-mt-20 bg-white border-[1.5px] border-[#E5B347] outline-none"
         >
-          <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between gap-3 tracking-wide">
+          <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between gap-3 tracking-wide">
             <span className="truncate">
               {courseTab === 'kanji' && selectedKanji
                 ? `Detail Kanji · JLPT ${selectedKanji.level}${
@@ -659,48 +659,48 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
             <div className="lg:col-span-7 space-y-5">
               {courseTab === 'kanji' && selectedKanji ? (
                 <div className="flex items-center gap-4 min-w-0">
-                  <ruby className="font-jp text-5xl font-bold text-[#333740] leading-tight shrink-0">
+                  <ruby className="font-jp text-5xl font-bold text-[#1B2B40] leading-tight shrink-0">
                     {selectedKanji.kanji}
-                    <rt className="text-sm font-semibold text-[#1C9FAF]">
+                    <rt className="text-sm font-semibold text-[#E35B59]">
                       {selectedKanjiFurigana}
                     </rt>
                   </ruby>
                   <div className="min-w-0 space-y-1">
-                    <p className="text-base sm:text-lg font-bold text-[#1C9FAF] font-jp leading-snug">
+                    <p className="text-base sm:text-lg font-bold text-[#1D3B5E] font-jp leading-snug">
                       {selectedKanjiFurigana}
                     </p>
-                    <div className="text-xs text-[#4A505C] space-y-0.5">
+                    <div className="text-xs text-[#3B4B5E] space-y-0.5">
                       <p className="truncate">
-                        <span className="text-[#7B828E]">Contoh:</span>{' '}
-                        <span className="font-jp font-semibold text-[#333740]">
+                        <span className="text-[#68778C]">Contoh:</span>{' '}
+                        <span className="font-jp font-semibold text-[#1B2B40]">
                           {selectedKanji.exampleWord}
                         </span>{' '}
-                        <span className="font-jp text-[#7B828E]">
+                        <span className="font-jp text-[#68778C]">
                           ({selectedKanji.exampleReading})
                         </span>
                       </p>
                       <p className="truncate">
-                        <span className="text-[#7B828E]">Arti:</span>{' '}
-                        <span className="font-medium text-[#333740]">
+                        <span className="text-[#68778C]">Arti:</span>{' '}
+                        <span className="font-medium text-[#1B2B40]">
                           {selectedKanji.exampleMeaning}
                         </span>
                       </p>
                     </div>
-                    <p className="text-[11px] text-[#7B828E] font-mono-num">
+                    <p className="text-[11px] text-[#68778C] font-mono-num">
                       {selectedKanji.strokes} guratan · Level {selectedKanji.level}
                     </p>
                   </div>
                 </div>
               ) : selectedKana ? (
                 <div className="flex items-center gap-4">
-                  <span className="font-jp text-5xl font-bold text-[#333740]">
+                  <span className="font-jp text-5xl font-bold text-[#1B2B40]">
                     {selectedKana.kana}
                   </span>
                   <div>
-                    <p className="text-xl font-bold text-[#1C9FAF] font-mono-num">
+                    <p className="text-xl font-bold text-[#1D3B5E] font-mono-num">
                       {selectedKana.romaji}
                     </p>
-                    <p className="text-xs text-[#7B828E] mt-0.5 font-mono-num">
+                    <p className="text-xs text-[#68778C] mt-0.5 font-mono-num">
                       {selectedKana.strokes} guratan · Baris {selectedKana.row}
                     </p>
                   </div>
@@ -709,13 +709,13 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
 
           {/* Animasi Urutan Goresan & Panduan Menulis (Hiragana, Katakana, dan Kanji) */}
           {strokeGuide && (
-            <div className="pt-4 border-t border-[#ECEEF2] space-y-3">
+            <div className="pt-4 border-t border-[#EBF0F6] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs font-bold text-[#333740]">
+                  <p className="text-xs font-bold text-[#1B2B40]">
                     Animasi & Urutan Goresan
                   </p>
-                  <p className="text-[11px] text-[#7B828E] font-mono-num">
+                  <p className="text-[11px] text-[#68778C] font-mono-num">
                     Goresan {activeStrokeIdx + 1} dari {totalGuidedStrokes}
                   </p>
                 </div>
@@ -725,8 +725,8 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                   onClick={() => setSlowAnim((v) => !v)}
                   className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
                     slowAnim
-                      ? 'bg-[#F4B41A] text-white'
-                      : 'bg-[#F3F6F8] text-[#7B828E] hover:text-[#333740]'
+                      ? 'bg-[#E5B347] text-white'
+                      : 'bg-[#F1F4F9] text-[#68778C] hover:text-[#1B2B40]'
                   }`}
                   title="Ubah kecepatan animasi"
                 >
@@ -736,7 +736,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
 
               {/* Stage SVG Animasi Menulis (tanpa angka di atas goresan) */}
               <div className="flex flex-col sm:flex-row items-center gap-4">
-                <div className="relative w-44 h-44 shrink-0 border border-[#E5E8EC] bg-[#FAFBFD]">
+                <div className="relative w-44 h-44 shrink-0 border border-[#E2E7F0] bg-[#F8FAFD]">
                   <svg
                     viewBox="0 0 109 109"
                     className="w-full h-full"
@@ -749,7 +749,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                       y1="0"
                       x2="54.5"
                       y2="109"
-                      stroke="#DCE1E8"
+                      stroke="#DCE3ED"
                       strokeWidth="1"
                       strokeDasharray="3 3"
                     />
@@ -758,7 +758,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                       y1="54.5"
                       x2="109"
                       y2="54.5"
-                      stroke="#DCE1E8"
+                      stroke="#DCE3ED"
                       strokeWidth="1"
                       strokeDasharray="3 3"
                     />
@@ -769,7 +769,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                         key={`ghost-${idx}`}
                         d={st.d}
                         fill="none"
-                        stroke="#E5E9F0"
+                        stroke="#E3E8F0"
                         strokeWidth="6"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -784,7 +784,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                           key={`done-${idx}`}
                           d={st.d}
                           fill="none"
-                          stroke="#333740"
+                          stroke="#1B2B40"
                           strokeWidth="6"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -798,7 +798,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                         ref={activePathRef}
                         d={strokeGuide.strokes[activeStrokeIdx].d}
                         fill="none"
-                        stroke="#1C9FAF"
+                        stroke="#E35B59"
                         strokeWidth="6.8"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -816,7 +816,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                     <button
                       type="button"
                       onClick={handleTogglePlayAnim}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold transition-colors"
                     >
                       {isPlayingAnim ? (
                         <>
@@ -834,7 +834,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                     <button
                       type="button"
                       onClick={handleReplayAnim}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E5E8EC] text-xs font-medium text-[#333740] hover:bg-[#F3F6F8]"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E2E7F0] text-xs font-medium text-[#1B2B40] hover:bg-[#F1F4F9]"
                       title="Ulangi dari goresan pertama"
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -845,7 +845,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                       type="button"
                       onClick={() => handleSelectStrokeStep(activeStrokeIdx - 1)}
                       disabled={activeStrokeIdx === 0}
-                      className="p-1.5 rounded border border-[#E5E8EC] text-[#333740] hover:bg-[#F3F6F8] disabled:opacity-40"
+                      className="p-1.5 rounded border border-[#E2E7F0] text-[#1B2B40] hover:bg-[#F1F4F9] disabled:opacity-40"
                       aria-label="Goresan sebelumnya"
                     >
                       <SkipBack className="w-3.5 h-3.5" />
@@ -854,7 +854,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                       type="button"
                       onClick={() => handleSelectStrokeStep(activeStrokeIdx + 1)}
                       disabled={activeStrokeIdx >= totalGuidedStrokes - 1}
-                      className="p-1.5 rounded border border-[#E5E8EC] text-[#333740] hover:bg-[#F3F6F8] disabled:opacity-40"
+                      className="p-1.5 rounded border border-[#E2E7F0] text-[#1B2B40] hover:bg-[#F1F4F9] disabled:opacity-40"
                       aria-label="Goresan berikutnya"
                     >
                       <SkipForward className="w-3.5 h-3.5" />
@@ -862,8 +862,8 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                   </div>
 
                   {/* Keterangan langkah aktif */}
-                  <div className="p-2.5 rounded bg-[#FAFBFD] border border-[#ECEEF2] text-xs text-[#333740]">
-                    <span className="font-semibold text-[#1C9FAF]">
+                  <div className="p-2.5 rounded bg-[#F8FAFD] border border-[#EBF0F6] text-xs text-[#1B2B40]">
+                    <span className="font-semibold text-[#1D3B5E]">
                       Goresan {activeStrokeIdx + 1}:{' '}
                     </span>
                     <span>{strokeGuide.strokes[activeStrokeIdx]?.label}</span>
@@ -873,8 +873,8 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
 
               {/* Panduan Menulis & Daftar Lengkap Langkah */}
               <div className="space-y-2 text-xs">
-                <div className="p-3 rounded bg-[#FFFBF2] border border-[#F4B41A]/35 text-[#4A505C] leading-relaxed">
-                  <strong className="text-[#333740]">Panduan Menulis: </strong>
+                <div className="p-3 rounded bg-[#FAF2E1]/70 border border-[#E5B347]/45 text-[#3B4B5E] leading-relaxed">
+                  <strong className="text-[#1B2B40]">Panduan Menulis: </strong>
                   {strokeGuide.guideline}
                 </div>
 
@@ -883,7 +883,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                     <button
                       type="button"
                       onClick={() => setShowAllStrokeSteps((v) => !v)}
-                      className="text-xs font-semibold text-[#1C9FAF] hover:underline"
+                      className="text-xs font-semibold text-[#1D3B5E] hover:underline"
                     >
                       {showAllStrokeSteps
                         ? 'Sembunyikan daftar urutan goresan'
@@ -891,7 +891,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                     </button>
 
                     {showAllStrokeSteps && (
-                      <ol className="space-y-1 max-h-40 overflow-y-auto pr-1 text-xs text-[#4A505C]">
+                      <ol className="space-y-1 max-h-40 overflow-y-auto pr-1 text-xs text-[#3B4B5E]">
                         {strokeGuide.strokes.map((st, idx) => (
                           <li key={`step-item-${idx}`}>
                             <button
@@ -899,11 +899,11 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                               onClick={() => handleSelectStrokeStep(idx)}
                               className={`w-full text-left px-2.5 py-1.5 rounded transition-colors ${
                                 idx === activeStrokeIdx
-                                  ? 'bg-[#E8F7F9] text-[#333740] font-semibold'
-                                  : 'hover:bg-[#F3F6F8]'
+                                  ? 'bg-[#EEF3F9] text-[#1B2B40] font-semibold'
+                                  : 'hover:bg-[#F1F4F9]'
                               }`}
                             >
-                              <span className="font-mono-num text-[#1C9FAF] mr-1.5">
+                              <span className="font-mono-num text-[#1D3B5E] mr-1.5">
                                 {idx + 1}.
                               </span>
                               {st.label}
@@ -920,34 +920,34 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
 
           {/* Penjelasan & Kosakata */}
           {courseTab === 'kanji' && selectedKanji ? (
-            <div className="pt-3 border-t border-[#ECEEF2] space-y-2">
-              <p className="text-xs text-[#7B828E]">Penjelasan & Cara Mengingat</p>
-              <p className="text-sm text-[#333740] leading-relaxed">
+            <div className="pt-3 border-t border-[#EBF0F6] space-y-2">
+              <p className="text-xs text-[#68778C]">Penjelasan & Cara Mengingat</p>
+              <p className="text-sm text-[#1B2B40] leading-relaxed">
                 {selectedKanji.mnemonic}
               </p>
 
               {selectedKanji.commonVocab && selectedKanji.commonVocab.length > 0 ? (
                 <div className="pt-2 space-y-1.5">
-                  <p className="text-xs font-semibold text-[#7B828E]">
+                  <p className="text-xs font-semibold text-[#68778C]">
                     Kosakata Umum
                   </p>
-                  <div className="divide-y divide-[#F1F3F6] border border-[#ECEEF2] rounded">
+                  <div className="divide-y divide-[#F1F4F9] border border-[#EBF0F6] rounded">
                     {selectedKanji.commonVocab.map((v, idx) => (
                       <div key={idx} className="px-3 py-2 text-xs">
-                        <span className="font-jp font-semibold text-[#333740]">
+                        <span className="font-jp font-semibold text-[#1B2B40]">
                           {v.word}
                         </span>{' '}
-                        <span className="text-[#7B828E]">({v.reading})</span>
-                        <span className="text-[#4A505C]"> — {v.meaning}</span>
+                        <span className="text-[#68778C]">({v.reading})</span>
+                        <span className="text-[#3B4B5E]"> — {v.meaning}</span>
                       </div>
                     ))}
                   </div>
                 </div>
               ) : (
-                <div className="pt-1 text-xs text-[#7B828E]">
+                <div className="pt-1 text-xs text-[#68778C]">
                   <span>
                     Contoh kata:{' '}
-                    <strong className="font-jp text-[#333740]">
+                    <strong className="font-jp text-[#1B2B40]">
                       {selectedKanji.exampleWord}
                     </strong>{' '}
                     ({selectedKanji.exampleReading}) — {selectedKanji.exampleMeaning}
@@ -958,24 +958,24 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
               {selectedKanji.exampleSentences &&
                 selectedKanji.exampleSentences.length > 0 && (
                   <div className="pt-2 space-y-2">
-                    <p className="text-xs font-semibold text-[#7B828E]">
+                    <p className="text-xs font-semibold text-[#68778C]">
                       Contoh Kalimat
                     </p>
                     <div className="space-y-2">
                       {selectedKanji.exampleSentences.map((ex, idx) => (
                         <div
                           key={idx}
-                          className="p-2.5 rounded bg-[#FAFBFD] border border-[#ECEEF2] text-xs space-y-0.5"
+                          className="p-2.5 rounded bg-[#F8FAFD] border border-[#EBF0F6] text-xs space-y-0.5"
                         >
-                          <p className="font-jp font-semibold text-[#333740]">
+                          <p className="font-jp font-semibold text-[#1B2B40]">
                             {ex.japanese}
                           </p>
-                          <p className="text-[11px] text-[#7B828E] font-mono-num">
+                          <p className="text-[11px] text-[#68778C] font-mono-num">
                             {ex.romaji}
                           </p>
-                          <p className="text-[#4A505C]">{ex.indonesian}</p>
+                          <p className="text-[#3B4B5E]">{ex.indonesian}</p>
                           {ex.note && (
-                            <p className="text-[11px] text-[#7B828E] pt-0.5">
+                            <p className="text-[11px] text-[#68778C] pt-0.5">
                               {ex.note}
                             </p>
                           )}
@@ -986,15 +986,15 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                 )}
             </div>
           ) : selectedKana ? (
-            <div className="pt-4 border-t border-[#ECEEF2] space-y-2">
-              <p className="text-xs text-[#7B828E]">Tips mengingat bentuk</p>
-              <p className="text-sm text-[#333740] leading-relaxed">
+            <div className="pt-4 border-t border-[#EBF0F6] space-y-2">
+              <p className="text-xs text-[#68778C]">Tips mengingat bentuk</p>
+              <p className="text-sm text-[#1B2B40] leading-relaxed">
                 {selectedKana.mnemonic}
               </p>
-              <div className="pt-1 text-xs text-[#7B828E]">
+              <div className="pt-1 text-xs text-[#68778C]">
                 <span>
                   Contoh:{' '}
-                  <strong className="font-jp text-[#333740]">
+                  <strong className="font-jp text-[#1B2B40]">
                     {selectedKana.exampleWord}
                   </strong>{' '}
                   ({selectedKana.exampleReading}) — {selectedKana.exampleMeaning}
@@ -1005,16 +1005,16 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
             </div>
 
             {/* Papan Latihan Menulis */}
-            <div className="lg:col-span-5 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#ECEEF2] lg:pl-6 lg:sticky lg:top-20">
+            <div className="lg:col-span-5 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#EBF0F6] lg:pl-6 lg:sticky lg:top-20">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-semibold text-[#333740]">
+                <span className="text-xs font-semibold text-[#1B2B40]">
                   Papan Latihan Menulis
                 </span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setShowTraceGuide((v) => !v)}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs text-[#7B828E] hover:text-[#333740] hover:bg-[#F3F6F8]"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs text-[#68778C] hover:text-[#1B2B40] hover:bg-[#F1F4F9]"
                 >
                   {showTraceGuide ? (
                     <>
@@ -1031,7 +1031,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                 <button
                   type="button"
                   onClick={undoCanvas}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs text-[#7B828E] hover:text-[#333740] hover:bg-[#F3F6F8]"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs text-[#68778C] hover:text-[#1B2B40] hover:bg-[#F1F4F9]"
                 >
                   <Undo2 className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Urungkan</span>
@@ -1039,7 +1039,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                 <button
                   type="button"
                   onClick={clearCanvas}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs text-[#7B828E] hover:text-[#333740] hover:bg-[#F3F6F8]"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs text-[#68778C] hover:text-[#1B2B40] hover:bg-[#F1F4F9]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Hapus</span>
@@ -1047,9 +1047,9 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
               </div>
             </div>
 
-            <div className="relative w-full aspect-square max-w-[260px] mx-auto border border-[#E5E8EC] bg-[#FAFBFD] overflow-hidden touch-none">
+            <div className="relative w-full aspect-square max-w-[260px] mx-auto border border-[#E2E7F0] bg-[#F8FAFD] overflow-hidden touch-none">
               <svg
-                className="absolute inset-0 w-full h-full pointer-events-none text-[#DCE1E8]"
+                className="absolute inset-0 w-full h-full pointer-events-none text-[#DCE3ED]"
                 viewBox="0 0 100 100"
                 aria-hidden="true"
               >
@@ -1069,7 +1069,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                         key={`trace-${idx}`}
                         d={st.d}
                         fill="none"
-                        stroke="rgba(51, 55, 64, 0.14)"
+                        stroke="rgba(27, 43, 64, 0.14)"
                         strokeWidth="6.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -1079,7 +1079,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 flex items-center justify-center pointer-events-none select-none font-jp text-[150px] text-[#333740]/10 leading-none"
+                    className="absolute inset-0 flex items-center justify-center pointer-events-none select-none font-jp text-[150px] text-[#1B2B40]/10 leading-none"
                   >
                     {activeTraceCharacter}
                   </div>
