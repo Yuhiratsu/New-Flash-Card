@@ -14,7 +14,7 @@ const KANA_ROMAJI_MAP: Record<string, string> = {
   ま: 'ma', み: 'mi', む: 'mu', め: 'me', も: 'mo',
   や: 'ya', ゆ: 'yu', よ: 'yo',
   ら: 'ra', り: 'ri', る: 'ru', れ: 're', ろ: 'ro',
-  わ: 'wa', を: 'o', ん: 'n',
+  わ: 'wa', を: 'wo', ん: 'n',
   // Dakuten & Handakuten
   が: 'ga', ぎ: 'gi', ぐ: 'gu', げ: 'ge', ご: 'go',
   ざ: 'za', じ: 'ji', ず: 'zu', ぜ: 'ze', ぞ: 'zo',
@@ -43,7 +43,7 @@ const KANA_ROMAJI_MAP: Record<string, string> = {
   マ: 'ma', ミ: 'mi', ム: 'mu', メ: 'me', モ: 'mo',
   ヤ: 'ya', ユ: 'yu', ヨ: 'yo',
   ラ: 'ra', リ: 'ri', ル: 'ru', レ: 're', ロ: 'ro',
-  ワ: 'wa', ヲ: 'o', ン: 'n',
+  ワ: 'wa', ヲ: 'wo', ン: 'n',
   ガ: 'ga', ギ: 'gi', グ: 'gu', ゲ: 'ge', ゴ: 'go',
   ザ: 'za', ジ: 'ji', ズ: 'zu', ゼ: 'ze', ゾ: 'zo',
   ダ: 'da', ヂ: 'ji', ヅ: 'zu', デ: 'de', ド: 'do',

@@ -189,6 +189,13 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
   // Canvas state untuk soal menulis kanji
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const quizCardsRef = useRef<HTMLDivElement | null>(null);
+  const quizStartSectionRef = useRef<HTMLDivElement | null>(null);
+  const quizStartCardRef = useRef<HTMLDivElement | null>(null);
+  const quizNavBarRef = useRef<HTMLDivElement | null>(null);
+  const [scrollTarget, setScrollTarget] = useState<
+    null | { kind: 'cards' | 'start-section' | 'start-card' | 'nav-top'; nonce: number }
+  >(null);
   const isDrawingRef = useRef(false);
   const [strokes, setStrokes] = useState<StrokePoint[][]>([]);
   const [currentStroke, setCurrentStroke] = useState<StrokePoint[]>([]);
@@ -539,6 +546,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     resetQuizState(0);
     setHasStartedSession(false);
     setIsMenuOpen(false);
+    setScrollTarget((prev) => ({
+      kind: 'start-section',
+      nonce: (prev?.nonce ?? 0) + 1,
+    }));
   };
 
   const handleSelectTier = (tier: number) => {
@@ -546,6 +557,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     setSelectedTier(tier);
     setHasStartedSession(false);
     resetQuizState(0);
+    setScrollTarget((prev) => ({
+      kind: 'start-card',
+      nonce: (prev?.nonce ?? 0) + 1,
+    }));
   };
 
   const handleBeginSession = (customSeedOffset = 0) => {
@@ -575,6 +590,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     setTimedOut(false);
     resetCanvasState();
     setHasStartedSession(true);
+    setScrollTarget((prev) => ({
+      kind: 'nav-top',
+      nonce: (prev?.nonce ?? 0) + 1,
+    }));
 
     if (
       quizCategory === 'vocab' &&
@@ -635,12 +654,49 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     if (!showQuizMenuCards) {
       setShowQuizMenuCards(true);
       setRevealAnimKey((k) => k + 1);
+      setScrollTarget((prev) => ({
+        kind: 'cards',
+        nonce: (prev?.nonce ?? 0) + 1,
+      }));
       playTone('good', soundEffects);
     } else {
       setShowQuizMenuCards(false);
       playTone('soft', soundEffects);
     }
   };
+
+  // Geser tampilan otomatis ke bagian isian mulai kuis / daftar pilihan kuis
+  useEffect(() => {
+    if (!scrollTarget) return;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        const el =
+          scrollTarget.kind === 'cards'
+            ? quizCardsRef.current
+            : scrollTarget.kind === 'start-section'
+              ? quizStartSectionRef.current
+              : scrollTarget.kind === 'start-card'
+                ? quizStartCardRef.current
+                : quizNavBarRef.current;
+        if (!el) return;
+        el.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [scrollTarget]);
 
   const isTimerActive =
     !isMenuOpen &&
@@ -1094,8 +1150,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
           {/* Grid Pilihan Kuis (Muncul setelah tombol ditekan, responsif Ponsel / Tablet / Komputer) */}
           {showQuizMenuCards && (
             <div
+              ref={quizCardsRef}
               key={`cards-${revealAnimKey}`}
-              className="quiz-menu-unfold grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 sm:gap-4 lg:gap-5"
+              className="scroll-mt-20 quiz-menu-unfold grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 sm:gap-4 lg:gap-5"
             >
               {/* 1. Kuis Kanji */}
               <button
@@ -1282,7 +1339,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
       ) : (
         <>
           {/* Bar Navigasi Kembali ke Menu */}
-          <div className="max-w-4xl mx-auto bg-white border border-[#E5E8EC] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div
+            ref={quizNavBarRef}
+            className="scroll-mt-20 max-w-4xl mx-auto bg-white border border-[#E5E8EC] px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+          >
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -1344,7 +1404,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
           {/* ================= LAYAR MULAI & 5 TINGKAT (KHUSUS KANJI & KOSAKATA) ================= */}
           {quizCategory !== 'jlpt' && !hasStartedSession && !isFinished && (
-            <div className="max-w-4xl mx-auto space-y-5">
+            <div
+              ref={quizStartSectionRef}
+              className="scroll-mt-20 max-w-4xl mx-auto space-y-5"
+            >
               {hasTierSystem && (
                 <div className="bg-white border border-[#E5E8EC] p-4 sm:p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1441,7 +1504,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 </div>
               )}
 
-              <div className="max-w-xl mx-auto bg-white border-[1.5px] border-[#F4B41A]">
+              <div
+                ref={quizStartCardRef}
+                className="scroll-mt-20 max-w-xl mx-auto bg-white border-[1.5px] border-[#F4B41A]"
+              >
                 <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between">
                   <span>
                     {quizCategory === 'kanji'

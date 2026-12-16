@@ -604,14 +604,6 @@ export function App() {
                   setModalOpen(true);
                 }}
                 onDeleteCard={handleDeleteCard}
-                onAddKanji={(item) => {
-                  setCustomKanji((prev) => {
-                    const filtered = prev.filter(
-                      (k) => !(k.kanji === item.kanji && k.level === item.level)
-                    );
-                    return [item, ...filtered];
-                  });
-                }}
                 onDeleteCustomKanji={(kanjiChar, level) => {
                   setCustomKanji((prev) =>
                     prev.filter((k) => !(k.kanji === kanjiChar && k.level === level))

@@ -5,13 +5,15 @@ import {
   Trash2,
   Check,
   Heart,
-  Plus,
   X,
   Lock,
   ChevronDown,
   ChevronUp,
   ChevronRight,
   ChevronLeft,
+  ArrowLeft,
+  ArrowRight,
+  Shuffle,
 } from 'lucide-react';
 import { Flashcard, JlptLevel, KanjiItem, MasteryStatus } from '../types/flashcard';
 import { JAPANESE_GRAMMAR_LIST } from '../data/grammarData';
@@ -28,7 +30,6 @@ interface DecksLibraryProps {
   unlockedLevels: UnlockedLevelsMap;
   onEditCard: (card: Flashcard) => void;
   onDeleteCard: (id: string) => void;
-  onAddKanji: (item: KanjiItem) => void;
   onDeleteCustomKanji: (kanjiChar: string, level: JlptLevel) => void;
   onToggleMastery: (id: string) => void;
   onToggleFavorite: (id: string) => void;
@@ -98,7 +99,6 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   unlockedLevels,
   onEditCard,
   onDeleteCard,
-  onAddKanji,
   onDeleteCustomKanji,
   onToggleMastery,
   onToggleFavorite,
@@ -113,19 +113,14 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   const [vocabLevelFilter, setVocabLevelFilter] = useState<LevelFilter>('N5');
   const [statusFilter, setStatusFilter] = useState<'all' | 'favorites' | MasteryStatus>('all');
 
-  // Kanji Notes state
+  // Kanji Notes Flashcard state (carousel seperti Beranda)
   const [kanjiLevelFilter, setKanjiLevelFilter] = useState<JlptLevel>('N5');
   const [kanjiQuery, setKanjiQuery] = useState('');
-  const [kanjiModalOpen, setKanjiModalOpen] = useState(false);
-  const [newKanjiChar, setNewKanjiChar] = useState('');
-  const [newKanjiLevel, setNewKanjiLevel] = useState<JlptLevel>('N5');
-  const [newKanjiMeaning, setNewKanjiMeaning] = useState('');
-  const [newKanjiOnyomi, setNewKanjiOnyomi] = useState('');
-  const [newKanjiKunyomi, setNewKanjiKunyomi] = useState('');
-  const [newKanjiStrokes, setNewKanjiStrokes] = useState('5');
-  const [newKanjiExampleWord, setNewKanjiExampleWord] = useState('');
-  const [newKanjiExampleReading, setNewKanjiExampleReading] = useState('');
-  const [newKanjiExampleMeaning, setNewKanjiExampleMeaning] = useState('');
+  const [kanjiCardIndex, setKanjiCardIndex] = useState(0);
+  const [isKanjiCardFlipped, setIsKanjiCardFlipped] = useState(false);
+  const [shuffledKanjiKeys, setShuffledKanjiKeys] = useState<string[] | null>(null);
+  const [kanjiSlideDir, setKanjiSlideDir] = useState<'next' | 'prev' | null>(null);
+  const [kanjiSlideNonce, setKanjiSlideNonce] = useState(0);
 
   // Tata Bahasa & Partikel state
   const [grammarFilter, setGrammarFilter] = useState<GrammarFilter>('Semua');
@@ -236,49 +231,114 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
     });
   }, [allKanjiNotes, activeKanjiLevelFilter, kanjiQuery]);
 
-  const handleOpenKanjiModal = () => {
-    setNewKanjiChar('');
-    setNewKanjiLevel(activeKanjiLevelFilter);
-    setNewKanjiMeaning('');
-    setNewKanjiOnyomi('');
-    setNewKanjiKunyomi('');
-    setNewKanjiStrokes('5');
-    setNewKanjiExampleWord('');
-    setNewKanjiExampleReading('');
-    setNewKanjiExampleMeaning('');
-    setKanjiModalOpen(true);
-  };
-
-  const handleSubmitKanji = (e: React.FormEvent) => {
-    e.preventDefault();
-    const char = Array.from(newKanjiChar.trim())[0];
-    const meaning = newKanjiMeaning.trim();
-    if (!char || !meaning) return;
-
-    const onyomi = newKanjiOnyomi.trim() || '-';
-    const kunyomi = newKanjiKunyomi.trim() || '-';
-    const exWord = newKanjiExampleWord.trim() || char;
-    const exReading =
-      newKanjiExampleReading.trim() ||
-      (kunyomi !== '-' ? kunyomi : onyomi !== '-' ? onyomi : char);
-    const exMeaning = newKanjiExampleMeaning.trim() || meaning;
-    const strokes = Math.max(1, Math.min(35, Number(newKanjiStrokes) || 4));
-
-    onAddKanji({
-      kanji: char,
-      level: newKanjiLevel,
-      onyomi,
-      kunyomi,
-      meaning,
-      strokes,
-      mnemonic: `Catatan kanji ${newKanjiLevel} untuk "${meaning}".`,
-      exampleWord: exWord,
-      exampleReading: exReading,
-      exampleMeaning: exMeaning,
+  const orderedKanjiNotes = useMemo(() => {
+    if (!shuffledKanjiKeys || shuffledKanjiKeys.length === 0) {
+      return filteredKanjiNotes;
+    }
+    const orderMap = new Map<string, number>();
+    shuffledKanjiKeys.forEach((key, idx) => orderMap.set(key, idx));
+    return [...filteredKanjiNotes].sort((a, b) => {
+      const idxA = orderMap.get(`${a.level}-${a.kanji}`) ?? Number.MAX_SAFE_INTEGER;
+      const idxB = orderMap.get(`${b.level}-${b.kanji}`) ?? Number.MAX_SAFE_INTEGER;
+      return idxA - idxB;
     });
-    setKanjiLevelFilter(newKanjiLevel);
-    setKanjiModalOpen(false);
+  }, [filteredKanjiNotes, shuffledKanjiKeys]);
+
+  const safeKanjiIndex =
+    orderedKanjiNotes.length > 0
+      ? Math.min(kanjiCardIndex, orderedKanjiNotes.length - 1)
+      : 0;
+  const currentKanjiNote = orderedKanjiNotes[safeKanjiIndex] ?? null;
+  const hasPrevKanji = safeKanjiIndex > 0;
+  const hasNextKanji = safeKanjiIndex < orderedKanjiNotes.length - 1;
+  const kanjiProgressPct =
+    orderedKanjiNotes.length > 0
+      ? Math.round(((safeKanjiIndex + 1) / orderedKanjiNotes.length) * 100)
+      : 0;
+
+  const handlePrevKanjiCard = () => {
+    if (!hasPrevKanji) return;
+    setIsKanjiCardFlipped(false);
+    setKanjiSlideDir('prev');
+    setKanjiSlideNonce((n) => n + 1);
+    setKanjiCardIndex((idx) => Math.max(0, idx - 1));
   };
+
+  const handleNextKanjiCard = () => {
+    if (!hasNextKanji) return;
+    setIsKanjiCardFlipped(false);
+    setKanjiSlideDir('next');
+    setKanjiSlideNonce((n) => n + 1);
+    setKanjiCardIndex((idx) =>
+      Math.min(Math.max(0, orderedKanjiNotes.length - 1), idx + 1)
+    );
+  };
+
+  const handleShuffleKanjiCards = () => {
+    if (filteredKanjiNotes.length <= 1) {
+      setIsKanjiCardFlipped(false);
+      setKanjiCardIndex(0);
+      return;
+    }
+    const keys = filteredKanjiNotes.map((item) => `${item.level}-${item.kanji}`);
+    for (let i = keys.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [keys[i], keys[j]] = [keys[j], keys[i]];
+    }
+    setShuffledKanjiKeys(keys);
+    setKanjiSlideDir('next');
+    setKanjiSlideNonce((n) => n + 1);
+    setKanjiCardIndex(0);
+    setIsKanjiCardFlipped(false);
+  };
+
+  useEffect(() => {
+    setKanjiCardIndex(0);
+    setIsKanjiCardFlipped(false);
+    setShuffledKanjiKeys(null);
+    setKanjiSlideDir(null);
+  }, [activeKanjiLevelFilter, kanjiQuery, section]);
+
+  useEffect(() => {
+    if (section !== 'kanji' || orderedKanjiNotes.length === 0) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.key === 'ArrowLeft') {
+        if (safeKanjiIndex > 0) {
+          e.preventDefault();
+          setIsKanjiCardFlipped(false);
+          setKanjiSlideDir('prev');
+          setKanjiSlideNonce((n) => n + 1);
+          setKanjiCardIndex((idx) => Math.max(0, idx - 1));
+        }
+      } else if (e.key === 'ArrowRight') {
+        if (safeKanjiIndex < orderedKanjiNotes.length - 1) {
+          e.preventDefault();
+          setIsKanjiCardFlipped(false);
+          setKanjiSlideDir('next');
+          setKanjiSlideNonce((n) => n + 1);
+          setKanjiCardIndex((idx) =>
+            Math.min(orderedKanjiNotes.length - 1, idx + 1)
+          );
+        }
+      } else if (e.key === ' ' && target?.tagName !== 'BUTTON') {
+        e.preventDefault();
+        setIsKanjiCardFlipped((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [section, safeKanjiIndex, orderedKanjiNotes.length]);
 
   const filteredGrammar = useMemo(() => {
     if (section === 'vocab' || section === 'kanji') return [];
@@ -719,84 +779,282 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 })}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 flex-1 lg:justify-end">
-                <div className="relative flex-1 sm:max-w-xs min-w-[180px]">
-                  <Search
-                    className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#7B828E]"
-                    aria-hidden="true"
-                  />
-                  <input
-                    type="text"
-                    value={kanjiQuery}
-                    onChange={(e) => setKanjiQuery(e.target.value)}
-                    placeholder={`Cari kanji ${activeKanjiLevelFilter}, arti, atau bacaan...`}
-                    className="w-full pl-9 pr-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-xs text-[#333740] placeholder-[#7B828E] focus:outline-none focus:border-[#1C9FAF]"
-                  />
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleOpenKanjiModal}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold whitespace-nowrap shrink-0"
-                >
-                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Tambah Kanji</span>
-                </button>
+              <div className="relative w-full lg:w-72">
+                <Search
+                  className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#7B828E]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="text"
+                  value={kanjiQuery}
+                  onChange={(e) => setKanjiQuery(e.target.value)}
+                  placeholder={`Cari kanji ${activeKanjiLevelFilter}, arti, atau bacaan...`}
+                  className="w-full pl-9 pr-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-xs text-[#333740] placeholder-[#7B828E] focus:outline-none focus:border-[#1C9FAF]"
+                />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredKanjiNotes.map((item) => (
-                <article
-                  key={`${item.level}-${item.kanji}`}
-                  className="bg-white border border-[#E5E8EC] hover:border-[#F4B41A] transition-colors flex flex-col justify-between"
-                >
-                  <div className="h-1.5 bg-[#F4B41A]" />
-                  <div className="p-4 space-y-3">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <span className="font-jp text-4xl text-[#333740] leading-none">
-                          {item.kanji}
-                        </span>
-                        <div>
-                          <p className="text-sm font-bold text-[#333740]">{item.meaning}</p>
-                          <p className="text-[11px] text-[#7B828E] font-mono-num">
-                            JLPT {item.level} · {item.strokes} goresan
-                            {item.isCustom ? ' · Tambahan' : ''}
-                          </p>
+            {!currentKanjiNote ? (
+              <div className="bg-white border border-[#E5E8EC] p-10 text-center">
+                <p className="text-sm font-semibold text-[#333740]">
+                  Kanji tidak ditemukan untuk kata kunci tersebut
+                </p>
+                <p className="text-xs text-[#7B828E] mt-1">
+                  Coba hapus kata kunci pencarian atau pilih level JLPT lain.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {/* Sub-header strip seperti menu Beranda */}
+                <div className="bg-white border border-[#E5E8EC] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#7B828E]">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-semibold text-[#333740]">Catatan Kanji</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-[#7B828E]" aria-hidden="true" />
+                    <span className="font-medium text-[#333740]">
+                      JLPT {activeKanjiLevelFilter}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono-num">
+                      {orderedKanjiNotes.length} Kanji
+                    </span>
+                  </div>
+                  <span className="font-mono-num text-[#7B828E]">
+                    Kartu {safeKanjiIndex + 1} dari {orderedKanjiNotes.length}
+                  </span>
+                </div>
+
+                {/* Carousel Flashcard Stage dengan panah kiri/kanan dan animasi slide */}
+                <div className="relative flex items-center justify-center gap-2 sm:gap-3 py-2 overflow-x-hidden">
+                  {/* Panah Kiri untuk Kembali */}
+                  <button
+                    type="button"
+                    onClick={handlePrevKanjiCard}
+                    disabled={!hasPrevKanji}
+                    aria-label="Kembali ke kartu kanji sebelumnya"
+                    title="Kartu sebelumnya"
+                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#E2E6EB] bg-white text-[#333740] hover:border-[#F4B41A] hover:bg-[#FFFBF0] flex items-center justify-center transition-colors shrink-0 shadow-xs disabled:opacity-35 disabled:pointer-events-none"
+                  >
+                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+                  </button>
+
+                  {/* Left Peeking Card */}
+                  <button
+                    type="button"
+                    onClick={handlePrevKanjiCard}
+                    disabled={!hasPrevKanji}
+                    aria-label="Kartu kanji sebelumnya"
+                    className={`hidden md:flex flex-col justify-end w-9 h-[360px] bg-white border-[1.5px] border-[#F4B41A] opacity-65 hover:opacity-100 transition-opacity shrink-0 overflow-hidden ${
+                      !hasPrevKanji ? 'invisible pointer-events-none' : 'cursor-pointer'
+                    }`}
+                  >
+                    <span className="w-full h-7 bg-[#F4B41A]" />
+                  </button>
+
+                  {/* Main Center Card dengan animasi slide */}
+                  <div className="w-full max-w-[440px] min-w-0">
+                    <div
+                      key={`${currentKanjiNote.level}-${currentKanjiNote.kanji}-${kanjiSlideNonce}`}
+                      className={`card-perspective w-full h-[390px] sm:h-[420px] ${
+                        kanjiSlideDir === 'next'
+                          ? 'kanji-slide-next'
+                          : kanjiSlideDir === 'prev'
+                            ? 'kanji-slide-prev'
+                            : ''
+                      }`}
+                    >
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        aria-pressed={isKanjiCardFlipped}
+                        aria-label={`Kartu Kanji ${currentKanjiNote.kanji}, ketuk untuk melihat contoh kata, kun-yomi, dan on-yomi`}
+                        onClick={() => setIsKanjiCardFlipped((prev) => !prev)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setIsKanjiCardFlipped((prev) => !prev);
+                          }
+                        }}
+                        className={`card-inner cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C9FAF] ${
+                          isKanjiCardFlipped ? 'is-flipped' : ''
+                        }`}
+                      >
+                        {/* SISI DEPAN: Tanpa header 'Depan', hanya Kanji, dan bar bawah 'Tap Kartu' */}
+                        <div className="card-face bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between">
+                          <div className="flex-1 px-6 py-5 flex flex-col items-center justify-between relative">
+                            <div
+                              className="w-full flex items-center justify-between text-xs text-[#7B828E] font-mono-num"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <span>JLPT {currentKanjiNote.level}</span>
+                              {currentKanjiNote.isCustom && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    onDeleteCustomKanji(
+                                      currentKanjiNote.kanji,
+                                      currentKanjiNote.level
+                                    )
+                                  }
+                                  className="p-1.5 text-[#9AA1AC] hover:text-[#E84E40] transition-colors"
+                                  title="Hapus kanji tambahan"
+                                  aria-label={`Hapus ${currentKanjiNote.kanji}`}
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              )}
+                            </div>
+
+                            <div className="flex flex-col items-center text-center my-auto">
+                              <span className="font-jp text-7xl sm:text-8xl font-bold text-[#333740] leading-none select-none">
+                                {currentKanjiNote.kanji}
+                              </span>
+                            </div>
+
+                            <div className="h-2" />
+                          </div>
+
+                          <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide">
+                            Tap Kartu
+                          </div>
+                        </div>
+
+                        {/* SISI BELAKANG: Contoh kata beserta cara baca Kun-yomi & On-yomi */}
+                        <div className="card-face card-face-back bg-white border-[1.5px] border-[#F4B41A] flex flex-col justify-between">
+                          <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide">
+                            Belakang
+                          </div>
+
+                          <div className="flex-1 px-6 py-4 overflow-y-auto flex flex-col justify-between gap-3">
+                            <div className="flex items-center justify-between text-xs text-[#7B828E]">
+                              <span className="font-jp font-semibold text-[#333740]">
+                                Kanji {currentKanjiNote.kanji}
+                              </span>
+                              <span className="font-mono-num">
+                                JLPT {currentKanjiNote.level}
+                              </span>
+                            </div>
+
+                            <div className="my-auto space-y-3.5">
+                              <div>
+                                <p className="text-[11px] text-[#7B828E] uppercase tracking-wider">
+                                  Arti
+                                </p>
+                                <h2 className="text-2xl font-bold text-[#333740] mt-0.5">
+                                  {currentKanjiNote.meaning}
+                                </h2>
+                              </div>
+
+                              <div className="pt-3 border-t border-[#ECEEF2] grid grid-cols-2 gap-3">
+                                <div>
+                                  <p className="text-[11px] text-[#7B828E]">Kun-yomi</p>
+                                  <p className="font-jp text-sm font-semibold text-[#333740] mt-0.5 break-words">
+                                    {currentKanjiNote.kunyomi}
+                                  </p>
+                                </div>
+                                <div>
+                                  <p className="text-[11px] text-[#7B828E]">On-yomi</p>
+                                  <p className="font-jp text-sm font-semibold text-[#333740] mt-0.5 break-words">
+                                    {currentKanjiNote.onyomi}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="pt-3 border-t border-[#ECEEF2]">
+                                <p className="text-[11px] text-[#7B828E]">Contoh Kata</p>
+                                <p className="font-jp text-sm font-semibold text-[#333740] mt-1">
+                                  {currentKanjiNote.exampleWord}{' '}
+                                  <span className="font-normal text-[#7B828E]">
+                                    ({currentKanjiNote.exampleReading})
+                                  </span>
+                                </p>
+                                <p className="text-xs text-[#7B828E] mt-0.5">
+                                  {currentKanjiNote.exampleMeaning}
+                                </p>
+                              </div>
+
+                              {currentKanjiNote.mnemonic && (
+                                <div className="pt-3 border-t border-[#ECEEF2]">
+                                  <p className="text-[11px] text-[#7B828E]">
+                                    Tips Mengingat
+                                  </p>
+                                  <p className="text-xs sm:text-sm text-[#4A505C] mt-0.5 leading-relaxed">
+                                    {currentKanjiNote.mnemonic}
+                                  </p>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="bg-[#F4B41A] text-white text-xs font-semibold py-2 text-center tracking-wide">
+                            Tap Kartu
+                          </div>
                         </div>
                       </div>
-
-                      {item.isCustom && (
-                        <button
-                          type="button"
-                          onClick={() => onDeleteCustomKanji(item.kanji, item.level)}
-                          className="w-8 h-8 rounded-full text-[#7B828E] hover:text-[#E84E40] hover:bg-[#E84E40]/10 flex items-center justify-center shrink-0"
-                          title="Hapus kanji tambahan"
-                          aria-label={`Hapus ${item.kanji}`}
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
-
-                    <div className="text-xs text-[#4A505C] space-y-1 pt-2 border-t border-[#ECEEF2]">
-                      <p>
-                        <span className="text-[#7B828E]">Onyomi:</span> {item.onyomi} ·{' '}
-                        <span className="text-[#7B828E]">Kunyomi:</span> {item.kunyomi}
-                      </p>
-                      <p>
-                        <span className="text-[#7B828E]">Contoh:</span>{' '}
-                        <span className="font-jp font-semibold text-[#333740]">
-                          {item.exampleWord}
-                        </span>{' '}
-                        ({item.exampleReading}) — {item.exampleMeaning}
-                      </p>
                     </div>
                   </div>
-                </article>
-              ))}
-            </div>
+
+                  {/* Right Peeking Card */}
+                  <button
+                    type="button"
+                    onClick={handleNextKanjiCard}
+                    disabled={!hasNextKanji}
+                    aria-label="Kartu kanji berikutnya"
+                    className={`hidden md:flex flex-col justify-end w-9 h-[360px] bg-white border-[1.5px] border-[#F4B41A] opacity-65 hover:opacity-100 transition-opacity shrink-0 overflow-hidden ${
+                      !hasNextKanji ? 'invisible pointer-events-none' : 'cursor-pointer'
+                    }`}
+                  >
+                    <span className="w-full h-7 bg-[#F4B41A]" />
+                  </button>
+
+                  {/* Panah Kanan untuk Lanjut ke Kartu Selanjutnya */}
+                  <button
+                    type="button"
+                    onClick={handleNextKanjiCard}
+                    disabled={!hasNextKanji}
+                    aria-label="Lanjut ke kartu kanji berikutnya"
+                    title="Kartu berikutnya"
+                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#E2E6EB] bg-white text-[#333740] hover:border-[#F4B41A] hover:bg-[#FFFBF0] flex items-center justify-center transition-colors shrink-0 shadow-xs disabled:opacity-35 disabled:pointer-events-none"
+                  >
+                    <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+                  </button>
+                </div>
+
+                {/* Progress Track & Acak */}
+                <div className="max-w-[440px] w-full mx-auto space-y-3">
+                  <div className="flex items-center justify-between text-xs font-mono-num text-[#7B828E]">
+                    <span>
+                      {safeKanjiIndex + 1}/{orderedKanjiNotes.length}
+                    </span>
+                    <span>JLPT {activeKanjiLevelFilter}</span>
+                  </div>
+
+                  <div className="relative h-1.5 bg-[#E2E6EB] rounded-full">
+                    <div
+                      className="h-full bg-[#1C9FAF] rounded-full transition-all duration-200"
+                      style={{ width: `${kanjiProgressPct}%` }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E84E40]"
+                      style={{ left: `${kanjiProgressPct}%` }}
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-center pt-1">
+                    <button
+                      type="button"
+                      onClick={handleShuffleKanjiCards}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-[#E2E6EB] bg-white text-xs font-semibold text-[#7B828E] hover:text-[#333740] hover:bg-[#F7F9FA]"
+                      title="Acak kartu kanji"
+                      aria-label="Acak kartu kanji"
+                    >
+                      <Shuffle className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Acak Kartu</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         ) : (
           /* MATERI TATA BAHASA & PARTIKEL PER LEVEL JLPT (N5 – N1) */
@@ -1476,182 +1734,6 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         )}
       </div>
 
-      {/* Modal Tambah Kanji ke Catatan */}
-      {kanjiModalOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="kanji-modal-heading"
-        >
-          <div className="bg-white border-[1.5px] border-[#F4B41A] w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div className="bg-[#1C9FAF] text-white flex items-center justify-between px-6 py-3.5">
-              <h2 id="kanji-modal-heading" className="text-base font-bold">
-                Tambah Kanji Baru
-              </h2>
-              <button
-                type="button"
-                onClick={() => setKanjiModalOpen(false)}
-                className="p-1 text-white/85 hover:text-white"
-                aria-label="Tutup jendela"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmitKanji} className="p-6 space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-[#333740] mb-1">
-                    Huruf Kanji
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={2}
-                    value={newKanjiChar}
-                    onChange={(e) => setNewKanjiChar(e.target.value)}
-                    placeholder="Contoh: 花"
-                    className="font-jp w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#333740] mb-1">
-                    Level JLPT
-                  </label>
-                  <select
-                    value={newKanjiLevel}
-                    onChange={(e) => setNewKanjiLevel(e.target.value as JlptLevel)}
-                    className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
-                  >
-                    {(['N5', 'N4', 'N3', 'N2', 'N1'] as JlptLevel[]).map((lvl) => (
-                      <option
-                        key={lvl}
-                        value={lvl}
-                        disabled={!unlockedLevels[lvl]}
-                      >
-                        JLPT {lvl}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#333740] mb-1">
-                    Jumlah Goresan
-                  </label>
-                  <input
-                    type="number"
-                    min={1}
-                    max={35}
-                    value={newKanjiStrokes}
-                    onChange={(e) => setNewKanjiStrokes(e.target.value)}
-                    className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#333740] mb-1">
-                  Arti Bahasa Indonesia
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={newKanjiMeaning}
-                  onChange={(e) => setNewKanjiMeaning(e.target.value)}
-                  placeholder="Contoh: Bunga"
-                  className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-[#333740] mb-1">
-                    Onyomi (opsional)
-                  </label>
-                  <input
-                    type="text"
-                    value={newKanjiOnyomi}
-                    onChange={(e) => setNewKanjiOnyomi(e.target.value)}
-                    placeholder="Contoh: カ"
-                    className="font-jp w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#333740] mb-1">
-                    Kunyomi (opsional)
-                  </label>
-                  <input
-                    type="text"
-                    value={newKanjiKunyomi}
-                    onChange={(e) => setNewKanjiKunyomi(e.target.value)}
-                    placeholder="Contoh: はな"
-                    className="font-jp w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-[#333740] mb-1">
-                    Contoh Kata
-                  </label>
-                  <input
-                    type="text"
-                    value={newKanjiExampleWord}
-                    onChange={(e) => setNewKanjiExampleWord(e.target.value)}
-                    placeholder="花見"
-                    className="font-jp w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#333740] mb-1">
-                    Cara Baca
-                  </label>
-                  <input
-                    type="text"
-                    value={newKanjiExampleReading}
-                    onChange={(e) => setNewKanjiExampleReading(e.target.value)}
-                    placeholder="はなみ"
-                    className="font-jp w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#333740] mb-1">
-                    Arti Contoh
-                  </label>
-                  <input
-                    type="text"
-                    value={newKanjiExampleMeaning}
-                    onChange={(e) => setNewKanjiExampleMeaning(e.target.value)}
-                    placeholder="Melihat bunga"
-                    className="w-full px-3 py-2 rounded border border-[#E5E8EC] bg-[#FAFBFD] text-sm text-[#333740] focus:outline-none focus:border-[#1C9FAF]"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-[#ECEEF2] flex items-center justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setKanjiModalOpen(false)}
-                  className="px-4 py-2 rounded border border-[#E5E8EC] text-xs font-semibold text-[#7B828E] hover:bg-[#F3F6F8]"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded bg-[#1C9FAF] hover:bg-[#178998] text-white text-xs font-semibold"
-                >
-                  Tambah Kanji
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </section>
   );
 };

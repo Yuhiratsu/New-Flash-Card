@@ -64,7 +64,7 @@ export const HIRAGANA_CHART: KanaItem[] = [
 
   // Baris W / N
   { kana: 'わ', romaji: 'wa', row: 'W / N', strokes: 2, mnemonic: 'Leher angsa putih melengkung ("wa").', exampleWord: 'わたし', exampleReading: 'watashi', exampleMeaning: 'saya' },
-  { kana: 'を', romaji: 'o', row: 'W / N', strokes: 3, mnemonic: 'Partikel penanda objek langsung.', exampleWord: 'みずをのむ', exampleReading: 'mizu o nomu', exampleMeaning: 'minum air' },
+  { kana: 'を', romaji: 'wo', row: 'W / N', strokes: 3, mnemonic: 'Partikel penanda objek langsung.', exampleWord: 'みずをのむ', exampleReading: 'mizu wo nomu', exampleMeaning: 'minum air' },
   { kana: 'ん', romaji: 'n', row: 'W / N', strokes: 1, mnemonic: 'Bentuknya persis huruf sambung "n".', exampleWord: 'しんぶん', exampleReading: 'shinbun', exampleMeaning: 'koran' },
 ];
 
@@ -132,6 +132,6 @@ export const KATAKANA_CHART: KanaItem[] = [
 
   // Baris W / N
   { kana: 'ワ', romaji: 'wa', row: 'W / N', strokes: 2, mnemonic: 'Bibir gelas anggur ("wa-in").', exampleWord: 'ワイン', exampleReading: 'wain', exampleMeaning: 'anggur' },
-  { kana: 'ヲ', romaji: 'o', row: 'W / N', strokes: 3, mnemonic: 'Katakana partikel objek yang jarang dipakai.', exampleWord: 'ヲタク', exampleReading: 'otaku', exampleMeaning: 'penggemar berat' },
+  { kana: 'ヲ', romaji: 'wo', row: 'W / N', strokes: 3, mnemonic: 'Katakana partikel objek yang jarang dipakai.', exampleWord: 'ヲタク', exampleReading: 'otaku', exampleMeaning: 'penggemar berat' },
   { kana: 'ン', romaji: 'n', row: 'W / N', strokes: 2, mnemonic: 'Satu mata berkedip ke atas (bedakan dengan ソ).', exampleWord: 'パン', exampleReading: 'pan', exampleMeaning: 'roti' },
 ];

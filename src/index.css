@@ -226,6 +226,37 @@ rt {
   animation: quizCardSpringIn 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Kanji Flashcard Slide Transitions */
+@keyframes kanjiCardSlideNext {
+  0% {
+    opacity: 0.15;
+    transform: translateX(52px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes kanjiCardSlidePrev {
+  0% {
+    opacity: 0.15;
+    transform: translateX(-52px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.kanji-slide-next {
+  animation: kanjiCardSlideNext 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kanji-slide-prev {
+  animation: kanjiCardSlidePrev 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-inner {
     transition: none;
@@ -239,7 +270,9 @@ rt {
   .quiz-mascot-jump,
   .quiz-sparkle-pop,
   .quiz-menu-unfold,
-  .quiz-card-spring {
+  .quiz-card-spring,
+  .kanji-slide-next,
+  .kanji-slide-prev {
     animation: none;
     opacity: 1;
     transform: none;
