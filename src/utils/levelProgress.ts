@@ -35,7 +35,7 @@ export const LEVEL_ADVANCE_REQUIREMENTS: Array<{
 ];
 
 function getTieredCategoryAverage(
-  category: 'kanji' | 'vocab',
+  category: 'kanji' | 'vocab' | 'verb',
   level: JlptLevel,
   tierProgress: TierProgressMap
 ): number {
@@ -63,7 +63,16 @@ export function getLevelQuizBreakdown(
   const kanji = getTieredCategoryAverage('kanji', level, tierProgress);
   const vocab = getTieredCategoryAverage('vocab', level, tierProgress);
   const listening = singleScores[`listening:${level}`] ?? 0;
-  const verb = singleScores[`verb:${level}`] ?? 0;
+  const verbEntry = tierProgress[`verb:${level}`];
+  const hasVerbTierScores = Boolean(
+    verbEntry?.bestScores &&
+      Object.values(verbEntry.bestScores).some(
+        (v) => typeof v === 'number' && !Number.isNaN(v)
+      )
+  );
+  const verb = hasVerbTierScores
+    ? getTieredCategoryAverage('verb', level, tierProgress)
+    : (singleScores[`verb:${level}`] ?? 0);
   const average = (kanji + vocab + listening + verb) / 4;
 
   return { kanji, vocab, listening, verb, average };

@@ -41,7 +41,7 @@ interface QuizModeProps {
   unlockedLevels: UnlockedLevelsMap;
   tierProgress: TierProgressMap;
   onRecordTierScore: (
-    category: 'kanji' | 'vocab',
+    category: 'kanji' | 'vocab' | 'verb',
     level: JlptLevel,
     tier: number,
     scorePercent: number
@@ -308,6 +308,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
   const hasTierSystem =
     quizCategory === 'kanji' ||
+    quizCategory === 'verb' ||
     (quizCategory === 'vocab' && vocabSubMode === 'meaning');
 
   const tierProgressKey = `${quizCategory}:${selectedLevel}`;
@@ -505,14 +506,13 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     if (totalQuestions > 0) {
       const finalPercent = Math.floor((finalCorrect * 100) / totalQuestions);
       if (hasTierSystem) {
-        onRecordTierScore(
-          quizCategory === 'kanji' ? 'kanji' : 'vocab',
-          selectedLevel,
-          selectedTier,
-          finalPercent
-        );
-      } else if (quizCategory === 'verb') {
-        onRecordSingleQuizScore('verb', selectedLevel, finalPercent);
+        const tierCategory: 'kanji' | 'vocab' | 'verb' =
+          quizCategory === 'kanji'
+            ? 'kanji'
+            : quizCategory === 'verb'
+              ? 'verb'
+              : 'vocab';
+        onRecordTierScore(tierCategory, selectedLevel, selectedTier, finalPercent);
       } else if (quizCategory === 'vocab' && vocabSubMode === 'listening') {
         onRecordSingleQuizScore('listening', selectedLevel, finalPercent);
       }
@@ -522,7 +522,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
   const handleOpenSetFromMenu = (cat: QuizCategory, subMode?: VocabSubMode) => {
     if (isSessionLocked || !unlockedLevels[selectedLevel]) return;
-    const isTierCat = cat === 'kanji' || (cat === 'vocab' && subMode === 'meaning');
+    const isTierCat =
+      cat === 'kanji' ||
+      cat === 'verb' ||
+      (cat === 'vocab' && subMode === 'meaning');
     if (isTierCat) {
       const key = `${cat}:${selectedLevel}`;
       const progress = tierProgress[key];
@@ -615,6 +618,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     questionIndex,
     quizCategory,
     selectedLevel,
+    selectedTier,
     seed,
     vocabSubMode,
     isMenuOpen,
@@ -1247,7 +1251,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     Kuis Kata Kerja
                   </p>
                   <p className="text-xs text-[#44665F] font-mono-num">
-                    {verbPool.length} kata kerja · Arti &amp; Konjugasi
+                    5 Tingkat · {verbPool.length} kata kerja
                   </p>
                 </div>
 
@@ -1443,7 +1447,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     {quizCategory === 'kanji'
                       ? `Kuis Kanji JLPT ${selectedLevel} · ${activeTierDef.label}`
                       : quizCategory === 'verb'
-                        ? `Kuis Kata Kerja JLPT ${selectedLevel}`
+                        ? `Kuis Kata Kerja JLPT ${selectedLevel} · ${activeTierDef.label}`
                         : vocabSubMode === 'listening'
                           ? `Kuis Mendengar JLPT ${selectedLevel}`
                           : `Kuis Kosakata JLPT ${selectedLevel} · ${activeTierDef.label}`}
@@ -1524,7 +1528,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                     {quizCategory === 'kanji'
                       ? `Kuis Kanji · ${selectedLevel} · ${activeTierDef.label}`
                       : quizCategory === 'verb'
-                        ? `Kuis Kata Kerja · JLPT ${selectedLevel}`
+                        ? `Kuis Kata Kerja · ${selectedLevel} · ${activeTierDef.label}`
                         : vocabSubMode === 'listening'
                           ? `Kuis Mendengar · JLPT ${selectedLevel}`
                           : `Kuis Kosakata · ${selectedLevel} · ${activeTierDef.label}`}
@@ -2275,7 +2279,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   </span>
 
                   <span className="text-xs font-medium text-[#7B828E]">
-                    Kata Kerja {selectedLevel}
+                    Kata Kerja {selectedLevel} · {activeTierDef.label}
                   </span>
 
                   <button

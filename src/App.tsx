@@ -162,7 +162,6 @@ export function App() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCard, setEditingCard] = useState<Flashcard | null>(null);
-  const [newCardDefaultLevel, setNewCardDefaultLevel] = useState<string>('JLPT N5');
 
   useEffect(() => {
     localStorage.setItem(STORAGE_CARDS_KEY, JSON.stringify(cards));
@@ -208,7 +207,7 @@ export function App() {
 
   const handleRecordTierScore = useCallback(
     (
-      category: 'kanji' | 'vocab',
+      category: 'kanji' | 'vocab' | 'verb',
       level: JlptLevel,
       tier: number,
       scorePercent: number
@@ -271,6 +270,31 @@ export function App() {
 
   const activeCards = useMemo(() => {
     if (activeDeck === 'All') return unlockedCards;
+    if (activeDeck === 'Kata Kerja') {
+      return unlockedCards.filter(
+        (c) => c.partOfSpeech === 'kata kerja' || c.deck === 'Kata Kerja'
+      );
+    }
+    if (activeDeck === 'Kata Benda') {
+      return unlockedCards.filter(
+        (c) => c.partOfSpeech === 'kata benda' || c.deck === 'Kata Benda'
+      );
+    }
+    if (activeDeck === 'Kata Sifat-i') {
+      return unlockedCards.filter(
+        (c) => c.partOfSpeech === 'kata sifat-i' || c.deck === 'Kata Sifat-i'
+      );
+    }
+    if (activeDeck === 'Kata Sifat-na') {
+      return unlockedCards.filter(
+        (c) => c.partOfSpeech === 'kata sifat-na' || c.deck === 'Kata Sifat-na'
+      );
+    }
+    if (activeDeck === 'Kanji Dasar') {
+      return unlockedCards.filter(
+        (c) => c.deck === 'Kanji Dasar' || c.partOfSpeech === 'kanji'
+      );
+    }
     return unlockedCards.filter((c) => c.deck === activeDeck);
   }, [unlockedCards, activeDeck]);
 
@@ -574,14 +598,7 @@ export function App() {
               <DecksLibrary
                 cards={cards}
                 customKanji={customKanji}
-                decks={deckNames}
                 unlockedLevels={unlockedLevels}
-                slowAudio={settings.slowAudio}
-                onAddCard={(defaultLevel) => {
-                  setEditingCard(null);
-                  setNewCardDefaultLevel(defaultLevel || 'JLPT N5');
-                  setModalOpen(true);
-                }}
                 onEditCard={(card) => {
                   setEditingCard(card);
                   setModalOpen(true);
@@ -605,15 +622,6 @@ export function App() {
                 onStudyDeck={(deck) => {
                   handleSelectDeck(deck);
                   handleSelectView('study');
-                }}
-                onImportCards={(incoming) =>
-                  setCards((prev) => [...incoming, ...prev])
-                }
-                onResetDefaults={() => {
-                  setCards(INITIAL_JAPANESE_DECKS);
-                  setActiveDeck('Salam & Dasar');
-                  setCurrentIndex(0);
-                  setIsFlipped(false);
                 }}
               />
             )}
@@ -648,7 +656,6 @@ export function App() {
         isOpen={modalOpen}
         editingCard={editingCard}
         decks={deckNames}
-        defaultLevel={newCardDefaultLevel}
         unlockedLevels={unlockedLevels}
         onClose={() => setModalOpen(false)}
         onSave={handleSaveCard}
