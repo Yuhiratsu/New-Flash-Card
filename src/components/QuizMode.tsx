@@ -21,6 +21,7 @@ import { JLPT_KANJI_LIST } from '../data/kanjiData';
 import { JLPT_QUESTIONS_BY_LEVEL } from '../data/jlptQuestions';
 import { JLPT_VERB_LIST, VerbItem } from '../data/verbData';
 import { playTone, speakJapanese } from '../utils/speech';
+import retryNihongoLogo from '../assets/retry-nihongo-logo.png';
 import {
   evaluateKanjiDrawing,
   KanjiCheckResult,
@@ -971,7 +972,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-11 h-11 rounded-xl bg-white border border-[#E5B347]/75 p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
                 <img
-                  src="/assets/aistudio/Gemini_Generated_Image_02bf55fd.png"
+                  src={retryNihongoLogo}
                   alt="RETRY NIHONGO"
                   className="w-full h-full object-contain"
                 />
@@ -1094,7 +1095,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   }`}
                 >
                   <img
-                    src="/assets/aistudio/Gemini_Generated_Image_02bf55fd.png"
+                    src={retryNihongoLogo}
                     alt="RETRY NIHONGO — Ayo Belajar Bersama!"
                     className="w-full h-full object-contain"
                   />

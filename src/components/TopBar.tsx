@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Home, BookOpen, BookMarked, Award } from 'lucide-react';
 import { AppView } from '../types/flashcard';
+import retryNihongoLogo from '../assets/retry-nihongo-logo.png';
 
 interface TopBarProps {
   activeView: AppView;
@@ -71,7 +72,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-0.5 ring-1 ring-[#E5B347]/80 shadow-xs flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-150 group-hover:scale-[1.03]">
               <img
-                src="/assets/aistudio/Gemini_Generated_Image_02bf55fd.png"
+                src={retryNihongoLogo}
                 alt="RETRY NIHONGO"
                 className="w-full h-full object-contain"
               />

@@ -17,6 +17,7 @@ import { DecksLibrary } from './components/DecksLibrary';
 import { QuizMode } from './components/QuizMode';
 import { CardModal } from './components/CardModal';
 import { playTone, speakJapanese } from './utils/speech';
+import retryNihongoLogo from './assets/retry-nihongo-logo.png';
 import {
   computeUnlockedLevels,
   DEFAULT_UNLOCKED_LEVELS,
@@ -641,7 +642,7 @@ export function App() {
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <img
-              src="/assets/aistudio/Gemini_Generated_Image_02bf55fd.png"
+              src={retryNihongoLogo}
               alt="RETRY NIHONGO"
               className="w-6 h-6 rounded object-contain"
             />
