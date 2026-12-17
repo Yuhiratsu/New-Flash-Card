@@ -29,6 +29,7 @@ import {
 } from '../utils/kanjiMatcher';
 
 import {
+  QuizHistoryCategory,
   TierProgressEntry,
   TierProgressMap,
   UnlockedLevelsMap,
@@ -52,6 +53,14 @@ interface QuizModeProps {
     level: JlptLevel,
     scorePercent: number
   ) => void;
+  onRecordQuizAttempt?: (attempt: {
+    category: QuizHistoryCategory;
+    level: JlptLevel;
+    tier?: number;
+    scorePercent: number;
+    correctCount: number;
+    totalQuestions: number;
+  }) => void;
   onOpenVocabularyList: () => void;
   onEarnStars: (stars: number) => void;
   onSessionLockChange?: (locked: boolean) => void;
@@ -164,6 +173,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   tierProgress,
   onRecordTierScore,
   onRecordSingleQuizScore,
+  onRecordQuizAttempt,
   onOpenVocabularyList,
   onEarnStars,
   onSessionLockChange,
@@ -521,8 +531,23 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               ? 'verb'
               : 'vocab';
         onRecordTierScore(tierCategory, selectedLevel, selectedTier, finalPercent);
+        onRecordQuizAttempt?.({
+          category: tierCategory,
+          level: selectedLevel,
+          tier: selectedTier,
+          scorePercent: finalPercent,
+          correctCount: finalCorrect,
+          totalQuestions,
+        });
       } else if (quizCategory === 'vocab' && vocabSubMode === 'listening') {
         onRecordSingleQuizScore('listening', selectedLevel, finalPercent);
+        onRecordQuizAttempt?.({
+          category: 'listening',
+          level: selectedLevel,
+          scorePercent: finalPercent,
+          correctCount: finalCorrect,
+          totalQuestions,
+        });
       }
     }
     setIsFinished(true);

@@ -9,11 +9,26 @@ export type TierProgressMap = Record<string, TierProgressEntry>;
 export type SingleQuizScoresMap = Record<string, number>;
 export type UnlockedLevelsMap = Record<JlptLevel, boolean>;
 
+export type QuizHistoryCategory = 'kanji' | 'vocab' | 'listening' | 'verb';
+
+export interface QuizHistoryEntry {
+  id: string;
+  timestamp: number;
+  category: QuizHistoryCategory;
+  level: JlptLevel;
+  tier?: number;
+  scorePercent: number;
+  correctCount: number;
+  totalQuestions: number;
+  passed: boolean;
+}
+
 export const JLPT_LEVELS_ORDERED: JlptLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
 export const STORAGE_TIER_PROGRESS_KEY = 'kotonoha_quiz_tier_progress_v1';
 export const STORAGE_SINGLE_QUIZ_SCORES_KEY = 'kotonoha_quiz_single_scores_v1';
 export const STORAGE_UNLOCKED_LEVELS_KEY = 'kotonoha_unlocked_levels_v1';
+export const STORAGE_QUIZ_HISTORY_KEY = 'kotonoha_quiz_history_v1';
 
 export const DEFAULT_UNLOCKED_LEVELS: UnlockedLevelsMap = {
   N5: true,

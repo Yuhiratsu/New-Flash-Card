@@ -291,6 +291,107 @@ rt {
   animation: kanjiCardSlideOutPrev 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Dashboard Chart & Progress Animations */
+@keyframes dashFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dashAreaFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dashPointPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dashRadarExpand {
+  0% {
+    opacity: 0;
+    transform: scale(0.18);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dashBarGrowX {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dashBarGrowY {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.dash-fade-up {
+  animation: dashFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dash-area-fade {
+  animation: dashAreaFade 780ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.dash-point-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dashPointPop 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dash-radar-expand {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dashRadarExpand 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dash-bar-x {
+  transform-origin: left center;
+  animation: dashBarGrowX 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dash-bar-y {
+  transform-origin: center bottom;
+  animation: dashBarGrowY 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-inner {
     transition: none;
@@ -308,9 +409,16 @@ rt {
   .kanji-slide-next,
   .kanji-slide-out-next,
   .kanji-slide-prev,
-  .kanji-slide-out-prev {
+  .kanji-slide-out-prev,
+  .dash-fade-up,
+  .dash-area-fade,
+  .dash-point-pop,
+  .dash-radar-expand,
+  .dash-bar-x,
+  .dash-bar-y {
     animation: none;
     opacity: 1;
     transform: none;
   }
 }
+

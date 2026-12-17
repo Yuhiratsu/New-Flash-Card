@@ -22,7 +22,13 @@ import {
   N5_PARTICLE_PRACTICE,
 } from '../data/particleN5Data';
 import { JLPT_KANJI_LIST } from '../data/kanjiData';
-import { isCardLevelUnlocked, UnlockedLevelsMap } from '../utils/levelProgress';
+import { JLPT_VERB_LIST, VerbItem } from '../data/verbData';
+import { conjugateVerb } from '../utils/verbConjugator';
+import {
+  extractJlptLevel,
+  isCardLevelUnlocked,
+  UnlockedLevelsMap,
+} from '../utils/levelProgress';
 
 interface DecksLibraryProps {
   cards: Flashcard[];
@@ -40,21 +46,73 @@ type NotebookSection = 'vocab' | 'kanji' | JlptLevel;
 type GrammarFilter = 'Semua' | 'Partikel' | 'Pola Kalimat';
 type LevelFilter = 'Semua' | JlptLevel;
 type VocabCategoryFilter =
-  | 'Semua'
-  | 'Kanji Dasar'
   | 'Kata Kerja'
   | 'Kata Benda'
   | 'Kata Sifat-i'
   | 'Kata Sifat-na';
+type VerbGroupFilter = 'Group 1' | 'Group 2' | 'Group 3';
 
 const VOCAB_CATEGORY_OPTIONS: VocabCategoryFilter[] = [
-  'Semua',
-  'Kanji Dasar',
   'Kata Kerja',
   'Kata Benda',
   'Kata Sifat-i',
   'Kata Sifat-na',
 ];
+
+const VERB_GROUP_OPTIONS: Array<{
+  id: VerbGroupFilter;
+  groupKey: VerbItem['group'];
+  label: string;
+  japaneseName: string;
+  accentColor: string;
+  description: string;
+}> = [
+  {
+    id: 'Group 1',
+    groupKey: 'Godan',
+    label: 'Group 1',
+    japaneseName: 'Godan · 五段動詞',
+    accentColor: '#E35B59',
+    description:
+      'Kata kerja berakhiran bunyi -u (-く, -ぐ, -す, -つ, -ぬ, -ぶ, -む, -る, -う) dengan perubahan konsonan akhir saat dikonjugasikan.',
+  },
+  {
+    id: 'Group 2',
+    groupKey: 'Ichidan',
+    label: 'Group 2',
+    japaneseName: 'Ichidan · 一段動詞',
+    accentColor: '#1D3B5E',
+    description:
+      'Kata kerja berakhiran -iru atau -eru yang melepas akhiran る saat diubah ke bentuk sopan (-ます) maupun bentuk -て.',
+  },
+  {
+    id: 'Group 3',
+    groupKey: 'Tidak Beraturan',
+    label: 'Group 3',
+    japaneseName: 'Tidak Beraturan · 不規則動詞',
+    accentColor: '#E5B347',
+    description:
+      'Kata kerja khusus する (suru), kata kerja gabungan 〜する, dan 来る (kuru) yang mengikuti pola konjugasi khusus.',
+  },
+];
+
+function inferVerbGroupFromCard(japanese: string, reading: string): VerbItem['group'] {
+  const jp = japanese.trim();
+  const rd = reading.trim();
+  if (
+    jp.endsWith('する') ||
+    rd.endsWith('する') ||
+    jp === '来る' ||
+    rd === 'くる' ||
+    jp.endsWith('します')
+  ) {
+    return 'Tidak Beraturan';
+  }
+  if (jp.endsWith('える') || jp.endsWith('いる')) {
+    return 'Ichidan';
+  }
+  return 'Godan';
+}
 
 const GRAMMAR_LEVELS: Array<{
   level: JlptLevel;
@@ -109,7 +167,10 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   // Kosakata state
   const [query, setQuery] = useState('');
   const [vocabCategoryFilter, setVocabCategoryFilter] =
-    useState<VocabCategoryFilter>('Semua');
+    useState<VocabCategoryFilter>('Kata Kerja');
+  const [verbGroupFilter, setVerbGroupFilter] =
+    useState<VerbGroupFilter>('Group 1');
+  const [expandedVerbId, setExpandedVerbId] = useState<string | null>(null);
   const [vocabLevelFilter, setVocabLevelFilter] = useState<LevelFilter>('N5');
   const [statusFilter, setStatusFilter] = useState<'all' | 'favorites' | MasteryStatus>('all');
 
@@ -173,21 +234,121 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
       ? vocabLevelFilter
       : 'N5';
 
+  const allUnlockedVerbs = useMemo<VerbItem[]>(() => {
+    const seen = new Set<string>();
+    const list: VerbItem[] = [];
+
+    JLPT_VERB_LIST.forEach((v) => {
+      if (unlockedLevels[v.level]) {
+        seen.add(v.dictionary);
+        list.push(v);
+      }
+    });
+
+    unlockedCards
+      .filter((c) => c.partOfSpeech === 'kata kerja' || c.deck === 'Kata Kerja')
+      .forEach((c) => {
+        const normalizedDict =
+          c.japanese === 'わかりました' ? '分かる' : c.japanese;
+        if (!seen.has(normalizedDict)) {
+          seen.add(normalizedDict);
+          const lvl = extractJlptLevel(c.level) ?? 'N5';
+          const isWakarimashita = c.japanese === 'わかりました';
+          list.push({
+            id: `card-${c.id}`,
+            level: lvl,
+            dictionary: normalizedDict,
+            reading: isWakarimashita ? 'わかる' : c.reading,
+            romaji: isWakarimashita ? 'wakaru' : c.romaji,
+            meaning: c.meaning,
+            masuForm: isWakarimashita ? '分かります' : '',
+            teForm: isWakarimashita ? '分かって' : '',
+            group: isWakarimashita
+              ? 'Godan'
+              : inferVerbGroupFromCard(c.japanese, c.reading),
+            exampleJapanese: c.example.japanese,
+            exampleReading: c.example.reading,
+            exampleMeaning: c.example.indonesian,
+          });
+        }
+      });
+
+    return list;
+  }, [unlockedCards, unlockedLevels]);
+
+  const kosakataTotalCount = useMemo(() => {
+    const nonVerbVocabCount = unlockedCards.filter(
+      (c) =>
+        c.partOfSpeech === 'kata benda' ||
+        c.deck === 'Kata Benda' ||
+        c.partOfSpeech === 'kata sifat-i' ||
+        c.deck === 'Kata Sifat-i' ||
+        c.partOfSpeech === 'kata sifat-na' ||
+        c.deck === 'Kata Sifat-na'
+    ).length;
+    return allUnlockedVerbs.length + nonVerbVocabCount;
+  }, [unlockedCards, allUnlockedVerbs]);
+
+  const levelAndQueryVerbs = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return allUnlockedVerbs.filter((v) => {
+      const matchesLevel =
+        activeVocabLevelFilter === 'Semua' || v.level === activeVocabLevelFilter;
+      if (!matchesLevel) return false;
+      if (!q) return true;
+      const forms = conjugateVerb(v);
+      return (
+        v.dictionary.toLowerCase().includes(q) ||
+        v.reading.toLowerCase().includes(q) ||
+        v.romaji.toLowerCase().includes(q) ||
+        v.meaning.toLowerCase().includes(q) ||
+        forms.masu.toLowerCase().includes(q) ||
+        forms.negative.toLowerCase().includes(q) ||
+        forms.past.toLowerCase().includes(q) ||
+        forms.te.toLowerCase().includes(q) ||
+        forms.potential.toLowerCase().includes(q) ||
+        forms.volitional.toLowerCase().includes(q)
+      );
+    });
+  }, [allUnlockedVerbs, activeVocabLevelFilter, query]);
+
+  const activeVerbGroupMeta = useMemo(() => {
+    return (
+      VERB_GROUP_OPTIONS.find((g) => g.id === verbGroupFilter) ??
+      VERB_GROUP_OPTIONS[0]
+    );
+  }, [verbGroupFilter]);
+
+  const filteredVerbs = useMemo(() => {
+    return levelAndQueryVerbs.filter(
+      (v) => v.group === activeVerbGroupMeta.groupKey
+    );
+  }, [levelAndQueryVerbs, activeVerbGroupMeta]);
+
+  const verbGroupCounts = useMemo(() => {
+    const counts: Record<VerbGroupFilter, number> = {
+      'Group 1': 0,
+      'Group 2': 0,
+      'Group 3': 0,
+    };
+    levelAndQueryVerbs.forEach((v) => {
+      if (v.group === 'Godan') counts['Group 1'] += 1;
+      else if (v.group === 'Ichidan') counts['Group 2'] += 1;
+      else counts['Group 3'] += 1;
+    });
+    return counts;
+  }, [levelAndQueryVerbs]);
+
   const filteredCards = useMemo(() => {
+    if (vocabCategoryFilter === 'Kata Kerja') return [];
     const q = query.trim().toLowerCase();
     return unlockedCards.filter((card) => {
       const matchesCategory =
-        vocabCategoryFilter === 'Semua'
-          ? true
-          : vocabCategoryFilter === 'Kanji Dasar'
-            ? card.deck === 'Kanji Dasar' || card.partOfSpeech === 'kanji'
-            : vocabCategoryFilter === 'Kata Kerja'
-              ? card.partOfSpeech === 'kata kerja' || card.deck === 'Kata Kerja'
-              : vocabCategoryFilter === 'Kata Benda'
-                ? card.partOfSpeech === 'kata benda' || card.deck === 'Kata Benda'
-                : vocabCategoryFilter === 'Kata Sifat-i'
-                  ? card.partOfSpeech === 'kata sifat-i' || card.deck === 'Kata Sifat-i'
-                  : card.partOfSpeech === 'kata sifat-na' || card.deck === 'Kata Sifat-na';
+        vocabCategoryFilter === 'Kata Benda'
+          ? card.partOfSpeech === 'kata benda' || card.deck === 'Kata Benda'
+          : vocabCategoryFilter === 'Kata Sifat-i'
+            ? card.partOfSpeech === 'kata sifat-i' || card.deck === 'Kata Sifat-i'
+            : card.partOfSpeech === 'kata sifat-na' || card.deck === 'Kata Sifat-na';
       const matchesLevel =
         activeVocabLevelFilter === 'Semua' ||
         matchesJlptLevel(card.level, activeVocabLevelFilter);
@@ -631,7 +792,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 : 'text-[#68778C] hover:text-[#1B2B40]'
             }`}
           >
-            Kosakata ({unlockedCards.length})
+            Kosakata ({kosakataTotalCount})
           </button>
 
           <button
@@ -727,33 +888,35 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <select
-                    aria-label="Filter status kosakata"
-                    value={statusFilter}
-                    onChange={(e) =>
-                      setStatusFilter(
-                        e.target.value as 'all' | 'favorites' | MasteryStatus
-                      )
-                    }
-                    className="px-3 py-1.5 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-xs font-medium text-[#1B2B40]"
-                  >
-                    <option value="all">Semua kartu</option>
-                    <option value="favorites">Favorit ♥</option>
-                    <option value="new">Baru</option>
-                    <option value="learning">Sedang dipelajari</option>
-                    <option value="mastered">Dikuasai</option>
-                  </select>
+                  {vocabCategoryFilter !== 'Kata Kerja' && (
+                    <select
+                      aria-label="Filter status kosakata"
+                      value={statusFilter}
+                      onChange={(e) =>
+                        setStatusFilter(
+                          e.target.value as 'all' | 'favorites' | MasteryStatus
+                        )
+                      }
+                      className="px-3 py-1.5 rounded border border-[#E2E7F0] bg-[#F8FAFD] text-xs font-medium text-[#1B2B40]"
+                    >
+                      <option value="all">Semua kartu</option>
+                      <option value="favorites">Favorit ♥</option>
+                      <option value="new">Baru</option>
+                      <option value="learning">Sedang dipelajari</option>
+                      <option value="mastered">Dikuasai</option>
+                    </select>
+                  )}
 
                   <button
                     type="button"
-                    onClick={() =>
-                      onStudyDeck(
-                        vocabCategoryFilter === 'Semua' ? 'All' : vocabCategoryFilter
-                      )
-                    }
+                    onClick={() => onStudyDeck(vocabCategoryFilter)}
                     className="px-3.5 py-1.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold transition-colors whitespace-nowrap"
                   >
-                    Pelajari Pilihan ({filteredCards.length})
+                    Pelajari Pilihan (
+                    {vocabCategoryFilter === 'Kata Kerja'
+                      ? filteredVerbs.length
+                      : filteredCards.length}
+                    )
                   </button>
                 </div>
               </div>
@@ -775,10 +938,236 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                   </button>
                 ))}
               </div>
+
+              {/* Sub-menu Group 1, Group 2, Group 3 khusus Kata Kerja */}
+              {vocabCategoryFilter === 'Kata Kerja' && (
+                <div className="pt-3 border-t border-[#EBF0F6] space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div
+                      role="tablist"
+                      aria-label="Pilih Group Kata Kerja"
+                      className="flex items-center gap-1 p-1 rounded bg-[#F1F4F9] overflow-x-auto"
+                    >
+                      {VERB_GROUP_OPTIONS.map((grp) => {
+                        const isSelected = verbGroupFilter === grp.id;
+                        return (
+                          <button
+                            key={grp.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isSelected}
+                            onClick={() => setVerbGroupFilter(grp.id)}
+                            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                              isSelected
+                                ? 'bg-[#E35B59] text-white shadow-xs'
+                                : 'text-[#68778C] hover:text-[#1B2B40]'
+                            }`}
+                          >
+                            <span>{grp.label}</span>
+                            <span
+                              className={`font-mono-num text-[11px] ${
+                                isSelected ? 'text-white/90' : 'text-[#8A97AA]'
+                              }`}
+                            >
+                              ({verbGroupCounts[grp.id]})
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <span className="text-xs font-semibold text-[#1D3B5E]">
+                      {activeVerbGroupMeta.japaneseName}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-[#68778C] leading-relaxed">
+                    {activeVerbGroupMeta.description}
+                  </p>
+                </div>
+              )}
             </div>
 
-            {/* Grid Kosakata */}
-            {filteredCards.length === 0 ? (
+            {/* Table List Kata Kerja (Semua Group: Group 1, Group 2, Group 3) */}
+            {vocabCategoryFilter === 'Kata Kerja' ? (
+              filteredVerbs.length === 0 ? (
+                <div className="bg-white border border-[#E2E7F0] p-10 text-center">
+                  <p className="text-sm font-semibold text-[#1B2B40]">
+                    Tidak ada kata kerja di {verbGroupFilter} yang cocok dengan pencarian Anda
+                  </p>
+                  <p className="text-xs text-[#68778C] mt-1">
+                    Coba hapus kata kunci pencarian atau pilih level JLPT / Group lain.
+                  </p>
+                </div>
+              ) : (
+                <div className="bg-white border border-[#E2E7F0] rounded-lg overflow-hidden">
+                  <div
+                    className="h-1.5"
+                    style={{ backgroundColor: activeVerbGroupMeta.accentColor }}
+                  />
+                  <div className="px-4 sm:px-5 py-3 border-b border-[#EBF0F6] flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2 text-[#1B2B40]">
+                      <span className="font-bold">
+                        Tabel Perubahan {activeVerbGroupMeta.label}
+                      </span>
+                      <span className="text-[#68778C]" aria-hidden="true">
+                        ·
+                      </span>
+                      <span className="text-[#68778C]">
+                        {activeVerbGroupMeta.japaneseName}
+                      </span>
+                    </div>
+                    <span className="text-[#68778C]">
+                      {filteredVerbs.length} kata kerja · Klik baris untuk lihat contoh
+                      kalimat
+                    </span>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse min-w-[820px]">
+                      <thead>
+                        <tr className="bg-[#F8FAFD] border-b border-[#E2E7F0] text-[11px] font-semibold text-[#53647B]">
+                          <th className="py-3 px-4 sm:px-5 w-[200px]">
+                            Bentuk Kamus & Arti
+                          </th>
+                          <th className="py-3 px-3 whitespace-nowrap">
+                            Sopan (~ます)
+                          </th>
+                          <th className="py-3 px-3 whitespace-nowrap">
+                            Negatif (~ない)
+                          </th>
+                          <th className="py-3 px-3 whitespace-nowrap">
+                            Lampau (~た)
+                          </th>
+                          <th className="py-3 px-3 whitespace-nowrap">
+                            Bentuk ~て
+                          </th>
+                          <th className="py-3 px-3 whitespace-nowrap">
+                            Potensial (Bisa)
+                          </th>
+                          <th className="py-3 px-3 whitespace-nowrap">
+                            Ajakan (~よう)
+                          </th>
+                          <th className="py-3 pr-4 pl-2 w-9 text-right">
+                            <span className="sr-only">Detail</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#EDF1F7] text-xs sm:text-sm">
+                        {filteredVerbs.map((verb) => {
+                          const forms = conjugateVerb(verb);
+                          const isExpanded = expandedVerbId === verb.id;
+
+                          return (
+                            <React.Fragment key={verb.id}>
+                              <tr
+                                onClick={() =>
+                                  setExpandedVerbId((cur) =>
+                                    cur === verb.id ? null : verb.id
+                                  )
+                                }
+                                className={`cursor-pointer transition-colors ${
+                                  isExpanded
+                                    ? 'bg-[#F4F7FB]'
+                                    : 'hover:bg-[#F9FBFE]'
+                                }`}
+                              >
+                                <td className="py-3.5 px-4 sm:px-5 align-top">
+                                  <div className="flex items-baseline gap-2">
+                                    <span className="font-jp text-base sm:text-[17px] font-semibold text-[#1B2B40] whitespace-nowrap">
+                                      {forms.dictionary}
+                                    </span>
+                                    <span className="font-mono-num text-[11px] font-semibold text-[#68778C] shrink-0">
+                                      {verb.level}
+                                    </span>
+                                  </div>
+                                  <div className="text-[11px] text-[#68778C] font-mono-num mt-0.5">
+                                    {verb.reading !== verb.dictionary
+                                      ? `${verb.reading} · `
+                                      : ''}
+                                    {verb.romaji}
+                                  </div>
+                                  <div className="text-xs font-medium text-[#1D3B5E] mt-1">
+                                    {verb.meaning}
+                                  </div>
+                                </td>
+
+                                <td className="py-3.5 px-3 align-middle font-jp text-sm text-[#1B2B40] whitespace-nowrap">
+                                  {forms.masu}
+                                </td>
+
+                                <td className="py-3.5 px-3 align-middle font-jp text-sm text-[#1B2B40] whitespace-nowrap">
+                                  {forms.negative}
+                                </td>
+
+                                <td className="py-3.5 px-3 align-middle font-jp text-sm text-[#1B2B40] whitespace-nowrap">
+                                  {forms.past}
+                                </td>
+
+                                <td className="py-3.5 px-3 align-middle font-jp text-sm font-semibold text-[#1D3B5E] whitespace-nowrap">
+                                  {forms.te}
+                                </td>
+
+                                <td className="py-3.5 px-3 align-middle font-jp text-sm text-[#1B2B40] whitespace-nowrap">
+                                  {forms.potential}
+                                </td>
+
+                                <td className="py-3.5 px-3 align-middle font-jp text-sm text-[#1B2B40] whitespace-nowrap">
+                                  {forms.volitional}
+                                </td>
+
+                                <td className="py-3.5 pr-4 pl-2 align-middle text-right text-[#68778C]">
+                                  {isExpanded ? (
+                                    <ChevronUp
+                                      className="w-4 h-4 inline-block text-[#E35B59]"
+                                      aria-hidden="true"
+                                    />
+                                  ) : (
+                                    <ChevronDown
+                                      className="w-4 h-4 inline-block"
+                                      aria-hidden="true"
+                                    />
+                                  )}
+                                </td>
+                              </tr>
+
+                              {isExpanded && verb.exampleJapanese && (
+                                <tr className="bg-[#FAFBFD]">
+                                  <td
+                                    colSpan={8}
+                                    className="px-4 sm:px-5 py-3.5 border-t border-[#EBF0F6]"
+                                  >
+                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                      <div className="space-y-0.5">
+                                        <div className="text-[11px] font-semibold text-[#68778C]">
+                                          Contoh Kalimat · {activeVerbGroupMeta.label} (
+                                          {verb.group})
+                                        </div>
+                                        <div className="font-jp text-sm font-semibold text-[#1B2B40]">
+                                          {verb.exampleJapanese}
+                                        </div>
+                                        {verb.exampleReading && (
+                                          <div className="font-jp text-xs text-[#68778C]">
+                                            {verb.exampleReading}
+                                          </div>
+                                        )}
+                                      </div>
+                                      <div className="text-xs sm:text-sm font-medium text-[#1D3B5E]">
+                                        “{verb.exampleMeaning}”
+                                      </div>
+                                    </div>
+                                  </td>
+                                </tr>
+                              )}
+                            </React.Fragment>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )
+            ) : filteredCards.length === 0 ? (
               <div className="bg-white border border-[#E2E7F0] p-10 text-center">
                 <p className="text-sm font-semibold text-[#1B2B40]">
                   Tidak ada kosakata yang cocok dengan pencarian Anda
