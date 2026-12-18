@@ -68,6 +68,9 @@ export interface KanaItem {
   exampleWord: string;
   exampleReading: string;
   exampleMeaning: string;
+  baseKana?: string;
+  diacritic?: 'tenten' | 'maru';
+  soundRule?: string;
 }
 
 export interface KanjiVocabItem {

@@ -1,6 +1,6 @@
 import { VerbItem } from '../data/verbData';
 
-export interface VerbConjugations {
+export interface VerbConjugationForms {
   dictionary: string;
   masu: string;
   negative: string;
@@ -8,6 +8,10 @@ export interface VerbConjugations {
   te: string;
   potential: string;
   volitional: string;
+}
+
+export interface VerbConjugations extends VerbConjugationForms {
+  readings: VerbConjugationForms;
 }
 
 const GODAN_MASU_MAP: Record<string, string> = {
@@ -67,26 +71,26 @@ function normalizeCleanTe(rawTe: string, dictionary: string): string {
   return trimmed;
 }
 
-function computeTeForm(dictionary: string, group: VerbItem['group']): string {
+function computeTeForm(text: string, group: VerbItem['group']): string {
   if (group === 'Tidak Beraturan') {
-    if (dictionary === '来る') return '来て';
-    if (dictionary === 'くる') return 'きて';
-    if (dictionary.endsWith('する')) return `${dictionary.slice(0, -2)}して`;
+    if (text === '来る') return '来て';
+    if (text === 'くる') return 'きて';
+    if (text.endsWith('する')) return `${text.slice(0, -2)}して`;
   }
-  if (group === 'Ichidan' && dictionary.endsWith('る')) {
-    return `${dictionary.slice(0, -1)}て`;
+  if (group === 'Ichidan' && text.endsWith('る')) {
+    return `${text.slice(0, -1)}て`;
   }
-  if (dictionary === '行く' || dictionary === 'いく') {
-    return `${dictionary.slice(0, -1)}って`;
+  if (text === '行く' || text === 'いく') {
+    return `${text.slice(0, -1)}って`;
   }
-  const stem = dictionary.slice(0, -1);
-  const last = dictionary.slice(-1);
+  const stem = text.slice(0, -1);
+  const last = text.slice(-1);
   if (last === 'う' || last === 'つ' || last === 'る') return `${stem}って`;
   if (last === 'む' || last === 'ぶ' || last === 'ぬ') return `${stem}んで`;
   if (last === 'く') return `${stem}いて`;
   if (last === 'ぐ') return `${stem}いで`;
   if (last === 'す') return `${stem}して`;
-  return dictionary;
+  return text;
 }
 
 function teToTa(teForm: string): string {
@@ -95,23 +99,29 @@ function teToTa(teForm: string): string {
   return teForm;
 }
 
-export function conjugateVerb(verb: VerbItem): VerbConjugations {
-  const dict = verb.dictionary.trim();
-  const group = verb.group;
-  const stem = dict.slice(0, -1);
-  const last = dict.slice(-1);
+function conjugateSurface(
+  surface: string,
+  group: VerbItem['group'],
+  canonicalDict: string,
+  providedMasu?: string,
+  providedTe?: string
+): VerbConjugationForms {
+  const text = surface.trim();
+  const stem = text.slice(0, -1);
+  const last = text.slice(-1);
 
-  const cleanedProvidedTe = normalizeCleanTe(verb.teForm || '', dict);
-  const te = cleanedProvidedTe || computeTeForm(dict, group);
+  const cleanedProvidedTe = providedTe ? normalizeCleanTe(providedTe, text) : '';
+  const te = cleanedProvidedTe || computeTeForm(text, group);
   const past = teToTa(te);
 
+  // Group 3: Tidak Beraturan (する, 〜する, 来る)
   if (group === 'Tidak Beraturan') {
-    if (dict === '来る' || dict === 'くる') {
-      const kPrefix = dict === '来る' ? '来' : 'き';
-      const koPrefix = dict === '来る' ? '来' : 'こ';
+    if (text === '来る' || text === 'くる') {
+      const kiPrefix = text === '来る' ? '来' : 'き';
+      const koPrefix = text === '来る' ? '来' : 'こ';
       return {
-        dictionary: dict,
-        masu: verb.masuForm || `${kPrefix}ます`,
+        dictionary: text,
+        masu: providedMasu || `${kiPrefix}ます`,
         negative: `${koPrefix}ない`,
         past,
         te,
@@ -120,10 +130,10 @@ export function conjugateVerb(verb: VerbItem): VerbConjugations {
       };
     }
 
-    const base = dict.endsWith('する') ? dict.slice(0, -2) : dict;
+    const base = text.endsWith('する') ? text.slice(0, -2) : text;
     return {
-      dictionary: dict,
-      masu: verb.masuForm || `${base}します`,
+      dictionary: text,
+      masu: providedMasu || `${base}します`,
       negative: `${base}しない`,
       past,
       te,
@@ -132,32 +142,62 @@ export function conjugateVerb(verb: VerbItem): VerbConjugations {
     };
   }
 
+  // Group 2: Ichidan (一段動詞)
   if (group === 'Ichidan') {
-    const ichiStem = dict.endsWith('る') ? stem : dict;
+    const ichiStem = text.endsWith('る') ? stem : text;
+    const isDekiru = canonicalDict === 'できる' || text === 'できる';
     return {
-      dictionary: dict,
-      masu: verb.masuForm || `${ichiStem}ます`,
+      dictionary: text,
+      masu: providedMasu || `${ichiStem}ます`,
       negative: `${ichiStem}ない`,
       past,
       te,
-      potential: `${ichiStem}られる`,
-      volitional: `${ichiStem}よう`,
+      potential: isDekiru ? '—' : `${ichiStem}られる`,
+      volitional: isDekiru ? '—' : `${ichiStem}よう`,
     };
   }
 
-  // Group 1 (Godan)
+  // Group 1: Godan (五段動詞)
   const masuKana = GODAN_MASU_MAP[last] ?? last;
   const naiKana = GODAN_NAI_MAP[last] ?? last;
   const potKana = GODAN_POTENTIAL_MAP[last] ?? last;
   const volKana = GODAN_VOLITIONAL_MAP[last] ?? `${last}う`;
 
+  const isAru = canonicalDict === 'ある' || text === 'ある';
+  const isWakaru = canonicalDict === '分かる' || canonicalDict === 'わかる';
+  const isNeedIru = canonicalDict === '要る';
+
+  const negative = isAru ? 'ない' : `${stem}${naiKana}ない`;
+  const potential =
+    isAru || isWakaru || isNeedIru ? '—' : `${stem}${potKana}る`;
+  const volitional = isNeedIru ? '—' : `${stem}${volKana}`;
+
   return {
-    dictionary: dict,
-    masu: verb.masuForm || `${stem}${masuKana}ます`,
-    negative: `${stem}${naiKana}ない`,
+    dictionary: text,
+    masu: providedMasu || `${stem}${masuKana}ます`,
+    negative,
     past,
     te,
-    potential: `${stem}${potKana}る`,
-    volitional: `${stem}${volKana}`,
+    potential,
+    volitional,
+  };
+}
+
+export function conjugateVerb(verb: VerbItem): VerbConjugations {
+  const dict = verb.dictionary.trim();
+  const reading = (verb.reading || verb.dictionary).trim();
+
+  const surfaceForms = conjugateSurface(
+    dict,
+    verb.group,
+    dict,
+    verb.masuForm || undefined,
+    verb.teForm || undefined
+  );
+  const readingForms = conjugateSurface(reading, verb.group, dict);
+
+  return {
+    ...surfaceForms,
+    readings: readingForms,
   };
 }

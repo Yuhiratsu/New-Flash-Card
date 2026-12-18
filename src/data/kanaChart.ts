@@ -132,6 +132,89 @@ export const KATAKANA_CHART: KanaItem[] = [
 
   // Baris W / N
   { kana: 'ワ', romaji: 'wa', row: 'W / N', strokes: 2, mnemonic: 'Bibir gelas anggur ("wa-in").', exampleWord: 'ワイン', exampleReading: 'wain', exampleMeaning: 'anggur' },
-  { kana: 'ヲ', romaji: 'wo', row: 'W / N', strokes: 3, mnemonic: 'Katakana partikel objek yang jarang dipakai.', exampleWord: 'ヲタク', exampleReading: 'otaku', exampleMeaning: 'penggemar berat' },
+  { kana: 'ヲ', romaji: 'wo', row: 'W / N', strokes: 3, mnemonic: 'Partikel katakana untuk penanda objek.', exampleWord: 'ヲタク', exampleReading: 'otaku', exampleMeaning: 'penggemar berat' },
   { kana: 'ン', romaji: 'n', row: 'W / N', strokes: 2, mnemonic: 'Satu mata berkedip ke atas (bedakan dengan ソ).', exampleWord: 'パン', exampleReading: 'pan', exampleMeaning: 'roti' },
+];
+
+// ==================== PERUBAHAN TENTEN (濁音 / ゛) HIRAGANA ====================
+export const HIRAGANA_TENTEN_CHART: KanaItem[] = [
+  // Baris G (K + Tenten)
+  { kana: 'が', romaji: 'ga', row: 'K → G', strokes: 5, baseKana: 'か', diacritic: 'tenten', soundRule: 'か + ゛ → が', mnemonic: 'Huruf か ditambah dua titik tenten (゛) mengubah bunyi K menjadi G ("ga").', exampleWord: 'がっこう', exampleReading: 'gakkō', exampleMeaning: 'sekolah' },
+  { kana: 'ぎ', romaji: 'gi', row: 'K → G', strokes: 6, baseKana: 'き', diacritic: 'tenten', soundRule: 'き + ゛ → ぎ', mnemonic: 'Huruf き diberi tenten (゛) menghasilkan bunyi G keras seperti pada "gigi".', exampleWord: 'ぎんこう', exampleReading: 'ginkō', exampleMeaning: 'bank' },
+  { kana: 'ぐ', romaji: 'gu', row: 'K → G', strokes: 3, baseKana: 'く', diacritic: 'tenten', soundRule: 'く + ゛ → ぐ', mnemonic: 'Huruf く dengan tenten (゛) di kanan atas dibaca "gu".', exampleWord: 'ぐあい', exampleReading: 'guai', exampleMeaning: 'kondisi / keadaan' },
+  { kana: 'げ', romaji: 'ge', row: 'K → G', strokes: 5, baseKana: 'け', diacritic: 'tenten', soundRule: 'け + ゛ → げ', mnemonic: 'Huruf け diberi tenten (゛) menjadi "ge" (seperti pada "gelas").', exampleWord: 'げんき', exampleReading: 'genki', exampleMeaning: 'sehat / bersemangat' },
+  { kana: 'ご', romaji: 'go', row: 'K → G', strokes: 4, baseKana: 'こ', diacritic: 'tenten', soundRule: 'こ + ゛ → ご', mnemonic: 'Huruf こ diberi tenten (゛) di kanan atas menjadi "go".', exampleWord: 'ごはん', exampleReading: 'gohan', exampleMeaning: 'nasi / makanan' },
+
+  // Baris Z (S + Tenten)
+  { kana: 'ざ', romaji: 'za', row: 'S → Z', strokes: 5, baseKana: 'さ', diacritic: 'tenten', soundRule: 'さ + ゛ → ざ', mnemonic: 'Huruf さ ditambah tenten (゛) mengubah bunyi S menjadi Z ("za").', exampleWord: 'ざっし', exampleReading: 'zasshi', exampleMeaning: 'majalah' },
+  { kana: 'じ', romaji: 'ji', row: 'S → Z', strokes: 3, baseKana: 'し', diacritic: 'tenten', soundRule: 'し + ゛ → じ', mnemonic: 'Huruf し diberi tenten (゛) berubah dari "shi" menjadi "ji".', exampleWord: 'じかん', exampleReading: 'jikan', exampleMeaning: 'waktu' },
+  { kana: 'ず', romaji: 'zu', row: 'S → Z', strokes: 4, baseKana: 'す', diacritic: 'tenten', soundRule: 'す + ゛ → ず', mnemonic: 'Huruf す diberi tenten (゛) berubah menjadi "zu".', exampleWord: 'ちず', exampleReading: 'chizu', exampleMeaning: 'peta' },
+  { kana: 'ぜ', romaji: 'ze', row: 'S → Z', strokes: 5, baseKana: 'せ', diacritic: 'tenten', soundRule: 'せ + ゛ → ぜ', mnemonic: 'Huruf せ diberi tenten (゛) menjadi "ze".', exampleWord: 'ぜんぶ', exampleReading: 'zenbu', exampleMeaning: 'semuanya' },
+  { kana: 'ぞ', romaji: 'zo', row: 'S → Z', strokes: 3, baseKana: 'そ', diacritic: 'tenten', soundRule: 'そ + ゛ → ぞ', mnemonic: 'Huruf そ ditambah tenten (゛) menjadi "zo".', exampleWord: 'かぞく', exampleReading: 'kazoku', exampleMeaning: 'keluarga' },
+
+  // Baris D (T + Tenten)
+  { kana: 'だ', romaji: 'da', row: 'T → D', strokes: 6, baseKana: 'た', diacritic: 'tenten', soundRule: 'た + ゛ → だ', mnemonic: 'Huruf た diberi tenten (゛) mengubah bunyi T menjadi D ("da").', exampleWord: 'だいがく', exampleReading: 'daigaku', exampleMeaning: 'universitas' },
+  { kana: 'ぢ', romaji: 'ji (dji)', row: 'T → D', strokes: 4, baseKana: 'ち', diacritic: 'tenten', soundRule: 'ち + ゛ → ぢ', mnemonic: 'Huruf ち diberi tenten (゛) dibaca "ji" (dipakai pada kata majemuk seperti はなぢ).', exampleWord: 'はなぢ', exampleReading: 'hanaji', exampleMeaning: 'mimisan' },
+  { kana: 'づ', romaji: 'zu (dzu)', row: 'T → D', strokes: 3, baseKana: 'つ', diacritic: 'tenten', soundRule: 'つ + ゛ → づ', mnemonic: 'Huruf つ diberi tenten (゛) dibaca "zu" (dipakai pada kata seperti つづく).', exampleWord: 'つづく', exampleReading: 'tsuzuku', exampleMeaning: 'berlanjut' },
+  { kana: 'で', romaji: 'de', row: 'T → D', strokes: 3, baseKana: 'て', diacritic: 'tenten', soundRule: 'て + ゛ → で', mnemonic: 'Huruf て ditambah tenten (゛) menjadi "de".', exampleWord: 'でんわ', exampleReading: 'denwa', exampleMeaning: 'telepon' },
+  { kana: 'ど', romaji: 'do', row: 'T → D', strokes: 4, baseKana: 'と', diacritic: 'tenten', soundRule: 'と + ゛ → ど', mnemonic: 'Huruf と diberi tenten (゛) menjadi "do".', exampleWord: 'まど', exampleReading: 'mado', exampleMeaning: 'jendela' },
+
+  // Baris B (H + Tenten)
+  { kana: 'ば', romaji: 'ba', row: 'H → B', strokes: 5, baseKana: 'は', diacritic: 'tenten', soundRule: 'は + ゛ → ば', mnemonic: 'Huruf は diberi tenten (゛) mengubah bunyi H menjadi B ("ba").', exampleWord: 'ばしょ', exampleReading: 'basho', exampleMeaning: 'tempat' },
+  { kana: 'び', romaji: 'bi', row: 'H → B', strokes: 3, baseKana: 'ひ', diacritic: 'tenten', soundRule: 'ひ + ゛ → び', mnemonic: 'Huruf ひ diberi tenten (゛) menjadi "bi".', exampleWord: 'びょういん', exampleReading: 'byōin', exampleMeaning: 'rumah sakit' },
+  { kana: 'ぶ', romaji: 'bu', row: 'H → B', strokes: 6, baseKana: 'ふ', diacritic: 'tenten', soundRule: 'ふ + ゛ → ぶ', mnemonic: 'Huruf ふ diberi tenten (゛) berubah dari "fu" menjadi "bu".', exampleWord: 'ぶんか', exampleReading: 'bunka', exampleMeaning: 'budaya' },
+  { kana: 'べ', romaji: 'be', row: 'H → B', strokes: 3, baseKana: 'へ', diacritic: 'tenten', soundRule: 'へ + ゛ → べ', mnemonic: 'Huruf へ ditambah tenten (゛) menjadi "be".', exampleWord: 'べんきょう', exampleReading: 'benkyō', exampleMeaning: 'belajar' },
+  { kana: 'ぼ', romaji: 'bo', row: 'H → B', strokes: 6, baseKana: 'ほ', diacritic: 'tenten', soundRule: 'ほ + ゛ → ぼ', mnemonic: 'Huruf ほ diberi tenten (゛) menjadi "bo".', exampleWord: 'ぼうし', exampleReading: 'bōshi', exampleMeaning: 'topi' },
+];
+
+// ==================== PERUBAHAN MARU (半濁音 / ゜) HIRAGANA ====================
+export const HIRAGANA_MARU_CHART: KanaItem[] = [
+  { kana: 'ぱ', romaji: 'pa', row: 'H → P', strokes: 4, baseKana: 'は', diacritic: 'maru', soundRule: 'は + ゜ → ぱ', mnemonic: 'Huruf は ditambah lingkaran kecil maru (゜) berubah menjadi "pa".', exampleWord: 'ぱんや', exampleReading: 'panya', exampleMeaning: 'toko roti' },
+  { kana: 'ぴ', romaji: 'pi', row: 'H → P', strokes: 2, baseKana: 'ひ', diacritic: 'maru', soundRule: 'ひ + ゜ → ぴ', mnemonic: 'Huruf ひ diberi maru (゜) di kanan atas berubah menjadi "pi".', exampleWord: 'えんぴつ', exampleReading: 'enpitsu', exampleMeaning: 'pensil' },
+  { kana: 'ぷ', romaji: 'pu', row: 'H → P', strokes: 5, baseKana: 'ふ', diacritic: 'maru', soundRule: 'ふ + ゜ → ぷ', mnemonic: 'Huruf ふ diberi maru (゜) berubah dari "fu" menjadi "pu".', exampleWord: 'てんぷら', exampleReading: 'tenpura', exampleMeaning: 'tempura' },
+  { kana: 'ぺ', romaji: 'pe', row: 'H → P', strokes: 2, baseKana: 'へ', diacritic: 'maru', soundRule: 'へ + ゜ → ぺ', mnemonic: 'Huruf へ diberi maru (゜) menjadi "pe".', exampleWord: 'ぺこぺこ', exampleReading: 'pekopeko', exampleMeaning: 'sangat lapar' },
+  { kana: 'ぽ', romaji: 'po', row: 'H → P', strokes: 5, baseKana: 'ほ', diacritic: 'maru', soundRule: 'ほ + ゜ → ぽ', mnemonic: 'Huruf ほ diberi maru (゜) menjadi "po".', exampleWord: 'さんぽ', exampleReading: 'sanpo', exampleMeaning: 'jalan-jalan santai' },
+];
+
+// ==================== PERUBAHAN TENTEN (濁音 / ゛) KATAKANA ====================
+export const KATAKANA_TENTEN_CHART: KanaItem[] = [
+  // Baris G (K + Tenten)
+  { kana: 'ガ', romaji: 'ga', row: 'K → G', strokes: 4, baseKana: 'カ', diacritic: 'tenten', soundRule: 'カ + ゛ → ガ', mnemonic: 'Katakana カ ditambah tenten (゛) di kanan atas menjadi "ga".', exampleWord: 'ガラス', exampleReading: 'garasu', exampleMeaning: 'kaca' },
+  { kana: 'ギ', romaji: 'gi', row: 'K → G', strokes: 5, baseKana: 'キ', diacritic: 'tenten', soundRule: 'キ + ゛ → ギ', mnemonic: 'Katakana キ diberi tenten (゛) menjadi "gi".', exampleWord: 'ギター', exampleReading: 'gitā', exampleMeaning: 'gitar' },
+  { kana: 'グ', romaji: 'gu', row: 'K → G', strokes: 4, baseKana: 'ク', diacritic: 'tenten', soundRule: 'ク + ゛ → グ', mnemonic: 'Katakana ク diberi tenten (゛) menjadi "gu".', exampleWord: 'グラス', exampleReading: 'gurasu', exampleMeaning: 'gelas' },
+  { kana: 'ゲ', romaji: 'ge', row: 'K → G', strokes: 5, baseKana: 'ケ', diacritic: 'tenten', soundRule: 'ケ + ゛ → ゲ', mnemonic: 'Katakana ケ diberi tenten (゛) menjadi "ge".', exampleWord: 'ゲーム', exampleReading: 'gēmu', exampleMeaning: 'permainan / gim' },
+  { kana: 'ゴ', romaji: 'go', row: 'K → G', strokes: 4, baseKana: 'コ', diacritic: 'tenten', soundRule: 'コ + ゛ → ゴ', mnemonic: 'Katakana コ diberi tenten (゛) menjadi "go".', exampleWord: 'ゴルフ', exampleReading: 'gorufu', exampleMeaning: 'golf' },
+
+  // Baris Z (S + Tenten)
+  { kana: 'ザ', romaji: 'za', row: 'S → Z', strokes: 5, baseKana: 'サ', diacritic: 'tenten', soundRule: 'サ + ゛ → ザ', mnemonic: 'Katakana サ ditambah tenten (゛) menjadi "za".', exampleWord: 'デザイン', exampleReading: 'dezain', exampleMeaning: 'desain' },
+  { kana: 'ジ', romaji: 'ji', row: 'S → Z', strokes: 5, baseKana: 'シ', diacritic: 'tenten', soundRule: 'シ + ゛ → ジ', mnemonic: 'Katakana シ diberi tenten (゛) menjadi "ji".', exampleWord: 'ジュース', exampleReading: 'jūsu', exampleMeaning: 'jus' },
+  { kana: 'ズ', romaji: 'zu', row: 'S → Z', strokes: 4, baseKana: 'ス', diacritic: 'tenten', soundRule: 'ス + ゛ → ズ', mnemonic: 'Katakana ス diberi tenten (゛) menjadi "zu".', exampleWord: 'チーズ', exampleReading: 'chīzu', exampleMeaning: 'keju' },
+  { kana: 'ゼ', romaji: 'ze', row: 'S → Z', strokes: 4, baseKana: 'セ', diacritic: 'tenten', soundRule: 'セ + ゛ → ゼ', mnemonic: 'Katakana セ diberi tenten (゛) menjadi "ze".', exampleWord: 'ゼロ', exampleReading: 'zero', exampleMeaning: 'nol' },
+  { kana: 'ゾ', romaji: 'zo', row: 'S → Z', strokes: 4, baseKana: 'ソ', diacritic: 'tenten', soundRule: 'ソ + ゛ → ゾ', mnemonic: 'Katakana ソ diberi tenten (゛) menjadi "zo".', exampleWord: 'ゾンビ', exampleReading: 'zonbi', exampleMeaning: 'zombi' },
+
+  // Baris D (T + Tenten)
+  { kana: 'ダ', romaji: 'da', row: 'T → D', strokes: 5, baseKana: 'タ', diacritic: 'tenten', soundRule: 'タ + ゛ → ダ', mnemonic: 'Katakana タ diberi tenten (゛) menjadi "da".', exampleWord: 'ダンス', exampleReading: 'dansu', exampleMeaning: 'tari / dansa' },
+  { kana: 'ヂ', romaji: 'ji (dji)', row: 'T → D', strokes: 5, baseKana: 'チ', diacritic: 'tenten', soundRule: 'チ + ゛ → ヂ', mnemonic: 'Katakana チ diberi tenten (゛) dibaca "ji" (jarang dipakai di kata serapan modern).', exampleWord: 'ハナヂ', exampleReading: 'hanaji', exampleMeaning: 'mimisan' },
+  { kana: 'ヅ', romaji: 'zu (dzu)', row: 'T → D', strokes: 5, baseKana: 'ツ', diacritic: 'tenten', soundRule: 'ツ + ゛ → ヅ', mnemonic: 'Katakana ツ diberi tenten (゛) dibaca "zu".', exampleWord: 'カナヅチ', exampleReading: 'kanazuchi', exampleMeaning: 'palu' },
+  { kana: 'デ', romaji: 'de', row: 'T → D', strokes: 5, baseKana: 'テ', diacritic: 'tenten', soundRule: 'テ + ゛ → デ', mnemonic: 'Katakana テ ditambah tenten (゛) menjadi "de".', exampleWord: 'デパート', exampleReading: 'depāto', exampleMeaning: 'toserba' },
+  { kana: 'ド', romaji: 'do', row: 'T → D', strokes: 4, baseKana: 'ト', diacritic: 'tenten', soundRule: 'ト + ゛ → ド', mnemonic: 'Katakana ト diberi tenten (゛) menjadi "do".', exampleWord: 'ドア', exampleReading: 'doa', exampleMeaning: 'pintu' },
+
+  // Baris B (H + Tenten)
+  { kana: 'バ', romaji: 'ba', row: 'H → B', strokes: 4, baseKana: 'ハ', diacritic: 'tenten', soundRule: 'ハ + ゛ → バ', mnemonic: 'Katakana ハ ditambah tenten (゛) menjadi "ba".', exampleWord: 'バス', exampleReading: 'basu', exampleMeaning: 'bus' },
+  { kana: 'ビ', romaji: 'bi', row: 'H → B', strokes: 4, baseKana: 'ヒ', diacritic: 'tenten', soundRule: 'ヒ + ゛ → ビ', mnemonic: 'Katakana ヒ diberi tenten (゛) menjadi "bi".', exampleWord: 'ビル', exampleReading: 'biru', exampleMeaning: 'gedung' },
+  { kana: 'ブ', romaji: 'bu', row: 'H → B', strokes: 3, baseKana: 'フ', diacritic: 'tenten', soundRule: 'フ + ゛ → ブ', mnemonic: 'Katakana フ diberi tenten (゛) menjadi "bu".', exampleWord: 'テーブル', exampleReading: 'tēburu', exampleMeaning: 'meja' },
+  { kana: 'ベ', romaji: 'be', row: 'H → B', strokes: 3, baseKana: 'ヘ', diacritic: 'tenten', soundRule: 'ヘ + ゛ → ベ', mnemonic: 'Katakana ヘ diberi tenten (゛) menjadi "be".', exampleWord: 'ベッド', exampleReading: 'beddo', exampleMeaning: 'tempat tidur' },
+  { kana: 'ボ', romaji: 'bo', row: 'H → B', strokes: 6, baseKana: 'ホ', diacritic: 'tenten', soundRule: 'ホ + ゛ → ボ', mnemonic: 'Katakana ホ diberi tenten (゛) menjadi "bo".', exampleWord: 'ボール', exampleReading: 'bōru', exampleMeaning: 'bola' },
+
+  // Khusus Katakana (U + Tenten)
+  { kana: 'ヴ', romaji: 'vu', row: 'U → V', strokes: 5, baseKana: 'ウ', diacritic: 'tenten', soundRule: 'ウ + ゛ → ヴ', mnemonic: 'Katakana khusus: ウ ditambah tenten (゛) untuk menulis bunyi "vu" dari kata serapan asing.', exampleWord: 'ヴァイオリン', exampleReading: 'vaiorin', exampleMeaning: 'biola' },
+];
+
+// ==================== PERUBAHAN MARU (半濁音 / ゜) KATAKANA ====================
+export const KATAKANA_MARU_CHART: KanaItem[] = [
+  { kana: 'パ', romaji: 'pa', row: 'H → P', strokes: 3, baseKana: 'ハ', diacritic: 'maru', soundRule: 'ハ + ゜ → パ', mnemonic: 'Katakana ハ ditambah lingkaran kecil maru (゜) menjadi "pa".', exampleWord: 'パン', exampleReading: 'pan', exampleMeaning: 'roti' },
+  { kana: 'ピ', romaji: 'pi', row: 'H → P', strokes: 3, baseKana: 'ヒ', diacritic: 'maru', soundRule: 'ヒ + ゜ → ピ', mnemonic: 'Katakana ヒ diberi maru (゜) menjadi "pi".', exampleWord: 'ピアノ', exampleReading: 'piano', exampleMeaning: 'piano' },
+  { kana: 'プ', romaji: 'pu', row: 'H → P', strokes: 2, baseKana: 'フ', diacritic: 'maru', soundRule: 'フ + ゜ → プ', mnemonic: 'Katakana フ diberi maru (゜) menjadi "pu".', exampleWord: 'プレゼント', exampleReading: 'purezento', exampleMeaning: 'hadiah' },
+  { kana: 'ペ', romaji: 'pe', row: 'H → P', strokes: 2, baseKana: 'ヘ', diacritic: 'maru', soundRule: 'ヘ + ゜ → ペ', mnemonic: 'Katakana ヘ diberi maru (゜) menjadi "pe".', exampleWord: 'ペン', exampleReading: 'pen', exampleMeaning: 'pulpen' },
+  { kana: 'ポ', romaji: 'po', row: 'H → P', strokes: 5, baseKana: 'ホ', diacritic: 'maru', soundRule: 'ホ + ゜ → ポ', mnemonic: 'Katakana ホ diberi maru (゜) menjadi "po".', exampleWord: 'ポスト', exampleReading: 'posuto', exampleMeaning: 'kotak pos' },
 ];

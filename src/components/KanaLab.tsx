@@ -12,7 +12,14 @@ import {
   SkipForward,
   X,
 } from 'lucide-react';
-import { HIRAGANA_CHART, KATAKANA_CHART } from '../data/kanaChart';
+import {
+  HIRAGANA_CHART,
+  HIRAGANA_TENTEN_CHART,
+  HIRAGANA_MARU_CHART,
+  KATAKANA_CHART,
+  KATAKANA_TENTEN_CHART,
+  KATAKANA_MARU_CHART,
+} from '../data/kanaChart';
 import { KANA_STROKE_ORDER } from '../data/kanaStrokeOrder';
 import { JLPT_KANJI_LIST } from '../data/kanjiData';
 import { KANJI_STROKE_ORDER } from '../data/kanjiStrokeOrder';
@@ -20,9 +27,31 @@ import { JlptLevel, KanaItem, KanjiItem } from '../types/flashcard';
 import { UnlockedLevelsMap } from '../utils/levelProgress';
 
 const KANA_ROWS = ['Vokal', 'K', 'S', 'T', 'N', 'H', 'M', 'Y', 'R', 'W / N'];
+const TENTEN_ROWS_HIRAGANA = ['K → G', 'S → Z', 'T → D', 'H → B'];
+const TENTEN_ROWS_KATAKANA = ['K → G', 'S → Z', 'T → D', 'H → B', 'U → V'];
+const MARU_ROWS = ['H → P'];
 const JLPT_LEVELS: JlptLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
+const TENTEN_STROKES = [
+  {
+    d: 'M 84 11 L 89 21',
+    label: 'Titik tenten pertama (miring ke kanan bawah di kanan atas huruf).',
+  },
+  {
+    d: 'M 93 8 L 98 18',
+    label: 'Titik tenten kedua sejajar di sebelah kanan atas.',
+  },
+];
+
+const MARU_STROKES = [
+  {
+    d: 'M 91 9 C 95 9 98 12 98 16 C 98 20 95 23 91 23 C 87 23 84 20 84 16 C 84 12 87 9 91 9 Z',
+    label: 'Lingkaran kecil maru (゜) searah jarum jam di kanan atas huruf.',
+  },
+];
+
 type CourseTab = 'hiragana' | 'katakana' | 'kanji';
+type KanaViewFilter = 'all' | 'basic' | 'tenten' | 'maru';
 
 interface KanaLabProps {
   unlockedLevels: UnlockedLevelsMap;
@@ -51,10 +80,17 @@ function getKanjiFurigana(item: KanjiItem): string {
 
 export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
   const [courseTab, setCourseTab] = useState<CourseTab>('hiragana');
+  const [kanaViewFilter, setKanaViewFilter] = useState<KanaViewFilter>('all');
   const [kanjiLevel, setKanjiLevel] = useState<JlptLevel>('N5');
   const [kanjiQuery, setKanjiQuery] = useState('');
 
   const kanaChart = courseTab === 'katakana' ? KATAKANA_CHART : HIRAGANA_CHART;
+  const tentenChart =
+    courseTab === 'katakana' ? KATAKANA_TENTEN_CHART : HIRAGANA_TENTEN_CHART;
+  const maruChart =
+    courseTab === 'katakana' ? KATAKANA_MARU_CHART : HIRAGANA_MARU_CHART;
+  const tentenRows =
+    courseTab === 'katakana' ? TENTEN_ROWS_KATAKANA : TENTEN_ROWS_HIRAGANA;
   const [selectedKana, setSelectedKana] = useState<KanaItem | null>(null);
   const [selectedKanji, setSelectedKanji] = useState<KanjiItem | null>(null);
   const [detailOpenNonce, setDetailOpenNonce] = useState(0);
@@ -109,11 +145,41 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
   const isDetailOpen =
     courseTab === 'kanji' ? selectedKanji !== null : selectedKana !== null;
 
-  const strokeGuide = useMemo(() => {
+  const { strokeGuide, baseStrokeCount } = useMemo(() => {
     if (courseTab === 'kanji') {
-      return selectedKanji ? KANJI_STROKE_ORDER[selectedKanji.kanji] ?? null : null;
+      return {
+        strokeGuide: selectedKanji
+          ? KANJI_STROKE_ORDER[selectedKanji.kanji] ?? null
+          : null,
+        baseStrokeCount: 0,
+      };
     }
-    return selectedKana ? KANA_STROKE_ORDER[selectedKana.kana] ?? null : null;
+    if (!selectedKana) {
+      return { strokeGuide: null, baseStrokeCount: 0 };
+    }
+    if (selectedKana.baseKana && selectedKana.diacritic) {
+      const baseGuide = KANA_STROKE_ORDER[selectedKana.baseKana];
+      if (!baseGuide) {
+        return { strokeGuide: null, baseStrokeCount: 0 };
+      }
+      const extraStrokes =
+        selectedKana.diacritic === 'tenten' ? TENTEN_STROKES : MARU_STROKES;
+      const diacriticNote =
+        selectedKana.diacritic === 'tenten'
+          ? `Tulis huruf dasar ${selectedKana.baseKana} terlebih dahulu, lalu tambahkan dua goresan tenten (゛) di kanan atas.`
+          : `Tulis huruf dasar ${selectedKana.baseKana} terlebih dahulu, lalu tambahkan satu lingkaran kecil maru (゜) di kanan atas.`;
+      return {
+        strokeGuide: {
+          guideline: `${baseGuide.guideline} ${diacriticNote}`,
+          strokes: [...baseGuide.strokes, ...extraStrokes],
+        },
+        baseStrokeCount: baseGuide.strokes.length,
+      };
+    }
+    return {
+      strokeGuide: KANA_STROKE_ORDER[selectedKana.kana] ?? null,
+      baseStrokeCount: 0,
+    };
   }, [courseTab, selectedKanji, selectedKana]);
 
   const totalGuidedStrokes = strokeGuide ? strokeGuide.strokes.length : 0;
@@ -464,41 +530,226 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
         </div>
 
         {courseTab !== 'kanji' ? (
-          <div className="space-y-2">
-            {KANA_ROWS.map((rowName) => {
-              const items = kanaChart.filter((c) => c.row === rowName);
-              return (
-                <div key={rowName} className="grid grid-cols-6 gap-2 items-center">
-                  <span className="text-xs font-medium text-[#68778C]">{rowName}</span>
-                  {items.map((item) => {
-                    const isActive = selectedKana?.kana === item.kana;
+          <div className="space-y-6">
+            {/* Filter bagian Huruf Dasar, Tenten, dan Maru */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-lg bg-[#F1F4F9] w-full sm:w-auto">
+                {(
+                  [
+                    { id: 'all', label: 'Semua' },
+                    { id: 'basic', label: `Dasar (${kanaChart.length})` },
+                    { id: 'tenten', label: `Tenten ゛ (${tentenChart.length})` },
+                    { id: 'maru', label: `Maru ゜ (${maruChart.length})` },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setKanaViewFilter(opt.id)}
+                    className={`min-h-[34px] px-2.5 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                      kanaViewFilter === opt.id
+                        ? 'bg-[#E5B347] text-white'
+                        : 'text-[#68778C] hover:text-[#1B2B40]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[11px] text-[#68778C]">
+                Tenten (゛) &amp; Maru (゜) mengubah bunyi konsonan huruf dasar
+              </p>
+            </div>
+
+            {/* Bagian Huruf Dasar (Gojuon) */}
+            {(kanaViewFilter === 'all' || kanaViewFilter === 'basic') && (
+              <div className="space-y-2.5">
+                <div className="flex items-baseline justify-between border-b border-[#EBF0F6] pb-1.5">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1D3B5E]">
+                    Huruf Dasar (Gojūon)
+                  </h3>
+                  <span className="text-[11px] font-mono-num text-[#68778C]">
+                    {kanaChart.length} huruf
+                  </span>
+                </div>
+                <div className="space-y-2">
+                  {KANA_ROWS.map((rowName) => {
+                    const items = kanaChart.filter((c) => c.row === rowName);
                     return (
-                      <button
-                        key={item.kana}
-                        type="button"
-                        onClick={() => handleSelectKana(item)}
-                        className={`flex flex-col items-center justify-center py-2 rounded border transition-colors ${
-                          isActive
-                            ? 'bg-[#1D3B5E] text-white border-[#1D3B5E]'
-                            : 'bg-[#F8FAFD] border-[#E2E7F0] text-[#1B2B40] hover:border-[#E5B347]'
-                        }`}
-                      >
-                        <span className="font-jp text-lg font-semibold leading-tight">
-                          {item.kana}
-                        </span>
-                        <span
-                          className={`text-[11px] font-mono-num ${
-                            isActive ? 'text-white/85' : 'text-[#68778C]'
-                          }`}
-                        >
-                          {item.romaji}
-                        </span>
-                      </button>
+                      <div key={rowName} className="grid grid-cols-6 gap-2 items-center">
+                        <span className="text-xs font-medium text-[#68778C]">{rowName}</span>
+                        {items.map((item) => {
+                          const isActive = selectedKana?.kana === item.kana;
+                          return (
+                            <button
+                              key={item.kana}
+                              type="button"
+                              onClick={() => handleSelectKana(item)}
+                              className={`flex flex-col items-center justify-center py-2 rounded border transition-colors ${
+                                isActive
+                                  ? 'bg-[#1D3B5E] text-white border-[#1D3B5E]'
+                                  : 'bg-[#F8FAFD] border-[#E2E7F0] text-[#1B2B40] hover:border-[#E5B347]'
+                              }`}
+                            >
+                              <span className="font-jp text-lg font-semibold leading-tight">
+                                {item.kana}
+                              </span>
+                              <span
+                                className={`text-[11px] font-mono-num ${
+                                  isActive ? 'text-white/85' : 'text-[#68778C]'
+                                }`}
+                              >
+                                {item.romaji}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
                     );
                   })}
                 </div>
-              );
-            })}
+              </div>
+            )}
+
+            {/* Bagian Perubahan Bentuk dengan Tenten (゛ / Dakuon) */}
+            {(kanaViewFilter === 'all' || kanaViewFilter === 'tenten') && (
+              <div className="space-y-2.5">
+                <div className="border-b border-[#EBF0F6] pb-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#E35B59]">
+                      Perubahan Bentuk dengan Tenten (゛ / Dakuon)
+                    </h3>
+                    <span className="text-[11px] font-mono-num text-[#68778C]">
+                      {tentenChart.length} huruf
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#68778C] mt-0.5">
+                    Menambahkan tanda kutip ganda (<span className="font-jp font-semibold text-[#1B2B40]">゛</span>) di kanan atas huruf mengubah bunyi{' '}
+                    <span className="font-mono-num font-medium text-[#1B2B40]">
+                      K→G · S→Z · T→D · H→B{courseTab === 'katakana' ? ' · U→V' : ''}
+                    </span>
+                    .
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  {tentenRows.map((rowName) => {
+                    const items = tentenChart.filter((c) => c.row === rowName);
+                    return (
+                      <div key={rowName} className="grid grid-cols-6 gap-2 items-center">
+                        <span className="text-[11px] sm:text-xs font-semibold font-mono-num text-[#1D3B5E]">
+                          {rowName}
+                        </span>
+                        {items.map((item) => {
+                          const isActive = selectedKana?.kana === item.kana;
+                          return (
+                            <button
+                              key={item.kana}
+                              type="button"
+                              onClick={() => handleSelectKana(item)}
+                              className={`flex flex-col items-center justify-center py-1.5 px-1 rounded border transition-colors ${
+                                isActive
+                                  ? 'bg-[#1D3B5E] text-white border-[#1D3B5E]'
+                                  : 'bg-[#FAF2E1]/45 border-[#E5B347]/45 text-[#1B2B40] hover:border-[#E35B59]'
+                              }`}
+                            >
+                              {item.baseKana && (
+                                <span
+                                  className={`font-jp text-[10px] leading-none mb-0.5 ${
+                                    isActive ? 'text-white/75' : 'text-[#68778C]'
+                                  }`}
+                                >
+                                  {item.baseKana}+゛
+                                </span>
+                              )}
+                              <span className="font-jp text-lg font-semibold leading-tight">
+                                {item.kana}
+                              </span>
+                              <span
+                                className={`text-[11px] font-mono-num ${
+                                  isActive ? 'text-white/85' : 'text-[#68778C]'
+                                }`}
+                              >
+                                {item.romaji}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Bagian Perubahan Bentuk dengan Maru (゜ / Handakuon) */}
+            {(kanaViewFilter === 'all' || kanaViewFilter === 'maru') && (
+              <div className="space-y-2.5">
+                <div className="border-b border-[#EBF0F6] pb-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#1D3B5E]">
+                      Perubahan Bentuk dengan Maru (゜ / Handakuon)
+                    </h3>
+                    <span className="text-[11px] font-mono-num text-[#68778C]">
+                      {maruChart.length} huruf
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#68778C] mt-0.5">
+                    Menambahkan lingkaran kecil (<span className="font-jp font-semibold text-[#1B2B40]">゜</span>) di kanan atas baris{' '}
+                    <span className="font-mono-num font-medium text-[#1B2B40]">H</span> mengubah bunyi menjadi{' '}
+                    <span className="font-mono-num font-medium text-[#1B2B40]">P (H→P)</span>.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  {MARU_ROWS.map((rowName) => {
+                    const items = maruChart.filter((c) => c.row === rowName);
+                    return (
+                      <div key={rowName} className="grid grid-cols-6 gap-2 items-center">
+                        <span className="text-[11px] sm:text-xs font-semibold font-mono-num text-[#1D3B5E]">
+                          {rowName}
+                        </span>
+                        {items.map((item) => {
+                          const isActive = selectedKana?.kana === item.kana;
+                          return (
+                            <button
+                              key={item.kana}
+                              type="button"
+                              onClick={() => handleSelectKana(item)}
+                              className={`flex flex-col items-center justify-center py-1.5 px-1 rounded border transition-colors ${
+                                isActive
+                                  ? 'bg-[#1D3B5E] text-white border-[#1D3B5E]'
+                                  : 'bg-[#F8FAFD] border-[#E2E7F0] text-[#1B2B40] hover:border-[#E5B347]'
+                              }`}
+                            >
+                              {item.baseKana && (
+                                <span
+                                  className={`font-jp text-[10px] leading-none mb-0.5 ${
+                                    isActive ? 'text-white/75' : 'text-[#68778C]'
+                                  }`}
+                                >
+                                  {item.baseKana}+゜
+                                </span>
+                              )}
+                              <span className="font-jp text-lg font-semibold leading-tight">
+                                {item.kana}
+                              </span>
+                              <span
+                                className={`text-[11px] font-mono-num ${
+                                  isActive ? 'text-white/85' : 'text-[#68778C]'
+                                }`}
+                              >
+                                {item.romaji}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         ) : (
           <div className="space-y-4">
@@ -641,7 +892,13 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                     selectedKanji.rank ? ` · Peringkat #${selectedKanji.rank}` : ''
                   }`
                 : selectedKana
-                  ? `Detail ${courseTab === 'katakana' ? 'Katakana' : 'Hiragana'} · ${selectedKana.kana} (${selectedKana.romaji})`
+                  ? `Detail ${courseTab === 'katakana' ? 'Katakana' : 'Hiragana'} · ${selectedKana.kana} (${selectedKana.romaji})${
+                      selectedKana.diacritic === 'tenten'
+                        ? ' · Tenten (゛)'
+                        : selectedKana.diacritic === 'maru'
+                          ? ' · Maru (゜)'
+                          : ''
+                    }`
                   : ''}
             </span>
             <button
@@ -700,6 +957,11 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                     <p className="text-xl font-bold text-[#1D3B5E] font-mono-num">
                       {selectedKana.romaji}
                     </p>
+                    {selectedKana.soundRule && (
+                      <p className="text-xs font-semibold text-[#E35B59] font-jp mt-0.5">
+                        Perubahan: {selectedKana.soundRule}
+                      </p>
+                    )}
                     <p className="text-xs text-[#68778C] mt-0.5 font-mono-num">
                       {selectedKana.strokes} guratan · Baris {selectedKana.row}
                     </p>
@@ -764,25 +1026,37 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                     />
 
                     {/* Siluet semua goresan */}
-                    {strokeGuide.strokes.map((st, idx) => (
-                      <path
-                        key={`ghost-${idx}`}
-                        d={st.d}
-                        fill="none"
-                        stroke="#E3E8F0"
-                        strokeWidth="6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    ))}
+                    {strokeGuide.strokes.map((st, idx) => {
+                      const isBaseDiacritic =
+                        Boolean(selectedKana?.diacritic) && idx < baseStrokeCount;
+                      return (
+                        <path
+                          key={`ghost-${idx}`}
+                          d={st.d}
+                          transform={
+                            isBaseDiacritic ? 'translate(-5, 4) scale(0.92)' : undefined
+                          }
+                          fill="none"
+                          stroke="#E3E8F0"
+                          strokeWidth="6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      );
+                    })}
 
                     {/* Goresan yang sudah selesai */}
                     {strokeGuide.strokes.map((st, idx) => {
                       if (idx >= activeStrokeIdx) return null;
+                      const isBaseDiacritic =
+                        Boolean(selectedKana?.diacritic) && idx < baseStrokeCount;
                       return (
                         <path
                           key={`done-${idx}`}
                           d={st.d}
+                          transform={
+                            isBaseDiacritic ? 'translate(-5, 4) scale(0.92)' : undefined
+                          }
                           fill="none"
                           stroke="#1B2B40"
                           strokeWidth="6"
@@ -797,6 +1071,12 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                       <path
                         ref={activePathRef}
                         d={strokeGuide.strokes[activeStrokeIdx].d}
+                        transform={
+                          Boolean(selectedKana?.diacritic) &&
+                          activeStrokeIdx < baseStrokeCount
+                            ? 'translate(-5, 4) scale(0.92)'
+                            : undefined
+                        }
                         fill="none"
                         stroke="#E35B59"
                         strokeWidth="6.8"
@@ -1064,17 +1344,24 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                     aria-hidden="true"
                     className="absolute inset-0 w-full h-full pointer-events-none"
                   >
-                    {strokeGuide.strokes.map((st, idx) => (
-                      <path
-                        key={`trace-${idx}`}
-                        d={st.d}
-                        fill="none"
-                        stroke="rgba(27, 43, 64, 0.14)"
-                        strokeWidth="6.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    ))}
+                    {strokeGuide.strokes.map((st, idx) => {
+                      const isBaseDiacritic =
+                        Boolean(selectedKana?.diacritic) && idx < baseStrokeCount;
+                      return (
+                        <path
+                          key={`trace-${idx}`}
+                          d={st.d}
+                          transform={
+                            isBaseDiacritic ? 'translate(-5, 4) scale(0.92)' : undefined
+                          }
+                          fill="none"
+                          stroke="rgba(27, 43, 64, 0.14)"
+                          strokeWidth="6.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      );
+                    })}
                   </svg>
                 ) : (
                   <div

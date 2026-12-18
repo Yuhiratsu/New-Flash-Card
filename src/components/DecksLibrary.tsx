@@ -307,7 +307,13 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         forms.past.toLowerCase().includes(q) ||
         forms.te.toLowerCase().includes(q) ||
         forms.potential.toLowerCase().includes(q) ||
-        forms.volitional.toLowerCase().includes(q)
+        forms.volitional.toLowerCase().includes(q) ||
+        forms.readings.masu.toLowerCase().includes(q) ||
+        forms.readings.negative.toLowerCase().includes(q) ||
+        forms.readings.past.toLowerCase().includes(q) ||
+        forms.readings.te.toLowerCase().includes(q) ||
+        forms.readings.potential.toLowerCase().includes(q) ||
+        forms.readings.volitional.toLowerCase().includes(q)
       );
     });
   }, [allUnlockedVerbs, activeVocabLevelFilter, query]);
@@ -1092,28 +1098,84 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                   </div>
                                 </td>
 
-                                <td className="py-3.5 px-3 align-middle font-jp text-sm text-[#1B2B40] whitespace-nowrap">
-                                  {forms.masu}
+                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
+                                  <div className="font-jp text-sm text-[#1B2B40]">
+                                    {forms.masu}
+                                  </div>
+                                  {forms.readings.masu !== forms.masu && (
+                                    <div className="font-jp text-[11px] text-[#68778C]">
+                                      {forms.readings.masu}
+                                    </div>
+                                  )}
                                 </td>
 
-                                <td className="py-3.5 px-3 align-middle font-jp text-sm text-[#1B2B40] whitespace-nowrap">
-                                  {forms.negative}
+                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
+                                  <div className="font-jp text-sm text-[#1B2B40]">
+                                    {forms.negative}
+                                  </div>
+                                  {forms.readings.negative !== forms.negative && (
+                                    <div className="font-jp text-[11px] text-[#68778C]">
+                                      {forms.readings.negative}
+                                    </div>
+                                  )}
                                 </td>
 
-                                <td className="py-3.5 px-3 align-middle font-jp text-sm text-[#1B2B40] whitespace-nowrap">
-                                  {forms.past}
+                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
+                                  <div className="font-jp text-sm text-[#1B2B40]">
+                                    {forms.past}
+                                  </div>
+                                  {forms.readings.past !== forms.past && (
+                                    <div className="font-jp text-[11px] text-[#68778C]">
+                                      {forms.readings.past}
+                                    </div>
+                                  )}
                                 </td>
 
-                                <td className="py-3.5 px-3 align-middle font-jp text-sm font-semibold text-[#1D3B5E] whitespace-nowrap">
-                                  {forms.te}
+                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
+                                  <div className="font-jp text-sm font-semibold text-[#1D3B5E]">
+                                    {forms.te}
+                                  </div>
+                                  {forms.readings.te !== forms.te && (
+                                    <div className="font-jp text-[11px] text-[#68778C]">
+                                      {forms.readings.te}
+                                    </div>
+                                  )}
                                 </td>
 
-                                <td className="py-3.5 px-3 align-middle font-jp text-sm text-[#1B2B40] whitespace-nowrap">
-                                  {forms.potential}
+                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
+                                  <div
+                                    className={`font-jp text-sm ${
+                                      forms.potential === '—'
+                                        ? 'text-[#9AA5B4]'
+                                        : 'text-[#1B2B40]'
+                                    }`}
+                                  >
+                                    {forms.potential}
+                                  </div>
+                                  {forms.potential !== '—' &&
+                                    forms.readings.potential !== forms.potential && (
+                                      <div className="font-jp text-[11px] text-[#68778C]">
+                                        {forms.readings.potential}
+                                      </div>
+                                    )}
                                 </td>
 
-                                <td className="py-3.5 px-3 align-middle font-jp text-sm text-[#1B2B40] whitespace-nowrap">
-                                  {forms.volitional}
+                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
+                                  <div
+                                    className={`font-jp text-sm ${
+                                      forms.volitional === '—'
+                                        ? 'text-[#9AA5B4]'
+                                        : 'text-[#1B2B40]'
+                                    }`}
+                                  >
+                                    {forms.volitional}
+                                  </div>
+                                  {forms.volitional !== '—' &&
+                                    forms.readings.volitional !== forms.volitional && (
+                                      <div className="font-jp text-[11px] text-[#68778C]">
+                                        {forms.readings.volitional}
+                                      </div>
+                                    )}
                                 </td>
 
                                 <td className="py-3.5 pr-4 pl-2 align-middle text-right text-[#68778C]">
