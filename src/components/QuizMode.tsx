@@ -34,6 +34,7 @@ import {
   TierProgressMap,
   UnlockedLevelsMap,
 } from '../utils/levelProgress';
+import { validateQuizSubmission } from '../utils/security';
 
 interface QuizModeProps {
   cards: Flashcard[];
@@ -60,6 +61,7 @@ interface QuizModeProps {
     scorePercent: number;
     correctCount: number;
     totalQuestions: number;
+    durationSeconds?: number;
   }) => void;
   onOpenVocabularyList: () => void;
   onEarnStars: (stars: number) => void;
@@ -208,6 +210,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     null | { kind: 'cards' | 'start-section' | 'start-card' | 'nav-top'; nonce: number }
   >(null);
   const isDrawingRef = useRef(false);
+  const sessionStartTimeRef = useRef<number>(Date.now());
+  const isSubmittingQuizRef = useRef(false);
+  const lastQuizSubmitAtRef = useRef(0);
   const [strokes, setStrokes] = useState<StrokePoint[][]>([]);
   const [currentStroke, setCurrentStroke] = useState<StrokePoint[]>([]);
   const [writeChecked, setWriteChecked] = useState(false);
@@ -521,8 +526,18 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   }, [onSessionLockChange]);
 
   const finishSession = (finalCorrect: number) => {
+    if (isSubmittingQuizRef.current || isFinished) return;
+    const now = Date.now();
+    if (now - lastQuizSubmitAtRef.current < 3000) return;
+
+    isSubmittingQuizRef.current = true;
+    lastQuizSubmitAtRef.current = now;
+
     if (totalQuestions > 0) {
-      const finalPercent = Math.floor((finalCorrect * 100) / totalQuestions);
+      const durationSeconds = Math.max(
+        1,
+        Math.round((now - sessionStartTimeRef.current) / 1000)
+      );
       if (hasTierSystem) {
         const tierCategory: 'kanji' | 'vocab' | 'verb' =
           quizCategory === 'kanji'
@@ -530,24 +545,54 @@ export const QuizMode: React.FC<QuizModeProps> = ({
             : quizCategory === 'verb'
               ? 'verb'
               : 'vocab';
-        onRecordTierScore(tierCategory, selectedLevel, selectedTier, finalPercent);
-        onRecordQuizAttempt?.({
+        const checked = validateQuizSubmission({
           category: tierCategory,
           level: selectedLevel,
           tier: selectedTier,
-          scorePercent: finalPercent,
           correctCount: finalCorrect,
           totalQuestions,
+          durationSeconds,
         });
+        if (checked.valid && checked.sanitized) {
+          onRecordTierScore(
+            tierCategory,
+            selectedLevel,
+            selectedTier,
+            checked.sanitized.scorePercent
+          );
+          onRecordQuizAttempt?.({
+            category: tierCategory,
+            level: selectedLevel,
+            tier: selectedTier,
+            scorePercent: checked.sanitized.scorePercent,
+            correctCount: checked.sanitized.correctCount,
+            totalQuestions: checked.sanitized.totalQuestions,
+            durationSeconds: checked.sanitized.durationSeconds,
+          });
+        }
       } else if (quizCategory === 'vocab' && vocabSubMode === 'listening') {
-        onRecordSingleQuizScore('listening', selectedLevel, finalPercent);
-        onRecordQuizAttempt?.({
+        const checked = validateQuizSubmission({
           category: 'listening',
           level: selectedLevel,
-          scorePercent: finalPercent,
           correctCount: finalCorrect,
           totalQuestions,
+          durationSeconds,
         });
+        if (checked.valid && checked.sanitized) {
+          onRecordSingleQuizScore(
+            'listening',
+            selectedLevel,
+            checked.sanitized.scorePercent
+          );
+          onRecordQuizAttempt?.({
+            category: 'listening',
+            level: selectedLevel,
+            scorePercent: checked.sanitized.scorePercent,
+            correctCount: checked.sanitized.correctCount,
+            totalQuestions: checked.sanitized.totalQuestions,
+            durationSeconds: checked.sanitized.durationSeconds,
+          });
+        }
       }
     }
     setIsFinished(true);
@@ -615,6 +660,8 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     setTimeLeft(QUESTION_TIME_LIMIT);
     setTimedOut(false);
     resetCanvasState();
+    isSubmittingQuizRef.current = false;
+    sessionStartTimeRef.current = Date.now();
     setHasStartedSession(true);
     setScrollTarget((prev) => ({
       kind: 'nav-top',

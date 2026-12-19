@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
 import {
   AppView,
   Flashcard,
@@ -13,6 +14,13 @@ import { KanaLab } from './components/KanaLab';
 import { DecksLibrary } from './components/DecksLibrary';
 import { QuizMode } from './components/QuizMode';
 import { CardModal } from './components/CardModal';
+import { AuthModal } from './components/AuthModal';
+import { supabase } from './lib/supabase';
+import {
+  loadUserCloudData,
+  saveQuizCompletionToSupabase,
+  UserProfile,
+} from './services/supabaseProgress';
 import retryNihongoLogo from './assets/retry-nihongo-logo.png';
 import {
   computeUnlockedLevels,
@@ -28,6 +36,18 @@ import {
   TierProgressMap,
   UnlockedLevelsMap,
 } from './utils/levelProgress';
+import {
+  isAuthSessionInvalidError,
+  validateCustomKanjiStorage,
+  validateFlashcardsStorage,
+  validateQuizHistoryStorage,
+  validateQuizSubmission,
+  validateSettingsStorage,
+  validateSingleQuizScoresStorage,
+  validateStarsStorage,
+  validateTierProgressStorage,
+  validateUnlockedLevelsStorage,
+} from './utils/security';
 
 const STORAGE_CARDS_KEY = 'kotonoha_cards_id_v1';
 const STORAGE_CUSTOM_KANJI_KEY = 'kotonoha_custom_kanji_v1';
@@ -44,51 +64,56 @@ const DEFAULT_SETTINGS: StudySettings = {
   soundEffects: true,
 };
 
+function purgeCorruptedProgressStorage(): void {
+  try {
+    localStorage.removeItem(STORAGE_TIER_PROGRESS_KEY);
+    localStorage.removeItem(STORAGE_SINGLE_QUIZ_SCORES_KEY);
+    localStorage.removeItem(STORAGE_UNLOCKED_LEVELS_KEY);
+    localStorage.removeItem(STORAGE_QUIZ_HISTORY_KEY);
+    localStorage.removeItem(STORAGE_STARS_KEY);
+  } catch {
+    // Abaikan bila penyimpanan dibatasi browser
+  }
+}
+
 export function App() {
   const [cards, setCards] = useState<Flashcard[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_CARDS_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const synced = parsed.map((c: Flashcard) =>
-            c.id === 'jp-33' && c.level === 'JLPT N5'
-              ? { ...c, level: 'JLPT N4' }
-              : c
-          );
-          const existingIds = new Set(synced.map((c: Flashcard) => c.id));
-          const missing = INITIAL_JAPANESE_DECKS.filter(
-            (c) => !existingIds.has(c.id)
-          );
-          return missing.length > 0 ? [...synced, ...missing] : synced;
-        }
+      const checked = validateFlashcardsStorage(saved, INITIAL_JAPANESE_DECKS);
+      if (checked.corrupted) {
+        localStorage.removeItem(STORAGE_CARDS_KEY);
       }
+      return checked.value;
     } catch {
-      // Fallback
+      return INITIAL_JAPANESE_DECKS;
     }
-    return INITIAL_JAPANESE_DECKS;
   });
 
   const [settings] = useState<StudySettings>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_SETTINGS_KEY);
-      if (saved) {
-        return { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
+      const checked = validateSettingsStorage(saved, DEFAULT_SETTINGS);
+      if (checked.corrupted) {
+        localStorage.removeItem(STORAGE_SETTINGS_KEY);
       }
+      return checked.value;
     } catch {
-      // Fallback
+      return DEFAULT_SETTINGS;
     }
-    return DEFAULT_SETTINGS;
   });
 
   const [starsEarned, setStarsEarned] = useState<number>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_STARS_KEY);
-      if (saved) return Number(saved) || 0;
+      const checked = validateStarsStorage(saved);
+      if (checked.corrupted) {
+        localStorage.removeItem(STORAGE_STARS_KEY);
+      }
+      return checked.value;
     } catch {
-      // Fallback
+      return 0;
     }
-    return 0;
   });
 
   const [activeView, setActiveView] = useState<AppView>('study');
@@ -99,70 +124,72 @@ export function App() {
   const [customKanji, setCustomKanji] = useState<KanjiItem[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_CUSTOM_KANJI_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
+      const checked = validateCustomKanjiStorage(saved);
+      if (checked.corrupted) {
+        localStorage.removeItem(STORAGE_CUSTOM_KANJI_KEY);
       }
+      return checked.value;
     } catch {
-      // Fallback
+      return [];
     }
-    return [];
   });
 
   const [tierProgress, setTierProgress] = useState<TierProgressMap>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_TIER_PROGRESS_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === 'object') return parsed;
+      const checked = validateTierProgressStorage(saved);
+      if (checked.corrupted) {
+        purgeCorruptedProgressStorage();
       }
+      return checked.value;
     } catch {
-      // Fallback
+      return {};
     }
-    return {};
   });
 
   const [singleQuizScores, setSingleQuizScores] = useState<SingleQuizScoresMap>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_SINGLE_QUIZ_SCORES_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === 'object') return parsed;
+      const checked = validateSingleQuizScoresStorage(saved);
+      if (checked.corrupted) {
+        purgeCorruptedProgressStorage();
       }
+      return checked.value;
     } catch {
-      // Fallback
+      return {};
     }
-    return {};
   });
 
   const [quizHistory, setQuizHistory] = useState<QuizHistoryEntry[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_QUIZ_HISTORY_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
+      const checked = validateQuizHistoryStorage(saved);
+      if (checked.corrupted) {
+        localStorage.removeItem(STORAGE_QUIZ_HISTORY_KEY);
       }
+      return checked.value;
     } catch {
-      // Fallback
+      return [];
     }
-    return [];
   });
 
   const [unlockedLevels, setUnlockedLevels] = useState<UnlockedLevelsMap>(() => {
     try {
-      const savedUnlocked = localStorage.getItem(STORAGE_UNLOCKED_LEVELS_KEY);
-      const parsedUnlocked = savedUnlocked ? JSON.parse(savedUnlocked) : undefined;
-      const savedTier = localStorage.getItem(STORAGE_TIER_PROGRESS_KEY);
-      const parsedTier = savedTier ? JSON.parse(savedTier) : {};
-      const savedSingle = localStorage.getItem(STORAGE_SINGLE_QUIZ_SCORES_KEY);
-      const parsedSingle = savedSingle ? JSON.parse(savedSingle) : {};
-      return computeUnlockedLevels(
-        parsedTier && typeof parsedTier === 'object' ? parsedTier : {},
-        parsedSingle && typeof parsedSingle === 'object' ? parsedSingle : {},
-        parsedUnlocked && typeof parsedUnlocked === 'object'
-          ? parsedUnlocked
-          : DEFAULT_UNLOCKED_LEVELS
+      const savedTier = validateTierProgressStorage(
+        localStorage.getItem(STORAGE_TIER_PROGRESS_KEY)
       );
+      const savedSingle = validateSingleQuizScoresStorage(
+        localStorage.getItem(STORAGE_SINGLE_QUIZ_SCORES_KEY)
+      );
+      const checked = validateUnlockedLevelsStorage(
+        localStorage.getItem(STORAGE_UNLOCKED_LEVELS_KEY),
+        savedTier.value,
+        savedSingle.value
+      );
+      if (savedTier.corrupted || savedSingle.corrupted || checked.corrupted) {
+        purgeCorruptedProgressStorage();
+      }
+      return checked.value;
     } catch {
       return DEFAULT_UNLOCKED_LEVELS;
     }
@@ -170,6 +197,196 @@ export function App() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCard, setEditingCard] = useState<Flashcard | null>(null);
+
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
+  const [authNoticeMessage, setAuthNoticeMessage] = useState<string | null>(null);
+
+  const authUserRef = useRef<User | null>(null);
+  const userProfileRef = useRef<UserProfile | null>(null);
+  const tierProgressRef = useRef<TierProgressMap>(tierProgress);
+  const singleQuizScoresRef = useRef<SingleQuizScoresMap>(singleQuizScores);
+  const unlockedLevelsRef = useRef<UnlockedLevelsMap>(unlockedLevels);
+  const loadedUserIdRef = useRef<string | null>(null);
+  const authFailureCountRef = useRef(0);
+
+  useEffect(() => {
+    authUserRef.current = authUser;
+  }, [authUser]);
+
+  useEffect(() => {
+    userProfileRef.current = userProfile;
+  }, [userProfile]);
+
+  useEffect(() => {
+    tierProgressRef.current = tierProgress;
+  }, [tierProgress]);
+
+  useEffect(() => {
+    singleQuizScoresRef.current = singleQuizScores;
+  }, [singleQuizScores]);
+
+  useEffect(() => {
+    unlockedLevelsRef.current = unlockedLevels;
+  }, [unlockedLevels]);
+
+  const recoverFromInvalidSession = useCallback(async (reasonNotice?: string) => {
+    loadedUserIdRef.current = null;
+    authFailureCountRef.current = 0;
+    authUserRef.current = null;
+    userProfileRef.current = null;
+    tierProgressRef.current = {};
+    singleQuizScoresRef.current = {};
+    unlockedLevelsRef.current = DEFAULT_UNLOCKED_LEVELS;
+
+    setAuthUser(null);
+    setUserProfile(null);
+    setTierProgress({});
+    setSingleQuizScores({});
+    setUnlockedLevels(DEFAULT_UNLOCKED_LEVELS);
+    setQuizHistory([]);
+    setStarsEarned(0);
+    purgeCorruptedProgressStorage();
+
+    try {
+      await supabase.auth.signOut();
+    } catch {
+      // Abaikan jika sesi sudah kedaluwarsa di server
+    }
+
+    setAuthNoticeMessage(
+      reasonNotice ||
+        'Sesi login Anda telah berakhir atau perlu diperbarui. Silakan masuk kembali dengan aman.'
+    );
+    setAuthModalMode('login');
+    setAuthModalOpen(true);
+  }, []);
+
+  const hydrateFromSupabaseUser = useCallback(
+    async (user: User) => {
+      try {
+        const cloud = await loadUserCloudData(user);
+        if (cloud.sessionInvalid) {
+          authFailureCountRef.current += 1;
+          await recoverFromInvalidSession();
+          return;
+        }
+        if (authUserRef.current?.id !== user.id) return;
+
+        authFailureCountRef.current = 0;
+        setAuthNoticeMessage(null);
+        tierProgressRef.current = cloud.tierProgress;
+        singleQuizScoresRef.current = cloud.singleQuizScores;
+        unlockedLevelsRef.current = cloud.unlockedLevels;
+        userProfileRef.current = cloud.profile;
+
+        setTierProgress(cloud.tierProgress);
+        setSingleQuizScores(cloud.singleQuizScores);
+        setUnlockedLevels(cloud.unlockedLevels);
+        setQuizHistory(cloud.quizHistory);
+        setUserProfile(cloud.profile);
+      } catch (err) {
+        if (isAuthSessionInvalidError(err)) {
+          authFailureCountRef.current += 1;
+          await recoverFromInvalidSession();
+        }
+      }
+    },
+    [recoverFromInvalidSession]
+  );
+
+  useEffect(() => {
+    let mounted = true;
+
+    const initAuth = async () => {
+      try {
+        const {
+          data: { session },
+          error,
+        } = await supabase.auth.getSession();
+
+        if (!mounted) return;
+        if (error && isAuthSessionInvalidError(error)) {
+          await recoverFromInvalidSession();
+          return;
+        }
+
+        const user = session?.user ?? null;
+        authUserRef.current = user;
+        setAuthUser(user);
+
+        if (user) {
+          loadedUserIdRef.current = user.id;
+          await hydrateFromSupabaseUser(user);
+        }
+      } catch (err) {
+        if (mounted && isAuthSessionInvalidError(err)) {
+          await recoverFromInvalidSession();
+        }
+      } finally {
+        if (mounted) setAuthLoading(false);
+      }
+    };
+
+    void initAuth();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!mounted) return;
+      const user = session?.user ?? null;
+      authUserRef.current = user;
+      setAuthUser(user);
+
+      if (event === 'SIGNED_OUT' || !user) {
+        loadedUserIdRef.current = null;
+        authFailureCountRef.current = 0;
+        userProfileRef.current = null;
+        tierProgressRef.current = {};
+        singleQuizScoresRef.current = {};
+        unlockedLevelsRef.current = DEFAULT_UNLOCKED_LEVELS;
+
+        setUserProfile(null);
+        setTierProgress({});
+        setSingleQuizScores({});
+        setUnlockedLevels(DEFAULT_UNLOCKED_LEVELS);
+        setQuizHistory([]);
+        setStarsEarned(0);
+        purgeCorruptedProgressStorage();
+
+        setAuthLoading(false);
+        return;
+      }
+
+      if (event === 'TOKEN_REFRESHED') {
+        authFailureCountRef.current = 0;
+      }
+
+      if (
+        (event === 'SIGNED_IN' || event === 'USER_UPDATED') &&
+        loadedUserIdRef.current !== user.id
+      ) {
+        loadedUserIdRef.current = user.id;
+        void hydrateFromSupabaseUser(user).finally(() => {
+          if (mounted) setAuthLoading(false);
+        });
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, [hydrateFromSupabaseUser, recoverFromInvalidSession]);
+
+  const handleLogout = useCallback(async () => {
+    if (isQuizSessionLocked) return;
+    setAuthNoticeMessage(null);
+    await supabase.auth.signOut();
+  }, [isQuizSessionLocked]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_CARDS_KEY, JSON.stringify(cards));
@@ -220,30 +437,31 @@ export function App() {
       tier: number,
       scorePercent: number
     ) => {
-      setTierProgress((prev) => {
-        const key = `${category}:${level}`;
-        const current = prev[key] ?? {
-          unlockedTier: 1,
-          bestScores: {},
-        };
-        const prevBest = current.bestScores[tier] ?? 0;
-        const nextBest = Math.max(prevBest, scorePercent);
-        const nextUnlocked =
-          scorePercent >= 85 && tier < 5
-            ? Math.max(current.unlockedTier, tier + 1)
-            : current.unlockedTier;
+      const prev = tierProgressRef.current;
+      const key = `${category}:${level}`;
+      const current = prev[key] ?? {
+        unlockedTier: 1,
+        bestScores: {},
+      };
+      const prevBest = current.bestScores[tier] ?? 0;
+      const nextBest = Math.max(prevBest, scorePercent);
+      const nextUnlocked =
+        scorePercent >= 85 && tier < 5
+          ? Math.max(current.unlockedTier, tier + 1)
+          : current.unlockedTier;
 
-        return {
-          ...prev,
-          [key]: {
-            unlockedTier: nextUnlocked,
-            bestScores: {
-              ...current.bestScores,
-              [tier]: nextBest,
-            },
+      const nextMap: TierProgressMap = {
+        ...prev,
+        [key]: {
+          unlockedTier: nextUnlocked,
+          bestScores: {
+            ...current.bestScores,
+            [tier]: nextBest,
           },
-        };
-      });
+        },
+      };
+      tierProgressRef.current = nextMap;
+      setTierProgress(nextMap);
     },
     []
   );
@@ -254,14 +472,15 @@ export function App() {
       level: JlptLevel,
       scorePercent: number
     ) => {
-      setSingleQuizScores((prev) => {
-        const key = `${category}:${level}`;
-        const prevBest = prev[key] ?? 0;
-        return {
-          ...prev,
-          [key]: Math.max(prevBest, scorePercent),
-        };
-      });
+      const prev = singleQuizScoresRef.current;
+      const key = `${category}:${level}`;
+      const prevBest = prev[key] ?? 0;
+      const nextMap: SingleQuizScoresMap = {
+        ...prev,
+        [key]: Math.max(prevBest, scorePercent),
+      };
+      singleQuizScoresRef.current = nextMap;
+      setSingleQuizScores(nextMap);
     },
     []
   );
@@ -274,21 +493,71 @@ export function App() {
       scorePercent: number;
       correctCount: number;
       totalQuestions: number;
+      durationSeconds?: number;
     }) => {
-      const entry: QuizHistoryEntry = {
-        id: `qh-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        timestamp: Date.now(),
+      const checked = validateQuizSubmission({
         category: attempt.category,
         level: attempt.level,
         tier: attempt.tier,
-        scorePercent: attempt.scorePercent,
         correctCount: attempt.correctCount,
         totalQuestions: attempt.totalQuestions,
-        passed: attempt.scorePercent >= 85,
+        durationSeconds: attempt.durationSeconds ?? 10,
+      });
+      if (!checked.valid || !checked.sanitized) return;
+
+      const safe = checked.sanitized;
+      const entry: QuizHistoryEntry = {
+        id: `qh-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        timestamp: Date.now(),
+        category: safe.category,
+        level: safe.level,
+        tier: safe.tier,
+        scorePercent: safe.scorePercent,
+        correctCount: safe.correctCount,
+        totalQuestions: safe.totalQuestions,
+        passed: safe.scorePercent >= 85,
       };
       setQuizHistory((prev) => [...prev.slice(-99), entry]);
+
+      const nextUnlocked = computeUnlockedLevels(
+        tierProgressRef.current,
+        singleQuizScoresRef.current,
+        unlockedLevelsRef.current
+      );
+      unlockedLevelsRef.current = nextUnlocked;
+
+      const currentUser = authUserRef.current;
+      if (currentUser) {
+        void saveQuizCompletionToSupabase({
+          userId: currentUser.id,
+          currentProfile: userProfileRef.current,
+          category: safe.category,
+          level: safe.level,
+          tier: safe.tier,
+          scorePercent: safe.scorePercent,
+          correctCount: safe.correctCount,
+          totalQuestions: safe.totalQuestions,
+          durationSeconds: safe.durationSeconds,
+          nextTierProgress: tierProgressRef.current,
+          nextSingleScores: singleQuizScoresRef.current,
+          nextUnlockedLevels: nextUnlocked,
+        }).then((result) => {
+          if (result.sessionInvalid) {
+            authFailureCountRef.current += 1;
+            if (authFailureCountRef.current >= 1) {
+              void recoverFromInvalidSession();
+            }
+            return;
+          }
+          if (result.profile && authUserRef.current?.id === currentUser.id) {
+            authFailureCountRef.current = 0;
+            userProfileRef.current = result.profile;
+            setUserProfile(result.profile);
+          }
+        });
+      }
     },
-    []
+    [recoverFromInvalidSession]
   );
 
   const deckNames = useMemo(() => {
@@ -360,6 +629,13 @@ export function App() {
         activeView={activeView}
         onSelectView={handleSelectView}
         isLocked={isQuizSessionLocked}
+        userProfile={userProfile}
+        authLoading={authLoading}
+        onOpenAuthModal={(mode = 'login') => {
+          setAuthModalMode(mode);
+          setAuthModalOpen(true);
+        }}
+        onLogout={handleLogout}
       />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 overflow-x-clip">
@@ -471,6 +747,19 @@ export function App() {
         unlockedLevels={unlockedLevels}
         onClose={() => setModalOpen(false)}
         onSave={handleSaveCard}
+      />
+
+      <AuthModal
+        isOpen={authModalOpen}
+        initialMode={authModalMode}
+        noticeMessage={authNoticeMessage}
+        onClose={() => {
+          setAuthModalOpen(false);
+          setAuthNoticeMessage(null);
+        }}
+        onAuthSuccess={() => {
+          setAuthNoticeMessage(null);
+        }}
       />
     </div>
   );

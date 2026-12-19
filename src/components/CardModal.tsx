@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { Flashcard } from '../types/flashcard';
 import { isCardLevelUnlocked, UnlockedLevelsMap } from '../utils/levelProgress';
+import { sanitizePlainText } from '../utils/security';
 
 interface CardModalProps {
   isOpen: boolean;
@@ -78,29 +79,40 @@ export const CardModal: React.FC<CardModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!japanese.trim() || !meaning.trim()) return;
+    const safeJapanese = sanitizePlainText(japanese, 80);
+    const safeMeaning = sanitizePlainText(meaning, 120);
+    if (!safeJapanese || !safeMeaning) return;
 
-    const cleanReading = reading.trim() || japanese.trim();
+    const cleanReading = sanitizePlainText(reading, 80) || safeJapanese;
+    const cleanRomaji = sanitizePlainText(romaji, 80) || cleanReading;
+    const cleanDeck = sanitizePlainText(deck, 40) || 'Kustom';
+    const cleanLevel = sanitizePlainText(level, 20) || 'Kustom';
+    const cleanMnemonic =
+      sanitizePlainText(mnemonic, 240) ||
+      'Ucapkan frasa ini dengan lantang sambil membayangkan situasinya.';
+    const cleanExampleJp = sanitizePlainText(exampleJp, 160) || safeJapanese;
+    const cleanExampleId = sanitizePlainText(exampleId, 180) || safeMeaning;
+
     const saved: Flashcard = {
       id: editingCard?.id || `jp-${Date.now()}`,
-      deck: deck.trim() || 'Kustom',
-      level: level.trim() || 'Kustom',
+      deck: cleanDeck,
+      level: cleanLevel,
       partOfSpeech: editingCard?.partOfSpeech,
-      japanese: japanese.trim(),
+      japanese: safeJapanese,
       reading: cleanReading,
-      romaji: romaji.trim() || cleanReading,
-      meaning: meaning.trim(),
+      romaji: cleanRomaji,
+      meaning: safeMeaning,
       segments: editingCard?.segments,
       pitchPattern: editingCard?.pitchPattern,
       breakdown: editingCard?.breakdown,
-      mnemonic:
-        mnemonic.trim() ||
-        'Ucapkan frasa ini dengan lantang sambil membayangkan situasinya.',
+      mnemonic: cleanMnemonic,
       example: {
-        japanese: exampleJp.trim() || japanese.trim(),
-        reading: exampleJp.trim() ? exampleJp.trim() : cleanReading,
-        romaji: romaji.trim() || cleanReading,
-        indonesian: exampleId.trim() || meaning.trim(),
+        japanese: cleanExampleJp,
+        reading: sanitizePlainText(exampleJp, 160)
+          ? cleanExampleJp
+          : cleanReading,
+        romaji: cleanRomaji,
+        indonesian: cleanExampleId,
       },
       mastery: editingCard?.mastery || 'new',
       reviewCount: editingCard?.reviewCount || 0,

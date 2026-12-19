@@ -1,12 +1,26 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Home, BookOpen, BookMarked, Award } from 'lucide-react';
+import {
+  Home,
+  BookOpen,
+  BookMarked,
+  Award,
+  LogIn,
+  LogOut,
+  Sparkles,
+  User as UserIcon,
+} from 'lucide-react';
 import { AppView } from '../types/flashcard';
+import { UserProfile } from '../services/supabaseProgress';
 import retryNihongoLogo from '../assets/retry-nihongo-logo.png';
 
 interface TopBarProps {
   activeView: AppView;
   onSelectView: (view: AppView) => void;
   isLocked?: boolean;
+  userProfile?: UserProfile | null;
+  authLoading?: boolean;
+  onOpenAuthModal?: (mode?: 'login' | 'register') => void;
+  onLogout?: () => void;
 }
 
 const NAV_ITEMS: Array<{
@@ -24,6 +38,10 @@ export const TopBar: React.FC<TopBarProps> = ({
   activeView,
   onSelectView,
   isLocked = false,
+  userProfile = null,
+  authLoading = false,
+  onOpenAuthModal,
+  onLogout,
 }) => {
   const navRef = useRef<HTMLElement | null>(null);
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -56,7 +74,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   return (
     <>
       <header className="sticky top-0 z-30 bg-[#1D3B5E] text-white shadow-[0_2px_10px_rgba(29,59,94,0.16)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 md:h-15 flex items-center justify-between gap-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 md:h-15 flex items-center justify-between gap-3 sm:gap-6">
           <button
             type="button"
             disabled={isLocked}
@@ -132,15 +150,73 @@ export const TopBar: React.FC<TopBarProps> = ({
             />
           </nav>
 
-          <span className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-[#FAF2E1] whitespace-nowrap shrink-0">
-            <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                isLocked ? 'bg-[#E35B59] animate-pulse' : 'bg-[#E5B347]'
-              }`}
-              aria-hidden="true"
-            />
-            <span>{isLocked ? 'Sesi Kuis Berlangsung' : 'Ayo Belajar Bersama!'}</span>
-          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            {authLoading ? (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs text-white/80">
+                Memuat akun...
+              </span>
+            ) : userProfile ? (
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div
+                  className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs"
+                  title={`${userProfile.display_name} · JLPT ${userProfile.current_jlpt} · ${userProfile.xp} XP`}
+                >
+                  <UserIcon
+                    className="w-3.5 h-3.5 text-[#E5B347] shrink-0 hidden sm:inline"
+                    aria-hidden="true"
+                  />
+                  <span className="font-semibold text-white max-w-[84px] sm:max-w-[125px] truncate">
+                    {userProfile.display_name}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-[#E5B347] text-[#1D3B5E] text-[10px] font-extrabold leading-none shrink-0">
+                    {userProfile.current_jlpt}
+                  </span>
+                  <span className="inline-flex items-center gap-0.5 text-[#FAF2E1] font-mono-num font-semibold shrink-0">
+                    <Sparkles
+                      className="w-3 h-3 text-[#E5B347]"
+                      aria-hidden="true"
+                    />
+                    {userProfile.xp} XP
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  disabled={isLocked}
+                  onClick={onLogout}
+                  title={
+                    isLocked
+                      ? 'Selesaikan atau hentikan kuis terlebih dahulu'
+                      : 'Keluar dari akun'
+                  }
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-[#E35B59]/85 border border-white/15 text-xs font-semibold text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                >
+                  <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Keluar</span>
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={isLocked}
+                  onClick={() => onOpenAuthModal?.('login')}
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                >
+                  <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Masuk</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={isLocked}
+                  onClick={() => onOpenAuthModal?.('register')}
+                  className="inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#E5B347] hover:bg-[#d8a53a] text-[#1D3B5E] text-xs font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                >
+                  Daftar
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 

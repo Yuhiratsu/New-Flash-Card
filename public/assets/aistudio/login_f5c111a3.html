@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akun — RETRY NIHONGO</title>
+  <style>
+    :root {
+      --bg: #f7f3ed;
+      --card: #fffdf9;
+      --ink: #221d1a;
+      --muted: #6e625a;
+      --border: #e3d9ce;
+      --accent: #b83227;
+      --accent-hover: #96261d;
+      --accent-soft: #faeae8;
+      --ok-bg: #ecf7ef;
+      --ok-ink: #1f6b3a;
+      --warn-bg: #fff5e1;
+      --warn-ink: #8a5600;
+      --err-bg: #fdeceb;
+      --err-ink: #8f1d14;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP', sans-serif;
+      background: radial-gradient(circle at top right, #f2e4d8 0%, var(--bg) 52%);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(40, 24, 16, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stamp {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: 0.04em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: #efe7dc;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(40, 24, 16, 0.08);
+    }
+
+    .field { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 76px; }
+
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 8px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      margin-top: 10px;
+    }
+
+    .btn-outline:hover:not(:disabled) { background: var(--accent-soft); }
+
+    .msg {
+      margin-top: 14px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      display: none;
+      white-space: pre-line;
+    }
+
+    .msg.show { display: block; }
+    .msg.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .msg.warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .msg.err { background: var(--err-bg); color: var(--err-ink); }
+
+    .profile-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fbf7f2;
+    }
+
+    .profile-box h2 {
+      font-size: 16px;
+      margin: 0 0 4px;
+    }
+
+    .profile-email {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 14px;
+      word-break: break-all;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat .val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <div class="stamp" aria-hidden="true">再</div>
+      <div>
+        <h1>RETRY NIHONGO</h1>
+        <p>Masuk untuk menyimpan progres &amp; skor kuis</p>
+      </div>
+    </div>
+
+    <div id="fileWarn" class="msg warn"></div>
+
+    <!-- Form Masuk / Daftar -->
+    <section id="authSection">
+      <div class="tabs" role="tablist">
+        <button id="tabLogin" class="tab active" type="button" role="tab" aria-selected="true">Masuk</button>
+        <button id="tabSignup" class="tab" type="button" role="tab" aria-selected="false">Daftar Akun</button>
+      </div>
+
+      <form id="authForm">
+        <div id="nameField" class="field hidden">
+          <label for="displayName">Nama tampilan</label>
+          <input id="displayName" type="text" placeholder="Contoh: Ritosu" autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="nama@contoh.com" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input id="password" type="password" placeholder="Minimal 6 karakter" minlength="6" autocomplete="current-password" required />
+            <button id="pwToggle" class="pw-toggle" type="button">Lihat</button>
+          </div>
+        </div>
+
+        <button id="submitBtn" class="btn" type="submit">Masuk</button>
+      </form>
+    </section>
+
+    <!-- Tampilan Saat Sudah Login -->
+    <section id="profileSection" class="hidden">
+      <div class="profile-box">
+        <h2 id="profileName">-</h2>
+        <p id="profileEmail" class="profile-email">-</p>
+        <div class="stats">
+          <div class="stat">
+            <div id="statLevel" class="val">N5</div>
+            <div class="lbl">Level JLPT</div>
+          </div>
+          <div class="stat">
+            <div id="statXp" class="val">0</div>
+            <div class="lbl">XP</div>
+          </div>
+          <div class="stat">
+            <div id="statStreak" class="val">0</div>
+            <div class="lbl">Streak</div>
+          </div>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn btn-outline" type="button">Keluar (Logout)</button>
+    </section>
+
+    <div id="statusMsg" class="msg" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- Peringatan jika file dibuka langsung dengan klik dua kali (file://) -->
+  <script>
+    if (window.location.protocol === 'file:') {
+      const warn = document.getElementById('fileWarn');
+      warn.textContent =
+        'Halaman ini dibuka langsung dari File Explorer (file://), sehingga browser memblokir koneksi login.\n\nCara membukanya:\n1. Upload file ini ke GitHub Pages, lalu buka link websitemu, ATAU\n2. Buka lewat VS Code (klik kanan login.html -> Open with Live Server).';
+      warn.classList.add('show');
+    }
+  </script>
+
+  <script type="module">
+    import { signUp, signIn, signOut, getActiveUser } from './js/auth.js';
+
+    let mode = 'login';
+
+    const authSection = document.getElementById('authSection');
+    const profileSection = document.getElementById('profileSection');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabSignup = document.getElementById('tabSignup');
+    const nameField = document.getElementById('nameField');
+    const displayNameInput = document.getElementById('displayName');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const pwToggle = document.getElementById('pwToggle');
+    const submitBtn = document.getElementById('submitBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    function showMessage(text, type = 'ok') {
+      statusMsg.textContent = text;
+      statusMsg.className = `msg show ${type}`;
+    }
+
+    function clearMessage() {
+      statusMsg.textContent = '';
+      statusMsg.className = 'msg';
+    }
+
+    function translateError(err) {
+      const m = (err?.message || String(err)).toLowerCase();
+      if (m.includes('invalid login credentials')) return 'Email atau password salah.';
+      if (m.includes('already registered')) return 'Email ini sudah terdaftar. Pindah ke tab Masuk.';
+      if (m.includes('email not confirmed')) return 'Email belum dikonfirmasi.';
+      if (m.includes('password should be at least')) return 'Password minimal 6 karakter.';
+      if (m.includes('rate limit')) return 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
+      return err?.message || 'Terjadi kesalahan. Silakan coba lagi.';
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const isSignup = mode === 'signup';
+      tabLogin.classList.toggle('active', !isSignup);
+      tabSignup.classList.toggle('active', isSignup);
+      tabLogin.setAttribute('aria-selected', String(!isSignup));
+      tabSignup.setAttribute('aria-selected', String(isSignup));
+      nameField.classList.toggle('hidden', !isSignup);
+      submitBtn.textContent = isSignup ? 'Daftar Akun Baru' : 'Masuk';
+      passwordInput.setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+      clearMessage();
+    }
+
+    tabLogin.addEventListener('click', () => setMode('login'));
+    tabSignup.addEventListener('click', () => setMode('signup'));
+
+    pwToggle.addEventListener('click', () => {
+      const show = passwordInput.type === 'password';
+      passwordInput.type = show ? 'text' : 'password';
+      pwToggle.textContent = show ? 'Sembunyi' : 'Lihat';
+    });
+
+    async function refreshView() {
+      try {
+        const active = await getActiveUser();
+        if (active) {
+          authSection.classList.add('hidden');
+          profileSection.classList.remove('hidden');
+          document.getElementById('profileName').textContent = active.profile?.display_name || 'Learner';
+          document.getElementById('profileEmail').textContent = active.user.email || '';
+          document.getElementById('statLevel').textContent = active.profile?.current_jlpt || 'N5';
+          document.getElementById('statXp').textContent = active.profile?.xp ?? 0;
+          document.getElementById('statStreak').textContent = active.profile?.streak_days ?? 0;
+        } else {
+          profileSection.classList.add('hidden');
+          authSection.classList.remove('hidden');
+        }
+      } catch (err) {
+        showMessage('Gagal memuat sesi: ' + translateError(err), 'err');
+      }
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMessage();
+      submitBtn.disabled = true;
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const displayName = displayNameInput.value.trim();
+
+      try {
+        if (mode === 'signup') {
+          const data = await signUp(email, password, displayName || 'Learner');
+          if (data.session) {
+            showMessage('Akun berhasil dibuat dan langsung masuk!', 'ok');
+          } else {
+            showMessage('Akun dibuat! Cek inbox email untuk konfirmasi jika Confirm email aktif.', 'warn');
+          }
+        } else {
+          await signIn(email, password);
+          showMessage('Berhasil masuk!', 'ok');
+        }
+        await refreshView();
+      } catch (err) {
+        showMessage(translateError(err), 'err');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      logoutBtn.disabled = true;
+      try {
+        await signOut();
+        clearMessage();
+        showMessage('Kamu sudah keluar dari akun.', 'ok');
+        await refreshView();
+      } catch (err) {
+        showMessage(translateError(err), 'err');
+      } finally {
+        logoutBtn.disabled = false;
+      }
+    });
+
+    refreshView();
+  </script>
+</body>
+</html>
