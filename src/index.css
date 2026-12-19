@@ -392,6 +392,104 @@ rt {
   animation: dashBarGrowY 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Auth Gate Entrance & Micro-Interactions */
+@keyframes authHeaderSlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes authLineSweep {
+  0% {
+    opacity: 0.4;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes authFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes authCardEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.982);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes authTabSwap {
+  0% {
+    opacity: 0.45;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes authAmbientFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, -10px, 0) scale(1.03);
+  }
+}
+
+.auth-header-enter {
+  animation: authHeaderSlide 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-line-sweep {
+  transform-origin: left center;
+  animation: authLineSweep 560ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.auth-stagger-1 {
+  animation: authFadeUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.auth-stagger-2 {
+  animation: authFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) 170ms both;
+}
+
+.auth-stagger-3 {
+  animation: authFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+.auth-card-enter {
+  animation: authCardEnter 560ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.auth-tab-swap {
+  animation: authTabSwap 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-ambient-float {
+  animation: authAmbientFloat 7s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-inner {
     transition: none;
@@ -415,10 +513,17 @@ rt {
   .dash-point-pop,
   .dash-radar-expand,
   .dash-bar-x,
-  .dash-bar-y {
+  .dash-bar-y,
+  .auth-header-enter,
+  .auth-line-sweep,
+  .auth-stagger-1,
+  .auth-stagger-2,
+  .auth-stagger-3,
+  .auth-card-enter,
+  .auth-tab-swap,
+  .auth-ambient-float {
     animation: none;
     opacity: 1;
     transform: none;
   }
 }
-

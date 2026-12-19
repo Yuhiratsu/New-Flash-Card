@@ -230,10 +230,10 @@ export const AuthGatePage: React.FC<AuthGatePageProps> = ({
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F8FB] text-[#1B2B40]">
       {/* Header Seragam dengan TopBar Utama */}
-      <header className="sticky top-0 z-30 bg-[#1D3B5E] text-white shadow-[0_2px_10px_rgba(29,59,94,0.16)]">
+      <header className="sticky top-0 z-30 bg-[#1D3B5E] text-white shadow-[0_2px_10px_rgba(29,59,94,0.16)] auth-header-enter">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 md:h-15 flex items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2.5">
-            <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-0.5 ring-1 ring-[#E5B347]/80 shadow-xs flex items-center justify-center shrink-0 overflow-hidden">
+            <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-0.5 ring-1 ring-[#E5B347]/80 shadow-xs flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-300 hover:scale-105">
               <img
                 src={retryNihongoLogo}
                 alt="RETRY NIHONGO"
@@ -257,15 +257,24 @@ export const AuthGatePage: React.FC<AuthGatePageProps> = ({
       </header>
 
       {/* Garis Aksen Emas Tipis di Bawah Header */}
-      <div className="h-[3px] w-full bg-gradient-to-r from-[#E5B347] via-[#E35B59]/75 to-[#1D3B5E]" />
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#E5B347] via-[#E35B59]/75 to-[#1D3B5E] auth-line-sweep" />
 
       {/* Konten Utama 2 Kolom */}
-      <main className="flex-1 flex items-center">
-        <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <main className="relative flex-1 flex items-center overflow-hidden">
+        {/* Dekorasi Latar Halus Bernuansa Washi */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#E5B347]/10 blur-3xl auth-ambient-float" />
+          <div className="absolute -bottom-24 -right-20 w-80 h-80 rounded-full bg-[#1D3B5E]/8 blur-3xl auth-ambient-float" />
+        </div>
+
+        <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Kolom Kiri: Pengenalan & Ringkasan Materi */}
             <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
-              <div className="space-y-3">
+              <div className="space-y-3 auth-stagger-1">
                 <p className="text-xs font-semibold text-[#1D3B5E] tracking-wide">
                   Selamat Datang di RETRY NIHONGO <span aria-hidden="true">·</span>{' '}
                   <span className="font-jp">一緒に日本語を学ぼう</span>
@@ -281,17 +290,20 @@ export const AuthGatePage: React.FC<AuthGatePageProps> = ({
               </div>
 
               {/* Ringkasan Fitur Belajar (Garis Hairline Rapi Tanpa Tumpukan Kartu Berat) */}
-              <div className="bg-white border border-[#E2E7F0] rounded-2xl shadow-[0_4px_20px_rgba(29,59,94,0.05)] overflow-hidden">
+              <div className="bg-white border border-[#E2E7F0] rounded-2xl shadow-[0_4px_20px_rgba(29,59,94,0.05)] overflow-hidden auth-stagger-2">
                 <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E7F0]">
                   <div className="divide-y divide-[#E2E7F0]">
                     {CURRICULUM_HIGHLIGHTS.slice(0, 2).map((item) => {
                       const Icon = item.icon;
                       return (
-                        <div key={item.title} className="p-5 space-y-1.5">
+                        <div
+                          key={item.title}
+                          className="group p-5 space-y-1.5 transition-colors hover:bg-[#FAFBFD]"
+                        >
                           <div className="flex items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-2 text-sm font-bold text-[#1B2B40]">
                               <Icon
-                                className={`w-4 h-4 shrink-0 ${item.accent}`}
+                                className={`w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110 ${item.accent}`}
                                 aria-hidden="true"
                               />
                               {item.title}
@@ -312,11 +324,14 @@ export const AuthGatePage: React.FC<AuthGatePageProps> = ({
                     {CURRICULUM_HIGHLIGHTS.slice(2, 4).map((item) => {
                       const Icon = item.icon;
                       return (
-                        <div key={item.title} className="p-5 space-y-1.5">
+                        <div
+                          key={item.title}
+                          className="group p-5 space-y-1.5 transition-colors hover:bg-[#FAFBFD]"
+                        >
                           <div className="flex items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-2 text-sm font-bold text-[#1B2B40]">
                               <Icon
-                                className={`w-4 h-4 shrink-0 ${item.accent}`}
+                                className={`w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110 ${item.accent}`}
                                 aria-hidden="true"
                               />
                               {item.title}
@@ -335,7 +350,7 @@ export const AuthGatePage: React.FC<AuthGatePageProps> = ({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#68778C] pt-1">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#68778C] pt-1 auth-stagger-3">
                 <span className="font-jp font-semibold text-[#1D3B5E]">
                   継続は力なり
                 </span>
@@ -349,7 +364,7 @@ export const AuthGatePage: React.FC<AuthGatePageProps> = ({
 
             {/* Kolom Kanan: Kartu Form Sesi Login & Daftar */}
             <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
-              <div className="w-full max-w-md bg-white rounded-2xl border border-[#E2E7F0] shadow-[0_14px_40px_rgba(29,59,94,0.10)] overflow-hidden">
+              <div className="w-full max-w-md bg-white rounded-2xl border border-[#E2E7F0] shadow-[0_14px_40px_rgba(29,59,94,0.10)] overflow-hidden auth-card-enter">
                 {/* Kepala Kartu Login */}
                 <div className="bg-[#1D3B5E] text-white px-5 py-4 flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-white p-0.5 ring-1 ring-[#E5B347]/80 flex items-center justify-center shrink-0 overflow-hidden">
@@ -413,9 +428,10 @@ export const AuthGatePage: React.FC<AuthGatePageProps> = ({
 
                 {/* Form Login / Daftar */}
                 <form
+                  key={mode}
                   onSubmit={handleSubmit}
                   noValidate
-                  className="p-5 space-y-4"
+                  className="p-5 space-y-4 auth-tab-swap"
                 >
                   {noticeMessage && !errorMessage && !successMessage && (
                     <div className="flex items-start gap-2.5 rounded-xl bg-[#FCF6E6] border border-[#E5B347]/45 px-3.5 py-2.5 text-xs text-[#6B4E12]">
