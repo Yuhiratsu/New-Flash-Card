@@ -1071,7 +1071,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                               : 'text-[#68778C] hover:text-[#1B2B40]'
                           }`}
                         >
-                          Bentuk Lanjutan N4
+                          Bentuk Lanjutan (N4–N3)
                         </button>
                       </div>
 

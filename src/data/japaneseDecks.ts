@@ -1,6 +1,7 @@
 import { Flashcard, DeckCategory } from '../types/flashcard';
 import { JLPT_N5_EXTRA_KOTOBA } from './kotobaN5Data';
 import { JLPT_N4_EXTRA_KOTOBA } from './kotobaN4Data';
+import { JLPT_N3_EXTRA_KOTOBA } from './kotobaN3Data';
 
 export const DECK_CATEGORIES: DeckCategory[] = [
   'Salam & Dasar',
@@ -1045,6 +1046,9 @@ export const INITIAL_JAPANESE_DECKS: Flashcard[] = [
     mastery: 'new',
     reviewCount: 0,
   },
+
+  // 7B. KOTOBA JLPT N3 LENGKAP (Kata Sifat-na, Kata Sifat-i, Kata Benda)
+  ...JLPT_N3_EXTRA_KOTOBA,
 
   // 8. KOSAKATA N2
   {

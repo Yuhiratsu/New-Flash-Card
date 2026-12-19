@@ -1,5 +1,6 @@
 import { KanjiItem } from '../types/flashcard';
 import { N5_KANJI_DATA } from './kanjiN5Data';
+import { N3_KANJI_DATA } from './kanjiN3Data';
 
 export const JLPT_KANJI_LIST: KanjiItem[] = [
   // ================= JLPT N5 (103 Kanji) =================
@@ -31,27 +32,8 @@ export const JLPT_KANJI_LIST: KanjiItem[] = [
   { kanji: '音', level: 'N4', onyomi: 'オン・イン', kunyomi: 'おと・ね', meaning: 'Suara / Bunyi', strokes: 9, mnemonic: 'Suara berdiri (立) di atas matahari (日).', exampleWord: '音楽', exampleReading: 'おんがく', exampleMeaning: 'Musik' },
   { kanji: '楽', level: 'N4', onyomi: 'ガク・ラク', kunyomi: 'たの(しい)', meaning: 'Menyenangkan / Musik', strokes: 13, mnemonic: 'Alat musik kayu dengan lonceng putih di atasnya.', exampleWord: '楽しい', exampleReading: 'たのしい', exampleMeaning: 'Menyenangkan' },
 
-  // ================= JLPT N3 =================
-  { kanji: '愛', level: 'N3', onyomi: 'アイ', kunyomi: '-', meaning: 'Cinta / Kasih', strokes: 13, mnemonic: 'Hati (心) yang menerima dengan tangan terbuka.', exampleWord: '愛情', exampleReading: 'あいじょう', exampleMeaning: 'Kasih sayang' },
-  { kanji: '感', level: 'N3', onyomi: 'カン', kunyomi: '-', meaning: 'Perasaan / Kesan', strokes: 13, mnemonic: 'Getaran yang menyentuh hati (心).', exampleWord: '感謝', exampleReading: 'かんしゃ', exampleMeaning: 'Rasa terima kasih' },
-  { kanji: '情', level: 'N3', onyomi: 'ジョウ・セイ', kunyomi: 'なさ(け)', meaning: 'Emosi / Informasi', strokes: 11, mnemonic: 'Hati (忄) yang murni dan biru jernih (青).', exampleWord: '情報', exampleReading: 'じょうほう', exampleMeaning: 'Informasi' },
-  { kanji: '決', level: 'N3', onyomi: 'ケツ', kunyomi: 'き(める)', meaning: 'Memutuskan', strokes: 7, mnemonic: 'Air (氵) mengalir menembus bendungan secara pasti.', exampleWord: '決める', exampleReading: 'きめる', exampleMeaning: 'Memutuskan' },
-  { kanji: '定', level: 'N3', onyomi: 'テイ・ジョウ', kunyomi: 'さだ(める)', meaning: 'Tetap / Menentukan', strokes: 8, mnemonic: 'Atap (宀) yang berdiri kokoh dan pasti.', exampleWord: '予定', exampleReading: 'よてい', exampleMeaning: 'Jadwal / Rencana' },
-  { kanji: '約', level: 'N3', onyomi: 'ヤク', kunyomi: '-', meaning: 'Janji / Sekitar', strokes: 9, mnemonic: 'Mengikat janji dengan benang (糸).', exampleWord: '約束', exampleReading: 'やくそく', exampleMeaning: 'Janji' },
-  { kanji: '束', level: 'N3', onyomi: 'ソク', kunyomi: 'たば', meaning: 'Ikat / Bundel', strokes: 7, mnemonic: 'Kayu (木) yang diikat di tengah (口).', exampleWord: '花束', exampleReading: 'はなたば', exampleMeaning: 'Buket bunga' },
-  { kanji: '変', level: 'N3', onyomi: 'ヘン', kunyomi: 'か(わる)', meaning: 'Berubah / Aneh', strokes: 9, mnemonic: 'Sesuatu yang bergeser dan berubah bentuk.', exampleWord: '大変', exampleReading: 'たいへん', exampleMeaning: 'Berat / Sulit / Sangat' },
-  { kanji: '化', level: 'N3', onyomi: 'カ・ケ', kunyomi: 'ば(ける)', meaning: 'Berubah wujud / -isasi', strokes: 4, mnemonic: 'Orang berdiri lalu berubah posisi.', exampleWord: '文化', exampleReading: 'ぶんか', exampleMeaning: 'Budaya' },
-  { kanji: '実', level: 'N3', onyomi: 'ジツ', kunyomi: 'み・みの(る)', meaning: 'Kenyataan / Buah', strokes: 8, mnemonic: 'Hasil panen nyata tersimpan di bawah atap (宀).', exampleWord: '実は', exampleReading: 'じつは', exampleMeaning: 'Sebenarnya' },
-  { kanji: '必', level: 'N3', onyomi: 'ヒツ', kunyomi: 'かなら(ず)', meaning: 'Pasti / Wajib', strokes: 5, mnemonic: 'Hati (心) yang terikat erat oleh kepastian.', exampleWord: '必要', exampleReading: 'ひつよう', exampleMeaning: 'Perlu / Dibutuhkan' },
-  { kanji: '要', level: 'N3', onyomi: 'ヨウ', kunyomi: 'い(る)', meaning: 'Penting / Memerlukan', strokes: 9, mnemonic: 'Inti utama yang dibutuhkan.', exampleWord: '重要', exampleReading: 'じゅうよう', exampleMeaning: 'Penting' },
-  { kanji: '連', level: 'N3', onyomi: 'レン', kunyomi: 'つ(れる)', meaning: 'Menghubungkan / Membawa', strokes: 10, mnemonic: 'Kereta (車) berjalan beriringan di jalan (辶).', exampleWord: '連絡', exampleReading: 'れんらく', exampleMeaning: 'Menghubungi / Kontak' },
-  { kanji: '続', level: 'N3', onyomi: 'ゾク', kunyomi: 'つづ(く)', meaning: 'Berlanjut', strokes: 13, mnemonic: 'Benang (糸) yang terus disambung tanpa putus.', exampleWord: '続ける', exampleReading: 'つづける', exampleMeaning: 'Melanjutkan' },
-  { kanji: '覚', level: 'N3', onyomi: 'カク', kunyomi: 'おぼ(える)', meaning: 'Mengingat / Sadar', strokes: 12, mnemonic: 'Belajar hingga melihat (見) dengan jelas.', exampleWord: '覚える', exampleReading: 'おぼえる', exampleMeaning: 'Menghafal / Mengingat' },
-  { kanji: '忘', level: 'N3', onyomi: 'ボウ', kunyomi: 'わす(れる)', meaning: 'Lupa', strokes: 7, mnemonic: 'Hilang (亡) dari hati (心) = lupa!', exampleWord: '忘れる', exampleReading: 'わすれる', exampleMeaning: 'Melupakan' },
-  { kanji: '難', level: 'N3', onyomi: 'ナン', kunyomi: 'むずか(しい)', meaning: 'Sulit / Bencana', strokes: 18, mnemonic: 'Burung (隹) kesulitan terbang melewati rintangan.', exampleWord: '難しい', exampleReading: 'むずかしい', exampleMeaning: 'Sulit' },
-  { kanji: '易', level: 'N3', onyomi: 'イ・エキ', kunyomi: 'やさ(しい)', meaning: 'Mudah / Sederhana', strokes: 8, mnemonic: 'Sinar matahari (日) yang mudah dilihat.', exampleWord: '簡単・容易', exampleReading: 'ようい', exampleMeaning: 'Mudah' },
-  { kanji: '経', level: 'N3', onyomi: 'ケイ・キョウ', kunyomi: 'へ(る)', meaning: 'Melewati / Ekonomi', strokes: 11, mnemonic: 'Benang tenun (糸) yang ditarik sepanjang waktu.', exampleWord: '経験', exampleReading: 'けいけん', exampleMeaning: 'Pengalaman' },
-  { kanji: '験', level: 'N3', onyomi: 'ケン', kunyomi: '-', meaning: 'Ujian / Menguji', strokes: 18, mnemonic: 'Menguji ketangguhan kuda (馬).', exampleWord: '試験', exampleReading: 'しけん', exampleMeaning: 'Ujian' },
+  // ================= JLPT N3 (42 Kanji unik) =================
+  ...N3_KANJI_DATA,
 
   // ================= JLPT N2 =================
   { kanji: '効', level: 'N2', onyomi: 'コウ', kunyomi: 'き(く)', meaning: 'Efektif / Khasiat', strokes: 8, mnemonic: 'Kekuatan (力) yang bekerja saling bersilangan (交).', exampleWord: '効果', exampleReading: 'こうか', exampleMeaning: 'Efek / Khasiat' },
