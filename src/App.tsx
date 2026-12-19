@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
+import { Loader2 } from 'lucide-react';
 import {
   AppView,
   Flashcard,
@@ -15,8 +16,24 @@ import { DecksLibrary } from './components/DecksLibrary';
 import { QuizMode } from './components/QuizMode';
 import { CardModal } from './components/CardModal';
 import { AuthModal } from './components/AuthModal';
+import { AuthGatePage } from './components/AuthGatePage';
+import { SiteFooter } from './components/SiteFooter';
+import {
+  AboutPage,
+  ContactPage,
+  PrivacyPolicyPage,
+  TermsPage,
+} from './components/TrustPages';
+import {
+  AppRoute,
+  applyRouteSeo,
+  isPublicTrustRoute,
+  normalizeRoute,
+  syncTrailingSlashUrl,
+} from './utils/router';
 import { supabase } from './lib/supabase';
 import {
+  getDisplayNameFromUser,
   loadUserCloudData,
   saveQuizCompletionToSupabase,
   UserProfile,
@@ -118,6 +135,9 @@ export function App() {
     }
   });
 
+  const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
+    syncTrailingSlashUrl()
+  );
   const [activeView, setActiveView] = useState<AppView>('study');
   const [isQuizSessionLocked, setIsQuizSessionLocked] = useState(false);
   const [navDirection, setNavDirection] = useState<'forward' | 'backward'>('forward');
@@ -595,6 +615,43 @@ export function App() {
     [activeView, isQuizSessionLocked]
   );
 
+  const handleNavigateRoute = useCallback(
+    (nextRoute: AppRoute) => {
+      if (
+        isQuizSessionLocked &&
+        authUserRef.current &&
+        !isPublicTrustRoute(currentRoute) &&
+        nextRoute !== currentRoute
+      ) {
+        return;
+      }
+      if (typeof window !== 'undefined' && window.location.pathname !== nextRoute) {
+        try {
+          window.history.pushState({ route: nextRoute }, '', nextRoute);
+        } catch {
+          // Abaikan bila history API dibatasi browser
+        }
+      }
+      setCurrentRoute(nextRoute);
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    },
+    [currentRoute, isQuizSessionLocked]
+  );
+
+  useEffect(() => {
+    applyRouteSeo(currentRoute);
+  }, [currentRoute]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentRoute(normalizeRoute(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (modalOpen && e.key === 'Escape') {
@@ -635,13 +692,83 @@ export function App() {
     );
   };
 
+  const displayProfile: UserProfile | null = useMemo(() => {
+    if (userProfile) return userProfile;
+    if (!authUser) return null;
+    return {
+      id: authUser.id,
+      display_name: getDisplayNameFromUser(authUser),
+      current_jlpt: 'N5',
+      xp: 0,
+      streak_days: 0,
+      last_study_date: null,
+    };
+  }, [userProfile, authUser]);
+
+  if (currentRoute === '/about') {
+    return <AboutPage onNavigate={handleNavigateRoute} />;
+  }
+
+  if (currentRoute === '/contact') {
+    return <ContactPage onNavigate={handleNavigateRoute} />;
+  }
+
+  if (currentRoute === '/privacy-policy') {
+    return <PrivacyPolicyPage onNavigate={handleNavigateRoute} />;
+  }
+
+  if (currentRoute === '/terms') {
+    return <TermsPage onNavigate={handleNavigateRoute} />;
+  }
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F7F8FB] text-[#1B2B40] p-4">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <div className="w-14 h-14 rounded-2xl bg-white p-1 ring-1 ring-[#E5B347]/80 shadow-[0_6px_20px_rgba(29,59,94,0.10)] flex items-center justify-center overflow-hidden">
+            <img
+              src={retryNihongoLogo}
+              alt="RETRY NIHONGO"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <div className="space-y-1">
+            <p className="text-base font-extrabold tracking-tight text-[#1D3B5E]">
+              RETRY NIHONGO
+            </p>
+            <p className="inline-flex items-center gap-2 text-xs text-[#68778C]">
+              <Loader2
+                className="w-3.5 h-3.5 animate-spin text-[#1D3B5E]"
+                aria-hidden="true"
+              />
+              <span>Memeriksa sesi akun Anda...</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!authUser) {
+    return (
+      <AuthGatePage
+        initialMode={authModalMode}
+        noticeMessage={authNoticeMessage}
+        onNavigate={handleNavigateRoute}
+        onAuthSuccess={() => {
+          setAuthNoticeMessage(null);
+        }}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F8FB] text-[#1B2B40] pb-20 md:pb-0">
       <TopBar
         activeView={activeView}
         onSelectView={handleSelectView}
         isLocked={isQuizSessionLocked}
-        userProfile={userProfile}
+        userProfile={displayProfile}
         authLoading={authLoading}
         onOpenAuthModal={(mode = 'login') => {
           setAuthModalMode(mode);
@@ -738,21 +865,12 @@ export function App() {
         </div>
       </main>
 
-      <footer className="hidden md:block border-t border-[#E2E7F0] bg-white py-3.5 px-6 text-xs text-[#68778C]">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <img
-              src={retryNihongoLogo}
-              alt="RETRY NIHONGO"
-              className="w-6 h-6 rounded object-contain"
-            />
-            <span className="font-semibold text-[#1D3B5E]">
-              RETRY NIHONGO · Ayo Belajar Bersama!
-            </span>
-          </div>
-          <span>Pantau perkembangan belajar dan taklukkan JLPT N5 hingga N1</span>
-        </div>
-      </footer>
+      <SiteFooter
+        currentRoute={currentRoute}
+        onNavigate={handleNavigateRoute}
+        disabled={isQuizSessionLocked}
+        subtitle="Pantau perkembangan belajar dan taklukkan JLPT N5 hingga N1"
+      />
 
       <CardModal
         isOpen={modalOpen}

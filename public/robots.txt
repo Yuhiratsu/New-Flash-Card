@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://retry-nihongo.pages.dev/sitemap.xml

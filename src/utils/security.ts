@@ -78,6 +78,76 @@ export function sanitizePlainText(raw: string, maxLength = 200): string {
     .slice(0, maxLength);
 }
 
+export function sanitizeMultilineText(raw: string, maxLength = 2000): string {
+  return raw
+    .replace(/\r\n/g, '\n')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F<>`]/g, '')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, maxLength);
+}
+
+export function validateContactFormPayload(input: {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}): {
+  valid: boolean;
+  sanitized?: { name: string; email: string; subject: string; message: string };
+  error?: string;
+} {
+  const name = sanitizePlainText(input.name, 60);
+  if (name.length < 2 || name.length > 60) {
+    return {
+      valid: false,
+      error: 'Nama pengirim harus terdiri dari 2 hingga 60 karakter.',
+    };
+  }
+
+  const emailCheck = validateEmailAddress(input.email);
+  if (!emailCheck.valid) {
+    return {
+      valid: false,
+      error: emailCheck.error || 'Format alamat email tidak valid.',
+    };
+  }
+
+  const subject = sanitizePlainText(input.subject, 100);
+  if (subject.length < 3 || subject.length > 100) {
+    return {
+      valid: false,
+      error: 'Subjek pesan harus terdiri dari 3 hingga 100 karakter.',
+    };
+  }
+
+  const message = sanitizeMultilineText(input.message, 2000);
+  if (message.length < 10 || message.length > 2000) {
+    return {
+      valid: false,
+      error: 'Isi pesan harus terdiri dari 10 hingga 2000 karakter.',
+    };
+  }
+
+  return {
+    valid: true,
+    sanitized: {
+      name,
+      email: emailCheck.normalized,
+      subject,
+      message,
+    },
+  };
+}
+
+export function getConfiguredContactEmail(): string | null {
+  const raw = import.meta.env.VITE_CONTACT_EMAIL;
+  if (typeof raw !== 'string' || !raw.trim()) return null;
+  const check = validateEmailAddress(raw);
+  return check.valid ? check.normalized : null;
+}
+
 export function sanitizeDisplayName(raw: string): string {
   return raw
     .replace(/[\u0000-\u001F\u007F]/g, '')
@@ -620,7 +690,10 @@ export function isAuthSessionInvalidError(err: unknown): boolean {
   return false;
 }
 
-export function toSafeIndonesianError(err: unknown, context: 'auth' | 'sync' = 'auth'): string {
+export function toSafeIndonesianError(
+  err: unknown,
+  context: 'auth' | 'sync' | 'contact' = 'auth'
+): string {
   const rawMessage =
     err && typeof err === 'object' && 'message' in err
       ? String((err as { message?: unknown }).message ?? '')
@@ -629,6 +702,20 @@ export function toSafeIndonesianError(err: unknown, context: 'auth' | 'sync' = '
         : '';
 
   const lower = rawMessage.toLowerCase();
+
+  if (context === 'contact') {
+    if (lower.includes('rate limit') || lower.includes('too many requests')) {
+      return 'Terlalu banyak pengiriman pesan. Silakan tunggu sebentar sebelum mencoba lagi.';
+    }
+    if (
+      lower.includes('network') ||
+      lower.includes('failed to fetch') ||
+      lower.includes('fetch')
+    ) {
+      return 'Gagal terhubung ke server. Periksa koneksi internet Anda lalu coba kirim kembali.';
+    }
+    return 'Pesan belum dapat dikirim saat ini. Silakan periksa isian Anda dan coba beberapa saat lagi.';
+  }
 
   if (context === 'auth') {
     if (lower.includes('invalid login credentials')) {
