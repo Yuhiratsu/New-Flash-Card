@@ -8,6 +8,11 @@ export interface VerbConjugationForms {
   te: string;
   potential: string;
   volitional: string;
+  imperative: string;
+  prohibitive: string;
+  conditional: string;
+  passive: string;
+  causative: string;
 }
 
 export interface VerbConjugations extends VerbConjugationForms {
@@ -38,7 +43,7 @@ const GODAN_NAI_MAP: Record<string, string> = {
   る: 'ら',
 };
 
-const GODAN_POTENTIAL_MAP: Record<string, string> = {
+const GODAN_E_MAP: Record<string, string> = {
   う: 'え',
   く: 'け',
   ぐ: 'げ',
@@ -119,6 +124,7 @@ function conjugateSurface(
     if (text === '来る' || text === 'くる') {
       const kiPrefix = text === '来る' ? '来' : 'き';
       const koPrefix = text === '来る' ? '来' : 'こ';
+      const kuPrefix = text === '来る' ? '来' : 'く';
       return {
         dictionary: text,
         masu: providedMasu || `${kiPrefix}ます`,
@@ -127,6 +133,11 @@ function conjugateSurface(
         te,
         potential: `${koPrefix}られる`,
         volitional: `${koPrefix}よう`,
+        imperative: `${koPrefix}い`,
+        prohibitive: `${kuPrefix}るな`,
+        conditional: `${kuPrefix}れば`,
+        passive: `${koPrefix}られる`,
+        causative: `${koPrefix}させる`,
       };
     }
 
@@ -139,47 +150,63 @@ function conjugateSurface(
       te,
       potential: `${base}できる`,
       volitional: `${base}しよう`,
+      imperative: `${base}しろ`,
+      prohibitive: `${base}するな`,
+      conditional: `${base}すれば`,
+      passive: `${base}される`,
+      causative: `${base}させる`,
     };
   }
 
   // Group 2: Ichidan (一段動詞)
   if (group === 'Ichidan') {
     const ichiStem = text.endsWith('る') ? stem : text;
-    const isDekiru = canonicalDict === 'できる' || text === 'できる';
+    const isStativeIchidan =
+      canonicalDict === 'できる' ||
+      canonicalDict === '聞こえる' ||
+      canonicalDict === '見える' ||
+      canonicalDict === '足りる';
+
     return {
       dictionary: text,
       masu: providedMasu || `${ichiStem}ます`,
       negative: `${ichiStem}ない`,
       past,
       te,
-      potential: isDekiru ? '—' : `${ichiStem}られる`,
-      volitional: isDekiru ? '—' : `${ichiStem}よう`,
+      potential: isStativeIchidan ? '—' : `${ichiStem}られる`,
+      volitional: isStativeIchidan ? '—' : `${ichiStem}よう`,
+      imperative: isStativeIchidan ? '—' : `${ichiStem}ろ`,
+      prohibitive: isStativeIchidan ? '—' : `${text}な`,
+      conditional: `${ichiStem}れば`,
+      passive: isStativeIchidan ? '—' : `${ichiStem}られる`,
+      causative: isStativeIchidan ? '—' : `${ichiStem}させる`,
     };
   }
 
   // Group 1: Godan (五段動詞)
   const masuKana = GODAN_MASU_MAP[last] ?? last;
   const naiKana = GODAN_NAI_MAP[last] ?? last;
-  const potKana = GODAN_POTENTIAL_MAP[last] ?? last;
+  const eKana = GODAN_E_MAP[last] ?? last;
   const volKana = GODAN_VOLITIONAL_MAP[last] ?? `${last}う`;
 
   const isAru = canonicalDict === 'ある' || text === 'ある';
   const isWakaru = canonicalDict === '分かる' || canonicalDict === 'わかる';
   const isNeedIru = canonicalDict === '要る';
-
-  const negative = isAru ? 'ない' : `${stem}${naiKana}ない`;
-  const potential =
-    isAru || isWakaru || isNeedIru ? '—' : `${stem}${potKana}る`;
-  const volitional = isNeedIru ? '—' : `${stem}${volKana}`;
+  const isNonVolitionalGodan = isAru || isWakaru || isNeedIru;
 
   return {
     dictionary: text,
     masu: providedMasu || `${stem}${masuKana}ます`,
-    negative,
+    negative: isAru ? 'ない' : `${stem}${naiKana}ない`,
     past,
     te,
-    potential,
-    volitional,
+    potential: isNonVolitionalGodan ? '—' : `${stem}${eKana}る`,
+    volitional: isNeedIru ? '—' : `${stem}${volKana}`,
+    imperative: isNonVolitionalGodan ? '—' : `${stem}${eKana}`,
+    prohibitive: isAru || isNeedIru ? '—' : `${text}な`,
+    conditional: `${stem}${eKana}ば`,
+    passive: isNonVolitionalGodan ? '—' : `${stem}${naiKana}れる`,
+    causative: isNonVolitionalGodan ? '—' : `${stem}${naiKana}せる`,
   };
 }
 

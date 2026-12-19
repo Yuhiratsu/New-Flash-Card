@@ -170,6 +170,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
     useState<VocabCategoryFilter>('Kata Kerja');
   const [verbGroupFilter, setVerbGroupFilter] =
     useState<VerbGroupFilter>('Group 1');
+  const [verbFormMode, setVerbFormMode] = useState<'basic' | 'n4'>('basic');
   const [expandedVerbId, setExpandedVerbId] = useState<string | null>(null);
   const [vocabLevelFilter, setVocabLevelFilter] = useState<LevelFilter>('N5');
   const [statusFilter, setStatusFilter] = useState<'all' | 'favorites' | MasteryStatus>('all');
@@ -277,6 +278,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   }, [unlockedCards, unlockedLevels]);
 
   const kosakataTotalCount = useMemo(() => {
+    const uniqueVerbCount = new Set(allUnlockedVerbs.map((v) => v.dictionary)).size;
     const nonVerbVocabCount = unlockedCards.filter(
       (c) =>
         c.partOfSpeech === 'kata benda' ||
@@ -286,15 +288,20 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         c.partOfSpeech === 'kata sifat-na' ||
         c.deck === 'Kata Sifat-na'
     ).length;
-    return allUnlockedVerbs.length + nonVerbVocabCount;
+    return uniqueVerbCount + nonVerbVocabCount;
   }, [unlockedCards, allUnlockedVerbs]);
 
   const levelAndQueryVerbs = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const seenInAll = new Set<string>();
     return allUnlockedVerbs.filter((v) => {
       const matchesLevel =
         activeVocabLevelFilter === 'Semua' || v.level === activeVocabLevelFilter;
       if (!matchesLevel) return false;
+      if (activeVocabLevelFilter === 'Semua') {
+        if (seenInAll.has(v.dictionary)) return false;
+        seenInAll.add(v.dictionary);
+      }
       if (!q) return true;
       const forms = conjugateVerb(v);
       return (
@@ -308,12 +315,22 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         forms.te.toLowerCase().includes(q) ||
         forms.potential.toLowerCase().includes(q) ||
         forms.volitional.toLowerCase().includes(q) ||
+        forms.imperative.toLowerCase().includes(q) ||
+        forms.prohibitive.toLowerCase().includes(q) ||
+        forms.conditional.toLowerCase().includes(q) ||
+        forms.passive.toLowerCase().includes(q) ||
+        forms.causative.toLowerCase().includes(q) ||
         forms.readings.masu.toLowerCase().includes(q) ||
         forms.readings.negative.toLowerCase().includes(q) ||
         forms.readings.past.toLowerCase().includes(q) ||
         forms.readings.te.toLowerCase().includes(q) ||
         forms.readings.potential.toLowerCase().includes(q) ||
-        forms.readings.volitional.toLowerCase().includes(q)
+        forms.readings.volitional.toLowerCase().includes(q) ||
+        forms.readings.imperative.toLowerCase().includes(q) ||
+        forms.readings.prohibitive.toLowerCase().includes(q) ||
+        forms.readings.conditional.toLowerCase().includes(q) ||
+        forms.readings.passive.toLowerCase().includes(q) ||
+        forms.readings.causative.toLowerCase().includes(q)
       );
     });
   }, [allUnlockedVerbs, activeVocabLevelFilter, query]);
@@ -1011,8 +1028,8 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     className="h-1.5"
                     style={{ backgroundColor: activeVerbGroupMeta.accentColor }}
                   />
-                  <div className="px-4 sm:px-5 py-3 border-b border-[#EBF0F6] flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="flex items-center gap-2 text-[#1B2B40]">
+                  <div className="px-4 sm:px-5 py-3 border-b border-[#EBF0F6] flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-2 text-[#1B2B40]">
                       <span className="font-bold">
                         Tabel Perubahan {activeVerbGroupMeta.label}
                       </span>
@@ -1020,13 +1037,48 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                         ·
                       </span>
                       <span className="text-[#68778C]">
-                        {activeVerbGroupMeta.japaneseName}
+                        {filteredVerbs.length} kata kerja
                       </span>
                     </div>
-                    <span className="text-[#68778C]">
-                      {filteredVerbs.length} kata kerja · Klik baris untuk lihat contoh
-                      kalimat
-                    </span>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                      <div
+                        role="tablist"
+                        aria-label="Mode bentuk perubahan kata kerja"
+                        className="inline-flex items-center gap-1 p-0.5 rounded bg-[#F1F4F9]"
+                      >
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={verbFormMode === 'basic'}
+                          onClick={() => setVerbFormMode('basic')}
+                          className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                            verbFormMode === 'basic'
+                              ? 'bg-[#1D3B5E] text-white'
+                              : 'text-[#68778C] hover:text-[#1B2B40]'
+                          }`}
+                        >
+                          Bentuk Dasar
+                        </button>
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={verbFormMode === 'n4'}
+                          onClick={() => setVerbFormMode('n4')}
+                          className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                            verbFormMode === 'n4'
+                              ? 'bg-[#1D3B5E] text-white'
+                              : 'text-[#68778C] hover:text-[#1B2B40]'
+                          }`}
+                        >
+                          Bentuk Lanjutan N4
+                        </button>
+                      </div>
+
+                      <span className="text-[#68778C] hidden sm:inline">
+                        Klik baris untuk contoh kalimat
+                      </span>
+                    </div>
                   </div>
 
                   <div className="overflow-x-auto">
@@ -1036,24 +1088,46 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                           <th className="py-3 px-4 sm:px-5 w-[200px]">
                             Bentuk Kamus & Arti
                           </th>
-                          <th className="py-3 px-3 whitespace-nowrap">
-                            Sopan (~ます)
-                          </th>
-                          <th className="py-3 px-3 whitespace-nowrap">
-                            Negatif (~ない)
-                          </th>
-                          <th className="py-3 px-3 whitespace-nowrap">
-                            Lampau (~た)
-                          </th>
-                          <th className="py-3 px-3 whitespace-nowrap">
-                            Bentuk ~て
-                          </th>
-                          <th className="py-3 px-3 whitespace-nowrap">
-                            Potensial (Bisa)
-                          </th>
-                          <th className="py-3 px-3 whitespace-nowrap">
-                            Ajakan (~よう)
-                          </th>
+                          {verbFormMode === 'basic' ? (
+                            <>
+                              <th className="py-3 px-3 whitespace-nowrap">
+                                Sopan (~ます)
+                              </th>
+                              <th className="py-3 px-3 whitespace-nowrap">
+                                Negatif (~ない)
+                              </th>
+                              <th className="py-3 px-3 whitespace-nowrap">
+                                Lampau (~た)
+                              </th>
+                              <th className="py-3 px-3 whitespace-nowrap">
+                                Bentuk ~て
+                              </th>
+                              <th className="py-3 px-3 whitespace-nowrap">
+                                Potensial (可能形)
+                              </th>
+                              <th className="py-3 px-3 whitespace-nowrap">
+                                Ajakan (意向形)
+                              </th>
+                            </>
+                          ) : (
+                            <>
+                              <th className="py-3 px-3 whitespace-nowrap">
+                                Perintah (命令形)
+                              </th>
+                              <th className="py-3 px-3 whitespace-nowrap">
+                                Larangan (禁止形)
+                              </th>
+                              <th className="py-3 px-3 whitespace-nowrap">
+                                Kondisional (ば形)
+                              </th>
+                              <th className="py-3 px-3 whitespace-nowrap">
+                                Pasif (受身形)
+                              </th>
+                              <th className="py-3 px-3 whitespace-nowrap">
+                                Kausatif (使役形)
+                              </th>
+                            </>
+                          )}
                           <th className="py-3 pr-4 pl-2 w-9 text-right">
                             <span className="sr-only">Detail</span>
                           </th>
@@ -1063,6 +1137,74 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                         {filteredVerbs.map((verb) => {
                           const forms = conjugateVerb(verb);
                           const isExpanded = expandedVerbId === verb.id;
+                          const visibleCells: Array<{
+                            key: string;
+                            value: string;
+                            reading: string;
+                            emphasize?: boolean;
+                          }> =
+                            verbFormMode === 'basic'
+                              ? [
+                                  {
+                                    key: 'masu',
+                                    value: forms.masu,
+                                    reading: forms.readings.masu,
+                                  },
+                                  {
+                                    key: 'negative',
+                                    value: forms.negative,
+                                    reading: forms.readings.negative,
+                                  },
+                                  {
+                                    key: 'past',
+                                    value: forms.past,
+                                    reading: forms.readings.past,
+                                  },
+                                  {
+                                    key: 'te',
+                                    value: forms.te,
+                                    reading: forms.readings.te,
+                                    emphasize: true,
+                                  },
+                                  {
+                                    key: 'potential',
+                                    value: forms.potential,
+                                    reading: forms.readings.potential,
+                                  },
+                                  {
+                                    key: 'volitional',
+                                    value: forms.volitional,
+                                    reading: forms.readings.volitional,
+                                  },
+                                ]
+                              : [
+                                  {
+                                    key: 'imperative',
+                                    value: forms.imperative,
+                                    reading: forms.readings.imperative,
+                                  },
+                                  {
+                                    key: 'prohibitive',
+                                    value: forms.prohibitive,
+                                    reading: forms.readings.prohibitive,
+                                  },
+                                  {
+                                    key: 'conditional',
+                                    value: forms.conditional,
+                                    reading: forms.readings.conditional,
+                                    emphasize: true,
+                                  },
+                                  {
+                                    key: 'passive',
+                                    value: forms.passive,
+                                    reading: forms.readings.passive,
+                                  },
+                                  {
+                                    key: 'causative',
+                                    value: forms.causative,
+                                    reading: forms.readings.causative,
+                                  },
+                                ];
 
                           return (
                             <React.Fragment key={verb.id}>
@@ -1098,85 +1240,30 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                                   </div>
                                 </td>
 
-                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
-                                  <div className="font-jp text-sm text-[#1B2B40]">
-                                    {forms.masu}
-                                  </div>
-                                  {forms.readings.masu !== forms.masu && (
-                                    <div className="font-jp text-[11px] text-[#68778C]">
-                                      {forms.readings.masu}
-                                    </div>
-                                  )}
-                                </td>
-
-                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
-                                  <div className="font-jp text-sm text-[#1B2B40]">
-                                    {forms.negative}
-                                  </div>
-                                  {forms.readings.negative !== forms.negative && (
-                                    <div className="font-jp text-[11px] text-[#68778C]">
-                                      {forms.readings.negative}
-                                    </div>
-                                  )}
-                                </td>
-
-                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
-                                  <div className="font-jp text-sm text-[#1B2B40]">
-                                    {forms.past}
-                                  </div>
-                                  {forms.readings.past !== forms.past && (
-                                    <div className="font-jp text-[11px] text-[#68778C]">
-                                      {forms.readings.past}
-                                    </div>
-                                  )}
-                                </td>
-
-                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
-                                  <div className="font-jp text-sm font-semibold text-[#1D3B5E]">
-                                    {forms.te}
-                                  </div>
-                                  {forms.readings.te !== forms.te && (
-                                    <div className="font-jp text-[11px] text-[#68778C]">
-                                      {forms.readings.te}
-                                    </div>
-                                  )}
-                                </td>
-
-                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
-                                  <div
-                                    className={`font-jp text-sm ${
-                                      forms.potential === '—'
-                                        ? 'text-[#9AA5B4]'
-                                        : 'text-[#1B2B40]'
-                                    }`}
+                                {visibleCells.map((cell) => (
+                                  <td
+                                    key={cell.key}
+                                    className="py-3.5 px-3 align-middle whitespace-nowrap"
                                   >
-                                    {forms.potential}
-                                  </div>
-                                  {forms.potential !== '—' &&
-                                    forms.readings.potential !== forms.potential && (
-                                      <div className="font-jp text-[11px] text-[#68778C]">
-                                        {forms.readings.potential}
-                                      </div>
-                                    )}
-                                </td>
-
-                                <td className="py-3.5 px-3 align-middle whitespace-nowrap">
-                                  <div
-                                    className={`font-jp text-sm ${
-                                      forms.volitional === '—'
-                                        ? 'text-[#9AA5B4]'
-                                        : 'text-[#1B2B40]'
-                                    }`}
-                                  >
-                                    {forms.volitional}
-                                  </div>
-                                  {forms.volitional !== '—' &&
-                                    forms.readings.volitional !== forms.volitional && (
-                                      <div className="font-jp text-[11px] text-[#68778C]">
-                                        {forms.readings.volitional}
-                                      </div>
-                                    )}
-                                </td>
+                                    <div
+                                      className={`font-jp text-sm ${
+                                        cell.value === '—'
+                                          ? 'text-[#9AA5B4]'
+                                          : cell.emphasize
+                                            ? 'font-semibold text-[#1D3B5E]'
+                                            : 'text-[#1B2B40]'
+                                      }`}
+                                    >
+                                      {cell.value}
+                                    </div>
+                                    {cell.value !== '—' &&
+                                      cell.reading !== cell.value && (
+                                        <div className="font-jp text-[11px] text-[#68778C]">
+                                          {cell.reading}
+                                        </div>
+                                      )}
+                                  </td>
+                                ))}
 
                                 <td className="py-3.5 pr-4 pl-2 align-middle text-right text-[#68778C]">
                                   {isExpanded ? (
@@ -1196,7 +1283,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                               {isExpanded && verb.exampleJapanese && (
                                 <tr className="bg-[#FAFBFD]">
                                   <td
-                                    colSpan={8}
+                                    colSpan={verbFormMode === 'basic' ? 8 : 7}
                                     className="px-4 sm:px-5 py-3.5 border-t border-[#EBF0F6]"
                                   >
                                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
