@@ -33,6 +33,7 @@ interface HomeProgressDashboardProps {
   tierProgress: TierProgressMap;
   singleQuizScores: SingleQuizScoresMap;
   quizHistory: QuizHistoryEntry[];
+  hasFullAccess?: boolean;
   onStartQuiz: () => void;
   onOpenNotebook: () => void;
   onOpenCourses: () => void;
@@ -171,6 +172,7 @@ export const HomeProgressDashboard: React.FC<HomeProgressDashboardProps> = ({
   tierProgress,
   singleQuizScores,
   quizHistory,
+  hasFullAccess = false,
   onStartQuiz,
   onOpenNotebook,
   onOpenCourses,
@@ -183,7 +185,9 @@ export const HomeProgressDashboard: React.FC<HomeProgressDashboardProps> = ({
     return highest;
   }, [unlockedLevels]);
 
-  const [selectedLevel, setSelectedLevel] = useState<JlptLevel>(highestUnlockedLevel);
+  const [selectedLevel, setSelectedLevel] = useState<JlptLevel>(
+    hasFullAccess ? 'N5' : highestUnlockedLevel
+  );
   const [trendFilter, setTrendFilter] = useState<TrendFilter>('all');
   const [hoveredPointIdx, setHoveredPointIdx] = useState<number | null>(null);
   const [hoveredPillar, setHoveredPillar] = useState<QuizHistoryCategory | null>(null);
@@ -1641,9 +1645,11 @@ export const HomeProgressDashboard: React.FC<HomeProgressDashboardProps> = ({
             <div className="space-y-4">
               {tierCategories.map((cat) => {
                 const entry = tierProgress[`${cat.key}:${selectedLevel}`];
-                const unlockedTier = selectedLevelStats.unlocked
-                  ? entry?.unlockedTier ?? 1
-                  : 0;
+                const unlockedTier = hasFullAccess
+                  ? 5
+                  : selectedLevelStats.unlocked
+                    ? entry?.unlockedTier ?? 1
+                    : 0;
                 const passedCount = [1, 2, 3, 4, 5].filter(
                   (t) => (entry?.bestScores?.[t] ?? 0) >= PASSING_SCORE
                 ).length;

@@ -43,6 +43,7 @@ interface QuizModeProps {
   soundEffects: boolean;
   unlockedLevels: UnlockedLevelsMap;
   tierProgress: TierProgressMap;
+  hasFullAccess?: boolean;
   onRecordTierScore: (
     category: 'kanji' | 'vocab' | 'verb',
     level: JlptLevel,
@@ -173,6 +174,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   soundEffects,
   unlockedLevels,
   tierProgress,
+  hasFullAccess = false,
   onRecordTierScore,
   onRecordSingleQuizScore,
   onRecordQuizAttempt,
@@ -339,7 +341,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     unlockedTier: 1,
     bestScores: {},
   };
-  const unlockedTier = Math.max(1, Math.min(5, currentTierProgress.unlockedTier));
+  const unlockedTier = hasFullAccess
+    ? 5
+    : Math.max(1, Math.min(5, currentTierProgress.unlockedTier));
 
   const activeTierDef =
     TIER_DEFINITIONS.find((t) => t.tier === selectedTier) ?? TIER_DEFINITIONS[0];

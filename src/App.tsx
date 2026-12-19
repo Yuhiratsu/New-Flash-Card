@@ -37,7 +37,9 @@ import {
   UnlockedLevelsMap,
 } from './utils/levelProgress';
 import {
+  ALL_JLPT_LEVELS_UNLOCKED,
   isAuthSessionInvalidError,
+  isOwnerAccount,
   validateCustomKanjiStorage,
   validateFlashcardsStorage,
   validateQuizHistoryStorage,
@@ -560,6 +562,16 @@ export function App() {
     [recoverFromInvalidSession]
   );
 
+  const hasOwnerFullAccess = useMemo(
+    () => isOwnerAccount(authUser),
+    [authUser]
+  );
+
+  const effectiveUnlockedLevels = useMemo(
+    () => (hasOwnerFullAccess ? ALL_JLPT_LEVELS_UNLOCKED : unlockedLevels),
+    [hasOwnerFullAccess, unlockedLevels]
+  );
+
   const deckNames = useMemo(() => {
     const set = new Set<string>(DECK_CATEGORIES);
     cards.forEach((c) => set.add(c.deck));
@@ -667,10 +679,11 @@ export function App() {
                 cards={cards}
                 customKanji={customKanji}
                 starsEarned={starsEarned}
-                unlockedLevels={unlockedLevels}
+                unlockedLevels={effectiveUnlockedLevels}
                 tierProgress={tierProgress}
                 singleQuizScores={singleQuizScores}
                 quizHistory={quizHistory}
+                hasFullAccess={hasOwnerFullAccess}
                 onStartQuiz={() => handleSelectView('quiz')}
                 onOpenNotebook={() => handleSelectView('notebook')}
                 onOpenCourses={() => handleSelectView('courses')}
@@ -678,14 +691,14 @@ export function App() {
             )}
 
             {activeView === 'courses' && (
-              <KanaLab unlockedLevels={unlockedLevels} />
+              <KanaLab unlockedLevels={effectiveUnlockedLevels} />
             )}
 
             {activeView === 'notebook' && (
               <DecksLibrary
                 cards={cards}
                 customKanji={customKanji}
-                unlockedLevels={unlockedLevels}
+                unlockedLevels={effectiveUnlockedLevels}
                 onEditCard={(card) => {
                   setEditingCard(card);
                   setModalOpen(true);
@@ -710,8 +723,9 @@ export function App() {
                 customKanji={customKanji}
                 slowAudio={settings.slowAudio}
                 soundEffects={settings.soundEffects}
-                unlockedLevels={unlockedLevels}
+                unlockedLevels={effectiveUnlockedLevels}
                 tierProgress={tierProgress}
+                hasFullAccess={hasOwnerFullAccess}
                 onRecordTierScore={handleRecordTierScore}
                 onRecordSingleQuizScore={handleRecordSingleQuizScore}
                 onRecordQuizAttempt={handleRecordQuizAttempt}
@@ -744,7 +758,7 @@ export function App() {
         isOpen={modalOpen}
         editingCard={editingCard}
         decks={deckNames}
-        unlockedLevels={unlockedLevels}
+        unlockedLevels={effectiveUnlockedLevels}
         onClose={() => setModalOpen(false)}
         onSave={handleSaveCard}
       />

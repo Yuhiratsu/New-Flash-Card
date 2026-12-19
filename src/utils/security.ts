@@ -12,6 +12,22 @@ import {
 
 const LOCKOUT_STORAGE_KEY = 'kotonoha_adaptive_lockout_v1';
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const OWNER_ACCOUNT_EMAIL = 'yuhirakumamoto@gmail.com';
+
+export const ALL_JLPT_LEVELS_UNLOCKED: UnlockedLevelsMap = {
+  N5: true,
+  N4: true,
+  N3: true,
+  N2: true,
+  N1: true,
+};
+
+export function isOwnerAccount(
+  user: { email?: string | null } | null | undefined
+): boolean {
+  if (!user?.email) return false;
+  return user.email.trim().toLowerCase() === OWNER_ACCOUNT_EMAIL;
+}
 
 export interface ValidationResult<T> {
   valid: boolean;
