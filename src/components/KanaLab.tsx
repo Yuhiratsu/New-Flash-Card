@@ -576,7 +576,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                   {KANA_ROWS.map((rowName) => {
                     const items = kanaChart.filter((c) => c.row === rowName);
                     return (
-                      <div key={rowName} className="grid grid-cols-6 gap-2 items-center">
+                      <div key={rowName} className="grid grid-cols-6 gap-1.5 sm:gap-2 items-center">
                         <span className="text-xs font-medium text-[#68778C]">{rowName}</span>
                         {items.map((item) => {
                           const isActive = selectedKana?.kana === item.kana;
@@ -636,7 +636,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                   {tentenRows.map((rowName) => {
                     const items = tentenChart.filter((c) => c.row === rowName);
                     return (
-                      <div key={rowName} className="grid grid-cols-6 gap-2 items-center">
+                      <div key={rowName} className="grid grid-cols-6 gap-1.5 sm:gap-2 items-center">
                         <span className="text-[11px] sm:text-xs font-semibold font-mono-num text-[#1D3B5E]">
                           {rowName}
                         </span>
@@ -705,7 +705,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
                   {MARU_ROWS.map((rowName) => {
                     const items = maruChart.filter((c) => c.row === rowName);
                     return (
-                      <div key={rowName} className="grid grid-cols-6 gap-2 items-center">
+                      <div key={rowName} className="grid grid-cols-6 gap-1.5 sm:gap-2 items-center">
                         <span className="text-[11px] sm:text-xs font-semibold font-mono-num text-[#1D3B5E]">
                           {rowName}
                         </span>

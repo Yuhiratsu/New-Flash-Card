@@ -35,14 +35,14 @@ export const PublicPageLayout: React.FC<PublicPageLayoutProps> = ({
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F8FB] text-[#1B2B40]">
       {/* Header Seragam dengan TopBar & AuthGatePage */}
-      <header className="sticky top-0 z-30 bg-[#1D3B5E] text-white shadow-[0_2px_10px_rgba(29,59,94,0.16)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 md:h-15 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-30 w-full overflow-x-clip bg-[#1D3B5E] text-white shadow-[0_2px_10px_rgba(29,59,94,0.16)]">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 md:h-15 flex items-center justify-between gap-2 sm:gap-3">
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="inline-flex items-center gap-2.5 shrink-0 hover:opacity-95 transition-opacity"
+            className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0 hover:opacity-95 transition-opacity"
           >
-            <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white p-0.5 ring-1 ring-[#E5B347]/80 shadow-xs flex items-center justify-center shrink-0 overflow-hidden">
+            <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white p-0.5 ring-1 ring-[#E5B347]/80 shadow-xs flex items-center justify-center shrink-0 overflow-hidden">
               <img
                 src={retryNihongoLogo}
                 alt="RETRY NIHONGO"
@@ -50,10 +50,10 @@ export const PublicPageLayout: React.FC<PublicPageLayoutProps> = ({
               />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="text-sm sm:text-base font-extrabold tracking-tight text-white">
+              <span className="text-xs sm:text-base font-extrabold tracking-tight text-white">
                 RETRY NIHONGO
               </span>
-              <span className="text-[10px] font-semibold text-[#FAF2E1]/90 mt-0.5 tracking-wide">
+              <span className="hidden sm:block text-[10px] font-semibold text-[#FAF2E1]/90 mt-0.5 tracking-wide">
                 リトライ · Ayo Belajar Bersama!
               </span>
             </span>
@@ -86,10 +86,11 @@ export const PublicPageLayout: React.FC<PublicPageLayoutProps> = ({
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-[#1D3B5E] hover:bg-[#FAF2E1] text-xs font-bold shadow-xs transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white text-[#1D3B5E] hover:bg-[#FAF2E1] text-xs font-bold shadow-xs transition-colors shrink-0 whitespace-nowrap"
           >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Kembali ke Beranda</span>
+            <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span className="sm:hidden">Beranda</span>
+            <span className="hidden sm:inline">Kembali ke Beranda</span>
           </a>
         </div>
 

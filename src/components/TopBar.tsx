@@ -73,8 +73,8 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-[#1D3B5E] text-white shadow-[0_2px_10px_rgba(29,59,94,0.16)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 md:h-15 flex items-center justify-between gap-3 sm:gap-6">
+      <header className="sticky top-0 z-30 w-full overflow-x-clip bg-[#1D3B5E] text-white shadow-[0_2px_10px_rgba(29,59,94,0.16)]">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 md:h-15 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
           <button
             type="button"
             disabled={isLocked}
@@ -84,11 +84,11 @@ export const TopBar: React.FC<TopBarProps> = ({
                 ? 'Selesaikan atau hentikan kuis terlebih dahulu'
                 : 'RETRY NIHONGO — Ayo Belajar Bersama!'
             }
-            className={`inline-flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
+            className={`inline-flex items-center gap-2 sm:gap-2.5 text-left whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
               isLocked ? 'cursor-not-allowed opacity-75' : 'group'
             }`}
           >
-            <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-0.5 ring-1 ring-[#E5B347]/80 shadow-xs flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-150 group-hover:scale-[1.03]">
+            <span className="w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-lg sm:rounded-xl bg-white p-0.5 ring-1 ring-[#E5B347]/80 shadow-xs flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-150 group-hover:scale-[1.03]">
               <img
                 src={retryNihongoLogo}
                 alt="RETRY NIHONGO"
@@ -96,10 +96,10 @@ export const TopBar: React.FC<TopBarProps> = ({
               />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="text-sm sm:text-base font-extrabold tracking-tight text-white">
+              <span className="text-xs sm:text-base font-extrabold tracking-tight text-white">
                 RETRY NIHONGO
               </span>
-              <span className="text-[10px] font-semibold text-[#FAF2E1]/90 mt-0.5 tracking-wide">
+              <span className="hidden sm:block text-[10px] font-semibold text-[#FAF2E1]/90 mt-0.5 tracking-wide">
                 リトライ · Ayo Belajar Bersama!
               </span>
             </span>
@@ -108,7 +108,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <nav
             ref={navRef}
             aria-label="Navigasi Utama"
-            className="hidden md:flex items-center gap-7 relative"
+            className="hidden md:flex items-center gap-4 lg:gap-7 relative shrink-0"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeView === item.id;
@@ -150,30 +150,30 @@ export const TopBar: React.FC<TopBarProps> = ({
             />
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center justify-end gap-1.5 sm:gap-2 min-w-0 flex-1 md:flex-initial">
             {authLoading ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs text-white/80">
-                Memuat akun...
+              <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-[11px] sm:text-xs text-white/80 whitespace-nowrap">
+                Memuat...
               </span>
             ) : userProfile ? (
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex items-center justify-end gap-1.5 sm:gap-2 min-w-0 max-w-full">
                 <div
-                  className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] sm:text-xs min-w-0 max-w-full overflow-hidden"
                   title={`${userProfile.display_name} · JLPT ${userProfile.current_jlpt} · ${userProfile.xp} XP`}
                 >
                   <UserIcon
-                    className="w-3.5 h-3.5 text-[#E5B347] shrink-0 hidden sm:inline"
+                    className="w-3.5 h-3.5 text-[#E5B347] shrink-0 hidden lg:inline"
                     aria-hidden="true"
                   />
-                  <span className="font-semibold text-white max-w-[84px] sm:max-w-[125px] truncate">
+                  <span className="font-semibold text-white min-w-0 max-w-[74px] sm:max-w-[110px] lg:max-w-[135px] truncate">
                     {userProfile.display_name}
                   </span>
                   <span className="px-1.5 py-0.5 rounded bg-[#E5B347] text-[#1D3B5E] text-[10px] font-extrabold leading-none shrink-0">
                     {userProfile.current_jlpt}
                   </span>
-                  <span className="inline-flex items-center gap-0.5 text-[#FAF2E1] font-mono-num font-semibold shrink-0">
+                  <span className="inline-flex items-center gap-0.5 text-[#FAF2E1] font-mono-num font-semibold shrink-0 whitespace-nowrap">
                     <Sparkles
-                      className="w-3 h-3 text-[#E5B347]"
+                      className="w-3 h-3 text-[#E5B347] shrink-0"
                       aria-hidden="true"
                     />
                     {userProfile.xp} XP
@@ -184,19 +184,20 @@ export const TopBar: React.FC<TopBarProps> = ({
                   type="button"
                   disabled={isLocked}
                   onClick={onLogout}
+                  aria-label="Keluar dari akun"
                   title={
                     isLocked
                       ? 'Selesaikan atau hentikan kuis terlebih dahulu'
                       : 'Keluar dari akun'
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-[#E35B59]/85 border border-white/15 text-xs font-semibold text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-white/10 hover:bg-[#E35B59]/85 border border-white/15 text-xs font-semibold text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
                 >
-                  <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">Keluar</span>
+                  <LogOut className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="hidden lg:inline">Keluar</span>
                 </button>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   disabled={isLocked}
@@ -223,7 +224,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       {/* Bar Navigasi Bawah Mobile */}
       <nav
         aria-label="Navigasi Mobile"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#1D3B5E] text-white border-t border-white/15"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#1D3B5E] text-white border-t border-white/15 pb-[env(safe-area-inset-bottom)]"
       >
         <div className="relative grid grid-cols-4 h-14">
           <span
