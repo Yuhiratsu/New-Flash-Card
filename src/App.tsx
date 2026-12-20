@@ -9,8 +9,11 @@ import {
   StudySettings,
 } from './types/flashcard';
 import { DECK_CATEGORIES, INITIAL_JAPANESE_DECKS } from './data/japaneseDecks';
-import { TopBar } from './components/TopBar';
-import { HomeProgressDashboard } from './components/HomeProgressDashboard';
+import { TopBar, MobileMenuShortcut } from './components/TopBar';
+import {
+  HomeProgressDashboard,
+  QuickQuizIntent,
+} from './components/HomeProgressDashboard';
 import { KanaLab } from './components/KanaLab';
 import { DecksLibrary } from './components/DecksLibrary';
 import { QuizMode } from './components/QuizMode';
@@ -18,6 +21,8 @@ import { CardModal } from './components/CardModal';
 import { AuthModal } from './components/AuthModal';
 import { AuthGatePage } from './components/AuthGatePage';
 import { AccessPromptKind, AccessPromptModal } from './components/AccessPromptModal';
+import { SettingsModal } from './components/SettingsModal';
+import { ProfileModal } from './components/ProfileModal';
 import { SiteFooter } from './components/SiteFooter';
 import {
   AboutPage,
@@ -73,11 +78,17 @@ import {
   getAccessibleLevelsMap,
   isAdminUser,
 } from './utils/accessControl';
+import {
+  computeDailyProgressSnapshot,
+  getWrongQuestions,
+  recordCompletedQuizDay,
+} from './utils/dailyStudyTracker';
 
 const STORAGE_CARDS_KEY = 'kotonoha_cards_id_v1';
 const STORAGE_CUSTOM_KANJI_KEY = 'kotonoha_custom_kanji_v1';
 const STORAGE_SETTINGS_KEY = 'kotonoha_settings_v2';
 const STORAGE_STARS_KEY = 'kotonoha_stars_v1';
+const STORAGE_DARK_MODE_KEY = 'retry_nihongo_dark_mode_v1';
 
 const VIEW_ORDER: AppView[] = ['study', 'courses', 'notebook', 'quiz'];
 
@@ -115,7 +126,7 @@ export function App() {
     }
   });
 
-  const [settings] = useState<StudySettings>(() => {
+  const [settings, setSettings] = useState<StudySettings>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_SETTINGS_KEY);
       const checked = validateSettingsStorage(saved, DEFAULT_SETTINGS);
@@ -125,6 +136,14 @@ export function App() {
       return checked.value;
     } catch {
       return DEFAULT_SETTINGS;
+    }
+  });
+
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(STORAGE_DARK_MODE_KEY) === '1';
+    } catch {
+      return false;
     }
   });
 
@@ -225,10 +244,17 @@ export function App() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCard, setEditingCard] = useState<Flashcard | null>(null);
+  const [settingsModalOpen, setSettingsModalOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [mobileDetailOpenTrigger, setMobileDetailOpenTrigger] = useState(0);
+  const [mobileProgressScrollTrigger, setMobileProgressScrollTrigger] = useState(0);
+  const [menuShortcutNotice, setMenuShortcutNotice] = useState<string | null>(null);
 
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [cloudHydrating, setCloudHydrating] = useState(false);
+  const [quickQuizIntent, setQuickQuizIntent] = useState<QuickQuizIntent | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
   const [authNoticeMessage, setAuthNoticeMessage] = useState<string | null>(null);
@@ -306,6 +332,7 @@ export function App() {
 
   const hydrateFromSupabaseUser = useCallback(
     async (user: User) => {
+      setCloudHydrating(true);
       try {
         const cloud = await loadUserCloudData(user);
         if (cloud.sessionInvalid) {
@@ -332,6 +359,8 @@ export function App() {
           authFailureCountRef.current += 1;
           await recoverFromInvalidSession();
         }
+      } finally {
+        setCloudHydrating(false);
       }
     },
     [recoverFromInvalidSession]
@@ -430,6 +459,21 @@ export function App() {
   useEffect(() => {
     localStorage.setItem(STORAGE_CARDS_KEY, JSON.stringify(cards));
   }, [cards]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+  }, [settings]);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.toggle('dark', darkMode);
+    }
+    try {
+      localStorage.setItem(STORAGE_DARK_MODE_KEY, darkMode ? '1' : '0');
+    } catch {
+      // Abaikan jika penyimpanan dibatasi browser
+    }
+  }, [darkMode]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_CUSTOM_KANJI_KEY, JSON.stringify(customKanji));
@@ -557,6 +601,7 @@ export function App() {
         passed: safe.scorePercent >= 85,
       };
       setQuizHistory((prev) => [...prev.slice(-99), entry]);
+      recordCompletedQuizDay();
 
       const nextUnlocked = computeUnlockedLevels(
         tierProgressRef.current,
@@ -795,6 +840,81 @@ export function App() {
     };
   }, [userProfile, authUser]);
 
+  const dailySnapshot = useMemo(
+    () =>
+      computeDailyProgressSnapshot(
+        quizHistory,
+        displayProfile?.streak_days,
+        displayProfile?.last_study_date
+      ),
+    [quizHistory, displayProfile?.streak_days, displayProfile?.last_study_date]
+  );
+
+  useEffect(() => {
+    if (!menuShortcutNotice) return;
+    const t = window.setTimeout(() => setMenuShortcutNotice(null), 4000);
+    return () => window.clearTimeout(t);
+  }, [menuShortcutNotice]);
+
+  const handleMobileMenuShortcut = useCallback(
+    (shortcut: MobileMenuShortcut) => {
+      if (isQuizSessionLocked) return;
+      setMenuShortcutNotice(null);
+
+      if (shortcut === 'notebook') {
+        handleSelectView('notebook');
+        return;
+      }
+      if (shortcut === 'courses') {
+        handleSelectView('courses');
+        return;
+      }
+      if (shortcut === 'history') {
+        handleSelectView('study');
+        setMobileDetailOpenTrigger((n) => n + 1);
+        return;
+      }
+      if (shortcut === 'progress') {
+        handleSelectView('study');
+        setMobileProgressScrollTrigger((n) => n + 1);
+        return;
+      }
+      if (shortcut === 'sprint5') {
+        setQuickQuizIntent({
+          mode: 'sprint5',
+          category: 'vocab',
+          level: 'N5',
+          tier: 1,
+          nonce: Date.now(),
+        });
+        handleSelectView('quiz');
+        return;
+      }
+      if (shortcut === 'review-wrong') {
+        const wrongList = getWrongQuestions();
+        const accessibleWrong = wrongList.find((w) =>
+          canAccessLevel(authUser, w.level, 1)
+        );
+        if (!accessibleWrong) {
+          handleSelectView('study');
+          setMenuShortcutNotice(
+            'Belum ada soal yang salah. Yuk mulai kuis 5 menit terlebih dahulu!'
+          );
+          return;
+        }
+        setQuickQuizIntent({
+          mode: 'review-wrong',
+          category: accessibleWrong.category,
+          level: accessibleWrong.level,
+          tier: 1,
+          nonce: Date.now(),
+        });
+        handleSelectView('quiz');
+      }
+    },
+    [authUser, handleSelectView, isQuizSessionLocked]
+  );
+
   if (currentRoute === '/about') {
     return <AboutPage onNavigate={handleNavigateRoute} />;
   }
@@ -854,13 +974,20 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F7F8FB] text-[#1B2B40] pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F5EFE3] md:bg-[#F7F8FB] dark:bg-[#0F172A] text-[#1B2B40] dark:text-[#F1F5F9] pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
       <TopBar
         activeView={activeView}
         onSelectView={handleSelectView}
         isLocked={isQuizSessionLocked}
         userProfile={displayProfile}
         authLoading={authLoading}
+        streakDays={dailySnapshot.streakDays}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode((d) => !d)}
+        onOpenSettings={() => setSettingsModalOpen(true)}
+        onOpenProfile={() => setProfileModalOpen(true)}
+        onMenuShortcut={handleMobileMenuShortcut}
+        onNavigateRoute={handleNavigateRoute}
         onOpenAuthModal={(mode = 'login') => {
           setAuthModalMode(mode);
           setAuthModalOpen(true);
@@ -868,7 +995,23 @@ export function App() {
         onLogout={handleLogout}
       />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 overflow-x-clip">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6 lg:py-8 overflow-x-clip">
+        {menuShortcutNotice && (
+          <div
+            role="status"
+            className="mb-3 rounded-xl bg-white dark:bg-[#1B2A4A] border border-[#E4DEC9] dark:border-[#2E416B] px-3.5 py-2.5 text-xs font-medium text-[#1B2A4A] dark:text-white flex items-center justify-between gap-2 shadow-xs"
+          >
+            <span>{menuShortcutNotice}</span>
+            <button
+              type="button"
+              onClick={() => setMenuShortcutNotice(null)}
+              className="text-xs font-bold text-[#D8452F] shrink-0"
+            >
+              Tutup
+            </button>
+          </div>
+        )}
+
         <div key={`${activeView}-${transitionCount}`} className="relative">
           {transitionCount > 0 && (
             <div
@@ -902,9 +1045,18 @@ export function App() {
                 singleQuizScores={singleQuizScores}
                 quizHistory={quizHistory}
                 authUser={authUser}
+                userProfile={displayProfile}
+                isLoadingData={cloudHydrating}
+                slowAudio={settings.slowAudio}
                 hasFullAccess={hasOwnerFullAccess}
+                mobileDetailOpenTrigger={mobileDetailOpenTrigger}
+                mobileProgressScrollTrigger={mobileProgressScrollTrigger}
                 onRequireLogin={handleRequireLogin}
                 onStartQuiz={() => handleSelectView('quiz')}
+                onQuickStartQuiz={(intent) => {
+                  setQuickQuizIntent(intent);
+                  handleSelectView('quiz');
+                }}
                 onOpenNotebook={() => handleSelectView('notebook')}
                 onOpenCourses={() => handleSelectView('courses')}
               />
@@ -953,6 +1105,7 @@ export function App() {
                 tierProgress={tierProgress}
                 authUser={authUser}
                 hasFullAccess={hasOwnerFullAccess}
+                quickLaunch={quickQuizIntent}
                 onRequireLogin={handleRequireLogin}
                 onShowComingSoon={handleShowComingSoon}
                 onRecordTierScore={handleRecordTierScore}
@@ -968,10 +1121,31 @@ export function App() {
       </main>
 
       <SiteFooter
+        hideOnMobile={true}
         currentRoute={currentRoute}
         onNavigate={handleNavigateRoute}
         disabled={isQuizSessionLocked}
         subtitle="Pantau perkembangan belajar dan taklukkan JLPT N5 hingga N1"
+      />
+
+      <SettingsModal
+        isOpen={settingsModalOpen}
+        onClose={() => setSettingsModalOpen(false)}
+        settings={settings}
+        onUpdateSettings={setSettings}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode((d) => !d)}
+      />
+
+      <ProfileModal
+        isOpen={profileModalOpen}
+        onClose={() => setProfileModalOpen(false)}
+        userProfile={displayProfile}
+        email={authUser?.email ?? null}
+        streakDays={dailySnapshot.streakDays}
+        todayQuizzes={dailySnapshot.todayQuizzes}
+        dailyTarget={dailySnapshot.dailyTarget}
+        onLogout={handleLogout}
       />
 
       <CardModal

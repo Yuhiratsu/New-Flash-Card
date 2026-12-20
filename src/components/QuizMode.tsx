@@ -43,6 +43,11 @@ import {
   getEffectiveUnlockedTier,
   isAdminUser,
 } from '../utils/accessControl';
+import {
+  recordWrongQuestion,
+  removeWrongQuestion,
+} from '../utils/dailyStudyTracker';
+import type { QuickQuizIntent } from './HomeProgressDashboard';
 
 interface QuizModeProps {
   cards: Flashcard[];
@@ -53,6 +58,7 @@ interface QuizModeProps {
   tierProgress: TierProgressMap;
   authUser?: AuthUserLike | null;
   hasFullAccess?: boolean;
+  quickLaunch?: QuickQuizIntent | null;
   onRequireLogin?: (title: string, message: string) => void;
   onShowComingSoon?: (title: string, message: string) => void;
   onRecordTierScore: (
@@ -187,6 +193,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   tierProgress,
   authUser = null,
   hasFullAccess = false,
+  quickLaunch = null,
   onRequireLogin,
   onShowComingSoon,
   onRecordTierScore,
@@ -199,6 +206,7 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   const isGuest = !authUser;
   const isAdmin = isAdminUser(authUser) || hasFullAccess;
   const canOpenJlptExam = canAccessJlptExam(authUser);
+  const lastQuickNonceRef = useRef<number | null>(null);
 
   const [isMenuOpen, setIsMenuOpen] = useState(true);
   const [showQuizMenuCards, setShowQuizMenuCards] = useState(false);
@@ -387,6 +395,36 @@ export const QuizMode: React.FC<QuizModeProps> = ({
       setIsFinished(false);
     }
   }, [authUser, selectedLevel, selectedTier, hasTierSystem, quizCategory, canOpenJlptExam]);
+
+  // Terima quickLaunch dari tombol cepat beranda
+  useEffect(() => {
+    if (!quickLaunch || lastQuickNonceRef.current === quickLaunch.nonce) return;
+    lastQuickNonceRef.current = quickLaunch.nonce;
+
+    const safeLevel = canAccessLevel(authUser, quickLaunch.level)
+      ? quickLaunch.level
+      : 'N5';
+    const nextCat: QuizCategory =
+      quickLaunch.category === 'listening' ? 'vocab' : quickLaunch.category;
+    const nextSubMode: VocabSubMode =
+      quickLaunch.category === 'listening' ? 'listening' : 'meaning';
+    const nextTier =
+      quickLaunch.tier && canAccessLevel(authUser, safeLevel, quickLaunch.tier)
+        ? quickLaunch.tier
+        : 1;
+
+    setSelectedLevel(safeLevel);
+    setQuizCategory(nextCat);
+    setVocabSubMode(nextSubMode);
+    setSelectedTier(nextTier);
+    setIsMenuOpen(false);
+    setHasStartedSession(false);
+    resetQuizState(0);
+    setScrollTarget((prev) => ({
+      kind: 'start-section',
+      nonce: (prev?.nonce ?? 0) + 1,
+    }));
+  }, [quickLaunch, authUser]);
 
   const activeTierDef =
     TIER_DEFINITIONS.find((t) => t.tier === selectedTier) ?? TIER_DEFINITIONS[0];
@@ -1076,9 +1114,18 @@ export const QuizMode: React.FC<QuizModeProps> = ({
       setCorrectCount((c) => c + 1);
       onEarnStars(1);
       playTone('good', soundEffects);
+      removeWrongQuestion(
+        `kanji:${selectedLevel}:${currentKanjiQuestion.target.kanji}`
+      );
     } else if (hasUsedRewrite) {
       setWriteOutcome('wrong');
       playTone('flip', soundEffects);
+      recordWrongQuestion({
+        category: 'kanji',
+        level: selectedLevel,
+        itemId: currentKanjiQuestion.target.kanji,
+        label: currentKanjiQuestion.target.kanji,
+      });
     } else {
       playTone('flip', soundEffects);
     }
@@ -1098,17 +1145,41 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   const handleFinalizeWrongWriting = () => {
     if (writeOutcome !== null) return;
     setWriteOutcome('wrong');
+    if (currentKanjiQuestion?.target) {
+      recordWrongQuestion({
+        category: 'kanji',
+        level: selectedLevel,
+        itemId: currentKanjiQuestion.target.kanji,
+        label: currentKanjiQuestion.target.kanji,
+      });
+    }
   };
 
   const handleChoiceAnswer = (choiceKey: string, correctKey: string) => {
     if (selectedId) return;
     setSelectedId(choiceKey);
+    const trackCategory: 'kanji' | 'vocab' | 'verb' | 'listening' =
+      quizCategory === 'kanji'
+        ? 'kanji'
+        : quizCategory === 'verb'
+          ? 'verb'
+          : vocabSubMode === 'listening'
+            ? 'listening'
+            : 'vocab';
+
     if (choiceKey === correctKey) {
       setCorrectCount((c) => c + 1);
       onEarnStars(1);
       playTone('good', soundEffects);
+      removeWrongQuestion(`${trackCategory}:${selectedLevel}:${correctKey}`);
     } else {
       playTone('flip', soundEffects);
+      recordWrongQuestion({
+        category: trackCategory,
+        level: selectedLevel,
+        itemId: correctKey,
+        label: correctKey,
+      });
     }
   };
 

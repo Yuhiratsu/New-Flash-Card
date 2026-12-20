@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   html,
@@ -11,6 +12,12 @@
     font-family: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: #F7F8FB;
     color: #1B2B40;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .dark body {
+    background-color: #0F172A;
+    color: #F1F5F9;
   }
 
   .font-jp {
@@ -496,9 +503,106 @@ rt {
   animation: authAmbientFloat 7s ease-in-out infinite alternate;
 }
 
+/* Home Hero Sakura Petals & Modern Japanese Polish */
+@keyframes sakuraDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) rotate(0deg) scale(0.9);
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.62;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(38px, 240px, 0) rotate(220deg) scale(1);
+  }
+}
+
+@keyframes nodePulseRing {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes starConfettiDrop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--cx, 18px), var(--cy, -46px), 0) rotate(var(--cr, 180deg)) scale(1);
+  }
+}
+
+.sakura-petal {
+  will-change: transform, opacity;
+  animation: sakuraDrift var(--dur, 9s) linear var(--delay, 0s) infinite;
+}
+
+.roadmap-active-pulse {
+  animation: nodePulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.star-confetti-piece {
+  animation: starConfettiDrop 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.home-card-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+.home-card-hover:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 10px 26px rgba(27, 42, 74, 0.08);
+}
+
+/* Mobile Slide-Down Hamburger Menu */
+.mobile-drawer-panel {
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 240ms ease,
+    visibility 320ms ease;
+}
+
+.mobile-drawer-scrim {
+  transition:
+    opacity 280ms ease,
+    visibility 280ms ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .card-inner {
+  body {
     transition: none;
+  }
+
+  .card-inner,
+  .mobile-drawer-panel,
+  .mobile-drawer-scrim {
+    transition: none;
+  }
+
+  .home-card-hover,
+  .home-card-hover:hover {
+    transition: none;
+    transform: none;
   }
 
   .shoji-panel-forward,
@@ -527,9 +631,18 @@ rt {
   .auth-stagger-3,
   .auth-card-enter,
   .auth-tab-swap,
-  .auth-ambient-float {
+  .auth-ambient-float,
+  .sakura-petal,
+  .roadmap-active-pulse,
+  .star-confetti-piece {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  .sakura-petal,
+  .roadmap-active-pulse,
+  .star-confetti-piece {
+    display: none;
   }
 }
