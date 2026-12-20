@@ -1,4 +1,10 @@
-export type AppRoute = '/' | '/about' | '/contact' | '/privacy-policy' | '/terms';
+export type AppRoute =
+  | '/'
+  | '/login'
+  | '/about'
+  | '/contact'
+  | '/privacy-policy'
+  | '/terms';
 
 export const PUBLIC_TRUST_ROUTES: ReadonlySet<AppRoute> = new Set<AppRoute>([
   '/about',
@@ -7,7 +13,10 @@ export const PUBLIC_TRUST_ROUTES: ReadonlySet<AppRoute> = new Set<AppRoute>([
   '/terms',
 ]);
 
-export const TRUST_NAV_LINKS: ReadonlyArray<{ route: Exclude<AppRoute, '/'>; label: string }> = [
+export const TRUST_NAV_LINKS: ReadonlyArray<{
+  route: Exclude<AppRoute, '/' | '/login'>;
+  label: string;
+}> = [
   { route: '/about', label: 'Tentang Kami' },
   { route: '/contact', label: 'Kontak' },
   { route: '/privacy-policy', label: 'Kebijakan Privasi' },
@@ -24,6 +33,11 @@ export const ROUTE_SEO: Record<AppRoute, RouteSeoMeta> = {
     title: 'RETRY NIHONGO — Ayo Belajar Bersama!',
     description:
       'RETRY NIHONGO — Platform belajar bahasa Jepang mandiri dan interaktif untuk persiapan JLPT N5 hingga N1 dengan kartu flash, kanji, kosakata, konjugasi kata kerja, audio pelafalan, dan pelacakan progres.',
+  },
+  '/login': {
+    title: 'Masuk atau Daftar Akun — RETRY NIHONGO',
+    description:
+      'Masuk ke akun RETRY NIHONGO Anda untuk membuka materi dan kuis JLPT N3 hingga N1, melanjutkan kuis tingkat lanjutan, serta menyimpan progres belajar dan XP.',
   },
   '/about': {
     title: 'Tentang Kami — RETRY NIHONGO',
@@ -50,6 +64,7 @@ export const ROUTE_SEO: Record<AppRoute, RouteSeoMeta> = {
 export function normalizeRoute(pathname: string): AppRoute {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
   if (
+    cleaned === '/login' ||
     cleaned === '/about' ||
     cleaned === '/contact' ||
     cleaned === '/privacy-policy' ||

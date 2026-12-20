@@ -10,9 +10,10 @@ import {
   UnlockedLevelsMap,
 } from './levelProgress';
 
+import { isAdminUser } from './accessControl';
+
 const LOCKOUT_STORAGE_KEY = 'kotonoha_adaptive_lockout_v1';
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-const OWNER_ACCOUNT_EMAIL = 'yuhirakumamoto@gmail.com';
 
 export const ALL_JLPT_LEVELS_UNLOCKED: UnlockedLevelsMap = {
   N5: true,
@@ -25,8 +26,7 @@ export const ALL_JLPT_LEVELS_UNLOCKED: UnlockedLevelsMap = {
 export function isOwnerAccount(
   user: { email?: string | null } | null | undefined
 ): boolean {
-  if (!user?.email) return false;
-  return user.email.trim().toLowerCase() === OWNER_ACCOUNT_EMAIL;
+  return isAdminUser(user);
 }
 
 export interface ValidationResult<T> {

@@ -29,11 +29,18 @@ import {
   isCardLevelUnlocked,
   UnlockedLevelsMap,
 } from '../utils/levelProgress';
+import {
+  ACCESS_MESSAGES,
+  AuthUserLike,
+  canAccessLevel,
+} from '../utils/accessControl';
 
 interface DecksLibraryProps {
   cards: Flashcard[];
   customKanji: KanjiItem[];
   unlockedLevels: UnlockedLevelsMap;
+  authUser?: AuthUserLike | null;
+  onRequireLogin?: (title: string, message: string) => void;
   onEditCard: (card: Flashcard) => void;
   onDeleteCard: (id: string) => void;
   onDeleteCustomKanji: (kanjiChar: string, level: JlptLevel) => void;
@@ -155,6 +162,8 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   cards,
   customKanji,
   unlockedLevels,
+  authUser = null,
+  onRequireLogin,
   onEditCard,
   onDeleteCard,
   onDeleteCustomKanji,
@@ -163,6 +172,15 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   onStudyDeck,
 }) => {
   const [section, setSection] = useState<NotebookSection>('vocab');
+
+  const isLevelAllowed = (lvl: JlptLevel) =>
+    Boolean(unlockedLevels[lvl]) && canAccessLevel(authUser, lvl);
+
+  useEffect(() => {
+    if (section !== 'vocab' && section !== 'kanji' && !isLevelAllowed(section)) {
+      setSection('vocab');
+    }
+  }, [section, unlockedLevels, authUser]);
 
   // Kosakata state
   const [query, setQuery] = useState('');
@@ -770,8 +788,17 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   }, [selectedGrammarPoint]);
 
   const handleSelectSection = (next: NotebookSection) => {
-    if (next !== 'vocab' && next !== 'kanji' && !unlockedLevels[next]) {
-      return;
+    if (next !== 'vocab' && next !== 'kanji') {
+      if (!authUser && !canAccessLevel(null, next)) {
+        onRequireLogin?.(
+          `Tata Bahasa JLPT ${next} Memerlukan Login`,
+          ACCESS_MESSAGES.levelN3ToN1
+        );
+        return;
+      }
+      if (!isLevelAllowed(next)) {
+        return;
+      }
     }
     setSection(next);
     setGrammarQuery('');
@@ -831,17 +858,25 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
           </button>
 
           {GRAMMAR_LEVELS.map(({ level, label }) => {
-            const isLocked = !unlockedLevels[level];
+            const isLocked = !isLevelAllowed(level);
+            const requiresLogin = !authUser && !canAccessLevel(null, level);
             const isSelected = section === level;
             return (
               <button
                 key={level}
                 type="button"
-                disabled={isLocked}
+                disabled={isLocked && !requiresLogin}
+                title={
+                  requiresLogin
+                    ? `Login untuk mengakses ${label}`
+                    : undefined
+                }
                 onClick={() => handleSelectSection(level)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
                   isLocked
-                    ? 'text-[#A5B0C0] cursor-not-allowed opacity-70'
+                    ? requiresLogin
+                      ? 'text-[#7B899D] hover:text-[#1D3B5E] hover:bg-white/70 cursor-pointer'
+                      : 'text-[#A5B0C0] cursor-not-allowed opacity-70'
                     : isSelected
                       ? 'bg-[#1D3B5E] text-white'
                       : 'text-[#68778C] hover:text-[#1B2B40]'
@@ -882,19 +917,35 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                 <div className="flex items-center gap-1 p-1 rounded bg-[#F1F4F9] overflow-x-auto">
                   {(['Semua', 'N5', 'N4', 'N3', 'N2', 'N1'] as LevelFilter[]).map(
                     (lvl) => {
-                      const isLocked = lvl !== 'Semua' && !unlockedLevels[lvl];
+                      const isLocked = lvl !== 'Semua' && !isLevelAllowed(lvl);
+                      const requiresLogin =
+                        lvl !== 'Semua' && !authUser && !canAccessLevel(null, lvl);
                       const isSelected = activeVocabLevelFilter === lvl;
                       return (
                         <button
                           key={lvl}
                           type="button"
-                          disabled={isLocked}
+                          disabled={isLocked && !requiresLogin}
+                          title={
+                            requiresLogin
+                              ? `Login untuk mengakses Kosakata JLPT ${lvl}`
+                              : undefined
+                          }
                           onClick={() => {
+                            if (requiresLogin) {
+                              onRequireLogin?.(
+                                `Materi JLPT ${lvl} Memerlukan Login`,
+                                ACCESS_MESSAGES.levelN3ToN1
+                              );
+                              return;
+                            }
                             if (!isLocked) setVocabLevelFilter(lvl);
                           }}
                           className={`inline-flex items-center gap-1 px-3 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${
                             isLocked
-                              ? 'text-[#A5B0C0] cursor-not-allowed opacity-70'
+                              ? requiresLogin
+                                ? 'text-[#7B899D] hover:text-[#1D3B5E] hover:bg-white/70 cursor-pointer'
+                                : 'text-[#A5B0C0] cursor-not-allowed opacity-70'
                               : isSelected
                                 ? 'bg-[#E5B347] text-white'
                                 : 'text-[#68778C] hover:text-[#1B2B40]'
@@ -1426,19 +1477,34 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
             <div className="bg-white border border-[#E2E7F0] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1 p-1 rounded bg-[#F1F4F9]">
                 {(['N5', 'N4', 'N3', 'N2', 'N1'] as JlptLevel[]).map((lvl) => {
-                  const isLocked = !unlockedLevels[lvl];
+                  const isLocked = !isLevelAllowed(lvl);
+                  const requiresLogin = !authUser && !canAccessLevel(null, lvl);
                   const isSelected = activeKanjiLevelFilter === lvl;
                   return (
                     <button
                       key={lvl}
                       type="button"
-                      disabled={isLocked}
+                      disabled={isLocked && !requiresLogin}
+                      title={
+                        requiresLogin
+                          ? `Login untuk mengakses Kanji JLPT ${lvl}`
+                          : undefined
+                      }
                       onClick={() => {
+                        if (requiresLogin) {
+                          onRequireLogin?.(
+                            `Materi JLPT ${lvl} Memerlukan Login`,
+                            ACCESS_MESSAGES.levelN3ToN1
+                          );
+                          return;
+                        }
                         if (!isLocked) setKanjiLevelFilter(lvl);
                       }}
                       className={`inline-flex items-center gap-1 px-3 py-1.5 rounded text-xs font-semibold transition-colors ${
                         isLocked
-                          ? 'text-[#A5B0C0] cursor-not-allowed opacity-70'
+                          ? requiresLogin
+                            ? 'text-[#7B899D] hover:text-[#1D3B5E] hover:bg-white/70 cursor-pointer'
+                            : 'text-[#A5B0C0] cursor-not-allowed opacity-70'
                           : isSelected
                             ? 'bg-[#E5B347] text-white'
                             : 'text-[#68778C] hover:text-[#1B2B40]'

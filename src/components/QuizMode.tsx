@@ -35,6 +35,14 @@ import {
   UnlockedLevelsMap,
 } from '../utils/levelProgress';
 import { validateQuizSubmission } from '../utils/security';
+import {
+  ACCESS_MESSAGES,
+  AuthUserLike,
+  canAccessJlptExam,
+  canAccessLevel,
+  getEffectiveUnlockedTier,
+  isAdminUser,
+} from '../utils/accessControl';
 
 interface QuizModeProps {
   cards: Flashcard[];
@@ -43,7 +51,10 @@ interface QuizModeProps {
   soundEffects: boolean;
   unlockedLevels: UnlockedLevelsMap;
   tierProgress: TierProgressMap;
+  authUser?: AuthUserLike | null;
   hasFullAccess?: boolean;
+  onRequireLogin?: (title: string, message: string) => void;
+  onShowComingSoon?: (title: string, message: string) => void;
   onRecordTierScore: (
     category: 'kanji' | 'vocab' | 'verb',
     level: JlptLevel,
@@ -174,7 +185,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   soundEffects,
   unlockedLevels,
   tierProgress,
+  authUser = null,
   hasFullAccess = false,
+  onRequireLogin,
+  onShowComingSoon,
   onRecordTierScore,
   onRecordSingleQuizScore,
   onRecordQuizAttempt,
@@ -182,6 +196,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   onEarnStars,
   onSessionLockChange,
 }) => {
+  const isGuest = !authUser;
+  const isAdmin = isAdminUser(authUser) || hasFullAccess;
+  const canOpenJlptExam = canAccessJlptExam(authUser);
+
   const [isMenuOpen, setIsMenuOpen] = useState(true);
   const [showQuizMenuCards, setShowQuizMenuCards] = useState(false);
   const [revealAnimKey, setRevealAnimKey] = useState(0);
@@ -341,9 +359,34 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     unlockedTier: 1,
     bestScores: {},
   };
-  const unlockedTier = hasFullAccess
-    ? 5
-    : Math.max(1, Math.min(5, currentTierProgress.unlockedTier));
+  const unlockedTier = getEffectiveUnlockedTier(
+    authUser,
+    selectedLevel,
+    isAdmin ? 5 : currentTierProgress.unlockedTier
+  );
+
+  // Proteksi state/rute otomatis agar Guest atau non-Admin tidak bisa melewati batas akses
+  useEffect(() => {
+    if (!canAccessLevel(authUser, selectedLevel)) {
+      setSelectedLevel('N5');
+      setSelectedTier(1);
+      setHasStartedSession(false);
+      setIsMenuOpen(true);
+      setIsFinished(false);
+      return;
+    }
+    if (hasTierSystem && !canAccessLevel(authUser, selectedLevel, selectedTier)) {
+      setSelectedTier(1);
+      setHasStartedSession(false);
+      setIsFinished(false);
+    }
+    if (quizCategory === 'jlpt' && !canOpenJlptExam) {
+      setQuizCategory('kanji');
+      setHasStartedSession(false);
+      setIsMenuOpen(true);
+      setIsFinished(false);
+    }
+  }, [authUser, selectedLevel, selectedTier, hasTierSystem, quizCategory, canOpenJlptExam]);
 
   const activeTierDef =
     TIER_DEFINITIONS.find((t) => t.tier === selectedTier) ?? TIER_DEFINITIONS[0];
@@ -603,7 +646,24 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   };
 
   const handleOpenSetFromMenu = (cat: QuizCategory, subMode?: VocabSubMode) => {
-    if (isSessionLocked || !unlockedLevels[selectedLevel]) return;
+    if (isSessionLocked) return;
+
+    // Blokir Soal JLPT bagi Guest & User biasa (hanya Admin yang boleh membuka)
+    if (cat === 'jlpt' && !canOpenJlptExam) {
+      onShowComingSoon?.('Kuis Soal JLPT', ACCESS_MESSAGES.soalJlptComingSoon);
+      return;
+    }
+
+    if (!canAccessLevel(authUser, selectedLevel, 1)) {
+      onRequireLogin?.(
+        `Kuis JLPT ${selectedLevel} Memerlukan Login`,
+        ACCESS_MESSAGES.levelN3ToN1
+      );
+      return;
+    }
+
+    if (!unlockedLevels[selectedLevel]) return;
+
     const isTierCat =
       cat === 'kanji' ||
       cat === 'verb' ||
@@ -611,8 +671,12 @@ export const QuizMode: React.FC<QuizModeProps> = ({
     if (isTierCat) {
       const key = `${cat}:${selectedLevel}`;
       const progress = tierProgress[key];
-      const nextTier = Math.max(1, Math.min(5, progress?.unlockedTier ?? 1));
-      setSelectedTier(nextTier);
+      const nextTier = getEffectiveUnlockedTier(
+        authUser,
+        selectedLevel,
+        isAdmin ? 5 : progress?.unlockedTier ?? 1
+      );
+      setSelectedTier(Math.max(1, nextTier));
     } else {
       setSelectedTier(1);
     }
@@ -628,7 +692,15 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   };
 
   const handleSelectTier = (tier: number) => {
-    if (isSessionLocked || tier > unlockedTier) return;
+    if (isSessionLocked) return;
+    if (isGuest && !canAccessLevel(null, selectedLevel, tier)) {
+      onRequireLogin?.(
+        `Lanjut ke Tingkat ${tier}`,
+        ACCESS_MESSAGES.quizTier2Plus
+      );
+      return;
+    }
+    if (tier > unlockedTier) return;
     setSelectedTier(tier);
     setHasStartedSession(false);
     resetQuizState(0);
@@ -639,7 +711,22 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   };
 
   const handleBeginSession = (customSeedOffset = 0) => {
+    if (quizCategory === 'jlpt' && !canOpenJlptExam) {
+      onShowComingSoon?.('Kuis Soal JLPT', ACCESS_MESSAGES.soalJlptComingSoon);
+      return;
+    }
     if (!isSetPlayable) return;
+    if (!canAccessLevel(authUser, selectedLevel, hasTierSystem ? selectedTier : 1)) {
+      onRequireLogin?.(
+        hasTierSystem && selectedTier > 1
+          ? `Lanjut ke Tingkat ${selectedTier}`
+          : `Kuis JLPT ${selectedLevel} Memerlukan Login`,
+        hasTierSystem && selectedTier > 1
+          ? ACCESS_MESSAGES.quizTier2Plus
+          : ACCESS_MESSAGES.levelN3ToN1
+      );
+      return;
+    }
     if (hasTierSystem && selectedTier > unlockedTier) return;
     const nextSeed = seed + customSeedOffset;
     if (customSeedOffset !== 0) setSeed(nextSeed);
@@ -700,8 +787,17 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   };
 
   const handleChangeLevel = (lvl: JlptLevel) => {
-    if (isSessionLocked || !unlockedLevels[lvl]) return;
+    if (isSessionLocked) return;
+    if (isGuest && !canAccessLevel(null, lvl)) {
+      onRequireLogin?.(
+        `Kuis JLPT ${lvl} Memerlukan Login`,
+        ACCESS_MESSAGES.levelN3ToN1
+      );
+      return;
+    }
+    if (!unlockedLevels[lvl]) return;
     setSelectedLevel(lvl);
+    setSelectedTier(1);
     setHasStartedSession(false);
     resetQuizState(0);
   };
@@ -1069,17 +1165,25 @@ export const QuizMode: React.FC<QuizModeProps> = ({
               aria-label="Pilih level JLPT"
             >
               {JLPT_LEVELS.map((lvl) => {
-                const isLocked = !unlockedLevels[lvl];
+                const requiresLogin = isGuest && !canAccessLevel(null, lvl);
+                const isLocked = !unlockedLevels[lvl] || requiresLogin;
                 const isSelected = selectedLevel === lvl;
                 return (
                   <button
                     key={lvl}
                     type="button"
-                    disabled={isLocked}
+                    disabled={isLocked && !requiresLogin}
+                    title={
+                      requiresLogin
+                        ? `Login untuk mengakses kuis JLPT ${lvl}`
+                        : undefined
+                    }
                     onClick={() => handleChangeLevel(lvl)}
                     className={`min-h-[40px] sm:min-h-[36px] inline-flex items-center justify-center gap-1 px-2 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                       isLocked
-                        ? 'text-[#A5B0C0] cursor-not-allowed opacity-70'
+                        ? requiresLogin
+                          ? 'text-[#7B899D] hover:text-[#1D3B5E] hover:bg-white/75 cursor-pointer'
+                          : 'text-[#A5B0C0] cursor-not-allowed opacity-70'
                         : isSelected
                           ? 'bg-[#1D3B5E] text-white shadow-xs'
                           : 'text-[#5A6B82] hover:text-[#1B2B40] hover:bg-white/75'
@@ -1302,18 +1406,51 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                 type="button"
                 onClick={() => handleOpenSetFromMenu('jlpt')}
                 style={{ animationDelay: '225ms' }}
-                className="quiz-card-spring lg:col-span-3 rounded-2xl bg-[#FAF2E1]/80 hover:bg-[#FAF2E1] border border-[#E5B347]/45 hover:border-[#E5B347] shadow-[0_3px_12px_rgba(29,59,94,0.04)] hover:shadow-[0_10px_24px_rgba(229,179,71,0.18)] hover:-translate-y-0.5 active:scale-[0.99] transition-all p-4 sm:p-5 lg:px-7 lg:py-6 flex flex-row sm:flex-col lg:flex-row items-center justify-between text-left sm:text-center lg:text-left gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[156px] group"
+                className={`quiz-card-spring lg:col-span-3 rounded-2xl border shadow-[0_3px_12px_rgba(29,59,94,0.04)] transition-all p-4 sm:p-5 lg:px-7 lg:py-6 flex flex-row sm:flex-col lg:flex-row items-center justify-between text-left sm:text-center lg:text-left gap-4 min-h-[88px] sm:min-h-[196px] lg:min-h-[156px] group ${
+                  canOpenJlptExam
+                    ? 'bg-[#FAF2E1]/80 hover:bg-[#FAF2E1] border-[#E5B347]/45 hover:border-[#E5B347] hover:shadow-[0_10px_24px_rgba(229,179,71,0.18)] hover:-translate-y-0.5 active:scale-[0.99]'
+                    : 'bg-[#F5F7FA] hover:bg-[#EEF2F7] border-[#D8E0EC] opacity-85 hover:opacity-100 cursor-pointer'
+                }`}
               >
-                <div className="space-y-1">
-                  <p className="text-base sm:text-lg font-bold text-[#1B2B40]">
-                    Kuis Soal JLPT
-                  </p>
-                  <p className="text-xs text-[#7D6637] font-mono-num">
-                    Paket Soal {selectedLevel}
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center sm:justify-center lg:justify-start gap-2">
+                    <p
+                      className={`text-base sm:text-lg font-bold ${
+                        canOpenJlptExam ? 'text-[#1B2B40]' : 'text-[#53647B]'
+                      }`}
+                    >
+                      Kuis Soal JLPT
+                    </p>
+                    {canOpenJlptExam ? (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#1D3B5E] text-[#FAF2E1] text-[10px] font-bold tracking-wide">
+                        <Sparkles className="w-2.5 h-2.5 text-[#E5B347]" aria-hidden="true" />
+                        Admin Preview
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FCF6E6] border border-[#E5B347]/65 text-[#8F6510] text-[10px] font-bold uppercase tracking-wide">
+                        <Lock className="w-2.5 h-2.5" aria-hidden="true" />
+                        Coming Soon
+                      </span>
+                    )}
+                  </div>
+                  <p
+                    className={`text-xs font-mono-num ${
+                      canOpenJlptExam ? 'text-[#7D6637]' : 'text-[#7B899D]'
+                    }`}
+                  >
+                    {canOpenJlptExam
+                      ? `Paket Soal ${selectedLevel}`
+                      : 'Sedang dalam penambahan soal'}
                   </p>
                 </div>
 
-                <div className="w-16 h-16 sm:w-22 sm:h-22 lg:w-24 lg:h-24 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <div
+                  className={`w-16 h-16 sm:w-22 sm:h-22 lg:w-24 lg:h-24 shrink-0 flex items-center justify-center transition-transform ${
+                    canOpenJlptExam
+                      ? 'group-hover:scale-105'
+                      : 'grayscale opacity-70'
+                  }`}
+                >
                   <svg viewBox="0 0 96 96" className="w-full h-full" aria-hidden="true">
                     <ellipse cx="36" cy="54" rx="18" ry="15" fill="#F497A9" stroke="#1D3B5E" strokeWidth="2.5" />
                     <circle cx="31" cy="52" r="2.2" fill="#1D3B5E" />
@@ -1414,11 +1551,15 @@ export const QuizMode: React.FC<QuizModeProps> = ({
             </span>
           </div>
 
-          {/* ================= 1. KUIS SOAL JLPT (KOSONG UNTUK NANTI) ================= */}
-          {quizCategory === 'jlpt' && (
+          {/* ================= 1. KUIS SOAL JLPT (KHUSUS ADMIN PREVIEW) ================= */}
+          {quizCategory === 'jlpt' && canOpenJlptExam && (
             <div className="max-w-4xl mx-auto bg-white border-[1.5px] border-[#E5B347]">
-              <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 px-4 text-center tracking-wide">
-                Kuis Soal JLPT {selectedLevel}
+              <div className="bg-[#E5B347] text-white text-xs font-semibold py-2 px-4 flex items-center justify-between gap-2 tracking-wide">
+                <span>Kuis Soal JLPT {selectedLevel}</span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#1D3B5E] text-[#FAF2E1] text-[10px] font-bold">
+                  <Sparkles className="w-2.5 h-2.5 text-[#E5B347]" aria-hidden="true" />
+                  Admin Preview
+                </span>
               </div>
               <div className="p-8 sm:p-10 text-center space-y-3">
                 <div className="w-12 h-12 rounded-full bg-[#EEF3F9] text-[#1D3B5E] flex items-center justify-center mx-auto">
@@ -1428,8 +1569,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   Belum ada soal untuk JLPT {selectedLevel}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#68778C] max-w-md mx-auto leading-relaxed">
-                  Menu Kuis Soal JLPT {selectedLevel} sudah siap dan sengaja dikosongkan
-                  terlebih dahulu. Soal latihan dapat ditambahkan nanti.
+                  Menu Kuis Soal JLPT {selectedLevel} terbuka khusus untuk akun Admin
+                  (Admin Preview). Bagi pengguna lain, fitur ini terkunci dengan status
+                  Coming Soon hingga soal selesai ditambahkan.
                 </p>
               </div>
             </div>
@@ -1454,7 +1596,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                     {TIER_DEFINITIONS.map((t) => {
-                      const isLocked = t.tier > unlockedTier;
+                      const requiresLoginForTier =
+                        isGuest && !canAccessLevel(null, selectedLevel, t.tier);
+                      const isLocked = t.tier > unlockedTier || requiresLoginForTier;
                       const isSelected = selectedTier === t.tier;
                       const best = currentTierProgress.bestScores[t.tier];
                       const hasPassed =
@@ -1472,11 +1616,18 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                         <button
                           key={t.tier}
                           type="button"
-                          disabled={isLocked}
+                          disabled={isLocked && !requiresLoginForTier}
+                          title={
+                            requiresLoginForTier
+                              ? `Login untuk melanjutkan ke ${t.label}`
+                              : undefined
+                          }
                           onClick={() => handleSelectTier(t.tier)}
                           className={`p-3 rounded border text-left transition-all flex flex-col justify-between gap-2 ${
                             isLocked
-                              ? 'bg-[#F8FAFD] border-[#E2E7F0] text-[#99A5B7] cursor-not-allowed opacity-75'
+                              ? requiresLoginForTier
+                                ? 'bg-[#F8FAFD] border-[#E2E7F0] hover:border-[#1D3B5E]/50 text-[#68778C] cursor-pointer'
+                                : 'bg-[#F8FAFD] border-[#E2E7F0] text-[#99A5B7] cursor-not-allowed opacity-75'
                               : isSelected
                                 ? 'bg-[#EEF3F9] border-[#1D3B5E] ring-1 ring-[#1D3B5E] text-[#1B2B40]'
                                 : 'bg-white border-[#E2E7F0] hover:border-[#E5B347] text-[#1B2B40]'
@@ -1504,13 +1655,15 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                                 : `${tierTargetQuestions} Soal`}
                             </p>
                             <p className="text-[11px] leading-tight text-[#68778C]">
-                              {isLocked
-                                ? 'Terkunci'
-                                : hasPassed
-                                  ? `Lulus · ${best}%`
-                                  : best !== undefined
-                                    ? `Terbaik: ${best}%`
-                                    : 'Siap dimulai'}
+                              {requiresLoginForTier
+                                ? 'Perlu Login'
+                                : isLocked
+                                  ? 'Terkunci'
+                                  : hasPassed
+                                    ? `Lulus · ${best}%`
+                                    : best !== undefined
+                                      ? `Terbaik: ${best}%`
+                                      : 'Siap dimulai'}
                             </p>
                           </div>
                         </button>
@@ -1665,7 +1818,22 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                   >
                     Uji Lagi
                   </button>
-                  {hasTierSystem &&
+                  {hasTierSystem && isGuest && selectedTier === 1 ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onRequireLogin?.(
+                          'Lanjut ke Tingkat 2',
+                          ACCESS_MESSAGES.quizTier2Plus
+                        )
+                      }
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-[#E5B347] hover:bg-[#CF9D32] text-[#1D3B5E] text-xs font-bold transition-colors shadow-xs"
+                    >
+                      <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Login untuk Lanjut ke Tingkat 2</span>
+                    </button>
+                  ) : (
+                    hasTierSystem &&
                     selectedTier < 5 &&
                     selectedTier + 1 <= unlockedTier && (
                       <button
@@ -1676,7 +1844,8 @@ export const QuizMode: React.FC<QuizModeProps> = ({
                         <span>Lanjut ke Tingkat {selectedTier + 1}</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
-                    )}
+                    )
+                  )}
                 </div>
               </div>
             </div>

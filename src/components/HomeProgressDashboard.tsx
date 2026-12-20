@@ -25,6 +25,13 @@ import {
   UnlockedLevelsMap,
 } from '../utils/levelProgress';
 
+import {
+  ACCESS_MESSAGES,
+  AuthUserLike,
+  canAccessLevel,
+  getEffectiveUnlockedTier,
+} from '../utils/accessControl';
+
 interface HomeProgressDashboardProps {
   cards: Flashcard[];
   customKanji: KanjiItem[];
@@ -33,7 +40,9 @@ interface HomeProgressDashboardProps {
   tierProgress: TierProgressMap;
   singleQuizScores: SingleQuizScoresMap;
   quizHistory: QuizHistoryEntry[];
+  authUser?: AuthUserLike | null;
   hasFullAccess?: boolean;
+  onRequireLogin?: (title: string, message: string) => void;
   onStartQuiz: () => void;
   onOpenNotebook: () => void;
   onOpenCourses: () => void;
@@ -172,7 +181,9 @@ export const HomeProgressDashboard: React.FC<HomeProgressDashboardProps> = ({
   tierProgress,
   singleQuizScores,
   quizHistory,
+  authUser = null,
   hasFullAccess = false,
+  onRequireLogin,
   onStartQuiz,
   onOpenNotebook,
   onOpenCourses,
@@ -186,8 +197,25 @@ export const HomeProgressDashboard: React.FC<HomeProgressDashboardProps> = ({
   }, [unlockedLevels]);
 
   const [selectedLevel, setSelectedLevel] = useState<JlptLevel>(
-    hasFullAccess ? 'N5' : highestUnlockedLevel
+    hasFullAccess || !authUser ? 'N5' : highestUnlockedLevel
   );
+
+  useEffect(() => {
+    if (!canAccessLevel(authUser, selectedLevel)) {
+      setSelectedLevel('N5');
+    }
+  }, [authUser, selectedLevel]);
+
+  const handleSelectDashboardLevel = (lvl: JlptLevel) => {
+    if (!authUser && !canAccessLevel(null, lvl)) {
+      onRequireLogin?.(
+        `Level JLPT ${lvl} Memerlukan Login`,
+        ACCESS_MESSAGES.levelN3ToN1
+      );
+      return;
+    }
+    setSelectedLevel(lvl);
+  };
   const [trendFilter, setTrendFilter] = useState<TrendFilter>('all');
   const [hoveredPointIdx, setHoveredPointIdx] = useState<number | null>(null);
   const [hoveredPillar, setHoveredPillar] = useState<QuizHistoryCategory | null>(null);
@@ -1324,22 +1352,31 @@ export const HomeProgressDashboard: React.FC<HomeProgressDashboardProps> = ({
               {JLPT_LEVELS_ORDERED.map((lvl) => {
                 const isSelected = selectedLevel === lvl;
                 const isUnlocked = unlockedLevels[lvl];
+                const requiresLogin = !authUser && !canAccessLevel(null, lvl);
                 return (
                   <button
                     key={lvl}
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
-                    onClick={() => setSelectedLevel(lvl)}
-                    className={`px-2 py-1 rounded-md text-xs font-mono-num font-semibold transition-colors whitespace-nowrap ${
+                    title={
+                      requiresLogin
+                        ? `Login untuk mengakses JLPT ${lvl}`
+                        : undefined
+                    }
+                    onClick={() => handleSelectDashboardLevel(lvl)}
+                    className={`inline-flex items-center justify-center gap-0.5 px-2 py-1 rounded-md text-xs font-mono-num font-semibold transition-colors whitespace-nowrap ${
                       isSelected
                         ? 'bg-[#1D3B5E] text-white'
                         : isUnlocked
                           ? 'text-[#53647B] hover:text-[#1B2B40]'
-                          : 'text-[#9BA7B8] hover:text-[#68778C]'
+                          : 'text-[#9BA7B8] hover:text-[#1D3B5E]'
                     }`}
                   >
-                    {lvl}
+                    {requiresLogin && (
+                      <Lock className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>{lvl}</span>
                   </button>
                 );
               })}
@@ -1556,7 +1593,7 @@ export const HomeProgressDashboard: React.FC<HomeProgressDashboardProps> = ({
                 <button
                   key={item.level}
                   type="button"
-                  onClick={() => setSelectedLevel(item.level)}
+                  onClick={() => handleSelectDashboardLevel(item.level)}
                   className={`text-left p-3.5 rounded-lg border transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D3B5E] ${
                     isSelected
                       ? 'bg-[#F4F7FB] border-[#1D3B5E] ring-1 ring-[#1D3B5E]'
@@ -1604,7 +1641,9 @@ export const HomeProgressDashboard: React.FC<HomeProgressDashboardProps> = ({
                         ? 'Tuntas'
                         : item.unlocked
                           ? 'Aktif'
-                          : 'Terkunci'}
+                          : !authUser && !canAccessLevel(null, item.level)
+                            ? 'Perlu Login'
+                            : 'Terkunci'}
                     </span>
                   </div>
 
@@ -1645,11 +1684,13 @@ export const HomeProgressDashboard: React.FC<HomeProgressDashboardProps> = ({
             <div className="space-y-4">
               {tierCategories.map((cat) => {
                 const entry = tierProgress[`${cat.key}:${selectedLevel}`];
-                const unlockedTier = hasFullAccess
-                  ? 5
-                  : selectedLevelStats.unlocked
-                    ? entry?.unlockedTier ?? 1
-                    : 0;
+                const unlockedTier = selectedLevelStats.unlocked
+                  ? getEffectiveUnlockedTier(
+                      authUser,
+                      selectedLevel,
+                      entry?.unlockedTier ?? 1
+                    )
+                  : 0;
                 const passedCount = [1, 2, 3, 4, 5].filter(
                   (t) => (entry?.bestScores?.[t] ?? 0) >= PASSING_SCORE
                 ).length;

@@ -53,8 +53,16 @@ const MARU_STROKES = [
 type CourseTab = 'hiragana' | 'katakana' | 'kanji';
 type KanaViewFilter = 'all' | 'basic' | 'tenten' | 'maru';
 
+import {
+  ACCESS_MESSAGES,
+  AuthUserLike,
+  canAccessLevel,
+} from '../utils/accessControl';
+
 interface KanaLabProps {
   unlockedLevels: UnlockedLevelsMap;
+  authUser?: AuthUserLike | null;
+  onRequireLogin?: (title: string, message: string) => void;
 }
 
 function katakanaToHiragana(str: string): string {
@@ -78,7 +86,11 @@ function getKanjiFurigana(item: KanjiItem): string {
   return item.exampleReading?.split(/[・/,、\s]+/)[0] || '';
 }
 
-export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
+export const KanaLab: React.FC<KanaLabProps> = ({
+  unlockedLevels,
+  authUser = null,
+  onRequireLogin,
+}) => {
   const [courseTab, setCourseTab] = useState<CourseTab>('hiragana');
   const [kanaViewFilter, setKanaViewFilter] = useState<KanaViewFilter>('all');
   const [kanjiLevel, setKanjiLevel] = useState<JlptLevel>('N5');
@@ -113,12 +125,17 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
   const isDrawingRef = useRef(false);
   const historyRef = useRef<ImageData[]>([]);
 
-  const activeKanjiLevel: JlptLevel = unlockedLevels[kanjiLevel] ? kanjiLevel : 'N5';
+  const canAccessKanjiLevel = (lvl: JlptLevel) =>
+    Boolean(unlockedLevels[lvl]) && canAccessLevel(authUser, lvl);
+
+  const activeKanjiLevel: JlptLevel = canAccessKanjiLevel(kanjiLevel)
+    ? kanjiLevel
+    : 'N5';
 
   const filteredKanji = useMemo(() => {
     const q = kanjiQuery.trim().toLowerCase();
     return JLPT_KANJI_LIST.filter((item) => {
-      if (!unlockedLevels[item.level]) return false;
+      if (!canAccessKanjiLevel(item.level)) return false;
       const matchesLevel = item.level === activeKanjiLevel;
       const furigana = getKanjiFurigana(item).toLowerCase();
       const matchesSearch =
@@ -140,7 +157,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
         );
       return matchesLevel && matchesSearch;
     });
-  }, [activeKanjiLevel, kanjiQuery, unlockedLevels]);
+  }, [activeKanjiLevel, kanjiQuery, unlockedLevels, authUser]);
 
   const isDetailOpen =
     courseTab === 'kanji' ? selectedKanji !== null : selectedKana !== null;
@@ -758,19 +775,34 @@ export const KanaLab: React.FC<KanaLabProps> = ({ unlockedLevels }) => {
               <div className="grid grid-cols-5 sm:inline-flex items-center gap-1 p-1 rounded-lg bg-[#F1F4F9] w-full sm:w-auto">
                 {JLPT_LEVELS.map((lvl) => {
                   const count = JLPT_KANJI_LIST.filter((k) => k.level === lvl).length;
-                  const isLocked = !unlockedLevels[lvl];
+                  const isLocked = !canAccessKanjiLevel(lvl);
+                  const requiresLogin = !authUser && !canAccessLevel(null, lvl);
                   const isActive = activeKanjiLevel === lvl;
                   return (
                     <button
                       key={lvl}
                       type="button"
-                      disabled={isLocked}
+                      disabled={isLocked && !requiresLogin}
+                      title={
+                        requiresLogin
+                          ? `Login untuk mengakses Kanji JLPT ${lvl}`
+                          : undefined
+                      }
                       onClick={() => {
+                        if (requiresLogin) {
+                          onRequireLogin?.(
+                            `Materi JLPT ${lvl} Memerlukan Login`,
+                            ACCESS_MESSAGES.levelN3ToN1
+                          );
+                          return;
+                        }
                         if (!isLocked) setKanjiLevel(lvl);
                       }}
                       className={`min-h-[36px] inline-flex items-center justify-center gap-1 px-1.5 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-colors font-mono-num whitespace-nowrap ${
                         isLocked
-                          ? 'text-[#A0A7B3] cursor-not-allowed opacity-70'
+                          ? requiresLogin
+                            ? 'text-[#7B899D] hover:text-[#1D3B5E] hover:bg-white/70 cursor-pointer'
+                            : 'text-[#A0A7B3] cursor-not-allowed opacity-70'
                           : isActive
                             ? 'bg-[#E5B347] text-white'
                             : 'text-[#68778C] hover:text-[#1B2B40]'

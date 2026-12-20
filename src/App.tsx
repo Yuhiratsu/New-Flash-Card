@@ -17,6 +17,7 @@ import { QuizMode } from './components/QuizMode';
 import { CardModal } from './components/CardModal';
 import { AuthModal } from './components/AuthModal';
 import { AuthGatePage } from './components/AuthGatePage';
+import { AccessPromptKind, AccessPromptModal } from './components/AccessPromptModal';
 import { SiteFooter } from './components/SiteFooter';
 import {
   AboutPage,
@@ -54,9 +55,7 @@ import {
   UnlockedLevelsMap,
 } from './utils/levelProgress';
 import {
-  ALL_JLPT_LEVELS_UNLOCKED,
   isAuthSessionInvalidError,
-  isOwnerAccount,
   validateCustomKanjiStorage,
   validateFlashcardsStorage,
   validateQuizHistoryStorage,
@@ -67,6 +66,13 @@ import {
   validateTierProgressStorage,
   validateUnlockedLevelsStorage,
 } from './utils/security';
+import {
+  ACCESS_MESSAGES,
+  canAccessJlptExam,
+  canAccessLevel,
+  getAccessibleLevelsMap,
+  isAdminUser,
+} from './utils/accessControl';
 
 const STORAGE_CARDS_KEY = 'kotonoha_cards_id_v1';
 const STORAGE_CUSTOM_KANJI_KEY = 'kotonoha_custom_kanji_v1';
@@ -226,6 +232,17 @@ export function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
   const [authNoticeMessage, setAuthNoticeMessage] = useState<string | null>(null);
+  const [accessPrompt, setAccessPrompt] = useState<{
+    isOpen: boolean;
+    kind: AccessPromptKind;
+    title: string;
+    message: string;
+  }>({
+    isOpen: false,
+    kind: 'login-required',
+    title: '',
+    message: '',
+  });
 
   const authUserRef = useRef<User | null>(null);
   const userProfileRef = useRef<UserProfile | null>(null);
@@ -583,14 +600,32 @@ export function App() {
   );
 
   const hasOwnerFullAccess = useMemo(
-    () => isOwnerAccount(authUser),
+    () => isAdminUser(authUser),
     [authUser]
   );
 
   const effectiveUnlockedLevels = useMemo(
-    () => (hasOwnerFullAccess ? ALL_JLPT_LEVELS_UNLOCKED : unlockedLevels),
-    [hasOwnerFullAccess, unlockedLevels]
+    () => getAccessibleLevelsMap(authUser),
+    [authUser]
   );
+
+  const handleRequireLogin = useCallback((title: string, message: string) => {
+    setAccessPrompt({
+      isOpen: true,
+      kind: 'login-required',
+      title,
+      message,
+    });
+  }, []);
+
+  const handleShowComingSoon = useCallback((title: string, message: string) => {
+    setAccessPrompt({
+      isOpen: true,
+      kind: 'coming-soon',
+      title,
+      message,
+    });
+  }, []);
 
   const deckNames = useMemo(() => {
     const set = new Set<string>(DECK_CATEGORIES);
@@ -619,8 +654,8 @@ export function App() {
     (nextRoute: AppRoute) => {
       if (
         isQuizSessionLocked &&
-        authUserRef.current &&
         !isPublicTrustRoute(currentRoute) &&
+        currentRoute !== '/login' &&
         nextRoute !== currentRoute
       ) {
         return;
@@ -643,6 +678,61 @@ export function App() {
   useEffect(() => {
     applyRouteSeo(currentRoute);
   }, [currentRoute]);
+
+  useEffect(() => {
+    if (currentRoute === '/login' && authUser) {
+      handleNavigateRoute('/');
+    }
+  }, [currentRoute, authUser, handleNavigateRoute]);
+
+  // Proteksi parameter URL langsung (mencegah bypass akses N3-N1, Tingkat 2+, atau Soal JLPT lewat URL)
+  useEffect(() => {
+    if (authLoading || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const levelParam = params.get('level')?.toUpperCase() as JlptLevel | undefined;
+    const tierParamRaw = params.get('tier');
+    const tierParam = tierParamRaw ? Number(tierParamRaw) : undefined;
+    const quizParam = params.get('quiz')?.toLowerCase();
+
+    if (quizParam === 'jlpt' && !canAccessJlptExam(authUser)) {
+      handleShowComingSoon('Kuis Soal JLPT', ACCESS_MESSAGES.soalJlptComingSoon);
+      try {
+        window.history.replaceState({}, '', window.location.pathname);
+      } catch {
+        // Abaikan
+      }
+      return;
+    }
+
+    if (
+      levelParam &&
+      JLPT_LEVELS_ORDERED.includes(levelParam) &&
+      !canAccessLevel(
+        authUser,
+        levelParam,
+        Number.isInteger(tierParam) ? tierParam : undefined
+      )
+    ) {
+      const isTierBlock =
+        !authUser &&
+        (levelParam === 'N5' || levelParam === 'N4') &&
+        Number.isInteger(tierParam) &&
+        (tierParam ?? 1) > 1;
+      handleRequireLogin(
+        isTierBlock
+          ? `Lanjut ke Tingkat ${tierParam}`
+          : `Level JLPT ${levelParam} Memerlukan Login`,
+        isTierBlock
+          ? ACCESS_MESSAGES.quizTier2Plus
+          : ACCESS_MESSAGES.levelN3ToN1
+      );
+      try {
+        window.history.replaceState({}, '', window.location.pathname);
+      } catch {
+        // Abaikan
+      }
+    }
+  }, [authLoading, authUser, handleRequireLogin, handleShowComingSoon]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -749,7 +839,7 @@ export function App() {
     );
   }
 
-  if (!authUser) {
+  if (currentRoute === '/login' && !authUser) {
     return (
       <AuthGatePage
         initialMode={authModalMode}
@@ -757,6 +847,7 @@ export function App() {
         onNavigate={handleNavigateRoute}
         onAuthSuccess={() => {
           setAuthNoticeMessage(null);
+          handleNavigateRoute('/');
         }}
       />
     );
@@ -810,7 +901,9 @@ export function App() {
                 tierProgress={tierProgress}
                 singleQuizScores={singleQuizScores}
                 quizHistory={quizHistory}
+                authUser={authUser}
                 hasFullAccess={hasOwnerFullAccess}
+                onRequireLogin={handleRequireLogin}
                 onStartQuiz={() => handleSelectView('quiz')}
                 onOpenNotebook={() => handleSelectView('notebook')}
                 onOpenCourses={() => handleSelectView('courses')}
@@ -818,7 +911,11 @@ export function App() {
             )}
 
             {activeView === 'courses' && (
-              <KanaLab unlockedLevels={effectiveUnlockedLevels} />
+              <KanaLab
+                unlockedLevels={effectiveUnlockedLevels}
+                authUser={authUser}
+                onRequireLogin={handleRequireLogin}
+              />
             )}
 
             {activeView === 'notebook' && (
@@ -826,6 +923,8 @@ export function App() {
                 cards={cards}
                 customKanji={customKanji}
                 unlockedLevels={effectiveUnlockedLevels}
+                authUser={authUser}
+                onRequireLogin={handleRequireLogin}
                 onEditCard={(card) => {
                   setEditingCard(card);
                   setModalOpen(true);
@@ -852,7 +951,10 @@ export function App() {
                 soundEffects={settings.soundEffects}
                 unlockedLevels={effectiveUnlockedLevels}
                 tierProgress={tierProgress}
+                authUser={authUser}
                 hasFullAccess={hasOwnerFullAccess}
+                onRequireLogin={handleRequireLogin}
+                onShowComingSoon={handleShowComingSoon}
                 onRecordTierScore={handleRecordTierScore}
                 onRecordSingleQuizScore={handleRecordSingleQuizScore}
                 onRecordQuizAttempt={handleRecordQuizAttempt}
@@ -879,6 +981,24 @@ export function App() {
         unlockedLevels={effectiveUnlockedLevels}
         onClose={() => setModalOpen(false)}
         onSave={handleSaveCard}
+      />
+
+      <AccessPromptModal
+        isOpen={accessPrompt.isOpen}
+        kind={accessPrompt.kind}
+        title={accessPrompt.title}
+        message={accessPrompt.message}
+        onClose={() =>
+          setAccessPrompt((prev) => ({
+            ...prev,
+            isOpen: false,
+          }))
+        }
+        onOpenLogin={(mode = 'login') => {
+          setAuthNoticeMessage(accessPrompt.message);
+          setAuthModalMode(mode);
+          setAuthModalOpen(true);
+        }}
       />
 
       <AuthModal
