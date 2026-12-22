@@ -1,6 +1,7 @@
 import { KanjiItem } from '../types/flashcard';
+import { N3_EXTRA_KANJI_DATA } from './kanjiN3ExtraData';
 
-// Gabungan lengkap 30 Kanji JLPT N3 dari daftar materi + 12 Kanji N3 bawaan (total 42 Kanji N3 unik)
+// Gabungan lengkap 30 Kanji JLPT N3 + 12 Kanji N3 bawaan + 108 Kanji N3 tambahan unik (total 150 Kanji N3 unik)
 export const N3_KANJI_DATA: KanjiItem[] = [
   // === 30 KANJI DARI MATERI JLPT N3 ===
   {
@@ -509,4 +510,5 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleReading: 'しけん',
     exampleMeaning: 'Ujian',
   },
+  ...N3_EXTRA_KANJI_DATA,
 ];

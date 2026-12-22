@@ -2,6 +2,7 @@ import { JlptLevel } from '../types/flashcard';
 import { JLPT_N5_VERBS } from './verbN5Data';
 import { JLPT_N4_VERBS } from './verbN4Data';
 import { JLPT_N3_VERBS } from './verbN3Data';
+import { JLPT_N2_EXTRA_VERBS } from './verbN2Data';
 
 export interface VerbItem {
   id: string;
@@ -197,6 +198,7 @@ export const JLPT_VERB_LIST: VerbItem[] = [
     exampleReading: 'じょうきょうをれいせいにはんだんします。',
     exampleMeaning: 'Menilai situasi dengan tenang.',
   },
+  ...JLPT_N2_EXTRA_VERBS,
 
   // ================= JLPT N1 =================
   {

@@ -1,6 +1,7 @@
 import { KanjiItem } from '../types/flashcard';
 import { N5_KANJI_DATA } from './kanjiN5Data';
 import { N3_KANJI_DATA } from './kanjiN3Data';
+import { N2_KANJI_DATA } from './kanjiN2Data';
 
 export const JLPT_KANJI_LIST: KanjiItem[] = [
   // ================= JLPT N5 (103 Kanji) =================
@@ -32,25 +33,11 @@ export const JLPT_KANJI_LIST: KanjiItem[] = [
   { kanji: '音', level: 'N4', onyomi: 'オン・イン', kunyomi: 'おと・ね', meaning: 'Suara / Bunyi', strokes: 9, mnemonic: 'Suara berdiri (立) di atas matahari (日).', exampleWord: '音楽', exampleReading: 'おんがく', exampleMeaning: 'Musik' },
   { kanji: '楽', level: 'N4', onyomi: 'ガク・ラク', kunyomi: 'たの(しい)', meaning: 'Menyenangkan / Musik', strokes: 13, mnemonic: 'Alat musik kayu dengan lonceng putih di atasnya.', exampleWord: '楽しい', exampleReading: 'たのしい', exampleMeaning: 'Menyenangkan' },
 
-  // ================= JLPT N3 (42 Kanji unik) =================
+  // ================= JLPT N3 (150 Kanji unik) =================
   ...N3_KANJI_DATA,
 
-  // ================= JLPT N2 =================
-  { kanji: '効', level: 'N2', onyomi: 'コウ', kunyomi: 'き(く)', meaning: 'Efektif / Khasiat', strokes: 8, mnemonic: 'Kekuatan (力) yang bekerja saling bersilangan (交).', exampleWord: '効果', exampleReading: 'こうか', exampleMeaning: 'Efek / Khasiat' },
-  { kanji: '率', level: 'N2', onyomi: 'リツ・ソツ', kunyomi: 'ひき(いる)', meaning: 'Rasio / Memimpin', strokes: 11, mnemonic: 'Menghitung rasio dan memimpin barisan.', exampleWord: '確率', exampleReading: 'かくりつ', exampleMeaning: 'Probabilitas' },
-  { kanji: '構', level: 'N2', onyomi: 'コウ', kunyomi: 'かま(う)', meaning: 'Struktur / Membangun', strokes: 14, mnemonic: 'Rangka kayu (木) yang tersusun rapi.', exampleWord: '結構', exampleReading: 'けっこう', exampleMeaning: 'Cukup / Baiklah' },
-  { kanji: '造', level: 'N2', onyomi: 'ゾウ', kunyomi: 'つく(る)', meaning: 'Menciptakan / Membangun', strokes: 10, mnemonic: 'Mengirimkan karya di sepanjang jalan (辶).', exampleWord: '創造', exampleReading: 'そうぞう', exampleMeaning: 'Penciptaan / Kreasi' },
-  { kanji: '象', level: 'N2', onyomi: 'ショウ・ゾウ', kunyomi: '-', meaning: 'Fenomena / Gajah', strokes: 12, mnemonic: 'Piktogram gajah besar dengan belalai.', exampleWord: '印象', exampleReading: 'いんしょう', exampleMeaning: 'Kesan' },
-  { kanji: '徴', level: 'N2', onyomi: 'チョウ', kunyomi: '-', meaning: 'Ciri khas / Gejala', strokes: 14, mnemonic: 'Tanda khusus yang terlihat jelas saat berjalan.', exampleWord: '特徴', exampleReading: 'とくちょう', exampleMeaning: 'Ciri khas' },
-  { kanji: '態', level: 'N2', onyomi: 'タイ', kunyomi: '-', meaning: 'Sikap / Kondisi', strokes: 14, mnemonic: 'Kemampuan (能) yang tercermin dari hati (心).', exampleWord: '状態', exampleReading: 'じょうたい', exampleMeaning: 'Kondisi / Keadaan' },
-  { kanji: '度', level: 'N2', onyomi: 'ド・タク', kunyomi: 'たび', meaning: 'Derajat / Kali', strokes: 9, mnemonic: 'Mengukur panjang di bawah atap.', exampleWord: '態度', exampleReading: 'たいど', exampleMeaning: 'Sikap' },
-  { kanji: '際', level: 'N2', onyomi: 'サイ', kunyomi: 'きわ', meaning: 'Kesempatan / Batas', strokes: 14, mnemonic: 'Pertemuan di perbatasan dua wilayah.', exampleWord: '国際', exampleReading: 'こくさい', exampleMeaning: 'Internasional' },
-  { kanji: '環', level: 'N2', onyomi: 'カン', kunyomi: '-', meaning: 'Lingkaran / Lingkungan', strokes: 17, mnemonic: 'Cincin batu giok (王) yang melingkar penuh.', exampleWord: '環境', exampleReading: 'かんきょう', exampleMeaning: 'Lingkungan' },
-  { kanji: '境', level: 'N2', onyomi: 'キョウ', kunyomi: 'さかい', meaning: 'Batas / Situasi', strokes: 14, mnemonic: 'Batas tanah (土) tempat suara gema berakhir.', exampleWord: '国境', exampleReading: 'こっきょう', exampleMeaning: 'Perbatasan negara' },
-  { kanji: '認', level: 'N2', onyomi: 'ニン', kunyomi: 'みと(める)', meaning: 'Mengakui / Mengenali', strokes: 14, mnemonic: 'Kata-kata (言) yang sabar menembus hati (忍).', exampleWord: '確認', exampleReading: 'かくにん', exampleMeaning: 'Konfirmasi' },
-  { kanji: '論', level: 'N2', onyomi: 'ロン', kunyomi: '-', meaning: 'Teori / Argumen', strokes: 15, mnemonic: 'Kata-kata (言) yang disusun logis seperti buku.', exampleWord: '議論', exampleReading: 'ぎろん', exampleMeaning: 'Diskusi / Debat' },
-  { kanji: '評', level: 'N2', onyomi: 'ヒョウ', kunyomi: '-', meaning: 'Penilaian / Kritik', strokes: 12, mnemonic: 'Kata-kata (言) yang adil dan seimbang (平).', exampleWord: '評価', exampleReading: 'ひょうか', exampleMeaning: 'Penilaian / Evaluasi' },
-  { kanji: '補', level: 'N2', onyomi: 'ホ', kunyomi: 'おぎな(う)', meaning: 'Melengkapi / Tambahan', strokes: 12, mnemonic: 'Menambal kain (衤) yang kurang agar utuh.', exampleWord: '補足', exampleReading: 'ほそく', exampleMeaning: 'Pelengkap' },
+  // ================= JLPT N2 (57 Kanji unik) =================
+  ...N2_KANJI_DATA,
 
   // ================= JLPT N1 =================
   { kanji: '概', level: 'N1', onyomi: 'ガイ', kunyomi: 'おおむ(ね)', meaning: 'Garis besar / Umumnya', strokes: 14, mnemonic: 'Pohon (木) yang meratakan takaran secara umum.', exampleWord: '概念', exampleReading: 'がいねん', exampleMeaning: 'Konsep' },

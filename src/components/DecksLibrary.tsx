@@ -14,6 +14,12 @@ import {
   ArrowLeft,
   ArrowRight,
   Shuffle,
+  Play,
+  Pause,
+  RotateCcw,
+  SkipBack,
+  SkipForward,
+  PenTool,
 } from 'lucide-react';
 import { Flashcard, JlptLevel, KanjiItem, MasteryStatus } from '../types/flashcard';
 import { JAPANESE_GRAMMAR_LIST } from '../data/grammarData';
@@ -22,6 +28,7 @@ import {
   N5_PARTICLE_PRACTICE,
 } from '../data/particleN5Data';
 import { JLPT_KANJI_LIST } from '../data/kanjiData';
+import { KANJI_STROKE_ORDER } from '../data/kanjiStrokeOrder';
 import { JLPT_VERB_LIST, VerbItem } from '../data/verbData';
 import { conjugateVerb } from '../utils/verbConjugator';
 import {
@@ -56,7 +63,8 @@ type VocabCategoryFilter =
   | 'Kata Kerja'
   | 'Kata Benda'
   | 'Kata Sifat-i'
-  | 'Kata Sifat-na';
+  | 'Kata Sifat-na'
+  | 'Kata Keterangan & Penghubung';
 type VerbGroupFilter = 'Group 1' | 'Group 2' | 'Group 3';
 
 const VOCAB_CATEGORY_OPTIONS: VocabCategoryFilter[] = [
@@ -64,6 +72,7 @@ const VOCAB_CATEGORY_OPTIONS: VocabCategoryFilter[] = [
   'Kata Benda',
   'Kata Sifat-i',
   'Kata Sifat-na',
+  'Kata Keterangan & Penghubung',
 ];
 
 const VERB_GROUP_OPTIONS: Array<{
@@ -209,6 +218,18 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   } | null>(null);
   const kanjiSlideTimerRef = useRef<number | null>(null);
 
+  // State Animasi & Panduan Urutan Goresan Kanji di Catatan
+  const [showKanjiStrokePanel, setShowKanjiStrokePanel] = useState(true);
+  const [kanjiStrokeAnim, setKanjiStrokeAnim] = useState<{
+    idx: number;
+    progress: number;
+  }>({ idx: 0, progress: 1 });
+  const [isPlayingKanjiStroke, setIsPlayingKanjiStroke] = useState(false);
+  const [kanjiAnimRunId, setKanjiAnimRunId] = useState(0);
+  const [slowKanjiAnim, setSlowKanjiAnim] = useState(false);
+  const [showAllKanjiStrokeSteps, setShowAllKanjiStrokeSteps] = useState(false);
+  const kanjiActivePathRef = useRef<SVGPathElement | null>(null);
+
   // Tata Bahasa & Partikel state
   const [grammarFilter, setGrammarFilter] = useState<GrammarFilter>('Semua');
   const [grammarQuery, setGrammarQuery] = useState('');
@@ -304,7 +325,11 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         c.partOfSpeech === 'kata sifat-i' ||
         c.deck === 'Kata Sifat-i' ||
         c.partOfSpeech === 'kata sifat-na' ||
-        c.deck === 'Kata Sifat-na'
+        c.deck === 'Kata Sifat-na' ||
+        c.partOfSpeech === 'kata keterangan & penghubung' ||
+        c.partOfSpeech === 'kata keterangan' ||
+        c.partOfSpeech === 'kata penghubung' ||
+        c.deck === 'Kata Keterangan & Penghubung'
     ).length;
     return uniqueVerbCount + nonVerbVocabCount;
   }, [unlockedCards, allUnlockedVerbs]);
@@ -389,7 +414,12 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
           ? card.partOfSpeech === 'kata benda' || card.deck === 'Kata Benda'
           : vocabCategoryFilter === 'Kata Sifat-i'
             ? card.partOfSpeech === 'kata sifat-i' || card.deck === 'Kata Sifat-i'
-            : card.partOfSpeech === 'kata sifat-na' || card.deck === 'Kata Sifat-na';
+            : vocabCategoryFilter === 'Kata Sifat-na'
+              ? card.partOfSpeech === 'kata sifat-na' || card.deck === 'Kata Sifat-na'
+              : card.partOfSpeech === 'kata keterangan & penghubung' ||
+                card.partOfSpeech === 'kata keterangan' ||
+                card.partOfSpeech === 'kata penghubung' ||
+                card.deck === 'Kata Keterangan & Penghubung';
       const matchesLevel =
         activeVocabLevelFilter === 'Semua' ||
         matchesJlptLevel(card.level, activeVocabLevelFilter);
@@ -539,6 +569,159 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
     setKanjiSlideDir(null);
   }, [activeKanjiLevelFilter, kanjiQuery, section]);
 
+  const currentKanjiStrokeGuide = useMemo(() => {
+    if (!currentKanjiNote) return null;
+    return KANJI_STROKE_ORDER[currentKanjiNote.kanji] ?? null;
+  }, [currentKanjiNote]);
+
+  const totalKanjiStrokes = currentKanjiStrokeGuide
+    ? currentKanjiStrokeGuide.strokes.length
+    : 0;
+  const activeKanjiStrokeIdx = Math.min(
+    kanjiStrokeAnim.idx,
+    Math.max(0, totalKanjiStrokes - 1)
+  );
+
+  useEffect(() => {
+    if (
+      section !== 'kanji' ||
+      !showKanjiStrokePanel ||
+      !currentKanjiStrokeGuide ||
+      currentKanjiStrokeGuide.strokes.length === 0
+    ) {
+      setIsPlayingKanjiStroke(false);
+      setKanjiStrokeAnim({ idx: 0, progress: 1 });
+      return;
+    }
+    setKanjiStrokeAnim({ idx: 0, progress: 0 });
+    setIsPlayingKanjiStroke(true);
+    setShowAllKanjiStrokeSteps(false);
+  }, [
+    section,
+    showKanjiStrokePanel,
+    currentKanjiNote?.kanji,
+    currentKanjiStrokeGuide,
+  ]);
+
+  useEffect(() => {
+    if (
+      isPlayingKanjiStroke &&
+      currentKanjiStrokeGuide &&
+      currentKanjiStrokeGuide.strokes.length > 0 &&
+      kanjiStrokeAnim.idx >= currentKanjiStrokeGuide.strokes.length - 1 &&
+      kanjiStrokeAnim.progress >= 1
+    ) {
+      setIsPlayingKanjiStroke(false);
+    }
+  }, [
+    isPlayingKanjiStroke,
+    kanjiStrokeAnim.idx,
+    kanjiStrokeAnim.progress,
+    currentKanjiStrokeGuide,
+  ]);
+
+  useEffect(() => {
+    if (
+      !isPlayingKanjiStroke ||
+      !currentKanjiStrokeGuide ||
+      currentKanjiStrokeGuide.strokes.length === 0
+    ) {
+      return;
+    }
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setKanjiStrokeAnim({
+        idx: currentKanjiStrokeGuide.strokes.length - 1,
+        progress: 1,
+      });
+      setIsPlayingKanjiStroke(false);
+      return;
+    }
+
+    const strokeCount = currentKanjiStrokeGuide.strokes.length;
+    let rafId = 0;
+    let lastTs = performance.now();
+    let pauseUntil = 0;
+
+    const tick = (now: number) => {
+      if (now < pauseUntil) {
+        lastTs = now;
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      const dt = Math.min(64, now - lastTs);
+      lastTs = now;
+
+      const rawLength = kanjiActivePathRef.current?.getTotalLength() || 70;
+      const strokeDurationMs = slowKanjiAnim
+        ? Math.max(820, Math.min(3200, (rawLength / 62) * 1000))
+        : Math.max(420, Math.min(1850, (rawLength / 115) * 1000));
+
+      setKanjiStrokeAnim((prev) => {
+        const nextProg = prev.progress + dt / strokeDurationMs;
+        if (nextProg < 1) {
+          return { idx: prev.idx, progress: nextProg };
+        }
+        if (prev.idx + 1 < strokeCount) {
+          pauseUntil = now + (slowKanjiAnim ? 240 : 130);
+          return { idx: prev.idx + 1, progress: 0 };
+        }
+        return { idx: prev.idx, progress: 1 };
+      });
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [
+    isPlayingKanjiStroke,
+    slowKanjiAnim,
+    currentKanjiStrokeGuide,
+    kanjiAnimRunId,
+  ]);
+
+  const handleTogglePlayKanjiStroke = () => {
+    if (!currentKanjiStrokeGuide || currentKanjiStrokeGuide.strokes.length === 0) {
+      return;
+    }
+    if (
+      !isPlayingKanjiStroke &&
+      kanjiStrokeAnim.idx >= currentKanjiStrokeGuide.strokes.length - 1 &&
+      kanjiStrokeAnim.progress >= 1
+    ) {
+      setKanjiStrokeAnim({ idx: 0, progress: 0 });
+      setKanjiAnimRunId((n) => n + 1);
+      setIsPlayingKanjiStroke(true);
+      return;
+    }
+    setIsPlayingKanjiStroke((v) => !v);
+  };
+
+  const handleReplayKanjiStroke = () => {
+    if (!currentKanjiStrokeGuide || currentKanjiStrokeGuide.strokes.length === 0) {
+      return;
+    }
+    setKanjiStrokeAnim({ idx: 0, progress: 0 });
+    setKanjiAnimRunId((n) => n + 1);
+    setIsPlayingKanjiStroke(true);
+  };
+
+  const handleSelectKanjiStrokeStep = (idx: number) => {
+    if (!currentKanjiStrokeGuide) return;
+    const clamped = Math.max(
+      0,
+      Math.min(idx, currentKanjiStrokeGuide.strokes.length - 1)
+    );
+    setIsPlayingKanjiStroke(false);
+    setKanjiStrokeAnim({ idx: clamped, progress: 1 });
+  };
+
   useEffect(() => {
     if (section !== 'kanji' || orderedKanjiNotes.length === 0) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -619,7 +802,9 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
             <span className="font-jp font-semibold text-[#1B2B40]">
               Kanji {note.kanji}
             </span>
-            <span className="font-mono-num">JLPT {note.level}</span>
+            <span className="font-mono-num">
+              {note.strokes} guratan · JLPT {note.level}
+            </span>
           </div>
 
           <div className="my-auto space-y-3.5">
@@ -1690,7 +1875,7 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                     />
                   </div>
 
-                  <div className="flex items-center justify-center pt-1">
+                  <div className="flex items-center justify-center gap-2 pt-1 flex-wrap">
                     <button
                       type="button"
                       onClick={handleShuffleKanjiCards}
@@ -1701,8 +1886,371 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
                       <Shuffle className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Acak Kartu</span>
                     </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowKanjiStrokePanel((v) => !v)}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded border text-xs font-semibold transition-colors ${
+                        showKanjiStrokePanel
+                          ? 'border-[#1D3B5E] bg-[#1D3B5E] text-white'
+                          : 'border-[#DCE3ED] bg-white text-[#1B2B40] hover:bg-[#F8FAFD]'
+                      }`}
+                    >
+                      <PenTool className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>
+                        {showKanjiStrokePanel
+                          ? 'Tutup Urutan Penulisan'
+                          : 'Lihat Urutan Penulisan'}
+                      </span>
+                    </button>
                   </div>
                 </div>
+
+                {/* Panel Urutan Penulisan & Contoh Penggunaan Kanji di Catatan */}
+                {showKanjiStrokePanel && (
+                  <div className="max-w-[760px] w-full mx-auto bg-white border-[1.5px] border-[#E5B347] overflow-hidden">
+                    <div className="bg-[#FAF2E1]/80 border-b border-[#E5B347]/40 px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="font-jp text-lg font-bold text-[#1B2B40]">
+                          {currentKanjiNote.kanji}
+                        </span>
+                        <span className="text-xs font-bold text-[#1D3B5E]">
+                          Urutan Penulisan & Contoh Penggunaan
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-mono-num text-[#68778C]">
+                        {currentKanjiNote.strokes} guratan · JLPT {currentKanjiNote.level}
+                      </span>
+                    </div>
+
+                    <div className="p-4 sm:p-5 space-y-5">
+                      {currentKanjiStrokeGuide ? (
+                        <div className="space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                              <p className="text-xs font-bold text-[#1B2B40]">
+                                Animasi & Urutan Goresan
+                              </p>
+                              <p className="text-[11px] text-[#68778C] font-mono-num">
+                                Goresan {activeKanjiStrokeIdx + 1} dari{' '}
+                                {totalKanjiStrokes}
+                              </p>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => setSlowKanjiAnim((v) => !v)}
+                              className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
+                                slowKanjiAnim
+                                  ? 'bg-[#E5B347] text-white'
+                                  : 'bg-[#F1F4F9] text-[#68778C] hover:text-[#1B2B40]'
+                              }`}
+                            >
+                              Kecepatan: {slowKanjiAnim ? 'Pelan' : 'Normal'}
+                            </button>
+                          </div>
+
+                          <div className="flex flex-col sm:flex-row items-center gap-4">
+                            <div className="relative w-40 h-40 shrink-0 border border-[#E2E7F0] bg-[#F8FAFD]">
+                              <svg
+                                viewBox="0 0 109 109"
+                                className="w-full h-full"
+                                role="img"
+                                aria-label={`Animasi urutan goresan ${currentKanjiNote.kanji}`}
+                              >
+                                <line
+                                  x1="54.5"
+                                  y1="0"
+                                  x2="54.5"
+                                  y2="109"
+                                  stroke="#DCE3ED"
+                                  strokeWidth="1"
+                                  strokeDasharray="3 3"
+                                />
+                                <line
+                                  x1="0"
+                                  y1="54.5"
+                                  x2="109"
+                                  y2="54.5"
+                                  stroke="#DCE3ED"
+                                  strokeWidth="1"
+                                  strokeDasharray="3 3"
+                                />
+
+                                {currentKanjiStrokeGuide.strokes.map((st, idx) => (
+                                  <path
+                                    key={`note-ghost-${idx}`}
+                                    d={st.d}
+                                    fill="none"
+                                    stroke="#E3E8F0"
+                                    strokeWidth="6"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                  />
+                                ))}
+
+                                {currentKanjiStrokeGuide.strokes.map((st, idx) => {
+                                  if (idx >= activeKanjiStrokeIdx) return null;
+                                  return (
+                                    <path
+                                      key={`note-done-${idx}`}
+                                      d={st.d}
+                                      fill="none"
+                                      stroke="#1B2B40"
+                                      strokeWidth="6"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  );
+                                })}
+
+                                {currentKanjiStrokeGuide.strokes[
+                                  activeKanjiStrokeIdx
+                                ] && (
+                                  <path
+                                    ref={kanjiActivePathRef}
+                                    d={
+                                      currentKanjiStrokeGuide.strokes[
+                                        activeKanjiStrokeIdx
+                                      ].d
+                                    }
+                                    fill="none"
+                                    stroke="#E35B59"
+                                    strokeWidth="6.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    pathLength={100}
+                                    strokeDasharray="100 105"
+                                    strokeDashoffset={Math.max(
+                                      0,
+                                      100 * (1 - kanjiStrokeAnim.progress)
+                                    )}
+                                  />
+                                )}
+                              </svg>
+                            </div>
+
+                            <div className="flex-1 w-full space-y-2.5">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={handleTogglePlayKanjiStroke}
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1D3B5E] hover:bg-[#152C48] text-white text-xs font-semibold transition-colors"
+                                >
+                                  {isPlayingKanjiStroke ? (
+                                    <>
+                                      <Pause
+                                        className="w-3.5 h-3.5"
+                                        aria-hidden="true"
+                                      />
+                                      <span>Jeda</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Play
+                                        className="w-3.5 h-3.5"
+                                        aria-hidden="true"
+                                      />
+                                      <span>Putar</span>
+                                    </>
+                                  )}
+                                </button>
+
+                                <button
+                                  type="button"
+                                  onClick={handleReplayKanjiStroke}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E2E7F0] text-xs font-medium text-[#1B2B40] hover:bg-[#F1F4F9]"
+                                >
+                                  <RotateCcw
+                                    className="w-3.5 h-3.5"
+                                    aria-hidden="true"
+                                  />
+                                  <span>Ulangi</span>
+                                </button>
+
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleSelectKanjiStrokeStep(
+                                      activeKanjiStrokeIdx - 1
+                                    )
+                                  }
+                                  disabled={activeKanjiStrokeIdx === 0}
+                                  className="p-1.5 rounded border border-[#E2E7F0] text-[#1B2B40] hover:bg-[#F1F4F9] disabled:opacity-40"
+                                  aria-label="Goresan sebelumnya"
+                                >
+                                  <SkipBack className="w-3.5 h-3.5" />
+                                </button>
+
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleSelectKanjiStrokeStep(
+                                      activeKanjiStrokeIdx + 1
+                                    )
+                                  }
+                                  disabled={
+                                    activeKanjiStrokeIdx >= totalKanjiStrokes - 1
+                                  }
+                                  className="p-1.5 rounded border border-[#E2E7F0] text-[#1B2B40] hover:bg-[#F1F4F9] disabled:opacity-40"
+                                  aria-label="Goresan berikutnya"
+                                >
+                                  <SkipForward className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+
+                              <div className="p-2.5 rounded bg-[#F8FAFD] border border-[#EBF0F6] text-xs text-[#1B2B40]">
+                                <span className="font-semibold text-[#1D3B5E]">
+                                  Goresan {activeKanjiStrokeIdx + 1}:{' '}
+                                </span>
+                                <span>
+                                  {
+                                    currentKanjiStrokeGuide.strokes[
+                                      activeKanjiStrokeIdx
+                                    ]?.label
+                                  }
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2 text-xs">
+                            <div className="p-3 rounded bg-[#FAF2E1]/70 border border-[#E5B347]/45 text-[#3B4B5E] leading-relaxed">
+                              <strong className="text-[#1B2B40]">
+                                Panduan Menulis:{' '}
+                              </strong>
+                              {currentKanjiStrokeGuide.guideline}
+                            </div>
+
+                            {totalKanjiStrokes > 1 && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setShowAllKanjiStrokeSteps((v) => !v)
+                                  }
+                                  className="text-xs font-semibold text-[#1D3B5E] hover:underline"
+                                >
+                                  {showAllKanjiStrokeSteps
+                                    ? 'Sembunyikan daftar urutan goresan'
+                                    : `Lihat semua ${totalKanjiStrokes} langkah urutan goresan`}
+                                </button>
+
+                                {showAllKanjiStrokeSteps && (
+                                  <ol className="space-y-1 max-h-44 overflow-y-auto pr-1 text-xs text-[#3B4B5E]">
+                                    {currentKanjiStrokeGuide.strokes.map(
+                                      (st, idx) => (
+                                        <li key={`note-step-${idx}`}>
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              handleSelectKanjiStrokeStep(idx)
+                                            }
+                                            className={`w-full text-left px-2.5 py-1.5 rounded transition-colors ${
+                                              idx === activeKanjiStrokeIdx
+                                                ? 'bg-[#EEF3F9] text-[#1B2B40] font-semibold'
+                                                : 'hover:bg-[#F1F4F9]'
+                                            }`}
+                                          >
+                                            <span className="font-mono-num text-[#1D3B5E] mr-1.5">
+                                              {idx + 1}.
+                                            </span>
+                                            {st.label}
+                                          </button>
+                                        </li>
+                                      )
+                                    )}
+                                  </ol>
+                                )}
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="text-xs text-[#68778C]">
+                          Total goresan: {currentKanjiNote.strokes} guratan.
+                        </p>
+                      )}
+
+                      {/* Kosakata Umum & Contoh Kalimat */}
+                      <div className="pt-4 border-t border-[#EBF0F6] grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <p className="text-xs font-bold text-[#1B2B40]">
+                            Kosakata Umum
+                          </p>
+                          {currentKanjiNote.commonVocab &&
+                          currentKanjiNote.commonVocab.length > 0 ? (
+                            <div className="divide-y divide-[#F1F4F9] border border-[#EBF0F6] rounded">
+                              {currentKanjiNote.commonVocab.map((v, idx) => (
+                                <div key={idx} className="px-3 py-2 text-xs">
+                                  <span className="font-jp font-semibold text-[#1B2B40]">
+                                    {v.word}
+                                  </span>{' '}
+                                  <span className="font-jp text-[#68778C]">
+                                    ({v.reading})
+                                  </span>
+                                  <span className="text-[#3B4B5E]">
+                                    {' '}
+                                    — {v.meaning}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <div className="p-3 rounded bg-[#F8FAFD] border border-[#EBF0F6] text-xs">
+                              <span className="font-jp font-semibold text-[#1B2B40]">
+                                {currentKanjiNote.exampleWord}
+                              </span>{' '}
+                              <span className="font-jp text-[#68778C]">
+                                ({currentKanjiNote.exampleReading})
+                              </span>
+                              <span className="text-[#3B4B5E]">
+                                {' '}
+                                — {currentKanjiNote.exampleMeaning}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="space-y-2">
+                          <p className="text-xs font-bold text-[#1B2B40]">
+                            Contoh Kalimat Penggunaan
+                          </p>
+                          {currentKanjiNote.exampleSentences &&
+                          currentKanjiNote.exampleSentences.length > 0 ? (
+                            <div className="space-y-2">
+                              {currentKanjiNote.exampleSentences.map((ex, idx) => (
+                                <div
+                                  key={idx}
+                                  className="p-3 rounded bg-[#F8FAFD] border border-[#EBF0F6] text-xs space-y-0.5"
+                                >
+                                  <p className="font-jp font-semibold text-[#1B2B40]">
+                                    {ex.japanese}
+                                  </p>
+                                  <p className="text-[11px] text-[#68778C] font-mono-num">
+                                    {ex.romaji}
+                                  </p>
+                                  <p className="text-[#3B4B5E]">
+                                    {ex.indonesian}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <div className="p-3 rounded bg-[#F8FAFD] border border-[#EBF0F6] text-xs text-[#68778C]">
+                              Gunakan kata{' '}
+                              <strong className="font-jp text-[#1B2B40]">
+                                {currentKanjiNote.exampleWord}
+                              </strong>{' '}
+                              ({currentKanjiNote.exampleReading}) untuk arti “
+                              {currentKanjiNote.exampleMeaning}”.
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>

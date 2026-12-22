@@ -2,6 +2,7 @@ import { Flashcard, DeckCategory } from '../types/flashcard';
 import { JLPT_N5_EXTRA_KOTOBA } from './kotobaN5Data';
 import { JLPT_N4_EXTRA_KOTOBA } from './kotobaN4Data';
 import { JLPT_N3_EXTRA_KOTOBA } from './kotobaN3Data';
+import { JLPT_N2_EXTRA_KOTOBA } from './kotobaN2Data';
 
 export const DECK_CATEGORIES: DeckCategory[] = [
   'Salam & Dasar',
@@ -1183,6 +1184,9 @@ export const INITIAL_JAPANESE_DECKS: Flashcard[] = [
     mastery: 'new',
     reviewCount: 0,
   },
+
+  // 8B. KOTOBA JLPT N2 LENGKAP (Kata Benda, Kata Sifat-i, Kata Sifat-na, Kata Keterangan & Penghubung)
+  ...JLPT_N2_EXTRA_KOTOBA,
 
   // 9. KOSAKATA N1
   {

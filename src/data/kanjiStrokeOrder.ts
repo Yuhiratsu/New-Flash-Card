@@ -1,3 +1,9 @@
+import { N3_KANJI_STROKE_ORDER_A } from './kanjiN3StrokeOrderA';
+import { N3_KANJI_STROKE_ORDER_B } from './kanjiN3StrokeOrderB';
+import { N3_KANJI_STROKE_ORDER_C } from './kanjiN3StrokeOrderC';
+import { N2_KANJI_STROKE_ORDER_A } from './kanjiN2StrokeOrderA';
+import { N2_KANJI_STROKE_ORDER_B } from './kanjiN2StrokeOrderB';
+
 export interface KanjiStrokeInfo {
   d: string;
   label: string;
@@ -1168,4 +1174,9 @@ export const KANJI_STROKE_ORDER: Record<string, KanjiStrokeGuide> = {
       { d: 'M 75 20 L 75 95', label: 'Garis tegak kanan paling panjang di akhir' },
     ],
   },
+  ...N3_KANJI_STROKE_ORDER_A,
+  ...N3_KANJI_STROKE_ORDER_B,
+  ...N3_KANJI_STROKE_ORDER_C,
+  ...N2_KANJI_STROKE_ORDER_A,
+  ...N2_KANJI_STROKE_ORDER_B,
 };

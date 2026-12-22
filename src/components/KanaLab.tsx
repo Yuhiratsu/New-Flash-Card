@@ -957,7 +957,24 @@ export const KanaLab: React.FC<KanaLabProps> = ({
                   <div className="min-w-0 space-y-1">
                     <p className="text-base sm:text-lg font-bold text-[#1D3B5E] font-jp leading-snug">
                       {selectedKanjiFurigana}
+                      <span className="ml-2 text-xs font-semibold text-[#68778C] font-sans">
+                        ({selectedKanji.meaning})
+                      </span>
                     </p>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[#3B4B5E]">
+                      <span>
+                        <span className="text-[#68778C]">On:</span>{' '}
+                        <span className="font-jp font-semibold text-[#1B2B40]">
+                          {selectedKanji.onyomi}
+                        </span>
+                      </span>
+                      <span>
+                        <span className="text-[#68778C]">Kun:</span>{' '}
+                        <span className="font-jp font-semibold text-[#1B2B40]">
+                          {selectedKanji.kunyomi}
+                        </span>
+                      </span>
+                    </div>
                     <div className="text-xs text-[#3B4B5E] space-y-0.5">
                       <p className="truncate">
                         <span className="text-[#68778C]">Contoh:</span>{' '}
