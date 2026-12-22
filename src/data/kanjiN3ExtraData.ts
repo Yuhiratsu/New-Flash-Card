@@ -17,6 +17,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '合図', reading: 'あいず', romaji: 'aizu', meaning: 'Isyarat / sinyal' },
       { word: '地図', reading: 'ちず', romaji: 'chizu', meaning: 'Peta' },
       { word: '図書館', reading: 'としょかん', romaji: 'toshokan', meaning: 'Perpustakaan' },
+      { word: '図る', reading: 'はかる', romaji: 'hakaru', meaning: 'Mengupayakan / merencanakan' },
     ],
     exampleSentences: [
       {
@@ -92,6 +93,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '影響', reading: 'えいきょう', romaji: 'eikyō', meaning: 'Pengaruh / dampak' },
       { word: '影', reading: 'かげ', romaji: 'kage', meaning: 'Bayangan' },
       { word: '撮影', reading: 'さつえい', romaji: 'satsuei', meaning: 'Pengambilan foto/video' },
+      { word: '人影', reading: 'ひとかげ', romaji: 'hitokage', meaning: 'Bayangan orang / sosok manusia' },
     ],
     exampleSentences: [
       {
@@ -217,6 +219,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '栄養', reading: 'えいよう', romaji: 'eiyō', meaning: 'Nutrisi / gizi' },
       { word: '養う', reading: 'やしなう', romaji: 'yashinau', meaning: 'Menafkahi / memelihara' },
       { word: '教養', reading: 'きょうよう', romaji: 'kyōyō', meaning: 'Wawasan / pendidikan umum' },
+      { word: '養成', reading: 'ようせい', romaji: 'yōsei', meaning: 'Pembinaan / pelatihan tenaga' },
     ],
     exampleSentences: [
       {
@@ -292,6 +295,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '温度', reading: 'おんど', romaji: 'ondo', meaning: 'Suhu / temperatur' },
       { word: '気温', reading: 'きおん', romaji: 'kion', meaning: 'Suhu udara' },
       { word: '温泉', reading: 'おんせん', romaji: 'onsen', meaning: 'Pemandian air panas' },
+      { word: '温めて', reading: 'あたためて', romaji: 'atatamete', meaning: 'Menghangatkan' },
     ],
     exampleSentences: [
       {
@@ -342,6 +346,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '開始', reading: 'かいし', romaji: 'kaishi', meaning: 'Permulaan / mulai' },
       { word: '開ける', reading: 'あける', romaji: 'akeru', meaning: 'Membuka (pintu)' },
       { word: '開く', reading: 'ひらく', romaji: 'hiraku', meaning: 'Membuka / mengadakan' },
+      { word: '開発', reading: 'かいはつ', romaji: 'kaihatsu', meaning: 'Pengembangan / pembangunan' },
     ],
     exampleSentences: [
       {
@@ -367,6 +372,8 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '確認', reading: 'かくにん', romaji: 'kakunin', meaning: 'Konfirmasi' },
       { word: '確かめる', reading: 'たしかめる', romaji: 'tashikameru', meaning: 'Memastikan' },
       { word: '正確', reading: 'せいかく', romaji: 'seikaku', meaning: 'Akurat / tepat' },
+      { word: '確信', reading: 'かくしん', romaji: 'kakushin', meaning: 'Keyakinan penuh' },
+      { word: '明確', reading: 'めいかく', romaji: 'meikaku', meaning: 'Jelas dan tegas' },
     ],
     exampleSentences: [
       {
@@ -392,6 +399,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '感想', reading: 'かんそう', romaji: 'kansō', meaning: 'Kesan / pendapat' },
       { word: '予想', reading: 'よそう', romaji: 'yosō', meaning: 'Perkiraan / prediksi' },
       { word: '想像', reading: 'そうぞう', romaji: 'sōzō', meaning: 'Imajinasi' },
+      { word: '理想', reading: 'りそう', romaji: 'risō', meaning: 'Ideal / cita-cita' },
     ],
     exampleSentences: [
       {
@@ -442,6 +450,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '記憶', reading: 'きおく', romaji: 'kioku', meaning: 'Ingatan / memori' },
       { word: '記録', reading: 'きろく', romaji: 'kiroku', meaning: 'Catatan / rekor' },
       { word: '日記', reading: 'にっき', romaji: 'nikki', meaning: 'Buku harian' },
+      { word: '記事', reading: 'きじ', romaji: 'kiji', meaning: 'Artikel berita' },
     ],
     exampleSentences: [
       {
@@ -816,6 +825,8 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '自然', reading: 'しぜん', romaji: 'shizen', meaning: 'Alam / alami' },
       { word: '自分', reading: 'じぶん', romaji: 'jibun', meaning: 'Diri sendiri' },
       { word: '自由', reading: 'じゆう', romaji: 'jiyū', meaning: 'Bebas' },
+      { word: '自動', reading: 'じどう', romaji: 'jidō', meaning: 'Otomatis' },
+      { word: '自ら', reading: 'みずから', romaji: 'mizukara', meaning: 'Diri sendiri / secara langsung' },
     ],
     exampleSentences: [
       {
@@ -916,6 +927,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '情報', reading: 'じょうほう', romaji: 'jōhō', meaning: 'Informasi' },
       { word: '天気予報', reading: 'てんきよほう', romaji: 'tenki yohō', meaning: 'Prakiraan cuaca' },
       { word: '報告', reading: 'ほうこく', romaji: 'hōkoku', meaning: 'Laporan' },
+      { word: '報道', reading: 'ほうどう', romaji: 'hōdō', meaning: 'Peliputan berita' },
     ],
     exampleSentences: [
       {
@@ -966,6 +978,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '信頼', reading: 'しんらい', romaji: 'shinrai', meaning: 'Kepercayaan' },
       { word: '頼る', reading: 'たよる', romaji: 'tayoru', meaning: 'Mengandalkan' },
       { word: '頼む', reading: 'たのむ', romaji: 'tanomu', meaning: 'Meminta tolong' },
+      { word: '頼り', reading: 'たより', romaji: 'tayori', meaning: 'Sandaran / yang diandalkan' },
     ],
     exampleSentences: [
       {
@@ -1140,6 +1153,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '明らか', reading: 'あきらか', romaji: 'akiraka', meaning: 'Jelas / nyata' },
       { word: '明ける', reading: 'あける', romaji: 'akeru', meaning: 'Menyingsing / berakhir' },
       { word: '説明', reading: 'せつめい', romaji: 'setsumei', meaning: 'Penjelasan' },
+      { word: '明白', reading: 'めいはく', romaji: 'meihaku', meaning: 'Terang benderang / sangat jelas' },
     ],
     exampleSentences: [
       {
@@ -1189,6 +1203,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
     commonVocab: [
       { word: '与える', reading: 'あたえる', romaji: 'ataeru', meaning: 'Memberikan' },
       { word: '授与', reading: 'じゅよ', romaji: 'juyo', meaning: 'Penganugerahan' },
+      { word: '関与', reading: 'かんよ', romaji: 'kan\'yo', meaning: 'Keterlibatan / campur tangan' },
     ],
     exampleSentences: [
       {
@@ -1314,6 +1329,8 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '収める', reading: 'おさめる', romaji: 'osameru', meaning: 'Meraih / menyimpan' },
       { word: '収入', reading: 'しゅうにゅう', romaji: 'shūnyū', meaning: 'Pendapatan' },
       { word: '吸収', reading: 'きゅうしゅう', romaji: 'kyūshū', meaning: 'Penyerapan' },
+      { word: '収支', reading: 'しゅうし', romaji: 'shūshi', meaning: 'Pemasukan dan pengeluaran' },
+      { word: '回収', reading: 'かいしゅう', romaji: 'kaishū', meaning: 'Penarikan kembali / pengumpulan' },
     ],
     exampleSentences: [
       {
@@ -1412,6 +1429,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '断る', reading: 'ことわる', romaji: 'kotowaru', meaning: 'Menolak' },
       { word: '判断', reading: 'はんだん', romaji: 'handan', meaning: 'Penilaian / keputusan' },
       { word: '横断歩道', reading: 'おうだんほどう', romaji: 'ōdanhodō', meaning: 'Zebra cross' },
+      { word: '断られた', reading: 'ことわられた', romaji: 'kotowarareta', meaning: 'Ditolak' },
     ],
     exampleSentences: [
       {
@@ -1437,6 +1455,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '支える', reading: 'ささえる', romaji: 'sasaeru', meaning: 'Menopang / mendukung' },
       { word: '支払う', reading: 'しはらう', romaji: 'shiharau', meaning: 'Membayar' },
       { word: '支店', reading: 'してん', romaji: 'shiten', meaning: 'Kantor cabang' },
+      { word: '支え', reading: 'ささえ', romaji: 'sasae', meaning: 'Penopang / dukungan' },
     ],
     exampleSentences: [
       {
@@ -1510,6 +1529,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
     commonVocab: [
       { word: '従う', reading: 'したがう', romaji: 'shitagau', meaning: 'Mematuhi / mengikuti' },
       { word: '従業員', reading: 'じゅうぎょういん', romaji: 'jūgyōin', meaning: 'Karyawan' },
+      { word: '従来', reading: 'じゅうらい', romaji: 'jūrai', meaning: 'Selama ini / konvensional' },
     ],
     exampleSentences: [
       {
@@ -1560,6 +1580,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '助かる', reading: 'たすかる', romaji: 'tasukaru', meaning: 'Tertolong / terbantu' },
       { word: '助ける', reading: 'たすける', romaji: 'tasukeru', meaning: 'Menolong' },
       { word: '助手', reading: 'じょしゅ', romaji: 'joshu', meaning: 'Asisten' },
+      { word: '助言', reading: 'じょげん', romaji: 'jogen', meaning: 'Nasihat / saran' },
     ],
     exampleSentences: [
       {
@@ -1609,6 +1630,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '許す', reading: 'ゆるす', romaji: 'yurusu', meaning: 'Memaafkan / mengizinkan' },
       { word: '許可', reading: 'きょか', romaji: 'kyoka', meaning: 'Izin' },
       { word: '免許', reading: 'めんきょ', romaji: 'menkyo', meaning: 'Lisensi / SIM' },
+      { word: '許されない', reading: 'ゆるされない', romaji: 'yurusarenai', meaning: 'Tidak dapat dimaafkan / tidak diizinkan' },
     ],
     exampleSentences: [
       {
@@ -1659,6 +1681,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '参加する', reading: 'さんかする', romaji: 'sanka suru', meaning: 'Ikut serta' },
       { word: '参考', reading: 'さんこう', romaji: 'sankō', meaning: 'Referensi' },
       { word: '参る', reading: 'まいる', romaji: 'mairu', meaning: 'Datang / pergi (merendah)' },
+      { word: '参加', reading: 'さんか', romaji: 'sanka', meaning: 'Partisipasi / ikut serta' },
     ],
     exampleSentences: [
       {
@@ -1807,6 +1830,9 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '発見する', reading: 'はっけんする', romaji: 'hakken suru', meaning: 'Menemukan' },
       { word: '発表', reading: 'はっぴょう', romaji: 'happyō', meaning: 'Pengumuman / presentasi' },
       { word: '出発', reading: 'しゅっぱつ', romaji: 'shuppatsu', meaning: 'Keberangkatan' },
+      { word: '発足', reading: 'ほっそく', romaji: 'hossoku', meaning: 'Peluncuran / berdirinya organisasi' },
+      { word: '発見', reading: 'はっけん', romaji: 'hakken', meaning: 'Penemuan' },
+      { word: '発言', reading: 'はつげん', romaji: 'hatsugen', meaning: 'Pernyataan / ucapan' },
     ],
     exampleSentences: [
       {
@@ -1832,6 +1858,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '比較する', reading: 'ひかくする', romaji: 'hikaku suru', meaning: 'Membandingkan' },
       { word: '比べる', reading: 'くらべる', romaji: 'kuraberu', meaning: 'Membandingkan' },
       { word: '比較', reading: 'ひかく', romaji: 'hikaku', meaning: 'Perbandingan' },
+      { word: '対比', reading: 'たいひ', romaji: 'taihi', meaning: 'Perbandingan / kontras' },
     ],
     exampleSentences: [
       {
@@ -1881,6 +1908,8 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '予想する', reading: 'よそうする', romaji: 'yosō suru', meaning: 'Memprediksi' },
       { word: '予定', reading: 'よてい', romaji: 'yotei', meaning: 'Jadwal / rencana' },
       { word: '予約', reading: 'よやく', romaji: 'yoyaku', meaning: 'Reservasi' },
+      { word: '予知', reading: 'よち', romaji: 'yochi', meaning: 'Prakiraan / mengetahui lebih awal' },
+      { word: '予言', reading: 'よげん', romaji: 'yogen', meaning: 'Ramalan / prediksi' },
     ],
     exampleSentences: [
       {
@@ -2003,6 +2032,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
     commonVocab: [
       { word: '賢い', reading: 'かしこい', romaji: 'kashikoi', meaning: 'Cerdas / bijaksana' },
       { word: '賢明', reading: 'けんめい', romaji: 'kenmei', meaning: 'Bijak' },
+      { word: '賢明な', reading: 'けんめいな', romaji: 'kenmeina', meaning: 'Bijaksana' },
     ],
     exampleSentences: [
       {
@@ -2028,6 +2058,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '苦しい', reading: 'くるしい', romaji: 'kurushii', meaning: 'Sesak / menderita' },
       { word: '苦手', reading: 'にがて', romaji: 'nigate', meaning: 'Lemah di / kurang suka' },
       { word: '苦労', reading: 'くろう', romaji: 'kurō', meaning: 'Jerih payah / kesulitan' },
+      { word: '苦難', reading: 'くなん', romaji: 'kunan', meaning: 'Kesengsaraan / cobaan berat' },
     ],
     exampleSentences: [
       {
@@ -2052,6 +2083,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
     commonVocab: [
       { word: '詳しい', reading: 'くわしい', romaji: 'kuwashii', meaning: 'Detail / rinci' },
       { word: '詳細', reading: 'しょうさい', romaji: 'shōsai', meaning: 'Rincian' },
+      { word: '詳しく', reading: 'くわしく', romaji: 'kuwashiku', meaning: 'Secara rinci / mendetail' },
     ],
     exampleSentences: [
       {
@@ -2077,6 +2109,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '親しい', reading: 'したしい', romaji: 'shitashii', meaning: 'Akrab / dekat' },
       { word: '親切', reading: 'しんせつ', romaji: 'shinsetsu', meaning: 'Ramah / baik hati' },
       { word: '両親', reading: 'りょうしん', romaji: 'ryōshin', meaning: 'Kedua orang tua' },
+      { word: '親', reading: 'おや', romaji: 'oya', meaning: 'Orang tua' },
     ],
     exampleSentences: [
       {
@@ -2174,6 +2207,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '等しい', reading: 'ひとしい', romaji: 'hitoshii', meaning: 'Setara / sama' },
       { word: '平等', reading: 'びょうどう', romaji: 'byōdō', meaning: 'Kesetaraan' },
       { word: '一等', reading: 'いっとう', romaji: 'ittō', meaning: 'Kelas satu / juara 1' },
+      { word: '対等', reading: 'たいとう', romaji: 'taitō', meaning: 'Setara / sejajar' },
     ],
     exampleSentences: [
       {
@@ -2295,6 +2329,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
     commonVocab: [
       { word: '貴重', reading: 'きちょう', romaji: 'kichō', meaning: 'Berharga' },
       { word: '貴重品', reading: 'きちょうひん', romaji: 'kichōhin', meaning: 'Barang berharga' },
+      { word: '貴重な', reading: 'きちょうな', romaji: 'kichōna', meaning: 'Sangat berharga' },
     ],
     exampleSentences: [
       {
@@ -2320,6 +2355,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '貴重', reading: 'きちょう', romaji: 'kichō', meaning: 'Berharga' },
       { word: '重い', reading: 'おもい', romaji: 'omoi', meaning: 'Berat' },
       { word: '重要', reading: 'じゅうよう', romaji: 'jūyō', meaning: 'Penting' },
+      { word: '重大', reading: 'じゅうだい', romaji: 'jūdai', meaning: 'Serius / penting sekali' },
     ],
     exampleSentences: [
       {
@@ -2419,6 +2455,7 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
       { word: '正確', reading: 'せいかく', romaji: 'seikaku', meaning: 'Akurat / tepat' },
       { word: '正しい', reading: 'ただしい', romaji: 'tadashii', meaning: 'Benar' },
       { word: 'お正月', reading: 'おしょうがつ', romaji: 'o-shōgatsu', meaning: 'Tahun Baru' },
+      { word: '正当', reading: 'せいとう', romaji: 'seitō', meaning: 'Sah / wajar / dapat dibenarkan' },
     ],
     exampleSentences: [
       {
@@ -2541,6 +2578,8 @@ export const N3_EXTRA_KANJI_DATA: KanjiItem[] = [
     commonVocab: [
       { word: '豊富', reading: 'ほうふ', romaji: 'hōfu', meaning: 'Melimpah' },
       { word: '豊か', reading: 'ゆたか', romaji: 'yutaka', meaning: 'Kaya / subur' },
+      { word: '豊作', reading: 'ほうさく', romaji: 'hōsaku', meaning: 'Panen melimpah' },
+      { word: '豊かな', reading: 'ゆたかな', romaji: 'yutakana', meaning: 'Kaya / makmur / berlimpah' },
     ],
     exampleSentences: [
       {

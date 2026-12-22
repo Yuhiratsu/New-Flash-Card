@@ -252,7 +252,9 @@ export const QuizMode: React.FC<QuizModeProps> = ({
   const knownKanjiLevels = useMemo(() => {
     const map = new Map<string, JlptLevel>();
     JLPT_KANJI_LIST.forEach((k) => {
-      map.set(k.kanji, k.level);
+      if (!map.has(k.kanji)) {
+        map.set(k.kanji, k.level);
+      }
     });
     return map;
   }, []);

@@ -134,9 +134,12 @@ export const KanaLab: React.FC<KanaLabProps> = ({
 
   const filteredKanji = useMemo(() => {
     const q = kanjiQuery.trim().toLowerCase();
+    const seen = new Set<string>();
     return JLPT_KANJI_LIST.filter((item) => {
       if (!canAccessKanjiLevel(item.level)) return false;
-      const matchesLevel = item.level === activeKanjiLevel;
+      if (item.level !== activeKanjiLevel) return false;
+      if (seen.has(item.kanji)) return false;
+      seen.add(item.kanji);
       const furigana = getKanjiFurigana(item).toLowerCase();
       const matchesSearch =
         !q ||
@@ -155,7 +158,7 @@ export const KanaLab: React.FC<KanaLabProps> = ({
               v.meaning.toLowerCase().includes(q)
           )
         );
-      return matchesLevel && matchesSearch;
+      return matchesSearch;
     });
   }, [activeKanjiLevel, kanjiQuery, unlockedLevels, authUser]);
 
@@ -1250,10 +1253,14 @@ export const KanaLab: React.FC<KanaLabProps> = ({
           {/* Penjelasan & Kosakata */}
           {courseTab === 'kanji' && selectedKanji ? (
             <div className="pt-3 border-t border-[#EBF0F6] space-y-2">
-              <p className="text-xs text-[#68778C]">Penjelasan & Cara Mengingat</p>
-              <p className="text-sm text-[#1B2B40] leading-relaxed">
-                {selectedKanji.mnemonic}
-              </p>
+              {selectedKanji.mnemonic && (
+                <>
+                  <p className="text-xs text-[#68778C]">Penjelasan & Cara Mengingat</p>
+                  <p className="text-sm text-[#1B2B40] leading-relaxed">
+                    {selectedKanji.mnemonic}
+                  </p>
+                </>
+              )}
 
               {selectedKanji.commonVocab && selectedKanji.commonVocab.length > 0 ? (
                 <div className="pt-2 space-y-1.5">

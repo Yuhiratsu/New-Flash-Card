@@ -1,7 +1,8 @@
 import { KanjiItem } from '../types/flashcard';
 import { N3_EXTRA_KANJI_DATA } from './kanjiN3ExtraData';
+import { N3_MASTER_NEW_KANJI } from './kanjiN3MasterNew';
 
-// Gabungan lengkap 30 Kanji JLPT N3 + 12 Kanji N3 bawaan + 108 Kanji N3 tambahan unik (total 150 Kanji N3 unik)
+// Gabungan lengkap 30 Kanji JLPT N3 + 12 Kanji N3 bawaan + 108 Kanji N3 tambahan + 117 Kanji baru Kanji Master N3 (total 267 Kanji N3 unik)
 export const N3_KANJI_DATA: KanjiItem[] = [
   // === 30 KANJI DARI MATERI JLPT N3 ===
   {
@@ -27,6 +28,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '会議',
     exampleReading: 'かいぎ',
     exampleMeaning: 'Rapat / Pertemuan',
+    commonVocab: [
+      { word: '会議', reading: 'かいぎ', romaji: 'kaigi', meaning: 'Rapat / pertemuan' },
+      { word: '議会', reading: 'ぎかい', romaji: 'gikai', meaning: 'Parlemen / majelis permusyawaratan' },
+    ],
   },
   {
     kanji: '民',
@@ -39,6 +44,9 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '国民',
     exampleReading: 'こくみん',
     exampleMeaning: 'Warga negara / Rakyat',
+    commonVocab: [
+      { word: '国民', reading: 'こくみん', romaji: 'kokumin', meaning: 'Warga negara / rakyat' },
+    ],
   },
   {
     kanji: '連',
@@ -75,6 +83,11 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '全部',
     exampleReading: 'ぜんぶ',
     exampleMeaning: 'Semuanya / Seluruh bagian',
+    commonVocab: [
+      { word: '全部', reading: 'ぜんぶ', romaji: 'zenbu', meaning: 'Semuanya / seluruh bagian' },
+      { word: '一部', reading: 'いちぶ', romaji: 'ichibu', meaning: 'Sebagian / satu bagian' },
+      { word: '部下', reading: 'ぶか', romaji: 'buka', meaning: 'Bawahan / staf' },
+    ],
   },
   {
     kanji: '合',
@@ -87,6 +100,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '合格',
     exampleReading: 'ごうかく',
     exampleMeaning: 'Lulus ujian',
+    commonVocab: [
+      { word: '合格', reading: 'ごうかく', romaji: 'gōkaku', meaning: 'Lulus ujian' },
+      { word: '合間', reading: 'あいま', romaji: 'aima', meaning: 'Waktu sela / jeda' },
+    ],
   },
   {
     kanji: '市',
@@ -111,6 +128,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '内容',
     exampleReading: 'ないよう',
     exampleMeaning: 'Isi / Konten',
+    commonVocab: [
+      { word: '内容', reading: 'ないよう', romaji: 'naiyō', meaning: 'Isi / konten' },
+      { word: '内部', reading: 'ないぶ', romaji: 'naibu', meaning: 'Bagian dalam / internal' },
+    ],
   },
   {
     kanji: '相',
@@ -123,6 +144,11 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '相談',
     exampleReading: 'そうだん',
     exampleMeaning: 'Berkonsultasi / Diskusi',
+    commonVocab: [
+      { word: '相談', reading: 'そうだん', romaji: 'sōdan', meaning: 'Berkonsultasi / diskusi' },
+      { word: '相次ぐ', reading: 'あいつぐ', romaji: 'aitsugu', meaning: 'Terjadi berturut-turut' },
+      { word: '真相', reading: 'しんそう', romaji: 'shinsō', meaning: 'Kebenaran / fakta sebenarnya' },
+    ],
   },
   {
     kanji: '定',
@@ -135,6 +161,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '予定',
     exampleReading: 'よてい',
     exampleMeaning: 'Jadwal / Rencana',
+    commonVocab: [
+      { word: '予定', reading: 'よてい', romaji: 'yotei', meaning: 'Jadwal / rencana' },
+      { word: '定年', reading: 'ていねん', romaji: 'teinen', meaning: 'Usia pensiun' },
+    ],
   },
   {
     kanji: '回',
@@ -159,6 +189,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '選手',
     exampleReading: 'せんしゅ',
     exampleMeaning: 'Atlet / Pemain terpilih',
+    commonVocab: [
+      { word: '選手', reading: 'せんしゅ', romaji: 'senshu', meaning: 'Atlet / pemain terpilih' },
+      { word: '選ぶ', reading: 'えらぶ', romaji: 'erabu', meaning: 'Memilih' },
+    ],
   },
   {
     kanji: '米',
@@ -183,6 +217,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '事実',
     exampleReading: 'じじつ',
     exampleMeaning: 'Fakta',
+    commonVocab: [
+      { word: '事実', reading: 'じじつ', romaji: 'jijitsu', meaning: 'Fakta' },
+      { word: '実行', reading: 'じっこう', romaji: 'jikkō', meaning: 'Pelaksanaan / eksekusi' },
+    ],
   },
   {
     kanji: '関',
@@ -219,6 +257,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '安全',
     exampleReading: 'あんぜん',
     exampleMeaning: 'Aman',
+    commonVocab: [
+      { word: '安全', reading: 'あんぜん', romaji: 'anzen', meaning: 'Aman' },
+      { word: '全力', reading: 'ぜんりょく', romaji: 'zenryoku', meaning: 'Sekuat tenaga / kekuatan penuh' },
+    ],
   },
   {
     kanji: '表',
@@ -231,6 +273,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '発表',
     exampleReading: 'はっぴょう',
     exampleMeaning: 'Presentasi / Pengumuman',
+    commonVocab: [
+      { word: '発表', reading: 'はっぴょう', romaji: 'happyō', meaning: 'Presentasi / pengumuman' },
+      { word: '表現', reading: 'ひょうげん', romaji: 'hyōgen', meaning: 'Ungkapan / ekspresi' },
+    ],
   },
   {
     kanji: '戦',
@@ -243,6 +289,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '戦争',
     exampleReading: 'せんそう',
     exampleMeaning: 'Peperangan',
+    commonVocab: [
+      { word: '戦争', reading: 'せんそう', romaji: 'sensō', meaning: 'Peperangan' },
+      { word: '対戦相手', reading: 'たいせんあいて', romaji: 'taisen aite', meaning: 'Lawan tanding' },
+    ],
   },
   {
     kanji: '経',
@@ -255,6 +305,9 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '経験',
     exampleReading: 'けいけん',
     exampleMeaning: 'Pengalaman',
+    commonVocab: [
+      { word: '経験', reading: 'けいけん', romaji: 'keiken', meaning: 'Pengalaman' },
+    ],
   },
   {
     kanji: '最',
@@ -267,6 +320,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '最近',
     exampleReading: 'さいきん',
     exampleMeaning: 'Akhir-akhir ini',
+    commonVocab: [
+      { word: '最近', reading: 'さいきん', romaji: 'saikin', meaning: 'Akhir-akhir ini' },
+      { word: '最後', reading: 'さいご', romaji: 'saigo', meaning: 'Terakhir / paling akhir' },
+    ],
   },
   {
     kanji: '現',
@@ -279,6 +336,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '現在',
     exampleReading: 'げんざい',
     exampleMeaning: 'Saat ini / Sekarang',
+    commonVocab: [
+      { word: '現在', reading: 'げんざい', romaji: 'genzai', meaning: 'Saat ini / sekarang' },
+      { word: '現れる', reading: 'あらわれる', romaji: 'arawareru', meaning: 'Muncul / menampakkan diri' },
+    ],
   },
   {
     kanji: '調',
@@ -315,6 +376,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '本当',
     exampleReading: 'ほんとう',
     exampleMeaning: 'Benar / Sungguh',
+    commonVocab: [
+      { word: '本当', reading: 'ほんとう', romaji: 'hontō', meaning: 'Benar / sungguh' },
+      { word: '手当', reading: 'てあて', romaji: 'teate', meaning: 'Tunjangan / penanganan medis' },
+    ],
   },
   {
     kanji: '約',
@@ -389,6 +454,11 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '感謝',
     exampleReading: 'かんしゃ',
     exampleMeaning: 'Rasa terima kasih',
+    commonVocab: [
+      { word: '感謝', reading: 'かんしゃ', romaji: 'kansha', meaning: 'Rasa terima kasih' },
+      { word: '感情', reading: 'かんじょう', romaji: 'kanjō', meaning: 'Perasaan / emosi' },
+      { word: '感情的', reading: 'かんじょうてき', romaji: 'kanjōteki', meaning: 'Emosional / terbawa perasaan' },
+    ],
   },
   {
     kanji: '情',
@@ -401,6 +471,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '情報',
     exampleReading: 'じょうほう',
     exampleMeaning: 'Informasi',
+    commonVocab: [
+      { word: '情報', reading: 'じょうほう', romaji: 'jōhō', meaning: 'Informasi' },
+      { word: '事情', reading: 'じじょう', romaji: 'jijō', meaning: 'Keadaan / alasan / situasi' },
+    ],
   },
   {
     kanji: '束',
@@ -413,6 +487,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '花束',
     exampleReading: 'はなたば',
     exampleMeaning: 'Buket bunga',
+    commonVocab: [
+      { word: '花束', reading: 'はなたば', romaji: 'hanataba', meaning: 'Buket bunga' },
+      { word: '結束', reading: 'けっそく', romaji: 'kessoku', meaning: 'Persatuan / ikatan erat' },
+    ],
   },
   {
     kanji: '変',
@@ -437,6 +515,9 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '必要',
     exampleReading: 'ひつよう',
     exampleMeaning: 'Perlu / Dibutuhkan',
+    commonVocab: [
+      { word: '必要', reading: 'ひつよう', romaji: 'hitsuyō', meaning: 'Perlu / dibutuhkan' },
+    ],
   },
   {
     kanji: '続',
@@ -449,6 +530,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '続ける',
     exampleReading: 'つづける',
     exampleMeaning: 'Melanjutkan',
+    commonVocab: [
+      { word: '続ける', reading: 'つづける', romaji: 'tsuzukeru', meaning: 'Melanjutkan' },
+      { word: '続出', reading: 'ぞくしゅつ', romaji: 'zokushutsu', meaning: 'Bermunculan berturut-turut' },
+    ],
   },
   {
     kanji: '覚',
@@ -485,6 +570,9 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '難しい',
     exampleReading: 'むずかしい',
     exampleMeaning: 'Sulit',
+    commonVocab: [
+      { word: '難しい', reading: 'むずかしい', romaji: 'muzukashii', meaning: 'Sulit' },
+    ],
   },
   {
     kanji: '易',
@@ -497,6 +585,10 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleWord: '容易',
     exampleReading: 'ようい',
     exampleMeaning: 'Mudah',
+    commonVocab: [
+      { word: '容易', reading: 'ようい', romaji: 'yōi', meaning: 'Mudah' },
+      { word: '安易', reading: 'あんい', romaji: 'an\'i', meaning: 'Gampangan / terlalu mudah' },
+    ],
   },
   {
     kanji: '験',
@@ -511,4 +603,5 @@ export const N3_KANJI_DATA: KanjiItem[] = [
     exampleMeaning: 'Ujian',
   },
   ...N3_EXTRA_KANJI_DATA,
+  ...N3_MASTER_NEW_KANJI,
 ];

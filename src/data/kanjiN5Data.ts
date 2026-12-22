@@ -138,6 +138,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '会う', reading: 'あう', romaji: 'au', meaning: 'Bertemu' },
       { word: '会社', reading: 'かいしゃ', romaji: 'kaisha', meaning: 'Perusahaan / kantor' },
       { word: '会話', reading: 'かいわ', romaji: 'kaiwa', meaning: 'Percakapan' },
+      { word: '会見', reading: 'かいけん', romaji: 'kaiken', meaning: 'Konferensi pers / wawancara' },
     ],
     exampleSentences: [
       {
@@ -426,6 +427,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '長い', reading: 'ながい', romaji: 'nagai', meaning: 'Panjang' },
       { word: '社長', reading: 'しゃちょう', romaji: 'shachō', meaning: 'Direktur perusahaan' },
       { word: '部長', reading: 'ぶちょう', romaji: 'buchō', meaning: 'Kepala departemen' },
+      { word: '長年', reading: 'ながねん', romaji: 'naganen', meaning: 'Bertahun-tahun lamanya' },
     ],
     exampleSentences: [
       {
@@ -570,6 +572,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '行く', reading: 'いく', romaji: 'iku', meaning: 'Pergi' },
       { word: '旅行', reading: 'りょこう', romaji: 'ryokō', meaning: 'Perjalanan / wisata' },
       { word: '銀行', reading: 'ぎんこう', romaji: 'ginkō', meaning: 'Bank' },
+      { word: '行った', reading: 'おこなった', romaji: 'okonatta', meaning: 'Melakukan / melaksanakan' },
     ],
     exampleSentences: [
       {
@@ -606,6 +609,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '会社', reading: 'かいしゃ', romaji: 'kaisha', meaning: 'Perusahaan' },
       { word: '社員', reading: 'しゃいん', romaji: 'shain', meaning: 'Karyawan perusahaan' },
       { word: '神社', reading: 'じんじゃ', romaji: 'jinja', meaning: 'Kuil Shinto' },
+      { word: '本社', reading: 'ほんしゃ', romaji: 'honsha', meaning: 'Kantor pusat' },
     ],
     exampleSentences: [
       {
@@ -822,6 +826,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '先生', reading: 'せんせい', romaji: 'sensei', meaning: 'Guru / pengajar' },
       { word: '学生', reading: 'がくせい', romaji: 'gakusei', meaning: 'Pelajar / mahasiswa' },
       { word: '生きる', reading: 'いきる', romaji: 'ikiru', meaning: 'Hidup' },
+      { word: '生じる', reading: 'しょうじる', romaji: 'shōjiru', meaning: 'Timbul / terjadi' },
     ],
     exampleSentences: [
       {
@@ -894,6 +899,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '間', reading: 'あいだ', romaji: 'aida', meaning: 'Di antara' },
       { word: '時間', reading: 'じかん', romaji: 'jikan', meaning: 'Waktu / jam' },
       { word: '一週間', reading: 'いっしゅうかん', romaji: 'isshūkan', meaning: 'Satu minggu' },
+      { word: '手間', reading: 'てま', romaji: 'tema', meaning: 'Tenaga / waktu / kerepotan' },
     ],
     exampleSentences: [
       {
@@ -1074,6 +1080,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '新しい', reading: 'あたらしい', romaji: 'atarashii', meaning: 'Baru' },
       { word: '新聞', reading: 'しんぶん', romaji: 'shinbun', meaning: 'Koran / surat kabar' },
       { word: '新年', reading: 'しんねん', romaji: 'shinnen', meaning: 'Tahun Baru' },
+      { word: '新たな', reading: 'あらたな', romaji: 'aratana', meaning: 'Yang baru' },
     ],
     exampleSentences: [
       {
@@ -1506,6 +1513,8 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '言う', reading: 'いう', romaji: 'iu', meaning: 'Mengatakan' },
       { word: '言葉', reading: 'ことば', romaji: 'kotoba', meaning: 'Kata / bahasa' },
       { word: '言語', reading: 'げんご', romaji: 'gengo', meaning: 'Bahasa' },
+      { word: '言動', reading: 'げんどう', romaji: 'gendō', meaning: 'Perkataan dan perbuatan' },
+      { word: '一言', reading: 'ひとこと', romaji: 'hitokoto', meaning: 'Sepatah kata / komentar singkat' },
     ],
     exampleSentences: [
       {
@@ -1686,6 +1695,8 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '元気', reading: 'げんき', romaji: 'genki', meaning: 'Sehat / bersemangat' },
       { word: '天気', reading: 'てんき', romaji: 'tenki', meaning: 'Cuaca' },
       { word: '電気', reading: 'でんき', romaji: 'denki', meaning: 'Listrik / lampu' },
+      { word: '一気', reading: 'いっき', romaji: 'ikki', meaning: 'Sekaligus / dalam satu tarikan napas' },
+      { word: '人気', reading: 'にんき', romaji: 'ninki', meaning: 'Popularitas / digemari' },
     ],
     exampleSentences: [
       {
@@ -1938,6 +1949,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '女の人', reading: 'おんなのひと', romaji: 'onna no hito', meaning: 'Perempuan / wanita' },
       { word: '女の子', reading: 'おんなのこ', romaji: 'onnanoko', meaning: 'Anak perempuan' },
       { word: '女性', reading: 'じょせい', romaji: 'josei', meaning: 'Wanita (formal)' },
+      { word: '男女', reading: 'だんじょ', romaji: 'danjo', meaning: 'Pria dan wanita' },
     ],
     exampleSentences: [
       {
@@ -2334,6 +2346,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '〜時半', reading: '〜じはん', romaji: '-jihan', meaning: 'Jam ~ lewat 30 menit' },
       { word: '半分', reading: 'はんぶん', romaji: 'hanbun', meaning: 'Setengah' },
       { word: '半年', reading: 'はんとし', romaji: 'hantoshi', meaning: 'Setengah tahun' },
+      { word: '半ば', reading: 'なかば', romaji: 'nakaba', meaning: 'Pertengahan / separuh jalan' },
     ],
     exampleSentences: [
       {
@@ -2622,6 +2635,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '空', reading: 'そら', romaji: 'sora', meaning: 'Langit' },
       { word: '空港', reading: 'くうこう', romaji: 'kūkō', meaning: 'Bandara' },
       { word: '空気', reading: 'くうき', romaji: 'kūki', meaning: 'Udara / suasana' },
+      { word: '空間', reading: 'くうかん', romaji: 'kūkan', meaning: 'Ruang / area kosong' },
     ],
     exampleSentences: [
       {
@@ -3198,6 +3212,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '今週', reading: 'こんしゅう', romaji: 'konshū', meaning: 'Minggu ini' },
       { word: '来週', reading: 'らいしゅう', romaji: 'raishū', meaning: 'Minggu depan' },
       { word: '週末', reading: 'しゅうまつ', romaji: 'shūmatsu', meaning: 'Akhir pekan' },
+      { word: '週間', reading: 'しゅうかん', romaji: 'shūkan', meaning: 'Pekan / jangka waktu seminggu' },
     ],
     exampleSentences: [
       {
@@ -3594,6 +3609,7 @@ export const N5_KANJI_DATA: KanjiItem[] = [
       { word: '雨', reading: 'あめ', romaji: 'ame', meaning: 'Hujan' },
       { word: '大雨', reading: 'おおあめ', romaji: 'ōame', meaning: 'Hujan deras' },
       { word: '雨天', reading: 'うてん', romaji: 'uten', meaning: 'Cuaca hujan' },
+      { word: '長雨', reading: 'ながあめ', romaji: 'nagaame', meaning: 'Hujan berkepanjangan' },
     ],
     exampleSentences: [
       {

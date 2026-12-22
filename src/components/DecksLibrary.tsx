@@ -439,16 +439,19 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
   }, [unlockedCards, vocabCategoryFilter, activeVocabLevelFilter, statusFilter, query]);
 
   const allKanjiNotes = useMemo(() => {
-    const customSet = new Set(
-      customKanji.map((k) => `${k.level}:${k.kanji}`)
-    );
-    const merged = [
-      ...customKanji.map((k) => ({ ...k, isCustom: true })),
-      ...JLPT_KANJI_LIST.filter(
-        (k) => !customSet.has(`${k.level}:${k.kanji}`)
-      ).map((k) => ({ ...k, isCustom: false })),
-    ];
-    return merged.filter((k) => unlockedLevels[k.level]);
+    const seenKanji = new Set<string>();
+    const merged: (KanjiItem & { isCustom: boolean })[] = [];
+    for (const k of customKanji) {
+      if (!unlockedLevels[k.level] || seenKanji.has(k.kanji)) continue;
+      seenKanji.add(k.kanji);
+      merged.push({ ...k, isCustom: true });
+    }
+    for (const k of JLPT_KANJI_LIST) {
+      if (!unlockedLevels[k.level] || seenKanji.has(k.kanji)) continue;
+      seenKanji.add(k.kanji);
+      merged.push({ ...k, isCustom: false });
+    }
+    return merged;
   }, [customKanji, unlockedLevels]);
 
   const activeKanjiLevelFilter: JlptLevel = unlockedLevels[kanjiLevelFilter]
@@ -465,7 +468,17 @@ export const DecksLibrary: React.FC<DecksLibraryProps> = ({
         item.meaning.toLowerCase().includes(q) ||
         item.onyomi.toLowerCase().includes(q) ||
         item.kunyomi.toLowerCase().includes(q) ||
-        item.exampleWord.includes(q);
+        item.exampleWord.includes(q) ||
+        item.exampleReading.includes(q) ||
+        item.exampleMeaning.toLowerCase().includes(q) ||
+        Boolean(
+          item.commonVocab?.some(
+            (v) =>
+              v.word.includes(q) ||
+              v.reading.includes(q) ||
+              v.meaning.toLowerCase().includes(q)
+          )
+        );
       return matchesLevel && matchesQuery;
     });
   }, [allKanjiNotes, activeKanjiLevelFilter, kanjiQuery]);

@@ -118,6 +118,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '象徴', reading: 'しょうちょう', romaji: 'shōchō', meaning: 'Simbol / lambang' },
       { word: '印象', reading: 'いんしょう', romaji: 'inshō', meaning: 'Kesan' },
       { word: '現象', reading: 'げんしょう', romaji: 'genshō', meaning: 'Fenomena' },
+      { word: '気象', reading: 'きしょう', romaji: 'kishō', meaning: 'Cuaca / meteorologi' },
     ],
     exampleSentences: [
       {
@@ -167,6 +168,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '状態', reading: 'じょうたい', romaji: 'jōtai', meaning: 'Kondisi / keadaan' },
       { word: '態度', reading: 'たいど', romaji: 'taido', meaning: 'Sikap' },
       { word: '事態', reading: 'じたい', romaji: 'jitai', meaning: 'Situasi / keadaan darurat' },
+      { word: '態勢', reading: 'たいせい', romaji: 'taisei', meaning: 'Kesiapsiagaan / sikap menghadapi' },
     ],
     exampleSentences: [
       {
@@ -291,6 +293,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '確認', reading: 'かくにん', romaji: 'kakunin', meaning: 'Konfirmasi / pengecekan' },
       { word: '承認', reading: 'しょうにん', romaji: 'shōnin', meaning: 'Persetujuan resmi' },
       { word: '認める', reading: 'みとめる', romaji: 'mitomeru', meaning: 'Mengakui / menyetujui' },
+      { word: '認められる', reading: 'みとめられる', romaji: 'mitomerareru', meaning: 'Diakui / diizinkan' },
     ],
     exampleSentences: [
       {
@@ -418,6 +421,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '協力', reading: 'きょうりょく', romaji: 'kyōryoku', meaning: 'Kerja sama' },
       { word: '協会', reading: 'きょうかい', romaji: 'kyōkai', meaning: 'Asosiasi / perhimpunan' },
       { word: '妥協', reading: 'だきょう', romaji: 'dakyō', meaning: 'Kompromi' },
+      { word: '協定', reading: 'きょうてい', romaji: 'kyōtei', meaning: 'Kesepakatan / perjanjian' },
     ],
     exampleSentences: [
       {
@@ -443,6 +447,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '総合', reading: 'そうごう', romaji: 'sōgō', meaning: 'Terpadu / komprehensif' },
       { word: '総理', reading: 'そうり', romaji: 'sōri', meaning: 'Perdana menteri' },
       { word: '総額', reading: 'そうがく', romaji: 'sōgaku', meaning: 'Jumlah total biaya' },
+      { word: '総会', reading: 'そうかい', romaji: 'sōkai', meaning: 'Rapat umum' },
     ],
     exampleSentences: [
       {
@@ -493,6 +498,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '領収書', reading: 'りょうしゅうしょ', romaji: 'ryōshūsho', meaning: 'Kuitansi' },
       { word: '領土', reading: 'りょうど', romaji: 'ryōdo', meaning: 'Wilayah teritorial' },
       { word: '大統領', reading: 'だいとうりょう', romaji: 'daitōryō', meaning: 'Presiden' },
+      { word: '領事', reading: 'りょうじ', romaji: 'ryōji', meaning: 'Konsul' },
     ],
     exampleSentences: [
       {
@@ -593,6 +599,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '改善', reading: 'かいぜん', romaji: 'kaizen', meaning: 'Perbaikan / peningkatan' },
       { word: '改革', reading: 'かいかく', romaji: 'kaikaku', meaning: 'Reformasi' },
       { word: '改める', reading: 'あらためる', romaji: 'aratameru', meaning: 'Memperbaiki / meninjau' },
+      { word: '改め', reading: 'あらため', romaji: 'aratame', meaning: 'Perubahan / revisi' },
     ],
     exampleSentences: [
       {
@@ -843,6 +850,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '姿勢', reading: 'しせい', romaji: 'shisei', meaning: 'Postur / sikap' },
       { word: '大勢', reading: 'おおぜい', romaji: 'ōzei', meaning: 'Banyak orang' },
       { word: '勢い', reading: 'いきおい', romaji: 'ikioi', meaning: 'Momentum / semangat kuat' },
+      { word: '勢力', reading: 'せいりょく', romaji: 'seiryoku', meaning: 'Kekuatan / pengaruh' },
     ],
     exampleSentences: [
       {
@@ -868,6 +876,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '減少', reading: 'げんしょう', romaji: 'genshō', meaning: 'Penurunan / pengurangan' },
       { word: '減る', reading: 'へる', romaji: 'heru', meaning: 'Berkurang' },
       { word: '減らす', reading: 'へらす', romaji: 'herasu', meaning: 'Mengurangi' },
+      { word: '加減', reading: 'かげん', romaji: 'kagen', meaning: 'Takaran / penyesuaian / kondisi badan' },
     ],
     exampleSentences: [
       {
@@ -893,6 +902,9 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '再開', reading: 'さいかい', romaji: 'saikai', meaning: 'Pembukaan kembali' },
       { word: '再び', reading: 'ふたたび', romaji: 'futatabi', meaning: 'Sekali lagi / kembali' },
       { word: '再放送', reading: 'さいほうそう', romaji: 'saihōsō', meaning: 'Siaran ulang' },
+      { word: '再発', reading: 'さいはつ', romaji: 'saihatsu', meaning: 'Kambuh / terulang kembali' },
+      { word: '再三', reading: 'さいさん', romaji: 'saisan', meaning: 'Berkali-kali / berulang kali' },
+      { word: '再開発', reading: 'さいかいはつ', romaji: 'saikaihatsu', meaning: 'Pembangunan kembali' },
     ],
     exampleSentences: [
       {
@@ -1093,6 +1105,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '視線', reading: 'しせん', romaji: 'shisen', meaning: 'Arah pandangan' },
       { word: '新幹線', reading: 'しんかんせん', romaji: 'shinkansen', meaning: 'Kereta cepat Shinkansen' },
       { word: '路線', reading: 'ろせん', romaji: 'rosen', meaning: 'Rute / jalur kereta' },
+      { word: '下線', reading: 'かせん', romaji: 'kasen', meaning: 'Garis bawah' },
     ],
     exampleSentences: [
       {
@@ -1218,6 +1231,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '金額', reading: 'きんがく', romaji: 'kingaku', meaning: 'Nominal uang' },
       { word: '総額', reading: 'そうがく', romaji: 'sōgaku', meaning: 'Total biaya' },
       { word: '半額', reading: 'はんがく', romaji: 'hangaku', meaning: 'Setengah harga' },
+      { word: '多額', reading: 'たがく', romaji: 'tagaku', meaning: 'Jumlah uang yang besar' },
     ],
     exampleSentences: [
       {
@@ -1318,6 +1332,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '受賞', reading: 'じゅしょう', romaji: 'jushō', meaning: 'Menerima penghargaan' },
       { word: '賞品', reading: 'しょうひん', romaji: 'shōhin', meaning: 'Hadiah barang' },
       { word: '賞味期限', reading: 'しょうみきげん', romaji: 'shōmi kigen', meaning: 'Tanggal baik dikonsumsi' },
+      { word: '賞賛', reading: 'しょうさん', romaji: 'shōsan', meaning: 'Pujian / penghargaan' },
     ],
     exampleSentences: [
       {
@@ -1393,6 +1408,7 @@ export const N2_KANJI_DATA: KanjiItem[] = [
       { word: '技術', reading: 'ぎじゅつ', romaji: 'gijutsu', meaning: 'Teknologi / teknik' },
       { word: '競技', reading: 'きょうぎ', romaji: 'kyōgi', meaning: 'Kompetisi / cabang lomba' },
       { word: '演技', reading: 'えんぎ', romaji: 'engi', meaning: 'Akting / penampilan' },
+      { word: '技', reading: 'わざ', romaji: 'waza', meaning: 'Teknik / keahlian / jurus' },
     ],
     exampleSentences: [
       {

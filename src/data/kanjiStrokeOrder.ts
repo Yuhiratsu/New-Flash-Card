@@ -3,6 +3,12 @@ import { N3_KANJI_STROKE_ORDER_B } from './kanjiN3StrokeOrderB';
 import { N3_KANJI_STROKE_ORDER_C } from './kanjiN3StrokeOrderC';
 import { N2_KANJI_STROKE_ORDER_A } from './kanjiN2StrokeOrderA';
 import { N2_KANJI_STROKE_ORDER_B } from './kanjiN2StrokeOrderB';
+import { N1_KANJI_STROKE_ORDER_A } from './kanjiN1StrokeOrderA';
+import { N1_KANJI_STROKE_ORDER_B } from './kanjiN1StrokeOrderB';
+import { N1_KANJI_STROKE_ORDER_C } from './kanjiN1StrokeOrderC';
+import { N1_KANJI_STROKE_ORDER_D } from './kanjiN1StrokeOrderD';
+import { N3_MASTER_STROKE_ORDER_A } from './kanjiN3MasterStrokeOrderA';
+import { N3_MASTER_STROKE_ORDER_B } from './kanjiN3MasterStrokeOrderB';
 
 export interface KanjiStrokeInfo {
   d: string;
@@ -15,7 +21,7 @@ export interface KanjiStrokeGuide {
 }
 
 export function getStrokeStartPoint(pathData: string): { x: number; y: number } {
-  const match = pathData.match(/M\s*([0-9.]+)\s+([0-9.]+)/i);
+  const match = pathData.match(/M\s*(-?[0-9.]+)[\s,]+(-?[0-9.]+)/i);
   if (!match) return { x: 54, y: 54 };
   return { x: Number(match[1]), y: Number(match[2]) };
 }
@@ -1179,4 +1185,10 @@ export const KANJI_STROKE_ORDER: Record<string, KanjiStrokeGuide> = {
   ...N3_KANJI_STROKE_ORDER_C,
   ...N2_KANJI_STROKE_ORDER_A,
   ...N2_KANJI_STROKE_ORDER_B,
+  ...N1_KANJI_STROKE_ORDER_A,
+  ...N1_KANJI_STROKE_ORDER_B,
+  ...N1_KANJI_STROKE_ORDER_C,
+  ...N1_KANJI_STROKE_ORDER_D,
+  ...N3_MASTER_STROKE_ORDER_A,
+  ...N3_MASTER_STROKE_ORDER_B,
 };
